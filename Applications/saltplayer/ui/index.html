@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SaltPlayer — Your music, a little closer</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="SaltPlayer home"><span class="brand-icon">s.</span>salt<span>player</span></a>
+    <p class="eyebrow">YOUR COLLECTION</p>
+    <nav aria-label="Music library">
+      <button data-page="0"><span>♫</span> Songs <small id="song-count">0</small></button>
+      <button data-page="1"><span>▣</span> Albums</button>
+      <button data-page="2"><span>◉</span> Artists</button>
+      <button data-page="3"><span>☷</span> Playlists</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="import-nav" data-page="4"><span>＋</span> Import music</button>
+      <label class="theme-label" for="theme">Appearance</label>
+      <select id="theme"><option value="system">Follow system</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      <p class="local-badge"><i></i> Local files. All yours.</p>
+      <button class="quiet" id="quit">Close SaltPlayer</button>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <button class="icon mobile-menu" id="menu" aria-label="Toggle navigation">☰</button>
+      <span class="breadcrumb">LIBRARY <span>/</span> <strong id="breadcrumb">Songs</strong></span>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search your music" aria-label="Search current collection" autocomplete="off"><kbd>⌘ K</kbd></label>
+    </header>
+    <section class="page-heading">
+      <div><p class="eyebrow" id="page-kicker">A SPACE FOR YOUR SOUND</p><h1 id="page-title">Songs<span>.</span></h1><p id="page-subtitle">Your whole collection, together.</p></div>
+      <div class="heading-actions"><button id="new-playlist" class="secondary" hidden>＋ New playlist</button><button id="import" class="primary">＋ Import music</button></div>
+    </section>
+    <div class="collection-toolbar" id="toolbar"><span id="collection-summary"></span><div><button id="add-selection" class="secondary" hidden>Add to playlist</button><button id="shuffle" class="text-button">⇄ Shuffle play</button></div></div>
+    <div id="content" aria-live="polite"></div>
+    <p class="collection-footer">MADE FOR LISTENING <span>•</span> SAVED ON YOUR MAC</p>
+  </main>
+  <footer class="player" aria-label="Playback controls">
+    <button class="now-playing" id="expand-player" aria-label="Open expanded player"><span class="art mini-art" id="mini-art">♫</span><span><strong id="now-title">Nothing playing yet</strong><small id="now-artist">Find something you love.</small></span></button>
+    <div class="player-center"><div class="transport"><button id="repeat" class="icon" title="Repeat off" aria-label="Cycle repeat mode">↻</button><button data-action="3" class="icon" aria-label="Previous track">⏮</button><button data-action="2" class="play-button" id="play" aria-label="Play">▶</button><button data-action="4" class="icon" aria-label="Next track">⏭</button><button id="queue-toggle" class="icon" aria-label="Show queue">☷</button></div><div class="seek-row"><time id="elapsed">0:00</time><input id="seek" type="range" min="0" max="1" value="0" aria-label="Playback position"><time id="duration">0:00</time></div></div>
+    <div class="player-right"><span aria-hidden="true">◖))</span><input id="volume" type="range" min="0" max="100" value="75" aria-label="Volume"><span class="quality-tag" id="format-tag">LOCAL</span></div>
+  </footer>
+  <aside id="queue-panel" class="queue-panel" hidden><div class="panel-heading"><div><p class="eyebrow">UP NEXT</p><h2>Your queue</h2></div><button id="queue-close" class="icon" aria-label="Close queue">×</button></div><div id="queue-content"></div><button id="clear-queue" class="secondary">Clear queue</button></aside>
+  <dialog id="editor"><form id="editor-form"><button type="button" class="dialog-close icon" data-close aria-label="Close dialog">×</button><p class="eyebrow">MAKE IT YOURS</p><h2 id="editor-title">New playlist</h2><label for="playlist-name">Playlist name</label><input id="playlist-name" maxlength="100" required><p id="editor-error" role="alert"></p><button class="primary" type="submit">Save playlist</button></form></dialog>
+  <dialog id="playlist-picker"><button class="dialog-close icon" data-close aria-label="Close dialog">×</button><p class="eyebrow">KEEP GOOD COMPANY</p><h2>Add to playlist</h2><div id="playlist-options"></div><button id="picker-new" class="secondary">＋ Create a playlist</button></dialog>
+  <dialog id="full-player"><button class="dialog-close icon" data-close aria-label="Close expanded player">×</button><p class="eyebrow">NOW PLAYING</p><div class="art full-art" id="full-art">♫</div><h2 id="full-title"></h2><p id="full-artist"></p><div class="full-controls"><button data-action="3" class="icon" aria-label="Previous track">⏮</button><button data-action="2" class="play-button" id="full-play" aria-label="Play or pause">▶</button><button data-action="4" class="icon" aria-label="Next track">⏭</button></div><div class="seek-row"><time id="full-elapsed">0:00</time><input id="full-seek" type="range" min="0" max="1" value="0" aria-label="Expanded playback position"><time id="full-duration">0:00</time></div><p id="full-info"></p></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

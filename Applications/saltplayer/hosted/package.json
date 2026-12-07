@@ -1,0 +1,6 @@
+{
+  "name": "saltplayer-railway",
+  "private": true,
+  "description": "Infrastructure configuration for the private CJR music player",
+  "devDependencies": { "railway": "3.17.0" }
+}

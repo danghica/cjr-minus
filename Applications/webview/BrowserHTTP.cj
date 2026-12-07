@@ -18,7 +18,7 @@ class Request {
     }
 }
 
-func readRequest(socket: TcpSocket): Request {
+func readRequest(socket: TcpSocket, maxBody!: Int64 = 64): Request {
     let bytes = Array<Byte>(16384, repeat: 0)
     var used: Int64 = 0
     var end: ?Int64 = None
@@ -57,7 +57,7 @@ func readRequest(socket: TcpSocket): Request {
         }
     }
     let size = length ?? 0
-    if (size < 0 || size > 64) { throw IllegalArgumentException("Invalid form size") }
+    if (size < 0 || size > maxBody) { throw IllegalArgumentException("Invalid form size") }
     let body = Array<Byte>(size, repeat: 0)
     var copied = min(used - offset, size)
     bytes[offset..offset+copied].copyTo(body)
