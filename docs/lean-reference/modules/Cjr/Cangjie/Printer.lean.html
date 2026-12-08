@@ -1,0 +1,1282 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cjr/Cangjie/Printer.lean</title><style>
+:root {color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
+body {max-width:68rem;margin:2rem auto;padding:0 1.2rem 4rem}
+h1,h2 {line-height:1.2;overflow-wrap:anywhere}
+h2 {font-size:1.2rem} a {color:LinkText} summary {cursor:pointer}
+article {padding:1em 0 1.5em;border-top:1px solid GrayText}
+pre {padding:1em;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(128,128,128,.09)}
+code,pre {font:0.92rem/1.55 ui-monospace,monospace} small {opacity:.8}
+ul {padding-left:1.4em} nav {margin-bottom:1em}
+
+.graph-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 18px 0 12px; }
+.graph-controls label { display: grid; gap: 5px; font-size: .85rem; color: #586778; }
+.graph-controls input, .graph-controls select, .graph-controls button { font: inherit; border: 1px solid #c7d7dd; border-radius: 6px; padding: 9px 12px; background: white; color: #203044; }
+.graph-controls input { width: 280px; max-width: 100%; box-sizing: border-box; }
+.graph-controls button { cursor: pointer; }
+.graph-controls button:hover { background: #e2f3ef; }
+.graph-zoom { display: flex; gap: 6px; }
+.graph-viewport { position: relative; height: 550px; overflow: hidden; border: 1px solid #d8e1e5; border-radius: 8px; background: #f8fafc; }
+.graph-viewport.graph-empty { height: 120px; }
+.graph-viewport svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.graph-viewport svg:active { cursor: grabbing; }
+.graph-edge { fill: none; stroke: #9eb0c2; opacity: .65; }
+.graph-node circle { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.graph-node text { font-family: system-ui, sans-serif; font-weight: 600; fill: #203044; text-anchor: middle; paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round; }
+.graph-node .graph-caption { font-weight: 400; fill: #586778; }
+.graph-node:hover circle, .graph-node:focus-visible circle { stroke: #006a75; stroke-width: 3; }
+.graph-node.graph-selected circle { stroke: #006a75; stroke-width: 3; }
+.graph-node { cursor: pointer; }
+.graph-node:hover { background: none; }
+.graph-label-popup { position: absolute; z-index: 2; box-sizing: border-box; overflow: auto; overscroll-behavior: contain; padding: 12px; border: 1px solid #c7d7dd; border-radius: 6px; background: #fff; color: #203044; font: 14px/1.5 system-ui, sans-serif; box-shadow: 0 4px 16px #20304420; overflow-wrap: anywhere; }
+.graph-label-popup .graph-popup-title { display: block; margin-bottom: 6px; line-height: 1.3; }
+.graph-label-popup .graph-popup-label { color: #42716c; font-size: 12px; font-weight: 700; }
+.graph-label-popup p { margin: 6px 0 0; white-space: pre-wrap; }
+.graph-label-popup .graph-popup-open { display: inline-block; margin-top: 10px; }
+.graph-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .8rem; color: #586778; margin: 12px 0; }
+.graph-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--swatch); }
+.dependency-diagram:is(:fullscreen, .graph-expanded) { display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: none; height: 100vh; height: 100dvh; margin: 0; padding: 20px; background: white; overflow: auto; }
+.dependency-diagram.graph-expanded { position: fixed; inset: 0; z-index: 1000; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) > .notice { display: none; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) .graph-viewport { flex: 1 1 0; min-height: 160px; height: auto; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) .graph-controls { flex-shrink: 0; margin: 12px 0 8px; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) .graph-legend { flex-shrink: 0; margin: 8px 0 0; }
+@media(max-width:600px) { .dependency-diagram { padding: 16px; } .graph-viewport { position: relative; height: 420px; } .graph-controls label { max-width: 100%; } }
+</style><main><nav><a href="../../../index.html">Declaration index</a> · <a href="#graph-heading">Dependency graph</a></nav><h1>Cjr/Cangjie/Printer.lean</h1><p>0 of 39 declarations have an AI-generated explanation.</p><article id="Cjr.Cangjie.nl"><h2>definition <code>Cjr.Cangjie.nl</code></h2><small>Line 6</small><pre>returns String
+&quot;\n&quot;</pre><details><summary>Lean source</summary><pre>def nl : String := &quot;\n&quot;</pre></details><details><summary>Lean type</summary><pre>String</pre></details></article><article id="Cjr.Cangjie.comma"><h2>definition <code>Cjr.Cangjie.comma</code></h2><small>Line 7</small><pre>given (xs : List String)
+returns String
+String.intercalate(&quot;, &quot;, xs)</pre><details><summary>Lean source</summary><pre>def comma (xs : List String) : String := String.intercalate &quot;, &quot; xs</pre></details><details><summary>Lean type</summary><pre>List String → String</pre></details></article><article id="Cjr.Cangjie.catAll"><h2>definition <code>Cjr.Cangjie.catAll</code></h2><small>Line 8</small><pre>given (xs : List String)
+returns String
+String.join(xs)</pre><details><summary>Lean source</summary><pre>def catAll (xs : List String) : String := String.join xs</pre></details><details><summary>Lean type</summary><pre>List String → String</pre></details></article><article id="Cjr.Cangjie.unsupported"><h2>definition <code>Cjr.Cangjie.unsupported</code></h2><small>Line 9</small><pre>given (what : String)
+returns String
+&quot;/* unsupported: &quot; ++ what ++ &quot; */&quot;</pre><details><summary>Lean source</summary><pre>def unsupported (what : String) : String := &quot;/* unsupported: &quot; ++ what ++ &quot; */&quot;</pre></details><details><summary>Lean type</summary><pre>String → String</pre></details></article><article id="Cjr.Cangjie.sym"><h2>definition <code>Cjr.Cangjie.sym</code></h2><small>Line 10</small><pre>returns BinOp → String
+case .plus =&gt; &quot; + &quot;
+case .minus =&gt; &quot; - &quot;
+case .mul =&gt; &quot; * &quot;
+case .div =&gt; &quot; / &quot;
+case .rem =&gt; &quot; % &quot;
+case .le =&gt; &quot; &lt;= &quot;
+case .eq =&gt; &quot; == &quot;
+case .and =&gt; &quot; &amp;&amp; &quot;
+case .bitXor =&gt; &quot; ^ &quot;
+case .bitAnd =&gt; &quot; &amp; &quot;
+case .refEq =&gt; &quot; refEq &quot;</pre><details><summary>Lean source</summary><pre>def sym : BinOp → String
+  | .plus =&gt; &quot; + &quot; | .minus =&gt; &quot; - &quot; | .mul =&gt; &quot; * &quot; | .div =&gt; &quot; / &quot; | .rem =&gt; &quot; % &quot;
+  | .le =&gt; &quot; &lt;= &quot; | .eq =&gt; &quot; == &quot; | .and =&gt; &quot; &amp;&amp; &quot; | .bitXor =&gt; &quot; ^ &quot; | .bitAnd =&gt; &quot; &amp; &quot;
+  | .refEq =&gt; &quot; refEq &quot;</pre></details><details><summary>Lean type</summary><pre>BinOp → String</pre></details></article><article id="Cjr.Cangjie.lit"><h2>definition <code>Cjr.Cangjie.lit</code></h2><small>Line 14</small><pre>returns Lit → String
+case .int(n) =&gt; toString(n)
+case .float(n) =&gt; toString(n) ++ &quot;.0&quot;
+case .bool(true) =&gt; &quot;true&quot;
+case .bool(false) =&gt; &quot;false&quot;
+case .unit =&gt; &quot;()&quot;
+case .null =&gt; &quot;CPointer&lt;Int64&gt;()&quot;
+case .ptr(_) =&gt; unsupported(&quot;raw address literal&quot;)
+case .obj(_) =&gt; unsupported(&quot;object reference literal&quot;)
+case .stack(_) =&gt; unsupported(&quot;stack slot&quot;)
+case .exception(_) =&gt; unsupported(&quot;runtime exception reference&quot;)
+case .mutex(_) =&gt; unsupported(&quot;runtime mutex reference&quot;)
+case .future(_) =&gt; unsupported(&quot;runtime future reference&quot;)</pre><details><summary>Lean source</summary><pre>def lit : Lit → String
+  | .int n =&gt; toString n
+  | .float n =&gt; toString n ++ &quot;.0&quot;
+  | .bool true =&gt; &quot;true&quot; | .bool false =&gt; &quot;false&quot; | .unit =&gt; &quot;()&quot;
+  | .null =&gt; &quot;CPointer&lt;Int64&gt;()&quot;
+  | .ptr _ =&gt; unsupported &quot;raw address literal&quot;
+  | .obj _ =&gt; unsupported &quot;object reference literal&quot;
+  | .stack _ =&gt; unsupported &quot;stack slot&quot;
+  | .exception _ =&gt; unsupported &quot;runtime exception reference&quot;
+  | .mutex _ =&gt; unsupported &quot;runtime mutex reference&quot;
+  | .future _ =&gt; unsupported &quot;runtime future reference&quot;</pre></details><details><summary>Lean type</summary><pre>Lit → String</pre></details><p>Uses <a href="#Cjr.Cangjie.unsupported">Cjr.Cangjie.unsupported</a>, <a href="../Syntax.lean.html#Cjr.Loc">Cjr.Loc</a></p></article><article id="Cjr.Cangjie.lam"><h2>definition <code>Cjr.Cangjie.lam</code></h2><small>Line 25</small><pre>given (ind body : String)
+returns String
+&quot;{ =&gt;\n&quot; ++ ind ++ &quot;    &quot; ++ body ++ &quot;\n&quot; ++ ind ++ &quot;}()&quot;</pre><details><summary>Lean source</summary><pre>def lam (ind body : String) : String := &quot;{ =&gt;\n&quot; ++ ind ++ &quot;    &quot; ++ body ++ &quot;\n&quot; ++ ind ++ &quot;}()&quot;</pre></details><details><summary>Lean type</summary><pre>String → String → String</pre></details></article><article id="Cjr.Cangjie.paren"><h2>definition <code>Cjr.Cangjie.paren</code></h2><small>Line 26</small><pre>given (s : String)
+returns String
+&quot;(&quot; ++ s ++ &quot;)&quot;</pre><details><summary>Lean source</summary><pre>def paren (s : String) : String := &quot;(&quot; ++ s ++ &quot;)&quot;</pre></details><details><summary>Lean type</summary><pre>String → String</pre></details></article><article id="Cjr.Cangjie.argIndent"><h2>definition <code>Cjr.Cangjie.argIndent</code></h2><small>Line 27</small><pre>given (ind : String)
+given (e : Expr)
+returns String
+if isStmt(e) then
+  ind ++ &quot;    &quot;
+else
+  ind</pre><details><summary>Lean source</summary><pre>def argIndent (ind : String) (e : Expr) : String := if isStmt e then ind ++ &quot;    &quot; else ind</pre></details><details><summary>Lean type</summary><pre>String → Expr → String</pre></details><p>Uses <a href="Environment.lean.html#Cjr.Cangjie.isStmt">Cjr.Cangjie.isStmt</a></p></article><article id="Cjr.Cangjie.asArg"><h2>definition <code>Cjr.Cangjie.asArg</code></h2><small>Line 29</small><p>These wrappers take an already recursively rendered child, keeping the printer structurally total. </p><pre>given (ind : String)
+given (e : Expr)
+given (text : String)
+returns String
+if isStmt(e) then
+  lam(ind, text)
+else
+  text</pre><details><summary>Lean source</summary><pre>def asArg (ind : String) (e : Expr) (text : String) : String := if isStmt e then lam ind text else text</pre></details><details><summary>Lean type</summary><pre>String → Expr → String → String</pre></details><p>Uses <a href="Environment.lean.html#Cjr.Cangjie.isStmt">Cjr.Cangjie.isStmt</a>, <a href="#Cjr.Cangjie.lam">Cjr.Cangjie.lam</a></p></article><article id="Cjr.Cangjie.operandIndent"><h2>definition <code>Cjr.Cangjie.operandIndent</code></h2><small>Line 30</small><pre>given (ind : String)
+given (e : Expr)
+returns String
+if isBinOp(e) then
+  ind
+else
+  argIndent(ind, e)</pre><details><summary>Lean source</summary><pre>def operandIndent (ind : String) (e : Expr) : String := if isBinOp e then ind else argIndent ind e</pre></details><details><summary>Lean type</summary><pre>String → Expr → String</pre></details><p>Uses <a href="#Cjr.Cangjie.argIndent">Cjr.Cangjie.argIndent</a>, <a href="Environment.lean.html#Cjr.Cangjie.isBinOp">Cjr.Cangjie.isBinOp</a></p></article><article id="Cjr.Cangjie.asOperand"><h2>definition <code>Cjr.Cangjie.asOperand</code></h2><small>Line 31</small><pre>given (ind : String)
+given (e : Expr)
+given (text : String)
+returns String
+if isBinOp(e) then
+  paren(text)
+else
+  asArg(ind, e, text)</pre><details><summary>Lean source</summary><pre>def asOperand (ind : String) (e : Expr) (text : String) : String :=
+  if isBinOp e then paren text else asArg ind e text</pre></details><details><summary>Lean type</summary><pre>String → Expr → String → String</pre></details><p>Uses <a href="#Cjr.Cangjie.asArg">Cjr.Cangjie.asArg</a>, <a href="Environment.lean.html#Cjr.Cangjie.isBinOp">Cjr.Cangjie.isBinOp</a>, <a href="#Cjr.Cangjie.paren">Cjr.Cangjie.paren</a></p></article><article id="Cjr.Cangjie.checkedReceiver"><h2>definition <code>Cjr.Cangjie.checkedReceiver</code></h2><small>Line 34</small><pre>given (env : Env)
+given (e : Expr)
+given (valid : String → Bool)
+given (expected text : String)
+returns String
+if env.checked &amp;&amp; (sourceType(env, e)).any(function(t) =&gt; t != &quot;Nothing&quot; &amp;&amp; !valid t) then
+  unsupported(&quot;expected &quot; ++ expected)
+else
+  text</pre><details><summary>Lean source</summary><pre>def checkedReceiver (env : Env) (e : Expr) (valid : String → Bool) (expected text : String) : String :=
+  if env.checked &amp;&amp; (sourceType env e).any (fun t =&gt; t != &quot;Nothing&quot; &amp;&amp; !valid t) then unsupported (&quot;expected &quot; ++ expected)
+  else text</pre></details><details><summary>Lean type</summary><pre>Env → Expr → (String → Bool) → String → String → String</pre></details><p>Uses <a href="Environment.lean.html#Cjr.Cangjie.sourceType">Cjr.Cangjie.sourceType</a>, <a href="#Cjr.Cangjie.unsupported">Cjr.Cangjie.unsupported</a></p></article><article id="Cjr.Cangjie.optionTag"><h2>definition <code>Cjr.Cangjie.optionTag</code></h2><small>Line 38</small><pre>given (vs : List Val)
+given (es : List Expr)
+returns Option(Bool)
+match vs,es
+  case .lit(.bool(b)) :: _,_ =&gt; some(b)
+  case [],.val(.lit(.bool(b))) :: _ =&gt; some(b)
+  case _,_ =&gt; none</pre><details><summary>Lean source</summary><pre>def optionTag (vs : List Val) (es : List Expr) : Option Bool :=
+  match vs,es with
+  | .lit (.bool b) :: _,_ =&gt; some b
+  | [],.val (.lit (.bool b)) :: _ =&gt; some b
+  | _,_ =&gt; none</pre></details><details><summary>Lean type</summary><pre>List Val → List Expr → Option Bool</pre></details><p>Uses <a href="../Syntax.lean.html#Cjr.Binder">Cjr.Binder</a>, <a href="../Syntax.lean.html#Cjr.Loc">Cjr.Loc</a></p></article><article id="Cjr.Cangjie.optionNoneUnit"><h2>definition <code>Cjr.Cangjie.optionNoneUnit</code></h2><small>Line 44</small><pre>given (vs : List Val)
+given (es : List Expr)
+returns Bool
+match vs,es
+  case [.lit(.bool(false)),.lit(.unit)],[] =&gt; true
+  case [.lit(.bool(false))],[.val(.lit(.unit))] =&gt; true
+  case [],[.val(.lit(.bool(false))),.val(.lit(.unit))] =&gt; true
+  case _,_ =&gt; false</pre><details><summary>Lean source</summary><pre>def optionNoneUnit (vs : List Val) (es : List Expr) : Bool :=
+  match vs,es with
+  | [.lit (.bool false),.lit .unit],[] =&gt; true
+  | [.lit (.bool false)],[.val (.lit .unit)] =&gt; true
+  | [],[.val (.lit (.bool false)),.val (.lit .unit)] =&gt; true
+  | _,_ =&gt; false</pre></details><details><summary>Lean type</summary><pre>List Val → List Expr → Bool</pre></details><p>Uses <a href="../Syntax.lean.html#Cjr.Binder">Cjr.Binder</a>, <a href="../Syntax.lean.html#Cjr.Loc">Cjr.Loc</a></p></article><article id="Cjr.Cangjie.optionSource"><h2>definition <code>Cjr.Cangjie.optionSource</code></h2><small>Line 51</small><pre>given (tag : Option Bool)
+given (noneUnit : Bool)
+given (args : List String)
+returns String
+match tag,args
+  case some(false),[_,_] =&gt; if noneUnit then
+    &quot;None&quot;
+  else
+    unsupported(&quot;native None requires a unit payload&quot;)
+  case some(true),[_,v] =&gt; &quot;Some(&quot; ++ v ++ &quot;)&quot;
+  case _,_ =&gt; unsupported(&quot;native option requires a literal tag and exactly two fields&quot;)</pre><details><summary>Lean source</summary><pre>def optionSource (tag : Option Bool) (noneUnit : Bool) (args : List String) : String :=
+  match tag,args with
+  | some false,[_,_] =&gt; if noneUnit then &quot;None&quot; else unsupported &quot;native None requires a unit payload&quot;
+  | some true,[_,v] =&gt; &quot;Some(&quot; ++ v ++ &quot;)&quot;
+  | _,_ =&gt; unsupported &quot;native option requires a literal tag and exactly two fields&quot;</pre></details><details><summary>Lean type</summary><pre>Option Bool → Bool → List String → String</pre></details><p>Uses <a href="#Cjr.Cangjie.unsupported">Cjr.Cangjie.unsupported</a></p></article><article id="Cjr.Cangjie.optionProjection"><h2>definition <code>Cjr.Cangjie.optionProjection</code></h2><small>Line 57</small><pre>given (source : String)
+given (i : Nat)
+returns String
+match i
+  case 0 =&gt; paren(source) ++ &quot;.isSome()&quot;
+  case 1 =&gt; paren(source) ++ &quot;.getOrThrow()&quot;
+  case _ =&gt; unsupported(&quot;native option field index&quot;)</pre><details><summary>Lean source</summary><pre>def optionProjection (source : String) (i : Nat) : String :=
+  match i with
+  | 0 =&gt; paren source ++ &quot;.isSome()&quot;
+  | 1 =&gt; paren source ++ &quot;.getOrThrow()&quot;
+  | _ =&gt; unsupported &quot;native option field index&quot;</pre></details><details><summary>Lean type</summary><pre>String → Nat → String</pre></details><p>Uses <a href="#Cjr.Cangjie.paren">Cjr.Cangjie.paren</a>, <a href="#Cjr.Cangjie.unsupported">Cjr.Cangjie.unsupported</a></p></article><article id="Cjr.Cangjie.callTarget"><h2>definition <code>Cjr.Cangjie.callTarget</code></h2><small>Line 63</small><pre>given (env : Env)
+returns Expr → Option(Fn)
+case .recE(_, _, body) | .val(.recE(_, _, body)) =&gt; findBody(env, body)
+case .var(x) =&gt; (assoc(x, env.aliases)).bind(findName(env))
+case _ =&gt; none</pre><details><summary>Lean source</summary><pre>def callTarget (env : Env) : Expr → Option Fn
+  | .recE _ _ body | .val (.recE _ _ body) =&gt; findBody env body
+  | .var x =&gt; (assoc x env.aliases).bind (findName env)
+  | _ =&gt; none</pre></details><details><summary>Lean type</summary><pre>Env → Expr → Option Fn</pre></details><p>Uses <a href="../Syntax.lean.html#Cjr.Binder">Cjr.Binder</a>, <a href="Environment.lean.html#Cjr.Cangjie.assoc">Cjr.Cangjie.assoc</a>, <a href="Environment.lean.html#Cjr.Cangjie.findBody">Cjr.Cangjie.findBody</a>, <a href="Environment.lean.html#Cjr.Cangjie.findName">Cjr.Cangjie.findName</a></p></article><article id="Cjr.Cangjie.copySource"><h2>definition <code>Cjr.Cangjie.copySource</code></h2><small>Line 68</small><pre>given (env : Env)
+given (ind : String)
+returns String
+let ind2 := ind ++ &quot;    &quot;
+  &quot;if (0 &lt; &quot; ++ varName(env, &quot;len&quot;) ++ &quot;) {\n&quot; ++ ind2 ++ &quot;unsafe {\n&quot; ++
+  ind2 ++ &quot;    memmove(CPointer&lt;Unit&gt;(&quot; ++ varName(env, &quot;dst&quot;) ++ &quot; + &quot; ++ varName(env, &quot;doff&quot;) ++
+  &quot;), CPointer&lt;Unit&gt;(&quot; ++ varName(env, &quot;src&quot;) ++ &quot; + &quot; ++ varName(env, &quot;soff&quot;) ++
+  &quot;), UIntNative(&quot; ++ varName(env, &quot;len&quot;) ++ &quot;) * UIntNative(8))\n&quot; ++
+  ind2 ++ &quot;    ()\n&quot; ++ ind2 ++ &quot;}\n&quot; ++ ind ++ &quot;}&quot;</pre><details><summary>Lean source</summary><pre>def copySource (env : Env) (ind : String) : String :=
+  let ind2 := ind ++ &quot;    &quot;
+  &quot;if (0 &lt; &quot; ++ varName env &quot;len&quot; ++ &quot;) {\n&quot; ++ ind2 ++ &quot;unsafe {\n&quot; ++
+  ind2 ++ &quot;    memmove(CPointer&lt;Unit&gt;(&quot; ++ varName env &quot;dst&quot; ++ &quot; + &quot; ++ varName env &quot;doff&quot; ++
+  &quot;), CPointer&lt;Unit&gt;(&quot; ++ varName env &quot;src&quot; ++ &quot; + &quot; ++ varName env &quot;soff&quot; ++
+  &quot;), UIntNative(&quot; ++ varName env &quot;len&quot; ++ &quot;) * UIntNative(8))\n&quot; ++
+  ind2 ++ &quot;    ()\n&quot; ++ ind2 ++ &quot;}\n&quot; ++ ind ++ &quot;}&quot;</pre></details><details><summary>Lean type</summary><pre>Env → String → String</pre></details><p>Uses <a href="Environment.lean.html#Cjr.Cangjie.varName">Cjr.Cangjie.varName</a></p></article><article id="Cjr.Cangjie.ex"><h2>definition <code>Cjr.Cangjie.ex</code></h2><small>Line 79</small><p>Layout-directed legacy CJR printer. It preserves the upstream formatting and
+unsupported markers. Use `emit` when unsupported terms must be rejected. </p><pre>given (env : Env)
+given (ind : String)
+given (e : Expr)
+returns String
+let ind2 := ind ++ &quot;    &quot;
+  match findClosed(env, e)
+  case some(k) =&gt; k.name ++ &quot;()&quot;
+  case none =&gt; match e
+    case .val(v) =&gt; exv(env, ind, v)
+    case .var(x) =&gt; varName(env, x)
+    case .recE(f, x, body) =&gt; match findBody(env, body)
+      case some(k) =&gt; k.name
+      case none =&gt; match f
+        case none =&gt; &quot;{ &quot; ++ (if env.checked &amp;&amp; x.isNone then
+          &quot;&quot;
+        else
+          binderName(x)) ++ &quot; =&gt; &quot; ++ ex(x.elim(env, shadow(env)), ind, body) ++ &quot; }&quot;
+        case some(_) =&gt; unsupported(&quot;recursive closure&quot;)
+    case .app(f, a) =&gt; let k := callTarget(env, f)
+          let args := match _ha : a
+      case .struct(vs, es) =&gt; exvs(env, ind, vs) ++ exargs(env, ind, es)
+      case .val(.struct(vs)) =&gt; exvs(env, ind, vs)
+      case .val(.lit(.unit)) =&gt; []
+      case .var(x) =&gt; (assoc(x, env.pack)).getD([varName(env, x)])
+      case _ =&gt; [asArg(ind, a, ex(env, argIndent(ind, a), a))]
+          match k
+      case some(k) =&gt; match k.owner, args
+        case some(_), o :: rest =&gt; o ++ &quot;.&quot; ++ k.name ++ &quot;(&quot; ++ comma(rest) ++ &quot;)&quot;
+        case _, _ =&gt; k.name ++ &quot;(&quot; ++ comma(args) ++ &quot;)&quot;
+      case none =&gt; let callee := match _hf : f
+        case .var(_) | .structLoad(.var(_), _) | .fieldLoad(.var(_), _) =&gt; ex(env, ind, f)
+        case _ =&gt; paren(ex(env, ind, f))
+              callee ++ &quot;(&quot; ++ comma(args) ++ &quot;)&quot;
+    case .letE(some(x), e₁, e₂) =&gt; match _h₁ : e₁
+      case .recE(none, _, body) =&gt; match findBody(env, body)
+        case some(k) =&gt; ex(withAlias(env, x, k.name), ind, e₂)
+        case none =&gt; &quot;let &quot; ++ sanitize(x) ++ &quot; = &quot; ++ ex(env, ind, e₁) ++ nl ++ ind ++
+                    ex(withTy(env, x, &quot;&quot;), ind, e₂)
+      case .struct(vs, es) =&gt; if immediatePack(env, x, e₂) then
+        ex(withPack(env, x, exvs(env, ind, vs) ++ exargs(env, ind, es)), ind, e₂)
+      else
+        match declByArity(env.sty, vs.length + es.length)
+          case some(d) =&gt; &quot;let &quot; ++ sanitize(x) ++ &quot; = &quot; ++ ex(env, ind, e₁) ++ nl ++ ind ++
+                      ex(withTy(env, x, d.name), ind, e₂)
+          case none =&gt; ex(withPack(env, x, exvs(env, ind, vs) ++ exargs(env, ind, es)), ind, e₂)
+      case _ =&gt; &quot;let &quot; ++ sanitize(x) ++ &quot; = &quot; ++ asArg(ind, e₁, ex(env, argIndent(ind, e₁), e₁)) ++
+                nl ++ ind ++ ex(withTyOpt(env, x, sourceType(env, e₁)), ind, e₂)
+    case .letE(none, a, b) | .seq(a, b) =&gt; ex(env, ind, a) ++ nl ++ ind ++ ex(env, ind, b)
+    case .varBind(x, a, b) =&gt; if env.bulkCopy &amp;&amp; x == &quot;i&quot; &amp;&amp; a == .val(.lit(.int(0))) &amp;&amp; bulkCopyLoop(env.copyRules, b) then
+      copySource(env, ind)
+    else
+      &quot;var &quot; ++ sanitize(x) ++ &quot; = &quot; ++ asArg(ind, a, ex(env, argIndent(ind, a), a)) ++
+              nl ++ ind ++ ex(withTyOpt(env, x, sourceType(env, a)), ind, b)
+    case .assign(x, a) =&gt; varName(env, x) ++ &quot; = &quot; ++ asArg(ind, a, ex(env, argIndent(ind, a), a))
+    case .ifE(c, a, b) =&gt; if simple(a) &amp;&amp; simple(b) then
+      &quot;if (&quot; ++ ex(env, ind, c) ++ &quot;) { &quot; ++ ex(env, ind, a) ++ &quot; } else { &quot; ++ ex(env, ind, b) ++ &quot; }&quot;
+    else
+      if isUnit(b) then
+        &quot;if (&quot; ++ ex(env, ind, c) ++ &quot;) {\n&quot; ++ ind2 ++ ex(env, ind2, a) ++ nl ++ ind ++ &quot;}&quot;
+      else
+        &quot;if (&quot; ++ ex(env, ind, c) ++ &quot;) {\n&quot; ++ ind2 ++ ex(env, ind2, a) ++ nl ++ ind ++
+                &quot;} else {\n&quot; ++ ind2 ++ ex(env, ind2, b) ++ nl ++ ind ++ &quot;}&quot;
+    case .whileE(c, b) =&gt; &quot;while (&quot; ++ ex(env, ind, c) ++ &quot;) {\n&quot; ++ ind2 ++ ex(env, ind2, b) ++ nl ++ ind ++ &quot;}&quot;
+    case .binOp(.and, a, b) =&gt; if env.strictAnd then
+      &quot;({ cjrLeft: Bool, cjrRight: Bool =&gt; cjrLeft &amp;&amp; cjrRight })(&quot; ++
+              asArg(ind, a, ex(env, argIndent(ind, a), a)) ++ &quot;, &quot; ++
+              asArg(ind, b, ex(env, argIndent(ind, b), b)) ++ &quot;)&quot;
+    else
+      asOperand(ind, a, ex(env, operandIndent(ind, a), a)) ++ sym(.and) ++
+              asOperand(ind, b, ex(env, operandIndent(ind, b), b))
+    case .binOp(.refEq, a, b) =&gt; &quot;refEq(&quot; ++ asArg(ind, a, ex(env, argIndent(ind, a), a)) ++ &quot;, &quot; ++
+            asArg(ind, b, ex(env, argIndent(ind, b), b)) ++ &quot;)&quot;
+    case .binOp(op, a, b) =&gt; asOperand(ind, a, ex(env, operandIndent(ind, a), a)) ++ sym(op) ++
+            asOperand(ind, b, ex(env, operandIndent(ind, b), b))
+    case .alloc(n) =&gt; &quot;unsafe { CPointer&lt;Int64&gt;(calloc(UIntNative(&quot; ++ ex(env, ind, n) ++ &quot;), UIntNative(8))) }&quot;
+    case .free(p) =&gt; &quot;unsafe { free(CPointer&lt;Unit&gt;(&quot; ++ ex(env, ind, p) ++ &quot;)) }&quot;
+    case .load(.offset(b, i)) =&gt; &quot;unsafe { (&quot; ++ ex(env, ind, b) ++ &quot; + &quot; ++
+            asOperand(ind, i, ex(env, operandIndent(ind, i), i)) ++ &quot;).read() }&quot;
+    case .load(.var(x)) =&gt; &quot;unsafe { &quot; ++ varName(env, x) ++ &quot;.read() }&quot;
+    case .load(p) =&gt; &quot;unsafe { (&quot; ++ ex(env, ind, p) ++ &quot;).read() }&quot;
+    case .store(.offset(b, i), v) =&gt; &quot;unsafe { (&quot; ++ ex(env, ind, b) ++ &quot; + &quot; ++
+            asOperand(ind, i, ex(env, operandIndent(ind, i), i)) ++ &quot;).write(&quot; ++
+            asArg(ind, v, ex(env, argIndent(ind, v), v)) ++ &quot;) }&quot;
+    case .store(.var(x), v) =&gt; &quot;unsafe { &quot; ++ varName(env, x) ++ &quot;.write(&quot; ++
+            asArg(ind, v, ex(env, argIndent(ind, v), v)) ++ &quot;) }&quot;
+    case .store(p, v) =&gt; &quot;unsafe { (&quot; ++ ex(env, ind, p) ++ &quot;).write(&quot; ++
+            asArg(ind, v, ex(env, argIndent(ind, v), v)) ++ &quot;) }&quot;
+    case .offset(b, i) =&gt; &quot;unsafe { &quot; ++ ex(env, ind, b) ++ &quot; + &quot; ++
+            asOperand(ind, i, ex(env, operandIndent(ind, i), i)) ++ &quot; }&quot;
+    case .struct(vs, es) =&gt; let args := exvs(env, ind, vs) ++ exargs(env, ind, es)
+          match declByArity(env.sty, args.length)
+      case some(d) =&gt; if (assoc(d.name, env.nativeOptions)).isSome then
+        optionSource(optionTag(vs, es), optionNoneUnit(vs, es), args)
+      else
+        d.name ++ &quot;(&quot; ++ comma(args) ++ &quot;)&quot;
+      case none =&gt; &quot;(&quot; ++ comma(args) ++ &quot;)&quot;
+    case .structLoad(.var(x), i) =&gt; match varClass(env, x)
+      case some(c) =&gt; if (assoc(c, env.nativeOptions)).isSome then
+        optionProjection(varName(env, x), i)
+      else
+        varName(env, x) ++ &quot;.&quot; ++ fieldOf(env, some(c), i)
+      case none =&gt; varName(env, x) ++ &quot;[&quot; ++ toString(i) ++ &quot;]&quot;
+    case .structLoad(s, i) =&gt; match classOf(env, s)
+      case some(c) =&gt; if (assoc(c, env.nativeOptions)).isSome then
+        optionProjection(&quot;({ cjrOption: &quot; ++ nativeTy(env, c) ++ &quot; =&gt; cjrOption })(&quot; ++ ex(env, ind, s) ++ &quot;)&quot;, i)
+      else
+        paren(ex(env, ind, s)) ++ &quot;[&quot; ++ toString(i) ++ &quot;]&quot;
+      case none =&gt; paren(ex(env, ind, s)) ++ &quot;[&quot; ++ toString(i) ++ &quot;]&quot;
+    case .structStore(x, i, a) =&gt; if ((varClass(env, x)).bind(function(c) =&gt; assoc(c, env.nativeOptions))).isSome then
+      unsupported(&quot;native option field mutation&quot;)
+    else
+      varName(env, x) ++ &quot;.&quot; ++ fieldOf(env, varClass(env, x), i) ++
+              &quot; = &quot; ++ asArg(ind, a, ex(env, argIndent(ind, a), a))
+    case .new(vs, es) =&gt; let items := exvItems(env, ind, vs) ++ exItems(env, ind, es)
+          match declByArity(env.cls, items.length)
+      case some(d) =&gt; d.name ++ &quot;(&quot; ++ comma(ctorArgs(d, 0, items)) ++ &quot;)&quot;
+      case none =&gt; unsupported(&quot;object of unknown layout&quot;)
+    case .fieldLoad(.var(x), i) =&gt; varName(env, x) ++ &quot;.&quot; ++ fieldOf(env, varClass(env, x), i)
+    case .fieldLoad(s, i) =&gt; paren(ex(env, ind, s)) ++ &quot;.&quot; ++ fieldOf(env, classOf(env, s), i)
+    case .fieldStore(.var(x), i, a) =&gt; varName(env, x) ++ &quot;.&quot; ++ fieldOf(env, varClass(env, x), i) ++
+            &quot; = &quot; ++ asArg(ind, a, ex(env, argIndent(ind, a), a))
+    case .fieldStore(s, i, a) =&gt; paren(ex(env, ind, s)) ++ &quot;.&quot; ++ fieldOf(env, classOf(env, s), i) ++
+            &quot; = &quot; ++ asArg(ind, a, ex(env, argIndent(ind, a), a))
+    case .exceptionNew(name) =&gt; name ++ &quot;()&quot;
+    case .spawn(body) =&gt; &quot;spawn { =&gt;\n&quot; ++ ind2 ++ ex(env, ind2, body) ++ nl ++ ind ++ &quot;}&quot;
+    case .mutexNew =&gt; &quot;Mutex()&quot;
+    case .lockE(m, none) =&gt; checkedReceiver(env, m, · == &quot;Mutex&quot;, &quot;Mutex&quot;) &lt;| paren(asArg(ind, m, ex(env, argIndent(ind, m), m))) ++ &quot;.lock()&quot;
+    case .unlockE(m) =&gt; checkedReceiver(env, m, · == &quot;Mutex&quot;, &quot;Mutex&quot;) &lt;| paren(asArg(ind, m, ex(env, argIndent(ind, m), m))) ++ &quot;.unlock()&quot;
+    case .lockE(m, some(body)) =&gt; checkedReceiver(env, m, · == &quot;Mutex&quot;, &quot;Mutex&quot;) &lt;| &quot;synchronized(&quot; ++ asArg(ind, m, ex(env, argIndent(ind, m), m)) ++
+            &quot;) {&quot; ++ nl ++ ind2 ++ ex(env, ind2, body) ++ nl ++ ind ++ &quot;}&quot;
+    case .get(future) =&gt; checkedReceiver(env, future, function(t) =&gt; (futurePayload(t)).isSome, &quot;Future&quot;) &lt;| paren(asArg(ind, future, ex(env, argIndent(ind, future), future))) ++ &quot;.get()&quot;
+    case .throwE(operand) =&gt; checkedReceiver(env, operand, Exceptions.knownType(env.exceptionTypes), &quot;Exception&quot;) &lt;| &quot;throw &quot; ++ asArg(ind, operand, ex(env, argIndent(ind, operand), operand))
+    case .tryE(body, hs, cleanup) =&gt; &quot;try {\n&quot; ++ ind2 ++ ex(env, ind2, body) ++ nl ++ ind ++ &quot;}&quot; ++
+            excatches(env, ind, hs) ++ excleanup(env, ind, cleanup)
+    case .pop(_, _) | .stackLoad(_) | .stackAssign(_, _) | .stackFieldStore(_, _, _) =&gt; unsupported(&quot;stack form&quot;)
+termination_by sizeOf e</pre><details><summary>Lean source</summary><pre>def ex (env : Env) (ind : String) (e : Expr) : String :=
+  let ind2 := ind ++ &quot;    &quot;
+  match findClosed env e with
+  | some k =&gt; k.name ++ &quot;()&quot;
+  | none =&gt; match e with
+    | .val v =&gt; exv env ind v
+    | .var x =&gt; varName env x
+    | .recE f x body =&gt; match findBody env body with
+      | some k =&gt; k.name
+      | none =&gt; match f with
+        | none =&gt; &quot;{ &quot; ++ (if env.checked &amp;&amp; x.isNone then &quot;&quot; else binderName x) ++ &quot; =&gt; &quot; ++ ex (x.elim env (shadow env)) ind body ++ &quot; }&quot;
+        | some _ =&gt; unsupported &quot;recursive closure&quot;
+    | .app f a =&gt;
+      let k := callTarget env f
+      let args := match _ha : a with
+        | .struct vs es =&gt; exvs env ind vs ++ exargs env ind es
+        | .val (.struct vs) =&gt; exvs env ind vs
+        | .val (.lit .unit) =&gt; []
+        | .var x =&gt; (assoc x env.pack).getD [varName env x]
+        | _ =&gt; [asArg ind a (ex env (argIndent ind a) a)]
+      match k with
+      | some k =&gt; match k.owner, args with
+        | some _, o :: rest =&gt; o ++ &quot;.&quot; ++ k.name ++ &quot;(&quot; ++ comma rest ++ &quot;)&quot;
+        | _, _ =&gt; k.name ++ &quot;(&quot; ++ comma args ++ &quot;)&quot;
+      | none =&gt;
+        let callee := match _hf : f with
+          | .var _ | .structLoad (.var _) _ | .fieldLoad (.var _) _ =&gt; ex env ind f
+          | _ =&gt; paren (ex env ind f)
+        callee ++ &quot;(&quot; ++ comma args ++ &quot;)&quot;
+    | .letE (some x) e₁ e₂ =&gt; match _h₁ : e₁ with
+      | .recE none _ body =&gt; match findBody env body with
+        | some k =&gt; ex (withAlias env x k.name) ind e₂
+        | none =&gt; &quot;let &quot; ++ sanitize x ++ &quot; = &quot; ++ ex env ind e₁ ++ nl ++ ind ++
+            ex (withTy env x &quot;&quot;) ind e₂
+      | .struct vs es =&gt;
+        if immediatePack env x e₂ then
+          ex (withPack env x (exvs env ind vs ++ exargs env ind es)) ind e₂
+        else match declByArity env.sty (vs.length + es.length) with
+        | some d =&gt; &quot;let &quot; ++ sanitize x ++ &quot; = &quot; ++ ex env ind e₁ ++ nl ++ ind ++
+            ex (withTy env x d.name) ind e₂
+        | none =&gt; ex (withPack env x (exvs env ind vs ++ exargs env ind es)) ind e₂
+      | _ =&gt; &quot;let &quot; ++ sanitize x ++ &quot; = &quot; ++ asArg ind e₁ (ex env (argIndent ind e₁) e₁) ++
+          nl ++ ind ++ ex (withTyOpt env x (sourceType env e₁)) ind e₂
+    | .letE none a b | .seq a b =&gt; ex env ind a ++ nl ++ ind ++ ex env ind b
+    | .varBind x a b =&gt;
+      if env.bulkCopy &amp;&amp; x == &quot;i&quot; &amp;&amp; a == .val (.lit (.int 0)) &amp;&amp; bulkCopyLoop env.copyRules b
+      then copySource env ind
+      else &quot;var &quot; ++ sanitize x ++ &quot; = &quot; ++ asArg ind a (ex env (argIndent ind a) a) ++
+        nl ++ ind ++ ex (withTyOpt env x (sourceType env a)) ind b
+    | .assign x a =&gt; varName env x ++ &quot; = &quot; ++ asArg ind a (ex env (argIndent ind a) a)
+    | .ifE c a b =&gt;
+      if simple a &amp;&amp; simple b then
+        &quot;if (&quot; ++ ex env ind c ++ &quot;) { &quot; ++ ex env ind a ++ &quot; } else { &quot; ++ ex env ind b ++ &quot; }&quot;
+      else if isUnit b then
+        &quot;if (&quot; ++ ex env ind c ++ &quot;) {\n&quot; ++ ind2 ++ ex env ind2 a ++ nl ++ ind ++ &quot;}&quot;
+      else &quot;if (&quot; ++ ex env ind c ++ &quot;) {\n&quot; ++ ind2 ++ ex env ind2 a ++ nl ++ ind ++
+        &quot;} else {\n&quot; ++ ind2 ++ ex env ind2 b ++ nl ++ ind ++ &quot;}&quot;
+    | .whileE c b =&gt; &quot;while (&quot; ++ ex env ind c ++ &quot;) {\n&quot; ++ ind2 ++ ex env ind2 b ++ nl ++ ind ++ &quot;}&quot;
+    | .binOp .and a b =&gt;
+      if env.strictAnd then
+        &quot;({ cjrLeft: Bool, cjrRight: Bool =&gt; cjrLeft &amp;&amp; cjrRight })(&quot; ++
+        asArg ind a (ex env (argIndent ind a) a) ++ &quot;, &quot; ++
+        asArg ind b (ex env (argIndent ind b) b) ++ &quot;)&quot;
+      else asOperand ind a (ex env (operandIndent ind a) a) ++ sym .and ++
+        asOperand ind b (ex env (operandIndent ind b) b)
+    | .binOp .refEq a b =&gt; &quot;refEq(&quot; ++ asArg ind a (ex env (argIndent ind a) a) ++ &quot;, &quot; ++
+        asArg ind b (ex env (argIndent ind b) b) ++ &quot;)&quot;
+    | .binOp op a b =&gt; asOperand ind a (ex env (operandIndent ind a) a) ++ sym op ++
+        asOperand ind b (ex env (operandIndent ind b) b)
+    | .alloc n =&gt; &quot;unsafe { CPointer&lt;Int64&gt;(calloc(UIntNative(&quot; ++ ex env ind n ++ &quot;), UIntNative(8))) }&quot;
+    | .free p =&gt; &quot;unsafe { free(CPointer&lt;Unit&gt;(&quot; ++ ex env ind p ++ &quot;)) }&quot;
+    | .load (.offset b i) =&gt; &quot;unsafe { (&quot; ++ ex env ind b ++ &quot; + &quot; ++
+        asOperand ind i (ex env (operandIndent ind i) i) ++ &quot;).read() }&quot;
+    | .load (.var x) =&gt; &quot;unsafe { &quot; ++ varName env x ++ &quot;.read() }&quot;
+    | .load p =&gt; &quot;unsafe { (&quot; ++ ex env ind p ++ &quot;).read() }&quot;
+    | .store (.offset b i) v =&gt; &quot;unsafe { (&quot; ++ ex env ind b ++ &quot; + &quot; ++
+        asOperand ind i (ex env (operandIndent ind i) i) ++ &quot;).write(&quot; ++
+        asArg ind v (ex env (argIndent ind v) v) ++ &quot;) }&quot;
+    | .store (.var x) v =&gt; &quot;unsafe { &quot; ++ varName env x ++ &quot;.write(&quot; ++
+        asArg ind v (ex env (argIndent ind v) v) ++ &quot;) }&quot;
+    | .store p v =&gt; &quot;unsafe { (&quot; ++ ex env ind p ++ &quot;).write(&quot; ++
+        asArg ind v (ex env (argIndent ind v) v) ++ &quot;) }&quot;
+    | .offset b i =&gt; &quot;unsafe { &quot; ++ ex env ind b ++ &quot; + &quot; ++
+        asOperand ind i (ex env (operandIndent ind i) i) ++ &quot; }&quot;
+    | .struct vs es =&gt;
+      let args := exvs env ind vs ++ exargs env ind es
+      match declByArity env.sty args.length with
+      | some d =&gt; if (assoc d.name env.nativeOptions).isSome then
+          optionSource (optionTag vs es) (optionNoneUnit vs es) args
+        else d.name ++ &quot;(&quot; ++ comma args ++ &quot;)&quot;
+      | none =&gt; &quot;(&quot; ++ comma args ++ &quot;)&quot;
+    | .structLoad (.var x) i =&gt; match varClass env x with
+      | some c =&gt; if (assoc c env.nativeOptions).isSome then optionProjection (varName env x) i
+          else varName env x ++ &quot;.&quot; ++ fieldOf env (some c) i
+      | none =&gt; varName env x ++ &quot;[&quot; ++ toString i ++ &quot;]&quot;
+    | .structLoad s i =&gt;
+      match classOf env s with
+      | some c =&gt; if (assoc c env.nativeOptions).isSome then
+          optionProjection (&quot;({ cjrOption: &quot; ++ nativeTy env c ++ &quot; =&gt; cjrOption })(&quot; ++ ex env ind s ++ &quot;)&quot;) i
+        else paren (ex env ind s) ++ &quot;[&quot; ++ toString i ++ &quot;]&quot;
+      | none =&gt; paren (ex env ind s) ++ &quot;[&quot; ++ toString i ++ &quot;]&quot;
+    | .structStore x i a =&gt;
+      if ((varClass env x).bind (fun c =&gt; assoc c env.nativeOptions)).isSome then
+        unsupported &quot;native option field mutation&quot;
+      else varName env x ++ &quot;.&quot; ++ fieldOf env (varClass env x) i ++
+        &quot; = &quot; ++ asArg ind a (ex env (argIndent ind a) a)
+    | .new vs es =&gt;
+      let items := exvItems env ind vs ++ exItems env ind es
+      match declByArity env.cls items.length with
+      | some d =&gt; d.name ++ &quot;(&quot; ++ comma (ctorArgs d 0 items) ++ &quot;)&quot;
+      | none =&gt; unsupported &quot;object of unknown layout&quot;
+    | .fieldLoad (.var x) i =&gt; varName env x ++ &quot;.&quot; ++ fieldOf env (varClass env x) i
+    | .fieldLoad s i =&gt; paren (ex env ind s) ++ &quot;.&quot; ++ fieldOf env (classOf env s) i
+    | .fieldStore (.var x) i a =&gt; varName env x ++ &quot;.&quot; ++ fieldOf env (varClass env x) i ++
+        &quot; = &quot; ++ asArg ind a (ex env (argIndent ind a) a)
+    | .fieldStore s i a =&gt; paren (ex env ind s) ++ &quot;.&quot; ++ fieldOf env (classOf env s) i ++
+        &quot; = &quot; ++ asArg ind a (ex env (argIndent ind a) a)
+    | .exceptionNew name =&gt; name ++ &quot;()&quot;
+    | .spawn body =&gt; &quot;spawn { =&gt;\n&quot; ++ ind2 ++ ex env ind2 body ++ nl ++ ind ++ &quot;}&quot;
+    | .mutexNew =&gt; &quot;Mutex()&quot;
+    | .lockE m none =&gt; checkedReceiver env m (· == &quot;Mutex&quot;) &quot;Mutex&quot; &lt;| paren (asArg ind m (ex env (argIndent ind m) m)) ++ &quot;.lock()&quot;
+    | .unlockE m =&gt; checkedReceiver env m (· == &quot;Mutex&quot;) &quot;Mutex&quot; &lt;| paren (asArg ind m (ex env (argIndent ind m) m)) ++ &quot;.unlock()&quot;
+    | .lockE m (some body) =&gt; checkedReceiver env m (· == &quot;Mutex&quot;) &quot;Mutex&quot; &lt;| &quot;synchronized(&quot; ++ asArg ind m (ex env (argIndent ind m) m) ++
+        &quot;) {&quot; ++ nl ++ ind2 ++ ex env ind2 body ++ nl ++ ind ++ &quot;}&quot;
+    | .get future =&gt; checkedReceiver env future (fun t =&gt; (futurePayload t).isSome) &quot;Future&quot; &lt;| paren (asArg ind future (ex env (argIndent ind future) future)) ++ &quot;.get()&quot;
+    | .throwE operand =&gt; checkedReceiver env operand (Exceptions.knownType env.exceptionTypes) &quot;Exception&quot; &lt;| &quot;throw &quot; ++ asArg ind operand (ex env (argIndent ind operand) operand)
+    | .tryE body hs cleanup =&gt; &quot;try {\n&quot; ++ ind2 ++ ex env ind2 body ++ nl ++ ind ++ &quot;}&quot; ++
+        excatches env ind hs ++ excleanup env ind cleanup
+    | .pop _ _ | .stackLoad _ | .stackAssign _ _ | .stackFieldStore _ _ _ =&gt; unsupported &quot;stack form&quot;
+termination_by sizeOf e</pre></details><details><summary>Lean type</summary><pre>Env → String → Expr → String</pre></details><p>Uses <a href="../Syntax.lean.html#Cjr.Binder">Cjr.Binder</a>, <a href="#Cjr.Cangjie.argIndent">Cjr.Cangjie.argIndent</a>, <a href="#Cjr.Cangjie.asArg">Cjr.Cangjie.asArg</a>, <a href="#Cjr.Cangjie.asOperand">Cjr.Cangjie.asOperand</a>, <a href="Environment.lean.html#Cjr.Cangjie.assoc">Cjr.Cangjie.assoc</a>, <a href="Environment.lean.html#Cjr.Cangjie.binderName">Cjr.Cangjie.binderName</a>, <a href="Environment.lean.html#Cjr.Cangjie.bulkCopyLoop">Cjr.Cangjie.bulkCopyLoop</a>, <a href="#Cjr.Cangjie.callTarget">Cjr.Cangjie.callTarget</a>, <a href="Environment.lean.html#Cjr.Cangjie.catchEnv">Cjr.Cangjie.catchEnv</a>, <a href="#Cjr.Cangjie.checkedReceiver">Cjr.Cangjie.checkedReceiver</a>, <a href="Environment.lean.html#Cjr.Cangjie.classOf">Cjr.Cangjie.classOf</a>, <a href="#Cjr.Cangjie.comma">Cjr.Cangjie.comma</a>, <a href="#Cjr.Cangjie.copySource">Cjr.Cangjie.copySource</a>, <a href="Environment.lean.html#Cjr.Cangjie.ctorArgs">Cjr.Cangjie.ctorArgs</a>, <a href="Environment.lean.html#Cjr.Cangjie.declByArity">Cjr.Cangjie.declByArity</a>, <a href="Environment.lean.html#Cjr.Cangjie.fieldOf">Cjr.Cangjie.fieldOf</a>, <a href="Environment.lean.html#Cjr.Cangjie.findBody">Cjr.Cangjie.findBody</a>, <a href="Environment.lean.html#Cjr.Cangjie.findClosed">Cjr.Cangjie.findClosed</a>, <a href="Environment.lean.html#Cjr.Cangjie.futurePayload">Cjr.Cangjie.futurePayload</a>, <a href="Environment.lean.html#Cjr.Cangjie.immediatePack">Cjr.Cangjie.immediatePack</a>, <a href="Environment.lean.html#Cjr.Cangjie.isUnit">Cjr.Cangjie.isUnit</a>, <a href="#Cjr.Cangjie.lit">Cjr.Cangjie.lit</a>, <a href="Environment.lean.html#Cjr.Cangjie.nativeTy">Cjr.Cangjie.nativeTy</a>, <a href="#Cjr.Cangjie.nl">Cjr.Cangjie.nl</a>, <a href="#Cjr.Cangjie.operandIndent">Cjr.Cangjie.operandIndent</a>, <a href="#Cjr.Cangjie.optionNoneUnit">Cjr.Cangjie.optionNoneUnit</a>, <a href="#Cjr.Cangjie.optionProjection">Cjr.Cangjie.optionProjection</a>, <a href="#Cjr.Cangjie.optionSource">Cjr.Cangjie.optionSource</a>, <a href="#Cjr.Cangjie.optionTag">Cjr.Cangjie.optionTag</a>, <a href="#Cjr.Cangjie.paren">Cjr.Cangjie.paren</a>, <a href="Environment.lean.html#Cjr.Cangjie.sanitize">Cjr.Cangjie.sanitize</a>, <a href="Environment.lean.html#Cjr.Cangjie.shadow">Cjr.Cangjie.shadow</a>, <a href="Environment.lean.html#Cjr.Cangjie.simple">Cjr.Cangjie.simple</a>, <a href="Environment.lean.html#Cjr.Cangjie.sourceType">Cjr.Cangjie.sourceType</a>, <a href="#Cjr.Cangjie.sym">Cjr.Cangjie.sym</a>, <a href="#Cjr.Cangjie.unsupported">Cjr.Cangjie.unsupported</a>, <a href="Environment.lean.html#Cjr.Cangjie.valIsUnit">Cjr.Cangjie.valIsUnit</a>, <a href="Environment.lean.html#Cjr.Cangjie.varClass">Cjr.Cangjie.varClass</a>, <a href="Environment.lean.html#Cjr.Cangjie.varName">Cjr.Cangjie.varName</a>, <a href="Environment.lean.html#Cjr.Cangjie.withAlias">Cjr.Cangjie.withAlias</a>, <a href="Environment.lean.html#Cjr.Cangjie.withPack">Cjr.Cangjie.withPack</a>, <a href="Environment.lean.html#Cjr.Cangjie.withTy">Cjr.Cangjie.withTy</a>, <a href="Environment.lean.html#Cjr.Cangjie.withTyOpt">Cjr.Cangjie.withTyOpt</a>, <a href="../Exceptions/Types.lean.html#Cjr.Exceptions.knownType">Cjr.Exceptions.knownType</a>, <a href="../Syntax.lean.html#Cjr.Loc">Cjr.Loc</a></p></article><article id="Cjr.Cangjie.exv"><h2>definition <code>Cjr.Cangjie.exv</code></h2><small>Line 210</small><pre>given (env : Env)
+given (ind : String)
+given (v : Val)
+returns String
+match v
+  case .lit(l) =&gt; lit(l)
+  case .recE(f, x, body) =&gt; match findBody(env, body)
+    case some(k) =&gt; k.name
+    case none =&gt; match f
+      case none =&gt; &quot;{ &quot; ++ (if env.checked &amp;&amp; x.isNone then
+        &quot;&quot;
+      else
+        binderName(x)) ++ &quot; =&gt; &quot; ++ ex(x.elim(env, shadow(env)), ind, body) ++ &quot; }&quot;
+      case some(_) =&gt; unsupported(&quot;recursive closure&quot;)
+  case .struct(vs) =&gt; let args := exvs(env, ind, vs)
+      match declByArity(env.sty, args.length)
+    case some(d) =&gt; if (assoc(d.name, env.nativeOptions)).isSome then
+      optionSource(optionTag(vs, []), optionNoneUnit(vs, []), args)
+    else
+      d.name ++ &quot;(&quot; ++ comma(args) ++ &quot;)&quot;
+    case none =&gt; &quot;(&quot; ++ comma(args) ++ &quot;)&quot;
+termination_by sizeOf v</pre><details><summary>Lean source</summary><pre>def exv (env : Env) (ind : String) (v : Val) : String :=
+  match v with
+  | .lit l =&gt; lit l
+  | .recE f x body =&gt; match findBody env body with
+    | some k =&gt; k.name
+    | none =&gt; match f with
+      | none =&gt; &quot;{ &quot; ++ (if env.checked &amp;&amp; x.isNone then &quot;&quot; else binderName x) ++ &quot; =&gt; &quot; ++ ex (x.elim env (shadow env)) ind body ++ &quot; }&quot;
+      | some _ =&gt; unsupported &quot;recursive closure&quot;
+  | .struct vs =&gt;
+    let args := exvs env ind vs
+    match declByArity env.sty args.length with
+    | some d =&gt; if (assoc d.name env.nativeOptions).isSome then
+        optionSource (optionTag vs []) (optionNoneUnit vs []) args
+      else d.name ++ &quot;(&quot; ++ comma args ++ &quot;)&quot;
+    | none =&gt; &quot;(&quot; ++ comma args ++ &quot;)&quot;
+termination_by sizeOf v</pre></details><details><summary>Lean type</summary><pre>Env → String → Val → String</pre></details></article><article id="Cjr.Cangjie.exvs"><h2>definition <code>Cjr.Cangjie.exvs</code></h2><small>Line 227</small><pre>given (env : Env)
+given (ind : String)
+given (vs : List Val)
+returns List(String)
+match vs
+  case [] =&gt; []
+  case v :: vs =&gt; exv(env, ind, v) :: exvs(env, ind, vs)
+termination_by sizeOf vs</pre><details><summary>Lean source</summary><pre>def exvs (env : Env) (ind : String) (vs : List Val) : List String :=
+  match vs with
+  | [] =&gt; []
+  | v :: vs =&gt; exv env ind v :: exvs env ind vs
+termination_by sizeOf vs</pre></details><details><summary>Lean type</summary><pre>Env → String → List Val → List String</pre></details></article><article id="Cjr.Cangjie.exargs"><h2>definition <code>Cjr.Cangjie.exargs</code></h2><small>Line 233</small><pre>given (env : Env)
+given (ind : String)
+given (es : List Expr)
+returns List(String)
+match es
+  case [] =&gt; []
+  case e :: es =&gt; asArg(ind, e, ex(env, argIndent(ind, e), e)) :: exargs(env, ind, es)
+termination_by sizeOf es</pre><details><summary>Lean source</summary><pre>def exargs (env : Env) (ind : String) (es : List Expr) : List String :=
+  match es with
+  | [] =&gt; []
+  | e :: es =&gt; asArg ind e (ex env (argIndent ind e) e) :: exargs env ind es
+termination_by sizeOf es</pre></details><details><summary>Lean type</summary><pre>Env → String → List Expr → List String</pre></details></article><article id="Cjr.Cangjie.exvItems"><h2>definition <code>Cjr.Cangjie.exvItems</code></h2><small>Line 239</small><pre>given (env : Env)
+given (ind : String)
+given (vs : List Val)
+returns List(Bool × String)
+match vs
+  case [] =&gt; []
+  case v :: vs =&gt; (valIsUnit(v), exv(env, ind, v)) :: exvItems(env, ind, vs)
+termination_by sizeOf vs</pre><details><summary>Lean source</summary><pre>def exvItems (env : Env) (ind : String) (vs : List Val) : List (Bool × String) :=
+  match vs with
+  | [] =&gt; []
+  | v :: vs =&gt; (valIsUnit v, exv env ind v) :: exvItems env ind vs
+termination_by sizeOf vs</pre></details><details><summary>Lean type</summary><pre>Env → String → List Val → List (Bool × String)</pre></details></article><article id="Cjr.Cangjie.exItems"><h2>definition <code>Cjr.Cangjie.exItems</code></h2><small>Line 245</small><pre>given (env : Env)
+given (ind : String)
+given (es : List Expr)
+returns List(Bool × String)
+match es
+  case [] =&gt; []
+  case e :: es =&gt; (isUnit(e), asArg(ind, e, ex(env, argIndent(ind, e), e))) :: exItems(env, ind, es)
+termination_by sizeOf es</pre><details><summary>Lean source</summary><pre>def exItems (env : Env) (ind : String) (es : List Expr) : List (Bool × String) :=
+  match es with
+  | [] =&gt; []
+  | e :: es =&gt; (isUnit e, asArg ind e (ex env (argIndent ind e) e)) :: exItems env ind es
+termination_by sizeOf es</pre></details><details><summary>Lean type</summary><pre>Env → String → List Expr → List (Bool × String)</pre></details></article><article id="Cjr.Cangjie.excatches"><h2>definition <code>Cjr.Cangjie.excatches</code></h2><small>Line 251</small><pre>given (env : Env)
+given (ind : String)
+given (hs : List Catch)
+returns String
+match hs
+  case [] =&gt; &quot;&quot;
+  case .handler(ts, binder, body) :: hs =&gt; let pattern := if ts.isEmpty &amp;&amp; binder.isNone then
+    &quot;_&quot;
+  else
+    binderName(binder) ++ &quot;: &quot; ++ (if ts.isEmpty then
+      &quot;Exception&quot;
+    else
+      String.intercalate(&quot; | &quot;, ts))
+      let localEnv := catchEnv(env, ts, binder)
+      &quot; catch (&quot; ++ pattern ++ &quot;) {\n&quot; ++ ind ++ &quot;    &quot; ++ ex(localEnv, ind ++ &quot;    &quot;, body) ++
+        nl ++ ind ++ &quot;}&quot; ++ excatches(env, ind, hs)
+termination_by sizeOf hs</pre><details><summary>Lean source</summary><pre>def excatches (env : Env) (ind : String) (hs : List Catch) : String :=
+  match hs with
+  | [] =&gt; &quot;&quot;
+  | .handler ts binder body :: hs =&gt;
+    let pattern := if ts.isEmpty &amp;&amp; binder.isNone then &quot;_&quot;
+      else binderName binder ++ &quot;: &quot; ++ (if ts.isEmpty then &quot;Exception&quot; else String.intercalate &quot; | &quot; ts)
+    let localEnv := catchEnv env ts binder
+    &quot; catch (&quot; ++ pattern ++ &quot;) {\n&quot; ++ ind ++ &quot;    &quot; ++ ex localEnv (ind ++ &quot;    &quot;) body ++
+      nl ++ ind ++ &quot;}&quot; ++ excatches env ind hs
+termination_by sizeOf hs</pre></details><details><summary>Lean type</summary><pre>Env → String → List Catch → String</pre></details></article><article id="Cjr.Cangjie.excleanup"><h2>definition <code>Cjr.Cangjie.excleanup</code></h2><small>Line 262</small><pre>given (env : Env)
+given (ind : String)
+given (cleanup : Option Expr)
+returns String
+match cleanup
+  case none =&gt; &quot;&quot;
+  case some(body) =&gt; &quot; finally {\n&quot; ++ ind ++ &quot;    &quot; ++ ex(env, ind ++ &quot;    &quot;, body) ++ nl ++ ind ++ &quot;}&quot;
+termination_by sizeOf cleanup</pre><details><summary>Lean source</summary><pre>def excleanup (env : Env) (ind : String) (cleanup : Option Expr) : String :=
+  match cleanup with
+  | none =&gt; &quot;&quot;
+  | some body =&gt; &quot; finally {\n&quot; ++ ind ++ &quot;    &quot; ++ ex env (ind ++ &quot;    &quot;) body ++ nl ++ ind ++ &quot;}&quot;
+termination_by sizeOf cleanup</pre></details><details><summary>Lean type</summary><pre>Env → String → Option Expr → String</pre></details></article><article id="Cjr.Cangjie.fnParts"><h2>definition <code>Cjr.Cangjie.fnParts</code></h2><small>Line 269</small><pre>given (k : Fn)
+returns Option(String) × List(String) × Expr
+match k.arg
+  case none =&gt; (none, [], k.body)
+  case some(b) =&gt; match peel(b, k.body), k.owner
+    case ([], _), some(_) =&gt; (some(b), [], k.body)
+    case ([], _), none =&gt; (none, [b], k.body)
+    case (x :: xs, r), some(_) =&gt; (some(x), xs, r)
+    case (xs, r), none =&gt; (none, xs, r)</pre><details><summary>Lean source</summary><pre>def fnParts (k : Fn) : Option String × List String × Expr :=
+  match k.arg with
+  | none =&gt; (none, [], k.body)
+  | some b =&gt; match peel b k.body, k.owner with
+    | ([], _), some _ =&gt; (some b, [], k.body)
+    | ([], _), none =&gt; (none, [b], k.body)
+    | (x :: xs, r), some _ =&gt; (some x, xs, r)
+    | (xs, r), none =&gt; (none, xs, r)</pre></details><details><summary>Lean type</summary><pre>Fn → Option String × List String × Expr</pre></details><p>Uses <a href="../Syntax.lean.html#Cjr.Binder">Cjr.Binder</a>, <a href="Environment.lean.html#Cjr.Cangjie.peel">Cjr.Cangjie.peel</a></p></article><article id="Cjr.Cangjie.printFn"><h2>definition <code>Cjr.Cangjie.printFn</code></h2><small>Line 278</small><pre>given (env : Env)
+given (ind : String)
+given (k : Fn)
+returns String
+let (recv, ps, body) := fnParts(k)
+  let typed := ps.zip(k.tys)
+  let env1 := typed.foldl(function(env, (x,t)) =&gt; withTy(env, x, t), withThis(without(env, k.name), recv, k.owner))
+  let env2 := {env1 with bulkCopy := bulkCopyMethod env1.copyRules k.body, currentFn := some (k.name,k.ret)}
+  let ind2 := ind ++ &quot;    &quot;
+  let kw := if k.owner.isSome then
+  &quot;public func &quot;
+else
+  &quot;func &quot;
+  ind ++ kw ++ k.name ++ &quot;(&quot; ++ comma(typed.map(function((x,t)) =&gt; sanitize(x) ++ &quot;: &quot; ++ nativeTy(env, t))) ++
+    &quot;): &quot; ++ nativeTy(env, k.ret) ++ &quot; {\n&quot; ++ ind2 ++ ex(env2, ind2, body) ++ nl ++ ind ++ &quot;}\n&quot;</pre><details><summary>Lean source</summary><pre>def printFn (env : Env) (ind : String) (k : Fn) : String :=
+  let (recv, ps, body) := fnParts k
+  let typed := ps.zip k.tys
+  let env1 := typed.foldl (fun env (x,t) =&gt; withTy env x t) (withThis (without env k.name) recv k.owner)
+  let env2 := {env1 with bulkCopy := bulkCopyMethod env1.copyRules k.body, currentFn := some (k.name,k.ret)}
+  let ind2 := ind ++ &quot;    &quot;
+  let kw := if k.owner.isSome then &quot;public func &quot; else &quot;func &quot;
+  ind ++ kw ++ k.name ++ &quot;(&quot; ++ comma (typed.map (fun (x,t) =&gt; sanitize x ++ &quot;: &quot; ++ nativeTy env t)) ++
+    &quot;): &quot; ++ nativeTy env k.ret ++ &quot; {\n&quot; ++ ind2 ++ ex env2 ind2 body ++ nl ++ ind ++ &quot;}\n&quot;</pre></details><details><summary>Lean type</summary><pre>Env → String → Fn → String</pre></details><p>Uses <a href="Environment.lean.html#Cjr.Cangjie.bulkCopyMethod">Cjr.Cangjie.bulkCopyMethod</a>, <a href="#Cjr.Cangjie.comma">Cjr.Cangjie.comma</a>, <a href="#Cjr.Cangjie.ex">Cjr.Cangjie.ex</a>, <a href="#Cjr.Cangjie.fnParts">Cjr.Cangjie.fnParts</a>, <a href="Environment.lean.html#Cjr.Cangjie.nativeTy">Cjr.Cangjie.nativeTy</a>, <a href="#Cjr.Cangjie.nl">Cjr.Cangjie.nl</a>, <a href="Environment.lean.html#Cjr.Cangjie.sanitize">Cjr.Cangjie.sanitize</a>, <a href="Environment.lean.html#Cjr.Cangjie.withThis">Cjr.Cangjie.withThis</a>, <a href="Environment.lean.html#Cjr.Cangjie.withTy">Cjr.Cangjie.withTy</a>, <a href="Environment.lean.html#Cjr.Cangjie.without">Cjr.Cangjie.without</a></p></article><article id="Cjr.Cangjie.ownedBy"><h2>definition <code>Cjr.Cangjie.ownedBy</code></h2><small>Line 288</small><pre>given (c : String)
+given (k : Fn)
+returns Bool
+k.owner == some(c)</pre><details><summary>Lean source</summary><pre>def ownedBy (c : String) (k : Fn) : Bool := k.owner == some c</pre></details><details><summary>Lean type</summary><pre>String → Fn → Bool</pre></details></article><article id="Cjr.Cangjie.selfField"><h2>definition <code>Cjr.Cangjie.selfField</code></h2><small>Line 289</small><pre>given (kw : String)
+given (d : Decl)
+given (t : String)
+returns Bool
+kw == &quot;class&quot; &amp;&amp; t == d.name</pre><details><summary>Lean source</summary><pre>def selfField (kw : String) (d : Decl) (t : String) : Bool := kw == &quot;class&quot; &amp;&amp; t == d.name</pre></details><details><summary>Lean type</summary><pre>String → Decl → String → Bool</pre></details></article><article id="Cjr.Cangjie.printOneField"><h2>definition <code>Cjr.Cangjie.printOneField</code></h2><small>Line 290</small><pre>given (kw : String)
+given (d : Decl)
+given (f t : String)
+returns String
+if selfField(kw, d, t) then
+  &quot;    var &quot; ++ f ++ &quot;_raw: ?&quot; ++ t ++ nl ++
+      &quot;    public mut prop &quot; ++ f ++ &quot;: &quot; ++ t ++ &quot; {\n&quot; ++
+      &quot;        get() {\n&quot; ++ &quot;            match (this.&quot; ++ f ++ &quot;_raw) {\n&quot; ++
+      &quot;                case Some(n) =&gt; n\n&quot; ++ &quot;                case None =&gt; this\n&quot; ++
+      &quot;            }\n        }\n&quot; ++ &quot;        set(n) { this.&quot; ++ f ++ &quot;_raw = n }\n    }\n&quot;
+else
+  &quot;    public var &quot; ++ f ++ &quot;: &quot; ++ t ++ nl</pre><details><summary>Lean source</summary><pre>def printOneField (kw : String) (d : Decl) (f t : String) : String :=
+  if selfField kw d t then
+    &quot;    var &quot; ++ f ++ &quot;_raw: ?&quot; ++ t ++ nl ++
+    &quot;    public mut prop &quot; ++ f ++ &quot;: &quot; ++ t ++ &quot; {\n&quot; ++
+    &quot;        get() {\n&quot; ++ &quot;            match (this.&quot; ++ f ++ &quot;_raw) {\n&quot; ++
+    &quot;                case Some(n) =&gt; n\n&quot; ++ &quot;                case None =&gt; this\n&quot; ++
+    &quot;            }\n        }\n&quot; ++ &quot;        set(n) { this.&quot; ++ f ++ &quot;_raw = n }\n    }\n&quot;
+  else &quot;    public var &quot; ++ f ++ &quot;: &quot; ++ t ++ nl</pre></details><details><summary>Lean type</summary><pre>String → Decl → String → String → String</pre></details><p>Uses <a href="#Cjr.Cangjie.nl">Cjr.Cangjie.nl</a>, <a href="#Cjr.Cangjie.selfField">Cjr.Cangjie.selfField</a></p></article><article id="Cjr.Cangjie.ctorParam"><h2>definition <code>Cjr.Cangjie.ctorParam</code></h2><small>Line 299</small><pre>given (kw : String)
+given (d : Decl)
+given (f t : String)
+returns String
+f ++ &quot;: &quot; ++ if selfField(kw, d, t) then
+  &quot;?&quot; ++ t
+else
+  t</pre><details><summary>Lean source</summary><pre>def ctorParam (kw : String) (d : Decl) (f t : String) : String :=
+  f ++ &quot;: &quot; ++ if selfField kw d t then &quot;?&quot; ++ t else t</pre></details><details><summary>Lean type</summary><pre>String → Decl → String → String → String</pre></details><p>Uses <a href="#Cjr.Cangjie.selfField">Cjr.Cangjie.selfField</a></p></article><article id="Cjr.Cangjie.initStore"><h2>definition <code>Cjr.Cangjie.initStore</code></h2><small>Line 301</small><pre>given (kw : String)
+given (d : Decl)
+given (f t : String)
+returns String
+&quot;        this.&quot; ++ (if selfField(kw, d, t) then
+  f ++ &quot;_raw&quot;
+else
+  f) ++ &quot; = &quot; ++ f ++ nl</pre><details><summary>Lean source</summary><pre>def initStore (kw : String) (d : Decl) (f t : String) : String :=
+  &quot;        this.&quot; ++ (if selfField kw d t then f ++ &quot;_raw&quot; else f) ++ &quot; = &quot; ++ f ++ nl</pre></details><details><summary>Lean type</summary><pre>String → Decl → String → String → String</pre></details><p>Uses <a href="#Cjr.Cangjie.nl">Cjr.Cangjie.nl</a>, <a href="#Cjr.Cangjie.selfField">Cjr.Cangjie.selfField</a></p></article><article id="Cjr.Cangjie.printDecl"><h2>definition <code>Cjr.Cangjie.printDecl</code></h2><small>Line 304</small><pre>given (env : Env)
+given (kw : String)
+given (d : Decl)
+returns String
+let d := {d with fields := d.fields.map (fun (f,t) =&gt; (f,nativeTy env t))}
+  kw ++ &quot; &quot; ++ d.name ++ &quot; {\n&quot; ++
+  catAll(d.fields.map(function((f,t)) =&gt; printOneField(kw, d, f, t))) ++
+  &quot;    public init(&quot; ++ comma(d.fields.map(function((f,t)) =&gt; ctorParam(kw, d, f, t))) ++ &quot;) {\n&quot; ++
+  catAll(d.fields.map(function((f,t)) =&gt; initStore(kw, d, f, t))) ++ &quot;    }\n&quot; ++
+  catAll((env.fns.filter(ownedBy(d.name))).map(function(k) =&gt; nl ++ printFn(env, &quot;    &quot;, k))) ++ &quot;}\n&quot;</pre><details><summary>Lean source</summary><pre>def printDecl (env : Env) (kw : String) (d : Decl) : String :=
+  let d := {d with fields := d.fields.map (fun (f,t) =&gt; (f,nativeTy env t))}
+  kw ++ &quot; &quot; ++ d.name ++ &quot; {\n&quot; ++
+  catAll (d.fields.map (fun (f,t) =&gt; printOneField kw d f t)) ++
+  &quot;    public init(&quot; ++ comma (d.fields.map (fun (f,t) =&gt; ctorParam kw d f t)) ++ &quot;) {\n&quot; ++
+  catAll (d.fields.map (fun (f,t) =&gt; initStore kw d f t)) ++ &quot;    }\n&quot; ++
+  catAll ((env.fns.filter (ownedBy d.name)).map (fun k =&gt; nl ++ printFn env &quot;    &quot; k)) ++ &quot;}\n&quot;</pre></details><details><summary>Lean type</summary><pre>Env → String → Decl → String</pre></details><p>Uses <a href="#Cjr.Cangjie.catAll">Cjr.Cangjie.catAll</a>, <a href="#Cjr.Cangjie.comma">Cjr.Cangjie.comma</a>, <a href="#Cjr.Cangjie.ctorParam">Cjr.Cangjie.ctorParam</a>, <a href="#Cjr.Cangjie.initStore">Cjr.Cangjie.initStore</a>, <a href="Environment.lean.html#Cjr.Cangjie.nativeTy">Cjr.Cangjie.nativeTy</a>, <a href="#Cjr.Cangjie.nl">Cjr.Cangjie.nl</a>, <a href="#Cjr.Cangjie.ownedBy">Cjr.Cangjie.ownedBy</a>, <a href="#Cjr.Cangjie.printFn">Cjr.Cangjie.printFn</a>, <a href="#Cjr.Cangjie.printOneField">Cjr.Cangjie.printOneField</a></p></article><article id="Cjr.Cangjie.prelude"><h2>definition <code>Cjr.Cangjie.prelude</code></h2><small>Line 312</small><pre>returns String
+&quot;// Generated by Cjr.Cangjie from the CJR core terms.\n\n&quot; ++
+  &quot;foreign func calloc(count: UIntNative, size: UIntNative): CPointer&lt;Unit&gt;\n&quot; ++
+  &quot;foreign func free(ptr: CPointer&lt;Unit&gt;): Unit\n&quot;</pre><details><summary>Lean source</summary><pre>def prelude : String :=
+  &quot;// Generated by Cjr.Cangjie from the CJR core terms.\n\n&quot; ++
+  &quot;foreign func calloc(count: UIntNative, size: UIntNative): CPointer&lt;Unit&gt;\n&quot; ++
+  &quot;foreign func free(ptr: CPointer&lt;Unit&gt;): Unit\n&quot;</pre></details><details><summary>Lean type</summary><pre>String</pre></details></article><article id="Cjr.Cangjie.printProgUsing"><h2>definition <code>Cjr.Cangjie.printProgUsing</code></h2><small>Line 317</small><pre>given (strictAnd : Bool)
+given (rules : CopyRules)
+given (p : Prog)
+returns String
+let env : Env := {cls := p.classes, sty := p.structs, fns := p.fns, copyRules := rules, strictAnd := strictAnd, checked := strictAnd, nativeOptions := p.nativeOptions, exceptionTypes := p.exceptionTypes}
+  let source := prelude ++
+  (if p.fns.any(function(k) =&gt; bulkCopyMethod(rules, k.body)) then
+  &quot;foreign func memmove(dst: CPointer&lt;Unit&gt;, src: CPointer&lt;Unit&gt;, size: UIntNative): CPointer&lt;Unit&gt;\n&quot;
+else
+  &quot;&quot;) ++
+  catAll(p.exceptionTypes.map(function(d) =&gt; &quot;\nopen class &quot; ++ d.name ++ &quot; &lt;: &quot; ++ d.parent ++ &quot; {}\n&quot;)) ++
+  catAll((p.structs.filter(function(d) =&gt; (assoc(d.name, p.nativeOptions)).isNone)).map(function(d) =&gt; nl ++ printDecl(env, &quot;struct&quot;, d))) ++
+  catAll(p.classes.map(function(d) =&gt; nl ++ printDecl(env, &quot;class&quot;, d))) ++
+  catAll((p.fns.filter(·.owner.isNone)).map(function(k) =&gt; nl ++ printFn(env, &quot;&quot;, k))) ++
+  &quot;\nmain(): Unit {\n    &quot; ++ ex(env, &quot;    &quot;, p.main) ++ &quot;\n}\n&quot;
+  -- Scan type names in both generated expressions and caller-supplied signatures.
+  let names := source.split(function(c) =&gt; !(c.isAlphanum || c == &#x27;_&#x27;))
+  if names.contains(&quot;Mutex&quot;) || names.contains(Exceptions.illegalSynchronization) then
+  &quot;import std.sync.*\n\n&quot; ++ source
+else
+  source</pre><details><summary>Lean source</summary><pre>def printProgUsing (strictAnd : Bool) (rules : CopyRules) (p : Prog) : String :=
+  let env : Env := {cls := p.classes, sty := p.structs, fns := p.fns, copyRules := rules, strictAnd := strictAnd, checked := strictAnd, nativeOptions := p.nativeOptions, exceptionTypes := p.exceptionTypes}
+  let source := prelude ++
+  (if p.fns.any (fun k =&gt; bulkCopyMethod rules k.body) then
+    &quot;foreign func memmove(dst: CPointer&lt;Unit&gt;, src: CPointer&lt;Unit&gt;, size: UIntNative): CPointer&lt;Unit&gt;\n&quot; else &quot;&quot;) ++
+  catAll (p.exceptionTypes.map (fun d =&gt; &quot;\nopen class &quot; ++ d.name ++ &quot; &lt;: &quot; ++ d.parent ++ &quot; {}\n&quot;)) ++
+  catAll ((p.structs.filter (fun d =&gt; (assoc d.name p.nativeOptions).isNone)).map (fun d =&gt; nl ++ printDecl env &quot;struct&quot; d)) ++
+  catAll (p.classes.map (fun d =&gt; nl ++ printDecl env &quot;class&quot; d)) ++
+  catAll ((p.fns.filter (·.owner.isNone)).map (fun k =&gt; nl ++ printFn env &quot;&quot; k)) ++
+  &quot;\nmain(): Unit {\n    &quot; ++ ex env &quot;    &quot; p.main ++ &quot;\n}\n&quot;
+  -- Scan type names in both generated expressions and caller-supplied signatures.
+  let names := source.split (fun c =&gt; !(c.isAlphanum || c == &#x27;_&#x27;))
+  if names.contains &quot;Mutex&quot; || names.contains Exceptions.illegalSynchronization then
+    &quot;import std.sync.*\n\n&quot; ++ source
+  else source</pre></details><details><summary>Lean type</summary><pre>Bool → CopyRules → Prog → String</pre></details><p>Uses <a href="Environment.lean.html#Cjr.Cangjie.assoc">Cjr.Cangjie.assoc</a>, <a href="Environment.lean.html#Cjr.Cangjie.bulkCopyMethod">Cjr.Cangjie.bulkCopyMethod</a>, <a href="#Cjr.Cangjie.catAll">Cjr.Cangjie.catAll</a>, <a href="#Cjr.Cangjie.ex">Cjr.Cangjie.ex</a>, <a href="#Cjr.Cangjie.nl">Cjr.Cangjie.nl</a>, <a href="#Cjr.Cangjie.prelude">Cjr.Cangjie.prelude</a>, <a href="#Cjr.Cangjie.printDecl">Cjr.Cangjie.printDecl</a>, <a href="#Cjr.Cangjie.printFn">Cjr.Cangjie.printFn</a>, <a href="../Exceptions/Types.lean.html#Cjr.Exceptions.illegalSynchronization">Cjr.Exceptions.illegalSynchronization</a></p></article><article id="Cjr.Cangjie.printProgWith"><h2>definition <code>Cjr.Cangjie.printProgWith</code></h2><small>Line 332</small><pre>given (rules : CopyRules)
+given (p : Prog)
+returns String
+printProgUsing(false, rules, p)</pre><details><summary>Lean source</summary><pre>def printProgWith (rules : CopyRules) (p : Prog) : String := printProgUsing false rules p</pre></details><details><summary>Lean type</summary><pre>CopyRules → Prog → String</pre></details><p>Uses <a href="#Cjr.Cangjie.printProgUsing">Cjr.Cangjie.printProgUsing</a></p></article><article id="Cjr.Cangjie.printProg"><h2>definition <code>Cjr.Cangjie.printProg</code></h2><small>Line 333</small><pre>given (p : Prog)
+returns String
+printProgWith({}, p)</pre><details><summary>Lean source</summary><pre>def printProg (p : Prog) : String := printProgWith {} p</pre></details><details><summary>Lean type</summary><pre>Prog → String</pre></details><p>Uses <a href="#Cjr.Cangjie.printProgWith">Cjr.Cangjie.printProgWith</a></p></article><section class="panel dependency-diagram" data-scope="file" aria-labelledby="graph-heading">
+<h2 id="graph-heading">Dependency graph</h2>
+<p class="notice">Arrows point from a declaration to the declarations it uses.</p>
+<div class="graph-controls">
+<label>View<select id="graph-view"><option value="all">Declarations</option><option value="focus">Focused declaration</option></select></label>
+<label>Dependencies<select id="graph-edges"><option value="all">All uses, including proofs</option><option value="statement">Statements and definitions</option></select></label>
+<label>Find a declaration<input id="graph-focus" type="search" list="graph-choices" placeholder="Name or qualified identity" autocomplete="off"></label>
+<datalist id="graph-choices"></datalist>
+<div class="graph-zoom"><button type="button" id="graph-out" aria-label="Zoom out">−</button><button type="button" id="graph-in" aria-label="Zoom in">+</button><button type="button" id="graph-fit">Fit</button><button type="button" id="graph-fullscreen" aria-pressed="false">Full screen</button></div>
+</div>
+<p id="graph-status" class="meta" aria-live="polite"></p>
+<div class="graph-viewport"><svg id="dependency-svg" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Dependency graph"></svg></div>
+<div class="graph-legend"><span style="--swatch:#b6dfd4">Definitions</span><span style="--swatch:#d7c8ec">Theorems</span></div>
+<p class="notice">Search to focus on a declaration and its neighbors. Drag to pan, zoom to reveal more nodes, or follow a node to its source entry. The map covers named declarations included in this reference.</p>
+<noscript><p>The interactive graph requires JavaScript. Use the direct dependency links in each declaration entry.</p></noscript>
+</section><script id="dependency-data" type="application/json">{"Cjr.Binder":{"name":"Binder","file":"Cjr/Syntax.lean","href":"../Syntax.lean.html#Cjr.Binder","kind":"abbreviation","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.argIndent":{"name":"argIndent","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.argIndent","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.isStmt"],"proof":[]},"Cjr.Cangjie.asArg":{"name":"asArg","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.asArg","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.isStmt","Cjr.Cangjie.lam"],"proof":[]},"Cjr.Cangjie.asOperand":{"name":"asOperand","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.asOperand","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.asArg","Cjr.Cangjie.isBinOp","Cjr.Cangjie.paren"],"proof":[]},"Cjr.Cangjie.assoc":{"name":"assoc","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.assoc","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.binderName":{"name":"binderName","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.binderName","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Cangjie.sanitize"],"proof":[]},"Cjr.Cangjie.bulkCopyLoop":{"name":"bulkCopyLoop","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.bulkCopyLoop","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.bulkCopyMethod":{"name":"bulkCopyMethod","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.bulkCopyMethod","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.callTarget":{"name":"callTarget","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.callTarget","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Cangjie.assoc","Cjr.Cangjie.findBody","Cjr.Cangjie.findName"],"proof":[]},"Cjr.Cangjie.catAll":{"name":"catAll","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.catAll","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.catchEnv":{"name":"catchEnv","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.catchEnv","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Cangjie.withTy"],"proof":[]},"Cjr.Cangjie.checkedReceiver":{"name":"checkedReceiver","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.checkedReceiver","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.sourceType","Cjr.Cangjie.unsupported"],"proof":[]},"Cjr.Cangjie.classOf":{"name":"classOf","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.classOf","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.sourceType"],"proof":[]},"Cjr.Cangjie.comma":{"name":"comma","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.comma","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.copySource":{"name":"copySource","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.copySource","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.varName"],"proof":[]},"Cjr.Cangjie.ctorArgs":{"name":"ctorArgs","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.ctorArgs","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.ctorParam":{"name":"ctorParam","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.ctorParam","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.selfField"],"proof":[]},"Cjr.Cangjie.declByArity":{"name":"declByArity","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.declByArity","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.ex":{"name":"ex","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.ex","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Cangjie.argIndent","Cjr.Cangjie.asArg","Cjr.Cangjie.asOperand","Cjr.Cangjie.assoc","Cjr.Cangjie.binderName","Cjr.Cangjie.bulkCopyLoop","Cjr.Cangjie.callTarget","Cjr.Cangjie.catchEnv","Cjr.Cangjie.checkedReceiver","Cjr.Cangjie.classOf","Cjr.Cangjie.comma","Cjr.Cangjie.copySource","Cjr.Cangjie.ctorArgs","Cjr.Cangjie.declByArity","Cjr.Cangjie.fieldOf","Cjr.Cangjie.findBody","Cjr.Cangjie.findClosed","Cjr.Cangjie.futurePayload","Cjr.Cangjie.immediatePack","Cjr.Cangjie.isUnit","Cjr.Cangjie.lit","Cjr.Cangjie.nativeTy","Cjr.Cangjie.nl","Cjr.Cangjie.operandIndent","Cjr.Cangjie.optionNoneUnit","Cjr.Cangjie.optionProjection","Cjr.Cangjie.optionSource","Cjr.Cangjie.optionTag","Cjr.Cangjie.paren","Cjr.Cangjie.sanitize","Cjr.Cangjie.shadow","Cjr.Cangjie.simple","Cjr.Cangjie.sourceType","Cjr.Cangjie.sym","Cjr.Cangjie.unsupported","Cjr.Cangjie.valIsUnit","Cjr.Cangjie.varClass","Cjr.Cangjie.varName","Cjr.Cangjie.withAlias","Cjr.Cangjie.withPack","Cjr.Cangjie.withTy","Cjr.Cangjie.withTyOpt","Cjr.Exceptions.knownType","Cjr.Loc"],"proof":[]},"Cjr.Cangjie.exItems":{"name":"exItems","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.exItems","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.exargs":{"name":"exargs","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.exargs","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.excatches":{"name":"excatches","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.excatches","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.excleanup":{"name":"excleanup","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.excleanup","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.exv":{"name":"exv","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.exv","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.exvItems":{"name":"exvItems","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.exvItems","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.exvs":{"name":"exvs","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.exvs","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.fieldOf":{"name":"fieldOf","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.fieldOf","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.findBody":{"name":"findBody","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.findBody","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.findClosed":{"name":"findClosed","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.findClosed","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.findName":{"name":"findName","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.findName","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.fnParts":{"name":"fnParts","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.fnParts","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Cangjie.peel"],"proof":[]},"Cjr.Cangjie.futurePayload":{"name":"futurePayload","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.futurePayload","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.immediatePack":{"name":"immediatePack","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.immediatePack","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Cangjie.findBody"],"proof":[]},"Cjr.Cangjie.initStore":{"name":"initStore","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.initStore","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.nl","Cjr.Cangjie.selfField"],"proof":[]},"Cjr.Cangjie.isBinOp":{"name":"isBinOp","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.isBinOp","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder"],"proof":[]},"Cjr.Cangjie.isStmt":{"name":"isStmt","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.isStmt","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder"],"proof":[]},"Cjr.Cangjie.isUnit":{"name":"isUnit","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.isUnit","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Loc"],"proof":[]},"Cjr.Cangjie.lam":{"name":"lam","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.lam","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.lit":{"name":"lit","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.lit","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.unsupported","Cjr.Loc"],"proof":[]},"Cjr.Cangjie.nativeTy":{"name":"nativeTy","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.nativeTy","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.assoc"],"proof":[]},"Cjr.Cangjie.nl":{"name":"nl","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.nl","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.operandIndent":{"name":"operandIndent","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.operandIndent","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.argIndent","Cjr.Cangjie.isBinOp"],"proof":[]},"Cjr.Cangjie.optionNoneUnit":{"name":"optionNoneUnit","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.optionNoneUnit","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Loc"],"proof":[]},"Cjr.Cangjie.optionProjection":{"name":"optionProjection","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.optionProjection","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.paren","Cjr.Cangjie.unsupported"],"proof":[]},"Cjr.Cangjie.optionSource":{"name":"optionSource","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.optionSource","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.unsupported"],"proof":[]},"Cjr.Cangjie.optionTag":{"name":"optionTag","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.optionTag","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Loc"],"proof":[]},"Cjr.Cangjie.ownedBy":{"name":"ownedBy","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.ownedBy","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.paren":{"name":"paren","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.paren","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.peel":{"name":"peel","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.peel","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder"],"proof":[]},"Cjr.Cangjie.prelude":{"name":"prelude","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.prelude","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.printDecl":{"name":"printDecl","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.printDecl","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.catAll","Cjr.Cangjie.comma","Cjr.Cangjie.ctorParam","Cjr.Cangjie.initStore","Cjr.Cangjie.nativeTy","Cjr.Cangjie.nl","Cjr.Cangjie.ownedBy","Cjr.Cangjie.printFn","Cjr.Cangjie.printOneField"],"proof":[]},"Cjr.Cangjie.printFn":{"name":"printFn","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.printFn","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.bulkCopyMethod","Cjr.Cangjie.comma","Cjr.Cangjie.ex","Cjr.Cangjie.fnParts","Cjr.Cangjie.nativeTy","Cjr.Cangjie.nl","Cjr.Cangjie.sanitize","Cjr.Cangjie.withThis","Cjr.Cangjie.withTy","Cjr.Cangjie.without"],"proof":[]},"Cjr.Cangjie.printOneField":{"name":"printOneField","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.printOneField","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.nl","Cjr.Cangjie.selfField"],"proof":[]},"Cjr.Cangjie.printProg":{"name":"printProg","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.printProg","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.printProgWith"],"proof":[]},"Cjr.Cangjie.printProgUsing":{"name":"printProgUsing","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.printProgUsing","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.assoc","Cjr.Cangjie.bulkCopyMethod","Cjr.Cangjie.catAll","Cjr.Cangjie.ex","Cjr.Cangjie.nl","Cjr.Cangjie.prelude","Cjr.Cangjie.printDecl","Cjr.Cangjie.printFn","Cjr.Exceptions.illegalSynchronization"],"proof":[]},"Cjr.Cangjie.printProgWith":{"name":"printProgWith","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.printProgWith","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.printProgUsing"],"proof":[]},"Cjr.Cangjie.sanitize":{"name":"sanitize","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.sanitize","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.selfField":{"name":"selfField","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.selfField","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.shadow":{"name":"shadow","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.shadow","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.simple":{"name":"simple","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.simple","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.sourceType":{"name":"sourceType","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.sourceType","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Cangjie.assoc","Cjr.Cangjie.catchEnv","Cjr.Cangjie.declByArity","Cjr.Cangjie.findBody","Cjr.Cangjie.findName","Cjr.Cangjie.futurePayload","Cjr.Cangjie.withTyOpt","Cjr.Loc"],"proof":[]},"Cjr.Cangjie.sym":{"name":"sym","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.sym","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.unsupported":{"name":"unsupported","file":"Cjr/Cangjie/Printer.lean","href":"#Cjr.Cangjie.unsupported","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.valIsUnit":{"name":"valIsUnit","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.valIsUnit","kind":"definition","explanation":{"description":null},"statement":["Cjr.Binder","Cjr.Loc"],"proof":[]},"Cjr.Cangjie.varClass":{"name":"varClass","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.varClass","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.assoc"],"proof":[]},"Cjr.Cangjie.varName":{"name":"varName","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.varName","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.assoc","Cjr.Cangjie.sanitize"],"proof":[]},"Cjr.Cangjie.withAlias":{"name":"withAlias","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.withAlias","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.shadow"],"proof":[]},"Cjr.Cangjie.withPack":{"name":"withPack","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.withPack","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.shadow"],"proof":[]},"Cjr.Cangjie.withThis":{"name":"withThis","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.withThis","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Cangjie.withTy":{"name":"withTy","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.withTy","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.shadow"],"proof":[]},"Cjr.Cangjie.withTyOpt":{"name":"withTyOpt","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.withTyOpt","kind":"definition","explanation":{"description":null},"statement":["Cjr.Cangjie.withTy"],"proof":[]},"Cjr.Cangjie.without":{"name":"without","file":"Cjr/Cangjie/Environment.lean","href":"Environment.lean.html#Cjr.Cangjie.without","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Exceptions.illegalSynchronization":{"name":"illegalSynchronization","file":"Cjr/Exceptions/Types.lean","href":"../Exceptions/Types.lean.html#Cjr.Exceptions.illegalSynchronization","kind":"definition","explanation":{"description":null},"statement":[],"proof":[]},"Cjr.Exceptions.knownType":{"name":"knownType","file":"Cjr/Exceptions/Types.lean","href":"../Exceptions/Types.lean.html#Cjr.Exceptions.knownType","kind":"definition","explanation":{"description":null},"statement":["Cjr.Exceptions.illegalSynchronization"],"proof":[]},"Cjr.Loc":{"name":"Loc","file":"Cjr/Syntax.lean","href":"../Syntax.lean.html#Cjr.Loc","kind":"abbreviation","explanation":{"description":null},"statement":[],"proof":[]}}</script><script type="text/javascript">
+(() => {
+  const data = JSON.parse(document.getElementById('dependency-data').textContent);
+  const ids = Object.keys(data).sort();
+  const svg = document.getElementById('dependency-svg');
+  const mode = document.getElementById('graph-view');
+  const panel = document.querySelector('.dependency-diagram');
+  const local = panel.dataset.scope === 'file';
+  const search = document.getElementById('graph-focus');
+  const status = document.getElementById('graph-status');
+  const choices = document.getElementById('graph-choices');
+  const hoverPopup = document.createElement('div');
+  hoverPopup.setAttribute('id','graph-node-tooltip'); hoverPopup.setAttribute('class','graph-label-popup');
+  hoverPopup.setAttribute('role','dialog'); hoverPopup.setAttribute('aria-label','Declaration details'); hoverPopup.setAttribute('aria-hidden','true');
+  hoverPopup.style.display = 'none'; svg.parentElement.append(hoverPopup);
+  let popupTimer = null;
+  function cancelPopupClose() { clearTimeout(popupTimer); popupTimer = null; }
+  function schedulePopupClose() {
+    cancelPopupClose();
+    popupTimer = setTimeout(() => { drawing.hoveredNode = null; updatePopup(); },150);
+  }
+  hoverPopup.addEventListener('pointerenter',cancelPopupClose);
+  hoverPopup.addEventListener('pointerleave',schedulePopupClose);
+  hoverPopup.addEventListener('wheel',event => event.stopPropagation());
+  hoverPopup.addEventListener('focusin',() => { cancelPopupClose(); drawing.focusedNode = drawing.popupId; });
+  hoverPopup.addEventListener('focusout',event => {
+    if (!hoverPopup.contains(event.relatedTarget)) { drawing.focusedNode = null; updatePopup(); }
+  });
+  let reverse;
+  function selectEdges() {
+    reverse = Object.fromEntries(ids.map(id => [id, []]));
+    for (const id of ids) {
+      const d = data[id];
+      d.dependencies = document.getElementById('graph-edges').value === 'all'
+        ? [...new Set([...d.statement, ...d.proof])] : d.statement;
+      for (const dep of d.dependencies) reverse[dep].push(id);
+    }
+  }
+  selectEdges();
+  for (const id of ids) {
+    const option = document.createElement('option'); option.value = id;
+    option.label = data[id].name + ' · ' + data[id].file; choices.append(option);
+  }
+  const ns = 'http://www.w3.org/2000/svg';
+  let width = 244;
+  const height = 90, radius = 14;
+  let bounds = {width: 1, height: 1}, viewport = {x: 0, y: 0, width: 1, height: 1};
+  let focused = null, drawing = null, overviewWidth = 1, currentTier = 0;
+  const layouts = new Map();
+  function element(tag, attrs = {}, text = null) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text !== null) node.textContent = text;
+    return node;
+  }
+  function applyViewport() {
+    svg.setAttribute('viewBox', [viewport.x, viewport.y, viewport.width, viewport.height].join(' '));
+    updateVisibility();
+    updateGeometry();
+    updateLabels();
+  }
+  function frame(keys) {
+    const points = keys.map(id => drawing.points[id]);
+    if (!points.length) return {x:0,y:0,width:width+48,height:height+48};
+    // Leave room for self-loop curves and the spacing reserved for external labels.
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const point of points) {
+      left = Math.min(left,point.x+width/2-radius); top = Math.min(top,point.y+height/2-radius);
+      right = Math.max(right,point.x+width/2+radius); bottom = Math.max(bottom,point.y+height/2+radius);
+    }
+    return {x:left-72,y:top-72,width:right-left+144,height:bottom-top+144};
+  }
+  function overviewViewport() {
+    const keys = Object.keys(drawing.nodes).filter(id => mode.value === 'focus' || drawing.nodeTiers.get(id) === 0);
+    const box = frame(keys), pixelsWide = svg.clientWidth || 1, pixelsHigh = svg.clientHeight || 1;
+    // Text has a fixed screen size, so reserve screen-space margins when fitting.
+    const marginX = Math.min(180,pixelsWide/3), marginY = Math.min(80,pixelsHigh/3);
+    const units = Math.max(box.width/(pixelsWide-2*marginX),box.height/(pixelsHigh-2*marginY));
+    const w = pixelsWide*units, h = pixelsHigh*units;
+    return {x:box.x+(box.width-w)/2,y:box.y+(box.height-h)/2,width:w,height:h};
+  }
+  function fit() {
+    if (!drawing) return;
+    viewport = overviewViewport(); overviewWidth = viewport.width;
+    applyViewport();
+  }
+  function cameraUnits() {
+    return Math.max(viewport.width/Math.max(svg.clientWidth,1),viewport.height/Math.max(svg.clientHeight,1));
+  }
+  function updateGeometry() {
+    if (!drawing) return;
+    const units = cameraUnits();
+    if (drawing.geometryUnits === units) return;
+    drawing.geometryUnits = units;
+    for (const [id,circle] of drawing.nodeCircles) circle.setAttribute('r',drawing.nodeRadii.get(id)*units);
+    drawing.edges.forEach(([a,b],i) => {
+      const from = drawing.points[a], to = drawing.points[b];
+      const cx = from.x+width/2, cy = from.y+height/2;
+      const sourceRadius = drawing.nodeRadii.get(a)*units, targetRadius = drawing.nodeRadii.get(b)*units;
+      let d;
+      if (a === b) {
+        const reach = sourceRadius+30*units;
+        d = `M ${cx-sourceRadius*Math.SQRT1_2} ${cy-sourceRadius*Math.SQRT1_2} C ${cx-reach} ${cy-reach}, ${cx+reach} ${cy-reach}, ${cx+sourceRadius*Math.SQRT1_2} ${cy-sourceRadius*Math.SQRT1_2}`;
+      } else {
+        const dx = to.x-from.x, dy = to.y-from.y, distance = Math.hypot(dx,dy) || 1;
+        const ux = dx/distance, uy = dy/distance;
+        const x1 = cx+ux*sourceRadius, y1 = cy+uy*sourceRadius;
+        const x2 = to.x+width/2-ux*targetRadius, y2 = to.y+height/2-uy*targetRadius;
+        const bend = drawing.edgePairs.has(JSON.stringify([b,a])) ? 24*units : 0;
+        const mx = (x1+x2)/2-uy*bend, my = (y1+y2)/2+ux*bend;
+        // Overlapping screen-sized circles leave no exposed dependency segment.
+        d = distance <= sourceRadius+targetRadius ? '' : `M ${x1} ${y1} Q ${mx} ${my}, ${x2} ${y2}`;
+      }
+      drawing.edgeElements[i].setAttribute('d',d);
+      // Explicit user-space marker dimensions compensate for the camera too.
+      const arrowSize = (4+1.8*drawing.edgeWidths[i])*units;
+      drawing.edgeMarkers[i].setAttribute('markerWidth',arrowSize);
+      drawing.edgeMarkers[i].setAttribute('markerHeight',arrowSize);
+    });
+  }
+  function updateLabels() {
+    if (!drawing) return;
+    // Undo only the camera scale on label groups. Anchors still follow nodes.
+    // Using both dimensions also handles SVG's default preserveAspectRatio.
+    const units = cameraUnits();
+    const pixelsWide = svg.clientWidth || 1, pixelsHigh = svg.clientHeight || 1;
+    const offsetX = (pixelsWide-viewport.width/units)/2, offsetY = (pixelsHigh-viewport.height/units)/2;
+    const intersects = (a,b) => a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y;
+    // Index screen rectangles, so label placement remains local on dense graphs.
+    const cells = new Map();
+    function visit(rect, callback) {
+      for (let x = Math.max(0,Math.floor(rect.x/64)); x <= Math.min(Math.floor(pixelsWide/64),Math.floor((rect.x+rect.w)/64)); x++)
+        for (let y = Math.max(0,Math.floor(rect.y/64)); y <= Math.min(Math.floor(pixelsHigh/64),Math.floor((rect.y+rect.h)/64)); y++) callback(x+','+y);
+    }
+    function add(rect) { visit(rect,key => { if (!cells.has(key)) cells.set(key,[]); cells.get(key).push(rect); }); }
+    function collides(rect) {
+      let collision = false;
+      visit(rect,key => { if (!collision) collision = (cells.get(key) || []).some(other => intersects(rect,other)); });
+      return collision;
+    }
+    const candidates = [];
+    for (const [id,label] of drawing.labels) {
+      const screenRadius = drawing.nodeRadii.get(id), point = drawing.points[id];
+      // Every label has the same fixed anchor below its circle. Only visibility
+      // changes when labels collide; labels are never moved to a different slot.
+      label.group.setAttribute('transform',`translate(${width/2},${height/2+screenRadius*units}) scale(${units})`);
+      const x = (point.x+width/2-viewport.x)/units+offsetX, y = (point.y+height/2-viewport.y)/units+offsetY;
+      label.onScreen = drawing.nodeElements.get(id).style.display !== 'none' && x >= -screenRadius && y >= -screenRadius && x <= pixelsWide+screenRadius && y <= pixelsHigh+screenRadius;
+      label.group.style.display = label.onScreen ? '' : 'none'; label.suppressed = false;
+      if (!label.onScreen) continue;
+      if (!label.box) {
+        const measured = label.group.getBBox ? label.group.getBBox() : null;
+        label.box = measured && measured.width ? {x:measured.x,y:measured.y,width:measured.width,height:measured.height} : {x:-100,y:8,width:200,height:label.fontSize*3};
+      }
+      const box = label.box;
+      candidates.push({id,rect:{x:x+box.x-4,y:y+screenRadius+box.y-4,w:box.width+8,h:box.height+8}});
+    }
+    candidates.sort((a,b) => drawing.ranks.nodes.get(b.id)-drawing.ranks.nodes.get(a.id) || compare(a.id,b.id));
+    for (const {id,rect} of candidates) {
+      const label = drawing.labels.get(id);
+      label.suppressed = collides(rect);
+      label.group.style.display = label.suppressed ? 'none' : '';
+      if (!label.suppressed) add(rect);
+    }
+    updatePopup();
+  }
+  function popupPlacement(x,y,radius,desiredWidth,desiredHeight,pixelsWide,pixelsHigh) {
+    const margin = Math.min(12,pixelsWide/8,pixelsHigh/8), gap = radius+10;
+    const innerWidth = pixelsWide-2*margin, innerHeight = pixelsHigh-2*margin;
+    const clamp = (n,lo,hi) => Math.max(lo,Math.min(n,hi));
+    const below = clamp(y+gap,margin,pixelsHigh-margin), above = clamp(y-gap,margin,pixelsHigh-margin);
+    const right = clamp(x+gap,margin,pixelsWide-margin), left = clamp(x-gap,margin,pixelsWide-margin);
+    // Each region excludes the node and a ten-pixel gap. Clamping a popup
+    // inside one region can never push it back across the hovered circle.
+    const regions = [
+      {x:margin,y:below,w:innerWidth,h:pixelsHigh-margin-below},
+      {x:margin,y:margin,w:innerWidth,h:above-margin},
+      {x:right,y:margin,w:pixelsWide-margin-right,h:innerHeight},
+      {x:margin,y:margin,w:left-margin,h:innerHeight}
+    ];
+    const usable = regions.filter(region => region.w >= 2 && region.h >= 2);
+    let region = usable.find(region => region.w >= desiredWidth && region.h >= desiredHeight);
+    if (!region) region = usable.reduce((best,next) => {
+      const area = r => Math.min(r.w,desiredWidth)*Math.min(r.h,desiredHeight);
+      return !best || area(next) > area(best) ? next : best;
+    },null);
+    return region;
+  }
+  function updatePopup() {
+    if (!drawing || !drawing.popup) return;
+    const id = drawing.hoveredNode || drawing.focusedNode, label = drawing.labels.get(id);
+    const popup = drawing.popup;
+    if (!label || !label.onScreen) {
+      popup.style.display = 'none'; popup.setAttribute('aria-hidden','true'); return;
+    }
+    if (drawing.popupId !== id) {
+      popup.replaceChildren();
+      const node = drawing.nodes[id], explanation = node.explanation || {};
+      const heading = document.createElement('strong'); heading.setAttribute('class','graph-popup-title');
+      heading.style.fontSize = label.fontSize+'px'; heading.textContent = node.name;
+      const tag = document.createElement('div'); tag.setAttribute('class','graph-popup-label'); tag.textContent = 'AI-generated explanation';
+      const paragraph = document.createElement('p');
+      paragraph.textContent = node.count ? 'Explanations belong to individual declarations. Choose All declarations and hover a declaration to read its explanation.' :
+        typeof explanation.description === 'string' && explanation.description.trim() ? explanation.description : 'No AI-generated explanation is available for this declaration.';
+      const open = document.createElement('a'); open.setAttribute('class','graph-popup-open');
+      open.setAttribute('href',node.href); open.textContent = node.count ? 'Open file' : 'Open declaration';
+      popup.append(heading); popup.append(tag); popup.append(paragraph); popup.append(open);
+      popup.scrollTop = 0;
+      drawing.popupId = id;
+    }
+    const point = drawing.points[id], units = cameraUnits();
+    const pixelsWide = svg.clientWidth || 1, pixelsHigh = svg.clientHeight || 1;
+    const x = (point.x+width/2-viewport.x)/units+(pixelsWide-viewport.width/units)/2;
+    const y = (point.y+height/2-viewport.y)/units+(pixelsHigh-viewport.height/units)/2;
+    const boxWidth = Math.max(1,Math.min(420,pixelsWide-24));
+    const maxHeight = Math.max(2,Math.min(360,pixelsHigh-24));
+    popup.style.width = boxWidth+'px'; popup.style.maxHeight = maxHeight+'px'; popup.style.padding = '12px';
+    popup.style.display = ''; popup.setAttribute('aria-hidden','false');
+    const region = popupPlacement(x,y,drawing.nodeRadii.get(id),boxWidth,Math.min(maxHeight,popup.offsetHeight || 200),pixelsWide,pixelsHigh);
+    if (!region) { popup.style.display = 'none'; popup.setAttribute('aria-hidden','true'); return; }
+    const actualWidth = Math.min(boxWidth,region.w), allowedHeight = Math.min(maxHeight,region.h);
+    popup.style.width = actualWidth+'px'; popup.style.maxHeight = allowedHeight+'px';
+    popup.style.padding = Math.min(12,Math.max(0,(Math.min(actualWidth,allowedHeight)-2)/2))+'px';
+    const boxHeight = Math.min(allowedHeight,popup.offsetHeight || 200);
+    popup.style.left = Math.max(region.x,Math.min(x-actualWidth/2,region.x+region.w-actualWidth))+'px';
+    popup.style.top = Math.max(region.y,Math.min(y-boxHeight/2,region.y+region.h-boxHeight))+'px';
+  }
+
+  function updateVisibility() {
+    if (!drawing) return;
+    currentTier = Math.max(0, Math.floor(Math.log(overviewWidth/viewport.width)/Math.log(1.6)+1e-9));
+    const all = mode.value === 'focus' || Object.keys(drawing.nodes).length <= 24;
+    const visible = new Set(Object.keys(drawing.nodes).filter(id => all || drawing.nodeTiers.get(id) <= currentTier));
+    let links = 0;
+    for (const [id, node] of drawing.nodeElements) node.style.display = visible.has(id) ? '' : 'none';
+    drawing.edgeElements.forEach((element,i) => {
+      const [a,b] = drawing.edges[i];
+      const show = (all || drawing.edgeTiers.get(i) <= currentTier) && (visible.has(a) || visible.has(b));
+      element.style.display = show ? '' : 'none'; if (show) links++;
+    });
+    status.textContent = visible.size + ' / ' + Object.keys(drawing.nodes).length + (mode.value === 'files' ? ' source files' : ' declarations') + ' · ' + links + ' / ' + drawing.edges.length + ' dependency links';
+    if (!ids.length) status.textContent = 'No declarations available to diagram.';
+  }
+  function zoom(factor, x = .5, y = .5) {
+    if (viewport.width * factor < 1 || viewport.width * factor > Math.max(bounds.width, bounds.height) * 30) return;
+    viewport.x += viewport.width * (1 - factor) * x;
+    viewport.y += viewport.height * (1 - factor) * y;
+    viewport.width *= factor; viewport.height *= factor; applyViewport();
+  }
+  // Edge-space PageRank on reversed dependencies. Aggregate transitions through
+  // junctions instead of materializing the potentially quadratic line graph.
+  function importance(keys, edges) {
+    const outgoing = new Map(keys.map(id => [id, []]));
+    edges.forEach(([dependent, dependency], i) => {
+      outgoing.get(dependency).push(i);
+    });
+    const n = keys.length, m = edges.length, damping = .85;
+    let scores = Array(m).fill(1 / Math.max(m, 1));
+    for (let iteration = 0; m && iteration < 100; iteration++) {
+      let dangling = 0;
+      const junctions = new Map(keys.map(id => [id, 0]));
+      edges.forEach(([target], i) => {
+        if (!outgoing.get(target).length) dangling += scores[i];
+        else junctions.set(target, junctions.get(target) + scores[i] / outgoing.get(target).length);
+      });
+      const base = (1 - damping + damping * dangling) / m;
+      const next = edges.map(([, source]) => base + damping * junctions.get(source));
+      const change = next.reduce((sum, value, i) => sum + Math.abs(value - scores[i]), 0);
+      scores = next;
+      if (change < 1e-8) break;
+    }
+    const nodes = new Map(keys.map(id => [id, m ? (1 - damping) / n : 1 / Math.max(n, 1)]));
+    edges.forEach(([target], i) => nodes.set(target, nodes.get(target) + damping * scores[i]));
+    return {nodes, edges: scores};
+  }
+  function tiers(items, score, identity) {
+    const sorted = [...items].sort((a, b) => score(b) - score(a) || compare(identity(a), identity(b)));
+    const result = new Map();
+    let end = 0, target = 24, tier = 0;
+    while (end < sorted.length) {
+      let stop = Math.min(target, sorted.length);
+      while (stop < sorted.length && score(sorted[stop]) === score(sorted[stop - 1])) stop++;
+      for (; end < stop; end++) result.set(sorted[end], tier);
+      tier++; target = Math.max(target * 2, end + 1);
+    }
+    return result;
+  }
+  function compare(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  // Spatial hash: collision and repulsion checks stay local even on large graphs.
+  function spatialIndex() {
+    const cells = new Map(), cellWidth = width + 32, cellHeight = height + 32;
+    const cell = p => [Math.floor(p.x / cellWidth), Math.floor(p.y / cellHeight)];
+    return {
+      add(id, p) { const [x,y] = cell(p), key = x + ',' + y; if (!cells.has(key)) cells.set(key, []); cells.get(key).push(id); },
+      near(p) {
+        const [x,y] = cell(p), found = [];
+        for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) found.push(...(cells.get((x+dx)+','+(y+dy)) || []));
+        return found;
+      }
+    };
+  }
+  function layout(nodes, edges) {
+    const keys = Object.keys(nodes).sort(), ranks = importance(keys, edges);
+    const nodeTiers = tiers(keys, id => ranks.nodes.get(id), id => id);
+    const edgeTiers = tiers(edges.map((_, i) => i), i => ranks.edges[i], i => JSON.stringify(edges[i]));
+    const neighbors = new Map(keys.map(id => [id, []]));
+    edges.forEach(([a,b], i) => {
+      if (a !== b) { neighbors.get(a).push([b, ranks.edges[i]]); neighbors.get(b).push([a, ranks.edges[i]]); }
+    });
+    const order = [...keys].sort((a,b) => nodeTiers.get(a)-nodeTiers.get(b) || ranks.nodes.get(b)-ranks.nodes.get(a) || compare(a,b));
+    const points = {}, fixed = new Set();
+    let disconnectedAttempt = 0;
+    const overlap = (a,b) => Math.abs(a.x-b.x) < width+24 && Math.abs(a.y-b.y) < height+24;
+    const spiral = (center, attempt) => {
+      const angle = attempt * 2.399963229728653;
+      return {x:center.x + Math.cos(angle)*Math.sqrt(attempt)*(width+32), y:center.y + Math.sin(angle)*Math.sqrt(attempt)*(height+32)};
+    };
+    const maxTier = Math.max(0, ...nodeTiers.values());
+    for (let tier = 0; tier <= maxTier; tier++) {
+      const batch = order.filter(id => nodeTiers.get(id) === tier);
+      const placed = spatialIndex();
+      for (const id of fixed) placed.add(id, points[id]);
+      for (const id of batch) {
+        const connected = neighbors.get(id).filter(([other]) => points[other]);
+        const weight = connected.reduce((sum,[,w]) => sum+w, 0);
+        const center = weight ? connected.reduce((p,[other,w]) => ({x:p.x+points[other].x*w/weight,y:p.y+points[other].y*w/weight}), {x:0,y:0}) : {x:0,y:0};
+        let attempt = connected.length ? 0 : disconnectedAttempt;
+        let point = connected.length ? center : spiral(center,attempt);
+        while (placed.near(point).some(other => overlap(point, points[other]))) point = spiral(center, ++attempt);
+        if (!connected.length) disconnectedAttempt = attempt+1;
+        points[id] = point; placed.add(id, point);
+      }
+      for (let iteration = 0; iteration < 80; iteration++) {
+        const grid = spatialIndex();
+        for (const id of Object.keys(points)) grid.add(id, points[id]);
+        const updates = {};
+        for (const id of batch) {
+          const p = points[id]; let fx = 0, fy = 0;
+          const linked = neighbors.get(id).filter(([other]) => points[other]);
+          const total = linked.reduce((sum,[,w]) => sum+w,0);
+          for (const [other,w] of linked) {
+            const q = points[other], dx = q.x-p.x, dy = q.y-p.y;
+            const distance = Math.hypot(dx/(width+80),dy/(height+48)) || 1;
+            const force = .06 * w/total * (distance-1)/distance;
+            fx += dx*force; fy += dy*force;
+          }
+          for (const other of grid.near(p)) {
+            if (id === other) continue;
+            const q = points[other], dx = p.x-q.x, dy = p.y-q.y;
+            const ox = width+32-Math.abs(dx), oy = height+32-Math.abs(dy);
+            if (ox > 0 && oy > 0) {
+              if (ox < oy) fx += (dx ? Math.sign(dx) : compare(id,other)) * ox * .35;
+              else fy += (dy ? Math.sign(dy) : compare(id,other)) * oy * .35;
+            }
+          }
+          updates[id] = {x:p.x+Math.max(-24,Math.min(24,fx)),y:p.y+Math.max(-24,Math.min(24,fy))};
+        }
+        Object.assign(points, updates);
+      }
+      // Resolve residual collisions in rank order without moving fixed nodes.
+      const grid = spatialIndex();
+      for (const id of fixed) grid.add(id, points[id]);
+      for (const id of batch) {
+        const center = points[id]; let point = center, attempt = 0;
+        while (grid.near(point).some(other => overlap(point,points[other]))) point = spiral(center, ++attempt);
+        points[id] = point; grid.add(id,point); fixed.add(id);
+      }
+    }
+    return {points, ranks, nodeTiers, edgeTiers};
+  }
+  function declarationColor(kind) {
+    if (kind === 'theorem') return ['#f5f0fb','#8063a7'];
+    if (kind) return ['#edf8f4','#418578'];
+    return ['#edf5fc','#718aa6'];
+  }
+  function labelLines(label) {
+    const limit = mode.value === 'files' ? 18 : 29;
+    if (label.length <= limit) return [label];
+    const split = Math.max(label.lastIndexOf('_', limit - 1), label.lastIndexOf('/', limit - 1), limit - 8);
+    const remainder = label.slice(split);
+    return [label.slice(0, split), remainder.length > limit ? remainder.slice(0, limit - 3) + '…' : remainder];
+  }
+  function render() {
+    cancelPopupClose(); hoverPopup.style.display = 'none';
+    let nodes = Object.create(null), edges = [], counts = new Map();
+    width = mode.value === 'files' ? 156 : local ? 220 : 244;
+    if (mode.value === 'files') {
+      for (const id of ids) {
+        const d = data[id], file = d.file;
+        if (!nodes[file]) nodes[file] = {name: file.split('/').pop(), file, href: d.href.split('#')[0], count: 0};
+        nodes[file].count++;
+        for (const dependency of d.dependencies) {
+          const other = data[dependency].file;
+          if (file !== other) { const key = JSON.stringify([file, other]); counts.set(key, (counts.get(key) || 0) + 1); }
+        }
+      }
+      edges = [...counts.keys()].map(key => JSON.parse(key));
+    } else {
+      const selected = mode.value === 'focus' && focused ? new Set([focused, ...data[focused].dependencies, ...reverse[focused]]) : new Set(ids);
+      for (const id of selected) nodes[id] = data[id];
+      for (const id of selected) for (const dependency of data[id].dependencies) {
+        if (selected.has(dependency)) edges.push([id, dependency]);
+      }
+    }
+    // Focus is a subset of the full declaration layout, never a new layout.
+    const cacheKey = mode.value === 'files' ? 'files' : 'declarations';
+    if (!layouts.has(cacheKey)) {
+      const fullNodes = cacheKey === 'files' ? nodes : data;
+      const fullEdges = cacheKey === 'files' ? edges : ids.flatMap(id => data[id].dependencies.map(dependency => [id,dependency]));
+      const base = layout(fullNodes,fullEdges);
+      layouts.set(cacheKey, {...base, fullEdges});
+    }
+    const base = layouts.get(cacheKey);
+    const edgeIndices = new Map(base.fullEdges.map((edge,i) => [JSON.stringify(edge),i]));
+    const maxRank = Math.max(0,...base.ranks.nodes.values()) || 1;
+    const maxEdgeRank = Math.max(0,...base.ranks.edges) || 1;
+    const minEdgeRank = Math.min(maxEdgeRank,...base.ranks.edges);
+    const edgeRankSpan = maxEdgeRank-minEdgeRank;
+    const edgeWidths = edges.map(edge => edgeRankSpan > 0 ?
+      1.5+3.5*(base.ranks.edges[edgeIndices.get(JSON.stringify(edge))]-minEdgeRank)/edgeRankSpan : 5);
+    drawing = {...base,nodes,edges,nodeElements:new Map(),labels:new Map(),nodeCircles:new Map(),nodeRadii:new Map(Object.keys(nodes).map(id => [id,radius*Math.sqrt(base.ranks.nodes.get(id)/maxRank)])),edgeElements:[],edgeWidths,edgeMarkers:[],edgePairs:new Set(base.fullEdges.map(edge => JSON.stringify(edge))),edgeTiers:new Map(edges.map((edge,i) => [i,base.edgeTiers.get(edgeIndices.get(JSON.stringify(edge)))]))};
+    bounds = frame(Object.keys(nodes));
+    svg.replaceChildren();
+    svg.setAttribute('tabindex', '0');
+    const defs = element('defs'); svg.append(defs);
+    const edgeGroup = element('g', {'aria-label':'Dependency arrows'}); svg.append(edgeGroup);
+    for (const [a, b] of edges) {
+      const index = drawing.edgeElements.length, markerId = 'graph-arrow-'+index;
+      const marker = element('marker',{id:markerId,viewBox:'0 0 10 10',refX:'10',refY:'5',markerUnits:'userSpaceOnUse',orient:'auto-start-reverse'});
+      marker.append(element('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#869bae'})); defs.append(marker); drawing.edgeMarkers.push(marker);
+      const edge = element('path',{class:'graph-edge',style:`stroke-width:${edgeWidths[index]}px`,'vector-effect':'non-scaling-stroke','marker-end':`url(#${markerId})`});
+      const count = counts.get(JSON.stringify([a,b]));
+      edge.append(element('title',{},a + ' depends on ' + b + (count ? ' · ' + count + ' declaration links' : '') + ' · importance ' + base.ranks.edges[edgeIndices.get(JSON.stringify([a,b]))].toPrecision(3))); edgeGroup.append(edge); drawing.edgeElements.push(edge);
+    }
+    for (const [id, node] of Object.entries(nodes)) {
+      const p = drawing.points[id], [fill, stroke] = declarationColor(node.kind);
+      const kind = node.kind;
+      const link = element('a',{href:node.href,class:'graph-node' + (id === focused ? ' graph-selected' : ''),transform:`translate(${p.x},${p.y})`,'aria-label':id,'aria-describedby':'graph-node-tooltip'});
+      const circle = element('circle',{cx:width/2,cy:height/2,r:drawing.nodeRadii.get(id),fill,stroke});
+      link.append(circle); drawing.nodeCircles.set(id,circle);
+      // A bounded linear rank scale keeps the lowest-ranked labels readable.
+      const fontSize = 11+9*drawing.ranks.nodes.get(id)/maxRank;
+      const labels = element('g',{class:'graph-labels'}), lines = labelLines(node.name);
+      lines.forEach((line,i) => labels.append(element('text',{x:0,y:8+fontSize*(i+1.05),style:`font-size:${fontSize}px`},line)));
+      const caption = node.count ? node.count + ' declarations' : local ? kind : node.file;
+      labels.append(element('text',{x:0,y:12+fontSize*(lines.length+1.05),class:'graph-caption',style:`font-size:${fontSize*.75}px`},caption.length > 34 ? caption.slice(0,31) + '…' : caption));
+      link.append(labels); drawing.labels.set(id,{group:labels,fontSize});
+      circle.addEventListener('pointerenter',() => { cancelPopupClose(); drawing.hoveredNode = id; updatePopup(); });
+      circle.addEventListener('pointerleave',() => { if (drawing.hoveredNode === id) schedulePopupClose(); });
+      link.addEventListener('focus',() => { if (link.matches(':focus-visible')) drawing.focusedNode = id; updatePopup(); });
+      link.addEventListener('blur',(event = {}) => { if (drawing.focusedNode === id && !hoverPopup.contains(event.relatedTarget)) drawing.focusedNode = null; updatePopup(); });
+      svg.append(link); drawing.nodeElements.set(id,link);
+    }
+    drawing.popup = hoverPopup;
+    svg.parentElement.classList.toggle('graph-empty', !ids.length);
+    fit();
+  }
+  search.addEventListener('input', () => {
+    const value = search.value.trim();
+    const matches = ids.filter(id => id === value || data[id].name === value);
+    if (matches.length === 1) { focused = matches[0]; mode.value = 'focus'; render(); }
+    else if (!value) { focused = null; mode.value = local ? 'all' : 'files'; render(); }
+  });
+  document.getElementById('graph-edges').addEventListener('change', () => {
+    selectEdges(); layouts.clear(); render();
+  });
+  mode.addEventListener('change', () => {
+    if (mode.value === 'focus' && !focused && ids.length) { focused = ids[0]; search.value = focused; }
+    render();
+  });
+  const fullscreenButton = document.getElementById('graph-fullscreen');
+  let savedOverflow = '';
+  function syncFullscreen() {
+    const active = document.fullscreenElement === panel || panel.classList.contains('graph-expanded');
+    fullscreenButton.textContent = active ? 'Exit full screen' : 'Full screen';
+    fullscreenButton.setAttribute('aria-pressed',String(active));
+  }
+  function expandGraph(active) {
+    if (active) {
+      savedOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      panel.classList.add('graph-expanded');
+    } else {
+      panel.classList.remove('graph-expanded');
+      document.body.style.overflow = savedOverflow;
+      fullscreenButton.focus();
+    }
+    syncFullscreen();
+  }
+  fullscreenButton.addEventListener('click',async () => {
+    if (panel.classList.contains('graph-expanded')) { expandGraph(false); return; }
+    if (document.fullscreenElement === panel) {
+      await document.exitFullscreen();
+    } else if (panel.requestFullscreen && document.fullscreenEnabled !== false) {
+      try { await panel.requestFullscreen(); }
+      catch { expandGraph(true); }
+    } else {
+      // Embedded browsers may disable the Fullscreen API. Expanding within the
+      // window keeps the same graph and controls usable there and in local files.
+      expandGraph(true);
+    }
+    syncFullscreen();
+  });
+  document.addEventListener('fullscreenchange',syncFullscreen);
+  document.addEventListener('keydown',event => {
+    if (event.key !== 'Escape') return;
+    if (panel.classList.contains('graph-expanded')) {
+      event.preventDefault(); expandGraph(false);
+    } else if (document.fullscreenElement === panel) {
+      event.preventDefault(); document.exitFullscreen().catch(syncFullscreen);
+    }
+  });
+  document.getElementById('graph-in').addEventListener('click', () => zoom(.8));
+  document.getElementById('graph-out').addEventListener('click', () => zoom(1.25));
+  document.getElementById('graph-fit').addEventListener('click', fit);
+  svg.addEventListener('wheel', event => {
+    event.preventDefault(); const box = svg.getBoundingClientRect();
+    zoom(event.deltaY < 0 ? .9 : 1.1, (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
+  }, {passive:false});
+  let drag = null;
+  svg.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || event.target.closest('a')) return;
+    drag = {x:event.clientX,y:event.clientY,startX:viewport.x,startY:viewport.y}; svg.setPointerCapture(event.pointerId);
+  });
+  svg.addEventListener('pointermove', event => {
+    if (!drag) return;
+    const scale = viewport.width / svg.clientWidth;
+    viewport.x = drag.startX - (event.clientX - drag.x) * scale;
+    viewport.y = drag.startY - (event.clientY - drag.y) * scale; applyViewport();
+  });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) svg.addEventListener(type, () => {drag = null;});
+  svg.addEventListener('keydown', event => {
+    if (!['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === '+' || event.key === '=') zoom(.8);
+    else if (event.key === '-') zoom(1.25);
+    else if (event.key === '0') fit();
+    else { const step = viewport.width * .08; viewport.x += event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0; viewport.y += event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0; applyViewport(); }
+  });
+  let previousSize = null;
+  new ResizeObserver(() => {
+    const size = {width:svg.clientWidth,height:svg.clientHeight};
+    if (previousSize && size.width && size.height) {
+      const cx = viewport.x+viewport.width/2, cy = viewport.y+viewport.height/2;
+      const oldOverview = overviewWidth;
+      overviewWidth = overviewViewport().width;
+      viewport.width *= overviewWidth/oldOverview; viewport.height = viewport.width*size.height/size.width;
+      viewport.x = cx-viewport.width/2; viewport.y = cy-viewport.height/2; applyViewport();
+    }
+    previousSize = size;
+  }).observe(svg);
+  render();
+})();
+</script></main></html>

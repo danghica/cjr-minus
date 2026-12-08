@@ -1,0 +1,27 @@
+{
+  "1c8058dfae21db3f10fc8ccdab93451b6a090c538b772cad636f65ec56ceda1b": {
+    "id": "Cjr.LinkedList.MergeSort.sort_all_results",
+    "model": "Codex in this chat",
+    "text": "Take any completed run of merge sort on a list representing xs in a bounded heap. Whatever reference that run returned, the list at that reference contains exactly the integers from xs in nondecreasing order, counting duplicates. The run also preserved every previously occupied heap cell."
+  },
+  "3f930c3afadfa675e5741ce14a7cafe46e66a5c48fb0d05ae27584d72520c739": {
+    "id": "Cjr.LinkedList.MergeSort.sort_no_stuck",
+    "model": "Codex in this chat",
+    "text": "Follow any finite sequence of steps from a valid input list in a bounded heap. If execution reaches a point where no further step is possible, the current expression is already a returned list reference. That list is a sorted permutation of the input, and the original heap cells retain their contents."
+  },
+  "5ee39eff5cbd69d9d79cfeeabba702bb0a6440b865bc5e48d1e7f4a32384538f": {
+    "id": "Cjr.LinkedList.MergeSort.sort_terminates",
+    "model": "Codex in this chat",
+    "text": "Start with a list representing xs in a bounded heap. There is a finite interpreter step budget large enough for this call to finish. With such a budget the interpreter can return a reference to a sorted permutation of xs, with the old heap cells preserved. The required budget may depend on the input."
+  },
+  "613a85013628f01e61caf5455f4c2cb63d0b953db0549578ec608a87ee9c43ee": {
+    "id": "Cjr.LinkedList.MergeSort.sortExpr_correct",
+    "model": "Codex in this chat",
+    "text": "The argument can itself be a program that computes the input list. If that expression models xs and the initial heap satisfies the allocation bound, sorting the expression finishes and returns a reference to a sorted permutation of xs. Cells present before the expression ran still hold their original values."
+  },
+  "6bac1be50d5b34960b4d6a95eb4996f4c28e3636fc074a7d54c7e66e3e103cdf": {
+    "id": "Cjr.LinkedList.MergeSort.sort_correct",
+    "model": "Codex in this chat",
+    "text": "Suppose p points to a linked list containing xs and all occupied object addresses are below the heap’s next allocation address. Merge sort finishes and returns a reference to a list containing the same integers in nondecreasing order, with every duplicate preserved. Heap cells that existed before the call keep their contents."
+  }
+}

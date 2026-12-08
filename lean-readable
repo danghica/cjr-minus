@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 "$(dirname "$0")/tools/lean_readable/__main__.py" "$@"

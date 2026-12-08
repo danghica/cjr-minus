@@ -28,6 +28,64 @@ there are no third-party package dependencies. `lake build` checks the proofs
 and the example equalities as part of building the library. The executable
 prints five sample executions. `scripts/check.sh` also reports theorem axioms.
 
+## Read a theorem or definition
+
+The Lean adaptation of [Rocq Readable](https://github.com/danghica/cjr-core/tree/main/tools/rocq_readable)
+renders named theorems, definitions and abbreviations as programmer-facing pseudocode.
+With Python 3 and the project’s Lean toolchain on your path, run `lake build` once
+to compile the imported modules. This command reads the ordering theorem for merge.
+
+```sh
+./lean-readable render Cjr/LinkedList/MergeSort/Math.lean --name merge_ordered
+```
+
+```text
+theorem Cjr.LinkedList.MergeSort.merge_ordered
+given xs : List(Int)
+given ys : List(Int)
+assume Ordered(xs)
+assume Ordered(ys)
+then Ordered(merge(xs, ys))
+```
+
+Lean supplies the types and identifies which arguments are assumptions. Predicate
+definitions use indented blocks for quantifiers, alternatives and simultaneous
+requirements. Function definitions retain their branches and equations.
+
+```sh
+./lean-readable render Cjr/LinkedList/Algebra.lean --name Models --output output/models.html
+./lean-readable build --sources Cjr/LinkedList --output output/list-reference
+./lean-readable build --output docs/lean-reference
+```
+
+Open the [bundled reference](docs/lean-reference/index.html) in a browser for the library dependency graph. Arrows point
+from a declaration to the declarations it uses. Switch between files and
+declarations, or search for a name to see its immediate dependencies and
+dependents. The dependency selector lets you include uses inside theorem
+proofs. Each source page has a local map with links to referenced declarations
+in the build. The default build covers `Cjr/`.
+
+The five theorems in `Cjr/LinkedList/MergeSort/Correctness.lean` include
+AI-generated English explanations. The default **offline** mode displays matching
+bundled or cached explanations. This command uses the signed-in Codex CLI
+to generate a missing paragraph for one selected theorem.
+
+```sh
+./lean-readable render Cjr/LinkedList/MergeSort/Math.lean --name merge_ordered --explanations auto --output output/merge-ordered.html
+```
+
+`--explanations auto` sends the selected declarations’ source excerpts, Lean
+types, docstrings and readable syntax to the configured model. Theorem excerpts
+stop before the proof. Generated paragraphs are saved under
+`output/lean-explanations/`. Use `--explanation-cache` for a different directory
+and `--llm-model` for a specific model. Changes to an input, prompt or model
+invalidate the corresponding cache entry. The pages and graph work offline.
+
+Each declaration also includes its Lean source and type. Unrecognized term
+syntax retains its Lean spelling. Rendering processes each selected file with
+Lean, including its imports and proofs. Run `python3 tests/test_lean_readable.py`
+to check the reader.
+
 ## Implementation
 
 - `Cjr/Syntax.lean`: 26 upstream expression forms plus exception construction,
