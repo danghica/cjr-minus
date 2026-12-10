@@ -1,0 +1,3 @@
+test_immortal_game: 45 plies replayed; 23 white-to-move positions; 782 successor FENs matched.
+test_game_of_century: 82 plies replayed; 41 white-to-move positions; 1044 successor FENs matched.
+test_naroditsky_ivanchuk: 81 plies replayed; 41 white-to-move positions; 1121 successor FENs matched.

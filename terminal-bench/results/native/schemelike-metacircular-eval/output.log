@@ -1,0 +1,329 @@
+Scheme Interpreter Verification
+==================================================
+Running tests through both interp.py and eval.scm
+
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/01-factorial.scm
+----------------------------------------
+takes 0.08167290687561035
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/02-fibonacci.scm
+----------------------------------------
+takes 1.4421491622924805
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/03-list-operations.scm
+----------------------------------------
+takes 0.0767209529876709
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/04-higher-order.scm
+----------------------------------------
+takes 0.06007814407348633
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/05-simple-io.scm
+----------------------------------------
+takes 0.032781124114990234
+takes 5.489918947219849
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/06-interactive-io.scm
+----------------------------------------
+takes 0.03351712226867676
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/08-progn-sequencing.scm
+----------------------------------------
+takes 0.05145096778869629
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/09-mutual-recursion.scm
+----------------------------------------
+takes 0.16071486473083496
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/10-advanced-features.scm
+----------------------------------------
+takes 0.16459393501281738
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/accumulator_patterns.scm
+----------------------------------------
+takes 0.10239529609680176
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/binary_tree.scm
+----------------------------------------
+takes 0.12242412567138672
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/church_numerals.scm
+----------------------------------------
+takes 0.06174635887145996
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/closures.scm
+----------------------------------------
+takes 0.04571795463562012
+takes 10.16775894165039
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/continuation_passing.scm
+----------------------------------------
+takes 0.21521878242492676
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/currying.scm
+----------------------------------------
+takes 0.057138919830322266
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/filter_operations.scm
+----------------------------------------
+takes 0.1423170566558838
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/fold_operations.scm
+----------------------------------------
+takes 0.07578682899475098
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/function_composition.scm
+----------------------------------------
+takes 0.05644583702087402
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/lazy_evaluation.scm
+----------------------------------------
+takes 0.23012971878051758
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/list_operations.scm
+----------------------------------------
+takes 0.19310593605041504
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/map_operations.scm
+----------------------------------------
+takes 0.1187589168548584
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/memoization.scm
+----------------------------------------
+takes 0.09647417068481445
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/mutual_recursion.scm
+----------------------------------------
+takes 2.1387081146240234
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/nested_defines.scm
+----------------------------------------
+takes 0.06343603134155273
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/oeis_sequences.scm
+----------------------------------------
+takes 3.304630756378174
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/oeis_sequences2.scm
+----------------------------------------
+takes 0.6312589645385742
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/oeis_sequences3.scm
+----------------------------------------
+takes 2.0908570289611816
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/recursive_structures.scm
+----------------------------------------
+takes 0.20351004600524902
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/test_read.scm
+----------------------------------------
+takes 0.028805971145629883
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/variadic_functions.scm
+----------------------------------------
+takes 0.14560580253601074
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/shadow_test/y_combinator.scm
+----------------------------------------
+takes 0.7732429504394531
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/01-factorial.scm
+----------------------------------------
+takes 0.09400033950805664
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/02-fibonacci.scm
+----------------------------------------
+takes 0.5845990180969238
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/03-list-operations.scm
+----------------------------------------
+takes 0.08364272117614746
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/04-higher-order.scm
+----------------------------------------
+takes 0.06266307830810547
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/05-simple-io.scm
+----------------------------------------
+takes 0.03647470474243164
+takes 5.349162340164185
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/06-interactive-io.scm
+----------------------------------------
+takes 0.03467893600463867
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/08-progn-sequencing.scm
+----------------------------------------
+takes 0.0490567684173584
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/09-mutual-recursion.scm
+----------------------------------------
+takes 0.20620989799499512
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/10-advanced-features.scm
+----------------------------------------
+takes 0.06597900390625
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/accumulator_patterns.scm
+----------------------------------------
+takes 0.0893089771270752
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/binary_tree.scm
+----------------------------------------
+takes 0.1150519847869873
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/calculator.scm
+----------------------------------------
+takes 0.032807111740112305
+takes 4.834674119949341
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/church_numerals.scm
+----------------------------------------
+takes 0.05449509620666504
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/closures.scm
+----------------------------------------
+takes 0.04257464408874512
+takes 9.742031812667847
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/continuation_passing.scm
+----------------------------------------
+takes 0.12255096435546875
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/currying.scm
+----------------------------------------
+takes 0.05583810806274414
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/filter_operations.scm
+----------------------------------------
+takes 0.1379849910736084
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/fold_operations.scm
+----------------------------------------
+takes 0.07365202903747559
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/function_composition.scm
+----------------------------------------
+takes 0.05030393600463867
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/lazy_evaluation.scm
+----------------------------------------
+takes 0.2143712043762207
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/list_operations.scm
+----------------------------------------
+takes 0.18115997314453125
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/map_operations.scm
+----------------------------------------
+takes 0.10331106185913086
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/memoization.scm
+----------------------------------------
+takes 0.16941022872924805
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/mutual_recursion.scm
+----------------------------------------
+takes 1.1080639362335205
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/nested_defines.scm
+----------------------------------------
+takes 0.05846977233886719
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/oeis_sequences.scm
+----------------------------------------
+takes 2.334190845489502
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/oeis_sequences2.scm
+----------------------------------------
+takes 0.9138410091400146
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/oeis_sequences3.scm
+----------------------------------------
+takes 1.7804298400878906
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/recursive_structures.scm
+----------------------------------------
+takes 0.1883232593536377
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/test_read.scm
+----------------------------------------
+takes 0.02823781967163086
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/variadic_functions.scm
+----------------------------------------
+takes 0.1457359790802002
+PASSED: OK
+
+Testing: /var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tb2-s6m05scc/tests/test/y_combinator.scm
+----------------------------------------
+takes 0.29242706298828125
+PASSED: OK
+
+==================================================
+Summary: 63 passed, 0 failed out of 63 tests
+.
+1 passed in 60.15s (0:01:00)

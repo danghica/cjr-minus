@@ -1,0 +1,29 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796909456.256336,
+            "stop": 1796909456.333282
+        },
+        "tests": [
+            {
+                "name": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py::test_not_long",
+                "status": "passed",
+                "duration": 0.006581251000170596,
+                "start": 1796909456.326451,
+                "stop": 1796909456.333172,
+                "retries": 0,
+                "file_path": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py"
+            }
+        ]
+    }
+}

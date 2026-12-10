@@ -1,0 +1,4 @@
+'Pipeline.contiguous' depends on axioms: [propext, Quot.sound]
+'Pipeline.last_boundary' depends on axioms: [propext]
+'Pipeline.forward_stages' depends on axioms: [propext, Quot.sound]
+'Pipeline.backward_stages' depends on axioms: [propext, Quot.sound]

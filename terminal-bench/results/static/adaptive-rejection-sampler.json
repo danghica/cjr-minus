@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796909456.069411,
+            "stop": 1796909456.145814
+        },
+        "tests": [
+            {
+                "name": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py::test_ars_function_exists",
+                "status": "passed",
+                "duration": 0.0007542509993072599,
+                "start": 1796909456.143314,
+                "stop": 1796909456.144199,
+                "retries": 0,
+                "file_path": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py"
+            },
+            {
+                "name": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py::test_has_test_function",
+                "status": "passed",
+                "duration": 0.0005518339748959988,
+                "start": 1796909456.14429,
+                "stop": 1796909456.1449118,
+                "retries": 0,
+                "file_path": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py"
+            },
+            {
+                "name": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py::test_implementation_is_modular",
+                "status": "passed",
+                "duration": 0.00026054299087263644,
+                "start": 1796909456.1449852,
+                "stop": 1796909456.145299,
+                "retries": 0,
+                "file_path": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py"
+            },
+            {
+                "name": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py::test_implementation_handles_errors",
+                "status": "passed",
+                "duration": 0.00026183300360571593,
+                "start": 1796909456.145397,
+                "stop": 1796909456.145725,
+                "retries": 0,
+                "file_path": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py"
+            }
+        ]
+    }
+}

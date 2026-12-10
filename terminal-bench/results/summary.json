@@ -1,0 +1,146 @@
+{
+  "totals": {
+    "tasks": 10,
+    "linux_rewards_recorded": 0,
+    "complete_upstream_suites_passed_on_host": 10,
+    "passed_in_complete_suites": 37,
+    "passed_in_static_subsets": 0,
+    "upstream_pytest_cases": 37,
+    "checked_theorems": 37
+  },
+  "archive": {
+    "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+    "sha256": "00fdc00944e12e063bc3489a1ea3fde9bf6265b4a47c7d043819580341e8126b",
+    "upstream_files_compared": 237,
+    "all_matched": true
+  },
+  "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "tasks": {
+    "adaptive-rejection-sampler": {
+      "upstream_pytest_cases": 9,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 9,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 4,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "circuit-fibsqrt": {
+      "upstream_pytest_cases": 3,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 3,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 6,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "cobol-modernization": {
+      "upstream_pytest_cases": 3,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 3,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 4,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "fix-ocaml-gc": {
+      "upstream_pytest_cases": 1,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 1,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 3,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "llm-inference-batching-scheduler": {
+      "upstream_pytest_cases": 6,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 6,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 2,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "make-mips-interpreter": {
+      "upstream_pytest_cases": 3,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 3,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 3,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "regex-chess": {
+      "upstream_pytest_cases": 4,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 4,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 3,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "schemelike-metacircular-eval": {
+      "upstream_pytest_cases": 1,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 1,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 5,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "torch-pipeline-parallelism": {
+      "upstream_pytest_cases": 4,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 4,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 4,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    },
+    "write-compressor": {
+      "upstream_pytest_cases": 3,
+      "native_full_suite": "passed",
+      "upstream_pytest_cases_passed": 3,
+      "separately_executed_static_cases_passed": 0,
+      "lean_theorems": 3,
+      "lean_checked": true,
+      "linux_verifier_reward": null
+    }
+  },
+  "benchmark_batching_metrics": {
+    "1": {
+      "cost": 287439253359.0,
+      "pad_ratio": 0.0543782563909678,
+      "p95_latency_ms": 2035891.7416,
+      "sequential_timecost": 254152516.14799985,
+      "requests": 800,
+      "batches": 225,
+      "seq_align": [
+        64,
+        128,
+        320,
+        512,
+        640,
+        1408,
+        2048
+      ]
+    },
+    "2": {
+      "cost": 44586956720.0,
+      "pad_ratio": 0.1455421145755935,
+      "p95_latency_ms": 195344.25519999999,
+      "sequential_timecost": 27302596.966000002,
+      "requests": 800,
+      "batches": 96,
+      "seq_align": [
+        64,
+        128,
+        192,
+        320,
+        512,
+        640,
+        1408
+      ]
+    }
+  }
+}

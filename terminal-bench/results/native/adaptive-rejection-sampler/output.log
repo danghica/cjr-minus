@@ -1,0 +1,7 @@
+NORMAL_ENVELOPE: PASS
+DENSITY_EXPRESSION: PASS
+NORMAL: PASS mean=0.0249 sd=0.9880
+EXPONENTIAL: PASS mean=1.0221 sd=1.0225
+.........
+- generated xml file: /Users/danghica/cjrminus/terminal-bench/results/native/adaptive-rejection-sampler/junit.xml -
+9 passed in 0.89s

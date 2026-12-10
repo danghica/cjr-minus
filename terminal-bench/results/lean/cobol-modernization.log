@@ -1,0 +1,4 @@
+'BookForum.reject_unchanged' depends on axioms: [propext]
+'BookForum.valid_log' depends on axioms: [propext]
+'BookForum.ownership' depends on axioms: [propext, Quot.sound]
+'BookForum.balance_conserved' depends on axioms: [propext, Quot.sound]

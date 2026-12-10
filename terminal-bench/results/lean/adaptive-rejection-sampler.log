@@ -1,0 +1,4 @@
+'Rejection.chord_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rejection.left_chord_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rejection.accepted_mass' depends on axioms: [propext, Quot.sound]
+'Rejection.finite_horizon_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

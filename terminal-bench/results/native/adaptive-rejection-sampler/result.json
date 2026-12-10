@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "returncode": 0,
+  "summary": {
+    "tests": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "other": 0
+  },
+  "summary_source": "junit.xml"
+}

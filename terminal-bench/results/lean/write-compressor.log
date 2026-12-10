@@ -1,0 +1,3 @@
+'Compression.subinterval' depends on axioms: [propext, Quot.sound]
+'Compression.artifact_roundtrip' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Compression.artifact_size' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

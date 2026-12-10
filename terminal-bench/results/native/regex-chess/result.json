@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "returncode": 0,
+  "summary": {
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "other": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "returncode": 0,
+  "summary": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "other": 0
+  },
+  "regenerated_sha256": {
+    "plan_b1.jsonl": "fc78eb701a721e6220b7743992c64280760290a772cec45e856535213b181ac0",
+    "plan_b2.jsonl": "685eebe6c0c0b43243b980e80a87c95b47437ba90511deb883d9f65289ebe163"
+  }
+}

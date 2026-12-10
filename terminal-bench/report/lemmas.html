@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terminal-Bench theorem reference</title><style>
+:root {color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
+body {max-width:68rem;margin:2rem auto;padding:0 1.2rem 4rem}
+h1,h2 {line-height:1.2;overflow-wrap:anywhere}
+h2 {font-size:1.2rem} a {color:LinkText} summary {cursor:pointer}
+article {padding:1em 0 1.5em;border-top:1px solid GrayText}
+pre {padding:1em;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(128,128,128,.09)}
+code,pre {font:0.92rem/1.55 ui-monospace,monospace} small {opacity:.8}
+ul {padding-left:1.4em} nav {margin-bottom:1em}
+
+.graph-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 18px 0 12px; }
+.graph-controls label { display: grid; gap: 5px; font-size: .85rem; color: #586778; }
+.graph-controls input, .graph-controls select, .graph-controls button { font: inherit; border: 1px solid #c7d7dd; border-radius: 6px; padding: 9px 12px; background: white; color: #203044; }
+.graph-controls input { width: 280px; max-width: 100%; box-sizing: border-box; }
+.graph-controls button { cursor: pointer; }
+.graph-controls button:hover { background: #e2f3ef; }
+.graph-zoom { display: flex; gap: 6px; }
+.graph-viewport { position: relative; height: 550px; overflow: hidden; border: 1px solid #d8e1e5; border-radius: 8px; background: #f8fafc; }
+.graph-viewport.graph-empty { height: 120px; }
+.graph-viewport svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.graph-viewport svg:active { cursor: grabbing; }
+.graph-edge { fill: none; stroke: #9eb0c2; opacity: .65; }
+.graph-node circle { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.graph-node text { font-family: system-ui, sans-serif; font-weight: 600; fill: #203044; text-anchor: middle; paint-order: stroke; stroke: #f8fafc; stroke-width: 3px; stroke-linejoin: round; }
+.graph-node .graph-caption { font-weight: 400; fill: #586778; }
+.graph-node:hover circle, .graph-node:focus-visible circle { stroke: #006a75; stroke-width: 3; }
+.graph-node.graph-selected circle { stroke: #006a75; stroke-width: 3; }
+.graph-node { cursor: pointer; }
+.graph-node:hover { background: none; }
+.graph-label-popup { position: absolute; z-index: 2; box-sizing: border-box; overflow: auto; overscroll-behavior: contain; padding: 12px; border: 1px solid #c7d7dd; border-radius: 6px; background: #fff; color: #203044; font: 14px/1.5 system-ui, sans-serif; box-shadow: 0 4px 16px #20304420; overflow-wrap: anywhere; }
+.graph-label-popup .graph-popup-title { display: block; margin-bottom: 6px; line-height: 1.3; }
+.graph-label-popup .graph-popup-label { color: #42716c; font-size: 12px; font-weight: 700; }
+.graph-label-popup p { margin: 6px 0 0; white-space: pre-wrap; }
+.graph-label-popup .graph-popup-open { display: inline-block; margin-top: 10px; }
+.graph-legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: .8rem; color: #586778; margin: 12px 0; }
+.graph-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--swatch); }
+.dependency-diagram:is(:fullscreen, .graph-expanded) { display: flex; flex-direction: column; box-sizing: border-box; width: 100%; max-width: none; height: 100vh; height: 100dvh; margin: 0; padding: 20px; background: white; overflow: auto; }
+.dependency-diagram.graph-expanded { position: fixed; inset: 0; z-index: 1000; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) > .notice { display: none; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) .graph-viewport { flex: 1 1 0; min-height: 160px; height: auto; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) .graph-controls { flex-shrink: 0; margin: 12px 0 8px; }
+.dependency-diagram:is(:fullscreen, .graph-expanded) .graph-legend { flex-shrink: 0; margin: 8px 0 0; }
+@media(max-width:600px) { .dependency-diagram { padding: 16px; } .graph-viewport { position: relative; height: 420px; } .graph-controls label { max-width: 100%; } }
+</style><main><h1>Terminal-Bench 2.0 theorem reference</h1><p>Each entry includes the elaborated lean-readable statement, an LLM explanation, the Lean source signature and the inferred type. The audit records the axioms for every theorem.</p>
+<p><a href="../REPORT.md">Benchmark results and proof scope</a> · <a href="../results/lean/summary.json">Proof audit</a></p>
+<h2>Verifier results</h2><p><strong>37 checked theorems. 10 of 10 complete upstream suites passed on the host.</strong> 37 pytest cases passed within complete suites and 0 passed separately. The suite contains 37 cases. Official Linux rewards recorded: 0.</p>
+<table><thead><tr><th scope="col">Task</th><th scope="col">Upstream cases passed on host</th><th scope="col">Lean theorems</th></tr></thead><tbody>
+<tr><td><a href="#circuit-fibsqrt">circuit-fibsqrt</a></td><td>3/3 (complete suite)</td><td>6</td></tr>
+<tr><td><a href="#schemelike-metacircular-eval">schemelike-metacircular-eval</a></td><td>1/1 (complete suite)</td><td>5</td></tr>
+<tr><td><a href="#regex-chess">regex-chess</a></td><td>4/4 (complete suite)</td><td>3</td></tr>
+<tr><td><a href="#fix-ocaml-gc">fix-ocaml-gc</a></td><td>1/1 (complete suite)</td><td>3</td></tr>
+<tr><td><a href="#make-mips-interpreter">make-mips-interpreter</a></td><td>3/3 (complete suite)</td><td>3</td></tr>
+<tr><td><a href="#llm-inference-batching-scheduler">llm-inference-batching-scheduler</a></td><td>6/6 (complete suite)</td><td>2</td></tr>
+<tr><td><a href="#write-compressor">write-compressor</a></td><td>3/3 (complete suite)</td><td>3</td></tr>
+<tr><td><a href="#torch-pipeline-parallelism">torch-pipeline-parallelism</a></td><td>4/4 (complete suite)</td><td>4</td></tr>
+<tr><td><a href="#adaptive-rejection-sampler">adaptive-rejection-sampler</a></td><td>9/9 (complete suite)</td><td>4</td></tr>
+<tr><td><a href="#cobol-modernization">cobol-modernization</a></td><td>3/3 (complete suite)</td><td>4</td></tr>
+</tbody></table><p>The native runner relocates container paths in temporary copies. Supplemental chess, instruction and tensor checks are described in the benchmark report. <a href="../REPORT.md">Detailed findings and run instructions</a> · <a href="../results/summary.json">Measurements</a></p>
+<section id="circuit-fibsqrt"><h2>circuit-fibsqrt</h2><p><a href="../circuit-fibsqrt/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/circuit-fibsqrt.log">Axiom audit</a></p>
+<article id="CircuitFib.restoring_step"><h2>theorem <code>CircuitFib.restoring_step</code></h2><small>Line 10</small><p>Each square-root stage maintains the exact radicand decomposition and the tight remainder bound. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Suppose the current remainder is at most twice the root and the next base-four digit is below four. One circuit stage appends that digit to the number, chooses the next root bit, and leaves a remainder between zero and twice the new root.</p></section><pre>given q : Nat
+given r : Nat
+given d : Nat
+assume hr : r ≤ 2 * q
+assume hd : d &lt; 4
+then have p := step q r d;
+4 * (q * q + r) + d = p.fst * p.fst + p.snd ∧ p.snd ≤ 2 * p.fst</pre><details><summary>Lean source</summary><pre>theorem restoring_step (q r d : Nat) (hr : r ≤ 2*q) (hd : d &lt; 4) :
+    let p := step q r d
+    4*(q*q+r)+d = p.1*p.1 + p.2 ∧ p.2 ≤ 2*p.1</pre></details><details><summary>Lean type</summary><pre>∀ (q r d : Nat),
+  r ≤ 2 * q →
+    d &lt; 4 →
+      have p := step q r d;
+      4 * (q * q + r) + d = p.fst * p.fst + p.snd ∧ p.snd ≤ 2 * p.fst</pre></details></article>
+<article id="CircuitFib.root_correct"><h2>theorem <code>CircuitFib.root_correct</code></h2><small>Line 17</small><p>Processing any list of base-four digits yields the floor square root and its residue. </p><section class="explanation"><h3>AI-generated explanation</h3><p>For any list of base-four digits, the completed stages return q with q² ≤ n &lt; (q+1)². The initial root and remainder must already describe the initial radicand. Starting at zero gives the floor square root of the full input.</p></section><pre>given digits : List(Nat)
+given q : Nat
+given r : Nat
+given n : Nat
+assume hd : for every d : Nat
+  if d ∈ digits then
+    d &lt; 4
+assume hn : n = q * q + r
+assume hr : r ≤ 2 * q
+then have p := List.foldl (fun p d =&gt; step p.fst p.snd d) (q, r) digits;
+have x := List.foldl (fun a d =&gt; 4 * a + d) n digits;
+p.fst * p.fst ≤ x ∧ x &lt; (p.fst + 1) * (p.fst + 1)</pre><details><summary>Lean source</summary><pre>theorem root_correct (digits : List Nat) (q r n : Nat)
+    (hd : ∀ d ∈ digits, d &lt; 4) (hn : n = q*q+r) (hr : r ≤ 2*q) :
+    let p := digits.foldl (fun p d =&gt; step p.1 p.2 d) (q,r)
+    let x := digits.foldl (fun a d =&gt; 4*a+d) n
+    p.1*p.1 ≤ x ∧ x &lt; (p.1+1)*(p.1+1)</pre></details><details><summary>Lean type</summary><pre>∀ (digits : List Nat) (q r n : Nat),
+  (∀ (d : Nat), d ∈ digits → d &lt; 4) →
+    n = q * q + r →
+      r ≤ 2 * q →
+        have p := List.foldl (fun p d =&gt; step p.fst p.snd d) (q, r) digits;
+        have x := List.foldl (fun a d =&gt; 4 * a + d) n digits;
+        p.fst * p.fst ≤ x ∧ x &lt; (p.fst + 1) * (p.fst + 1)</pre></details><p>Used by the proof: <a href="#CircuitFib.restoring_step">CircuitFib.restoring_step</a></p></article>
+<article id="CircuitFib.fibonacci_join"><h2>theorem <code>CircuitFib.fibonacci_join</code></h2><small>Line 33</small><p>Lookup tables for two index fragments can be joined by two products per output word. </p><section class="explanation"><h3>AI-generated explanation</h3><p>The two consecutive Fibonacci entries at index a+1+b can be assembled from entries near a and b by multiplications and additions. This is the identity behind splitting the root into two table indices.</p></section><pre>given a : Nat
+given b : Nat
+then all of
+  (pair(a + 1 + b)).fst = (pair(a + 1)).fst * (pair(b)).snd + (pair(a)).fst * (pair(b)).fst
+  (pair(a + 1 + b)).snd =
+    (pair(a + 1)).fst * ((pair(b)).fst + (pair(b)).snd) + (pair(a)).fst * (pair(b)).snd</pre><details><summary>Lean source</summary><pre>theorem fibonacci_join (a b : Nat) :
+    (pair (a+1+b)).1 = (pair (a+1)).1 * (pair b).2 + (pair a).1 * (pair b).1 ∧
+    (pair (a+1+b)).2 = (pair (a+1)).1 * ((pair b).1+(pair b).2) + (pair a).1 * (pair b).2</pre></details><details><summary>Lean type</summary><pre>∀ (a b : Nat),
+  (pair (a + 1 + b)).fst = (pair (a + 1)).fst * (pair b).snd + (pair a).fst * (pair b).fst ∧
+    (pair (a + 1 + b)).snd = (pair (a + 1)).fst * ((pair b).fst + (pair b).snd) + (pair a).fst * (pair b).snd</pre></details></article>
+<article id="CircuitFib.gate_budget"><h2>theorem <code>CircuitFib.gate_budget</code></h2><small>Line 45</small><section class="explanation"><h3>AI-generated explanation</h3><p>Counting newline-terminated gate records in the submitted gates.txt gives fewer than 32,000. The independent benchmark simulator also reads this file.</p></section><pre>then gateCount &lt; 32000</pre><details><summary>Lean source</summary><pre>theorem gate_budget : gateCount &lt; 32000</pre></details><details><summary>Lean type</summary><pre>gateCount &lt; 32000</pre></details></article>
+<article id="CircuitFib.netlist_probes"><h2>theorem <code>CircuitFib.netlist_probes</code></h2><small>Line 88</small><section class="explanation"><h3>AI-generated explanation</h3><p>Lean reads the submitted gates in wire order and evaluates their Boolean instructions on 45 input entries in parallel. The last 32 wires encode Fibonacci of the floor square root modulo 2³² for every entry, including 2³²−1 and values adjacent to squares. Some entries repeat. This checks the generator’s wiring on these probes.</p></section><pre>then fileCheck = true</pre><details><summary>Lean source</summary><pre>theorem netlist_probes : fileCheck = true</pre></details><details><summary>Lean type</summary><pre>fileCheck = true</pre></details></article>
+<article id="CircuitFib.square_edges_certified"><h2>theorem <code>CircuitFib.square_edges_certified</code></h2><small>Line 149</small><p>The submitted netlist computes F(k) modulo 2³² at both ends of every 32-bit square-root interval. </p><section class="explanation"><h3>AI-generated explanation</h3><p>For every k from 0 through 65,535, Lean evaluates the submitted gates at k² and (k+1)²−1. Both outputs equal F(k) modulo 2³². This covers both ends of every floor-square-root interval across the entire 32-bit domain. Values strictly inside long intervals are only partly covered by the concrete checks.</p></section><pre>then allSquareEdges = true</pre><details><summary>Lean source</summary><pre>theorem square_edges_certified : allSquareEdges = true</pre></details><details><summary>Lean type</summary><pre>allSquareEdges = true</pre></details></article>
+</section>
+<section id="schemelike-metacircular-eval"><h2>schemelike-metacircular-eval</h2><p><a href="../schemelike-metacircular-eval/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/schemelike-metacircular-eval.log">Axiom audit</a></p>
+<article id="SchemeScope.sound"><h2>theorem <code>SchemeScope.sound</code></h2><small>Line 21</small><section class="explanation"><h3>AI-generated explanation</h3><p>Every derivation in the numeric lexical-address fragment gives a successful run of its functional evaluator with the same value. The fragment includes literals, variables, addition and a local binding.</p></section><pre>given implicit ρ : List(Nat)
+given implicit e : Expr
+given implicit v : Nat
+assume h : Evaluates(ρ, e, v)
+then eval(ρ, e) = some(v)</pre><details><summary>Lean source</summary><pre>theorem sound (h : Evaluates ρ e v) : eval ρ e = some v</pre></details><details><summary>Lean type</summary><pre>∀ {ρ : List Nat} {e : Expr} {v : Nat}, Evaluates ρ e v → eval ρ e = some v</pre></details></article>
+<article id="SchemeScope.complete"><h2>theorem <code>SchemeScope.complete</code></h2><small>Line 29</small><p>Every successful evaluation has a derivation under the independent lexical rules. </p><section class="explanation"><h3>AI-generated explanation</h3><p>If the fragment evaluator returns a value, there is a derivation of that result in the inductive evaluation rules. The environment of a let body includes the value just computed for its binding.</p></section><pre>given e : Expr
+given ρ : List(Nat)
+given v : Nat
+assume h : eval(ρ, e) = some(v)
+then Evaluates(ρ, e, v)</pre><details><summary>Lean source</summary><pre>theorem complete (e : Expr) (ρ : List Nat) (v : Nat) (h : eval ρ e = some v) : Evaluates ρ e v</pre></details><details><summary>Lean type</summary><pre>∀ (e : Expr) (ρ : List Nat) (v : Nat), eval ρ e = some v → Evaluates ρ e v</pre></details></article>
+<article id="SchemeScope.evaluation_iff"><h2>theorem <code>SchemeScope.evaluation_iff</code></h2><small>Line 45</small><section class="explanation"><h3>AI-generated explanation</h3><p>For every environment, expression and value in the fragment, successful evaluation and derivability coincide. Self-interpretation, mutable pairs and I/O are exercised separately by the upstream programs.</p></section><pre>given implicit ρ : List(Nat)
+given implicit e : Expr
+given implicit v : Nat
+then (eval(ρ, e) = some(v) if and only if Evaluates(ρ, e, v))</pre><details><summary>Lean source</summary><pre>theorem evaluation_iff : eval ρ e = some v ↔ Evaluates ρ e v</pre></details><details><summary>Lean type</summary><pre>∀ {ρ : List Nat} {e : Expr} {v : Nat}, eval ρ e = some v ↔ Evaluates ρ e v</pre></details><p>Used by the proof: <a href="#SchemeScope.complete">SchemeScope.complete</a>, <a href="#SchemeScope.sound">SchemeScope.sound</a></p></article>
+<article id="SchemeScope.scan_append"><h2>theorem <code>SchemeScope.scan_append</code></h2><small>Line 55</small><section class="explanation"><h3>AI-generated explanation</h3><p>A first-match search on two concatenated binding lists first searches the entire first list. It uses the second answer only if the first list has no matching name.</p></section><pre>given key : String
+given a : List(String × Nat)
+given b : List(String × Nat)
+then inFrame(key, a ++ b) = (inFrame(key, a)).orElse(function(x) =&gt; inFrame(key, b))</pre><details><summary>Lean source</summary><pre>theorem scan_append (key : String) (a b : List (String × Nat)) :
+    inFrame key (a ++ b) = (inFrame key a).orElse (fun _ =&gt; inFrame key b)</pre></details><details><summary>Lean type</summary><pre>∀ (key : String) (a b : List (String × Nat)), inFrame key (a ++ b) = (inFrame key a).orElse fun x =&gt; inFrame key b</pre></details></article>
+<article id="SchemeScope.lexical_lookup"><h2>theorem <code>SchemeScope.lexical_lookup</code></h2><small>Line 64</small><p>The nested frame traversal agrees with first-match lookup in lexical order, even for shadowed names. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Searching nested frames from inner to outer finds the same value as searching their concatenated bindings from left to right. An inner binding therefore shadows any outer binding of the same name. The Scheme implementation scans paired name and value lists and returns the selected mutable cell.</p></section><pre>given key : String
+given env : List(List(String × Nat))
+then lookup(key, env) = inFrame(key, env.flatten)</pre><details><summary>Lean source</summary><pre>theorem lexical_lookup (key : String) (env : List (List (String × Nat))) :
+    lookup key env = inFrame key env.flatten</pre></details><details><summary>Lean type</summary><pre>∀ (key : String) (env : List (List (String × Nat))), lookup key env = inFrame key env.flatten</pre></details><p>Used by the proof: <a href="#SchemeScope.scan_append">SchemeScope.scan_append</a></p></article>
+</section>
+<section id="regex-chess"><h2>regex-chess</h2><p><a href="../regex-chess/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/regex-chess.log">Axiom audit</a></p>
+<article id="RegexMoves.attacked_iff"><h2>theorem <code>RegexMoves.attacked_iff</code></h2><small>Line 8</small><section class="explanation"><h3>AI-generated explanation</h3><p>An abstract ray test reports an attack exactly when at least one ray has the required attacker and all its intervening squares are clear. Encoding an actual chess position as these Boolean guards is a separate step.</p></section><pre>given implicit rays : List(Bool × List(Bool))
+then (attacked(rays) = true if and only if (there exists r, (r ∈ rays and (r.fst = true and (for every (s : Bool), s ∈ r.snd → s = true)))))</pre><details><summary>Lean source</summary><pre>theorem attacked_iff : attacked rays = true ↔
+    ∃ r ∈ rays, r.1 = true ∧ ∀ s ∈ r.2, s = true</pre></details><details><summary>Lean type</summary><pre>∀ {rays : List (Bool × List Bool)},
+  attacked rays = true ↔ ∃ r, r ∈ rays ∧ r.fst = true ∧ ∀ (s : Bool), s ∈ r.snd → s = true</pre></details></article>
+<article id="RegexMoves.retained_iff"><h2>theorem <code>RegexMoves.retained_iff</code></h2><small>Line 13</small><p>Candidates survive precisely when none of their attack patterns match. </p><section class="explanation"><h3>AI-generated explanation</h3><p>A candidate survives the king-safety filter precisely when it belongs to the input candidates and there is no matching, unobstructed attack against it.</p></section><pre>given implicit α : Type
+given ms : List(α)
+given rays : α → List(Bool × List(Bool))
+given m : α
+then (m ∈ List.filter(function(x) =&gt; !attacked (rays x), ms) if and only if (m ∈ ms and not ((there exists r, (r ∈ rays(m) and (r.fst = true and (for every (s : Bool), s ∈ r.snd → s = true)))))))</pre><details><summary>Lean source</summary><pre>theorem retained_iff {α : Type} (ms : List α) (rays : α → List (Bool × List Bool)) (m : α) :
+    m ∈ ms.filter (fun x =&gt; !attacked (rays x)) ↔
+    m ∈ ms ∧ ¬ ∃ r ∈ rays m, r.1 = true ∧ ∀ s ∈ r.2, s = true</pre></details><details><summary>Lean type</summary><pre>∀ {α : Type} (ms : List α) (rays : α → List (Bool × List Bool)) (m : α),
+  m ∈ List.filter (fun x =&gt; !attacked (rays x)) ms ↔
+    m ∈ ms ∧ ¬∃ r, r ∈ rays m ∧ r.fst = true ∧ ∀ (s : Bool), s ∈ r.snd → s = true</pre></details><p>Used by the proof: <a href="#RegexMoves.attacked_iff">RegexMoves.attacked_iff</a></p></article>
+<article id="RegexMoves.serialized_budget"><h2>theorem <code>RegexMoves.serialized_budget</code></h2><small>Line 27</small><p>The actual JSON payload is well-formed, consists of string pairs and meets both size limits. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Lean parses the submitted re.json, checks that every entry consists of two strings and verifies both size caps. The move count and legality of concrete positions are exercised separately.</p></section><pre>then (fileBudget &amp;&amp; decide(ruleBudget = true)) = true</pre><details><summary>Lean source</summary><pre>theorem serialized_budget : fileBudget &amp;&amp; ruleBudget = true</pre></details><details><summary>Lean type</summary><pre>(fileBudget &amp;&amp; decide (ruleBudget = true)) = true</pre></details></article>
+</section>
+<section id="fix-ocaml-gc"><h2>fix-ocaml-gc</h2><p><a href="../fix-ocaml-gc/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/fix-ocaml-gc.log">Axiom audit</a></p>
+<article id="SweepPool.next_boundary"><h2>theorem <code>SweepPool.next_boundary</code></h2><small>Line 22</small><p>The fixed increment reaches the boundary after the first free slot and all encoded extra slots. </p><section class="explanation"><h3>AI-generated explanation</h3><p>For a live slot or an encoded free run, the new pointer equals the old pointer plus the pool stride times the number of represented slots. A run with n extra slots represents n+1 slots.</p></section><pre>given implicit p : Nat
+given implicit stride : Nat
+given b : Block
+then advance(p, stride, b) = p + stride * (slots(b)).length</pre><details><summary>Lean source</summary><pre>theorem next_boundary (b : Block) : advance p stride b = p + stride*(slots b).length</pre></details><details><summary>Lean type</summary><pre>∀ {p stride : Nat} (b : Block), advance p stride b = p + stride * (slots b).length</pre></details></article>
+<article id="SweepPool.sweep_extent"><h2>theorem <code>SweepPool.sweep_extent</code></h2><small>Line 26</small><p>A sweep over compressed blocks ends at the same address as a slot-by-slot traversal. </p><section class="explanation"><h3>AI-generated explanation</h3><p>For any sequence of compressed blocks, the sweep finishes at the same address as advancing once per expanded slot. This models the pointer increment repaired in the OCaml runtime.</p></section><pre>given bs : List(Block)
+given p : Nat
+given stride : Nat
+then List.foldl(function(a, b) =&gt; advance(a, stride, b), p, bs) = p + stride * (List.flatMap(slots, bs)).length</pre><details><summary>Lean source</summary><pre>theorem sweep_extent (bs : List Block) (p stride : Nat) :
+    bs.foldl (fun a b =&gt; advance a stride b) p = p + stride*(bs.flatMap slots).length</pre></details><details><summary>Lean type</summary><pre>∀ (bs : List Block) (p stride : Nat),
+  List.foldl (fun a b =&gt; advance a stride b) p bs = p + stride * (List.flatMap slots bs).length</pre></details><p>Used by the proof: <a href="#SweepPool.next_boundary">SweepPool.next_boundary</a></p></article>
+<article id="SweepPool.live_projection"><h2>theorem <code>SweepPool.live_projection</code></h2><small>Line 35</small><p>Expanding free runs contributes no live object and preserves live-object order. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Expanding the blocks and discarding free slots returns exactly the live identifiers in their original order. Free-run compression therefore preserves this view of the heap.</p></section><pre>given bs : List(Block)
+then List.filterMap(id, List.flatMap(slots, bs)) =
+  List.filterMap(function(x) =&gt; match x
+  case Block.live(i) =&gt; some(i)
+  case Block.freeRun(extra) =&gt; none, bs)</pre><details><summary>Lean source</summary><pre>theorem live_projection (bs : List Block) :
+    (bs.flatMap slots).filterMap id = bs.filterMap (fun | .live i =&gt; some i | .freeRun _ =&gt; none)</pre></details><details><summary>Lean type</summary><pre>∀ (bs : List Block),
+  List.filterMap id (List.flatMap slots bs) =
+    List.filterMap
+      (fun x =&gt;
+        match x with
+        | Block.live i =&gt; some i
+        | Block.freeRun extra =&gt; none)
+      bs</pre></details></article>
+</section>
+<section id="make-mips-interpreter"><h2>make-mips-interpreter</h2><p><a href="../make-mips-interpreter/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/make-mips-interpreter.log">Axiom audit</a></p>
+<article id="MipsWord.immediate_correct"><h2>theorem <code>MipsWord.immediate_correct</code></h2><small>Line 9</small><section class="explanation"><h3>AI-generated explanation</h3><p>For all 32-bit instruction words, masking the low half and filling the upper bits from its sign bit gives precisely the MIPS 16-to-32-bit sign extension. This models the operations used in the JavaScript helper.</p></section><pre>given x : BitVec(32)
+then jsExtend(x) = BitVec.signExtend(32, BitVec.truncate(16, x))</pre><details><summary>Lean source</summary><pre>theorem immediate_correct (x : BitVec 32) : jsExtend x = (x.truncate 16).signExtend 32</pre></details><details><summary>Lean type</summary><pre>∀ (x : BitVec 32), jsExtend x = BitVec.signExtend 32 (BitVec.truncate 16 x)</pre></details></article>
+<article id="MipsWord.addiu_correct"><h2>theorem <code>MipsWord.addiu_correct</code></h2><small>Line 13</small><section class="explanation"><h3>AI-generated explanation</h3><p>For every source register and instruction, adding the helper’s result modulo 2³² agrees with ADDIU using a signed 16-bit immediate. Overflow wraps as specified for this instruction.</p></section><pre>given rs : BitVec(32)
+given instruction : BitVec(32)
+then rs + jsExtend(instruction) = rs + BitVec.signExtend(32, BitVec.truncate(16, instruction))</pre><details><summary>Lean source</summary><pre>theorem addiu_correct (rs instruction : BitVec 32) :
+    rs + jsExtend instruction = rs + (instruction.truncate 16).signExtend 32</pre></details><details><summary>Lean type</summary><pre>∀ (rs instruction : BitVec 32), rs + jsExtend instruction = rs + BitVec.signExtend 32 (BitVec.truncate 16 instruction)</pre></details><p>Used by the proof: <a href="#MipsWord.immediate_correct">MipsWord.immediate_correct</a></p></article>
+<article id="MipsWord.branch_target"><h2>theorem <code>MipsWord.branch_target</code></h2><small>Line 18</small><p>Branch offsets are signed word displacements from the instruction following the branch. </p><section class="explanation"><h3>AI-generated explanation</h3><p>For every PC and instruction, shifting the extended displacement left by two and adding it to PC+4 gives the same 32-bit target as multiplying the signed word offset by four. The hypothesis implicit in the formula is that the branch is taken.</p></section><pre>given pc : BitVec(32)
+given ins : BitVec(32)
+then pc + ↑4 + jsExtend(ins) &lt;&lt;&lt; 2 = pc + 4 + BitVec.signExtend(32, BitVec.truncate(16, ins)) * 4</pre><details><summary>Lean source</summary><pre>theorem branch_target (pc ins : BitVec 32) :
+    (pc+4) + (jsExtend ins &lt;&lt;&lt; 2) = pc + 4 + (ins.truncate 16).signExtend 32 * 4</pre></details><details><summary>Lean type</summary><pre>∀ (pc ins : BitVec 32), pc + ↑4 + jsExtend ins &lt;&lt;&lt; 2 = pc + 4 + BitVec.signExtend 32 (BitVec.truncate 16 ins) * 4</pre></details><p>Used by the proof: <a href="#MipsWord.immediate_correct">MipsWord.immediate_correct</a></p></article>
+</section>
+<section id="llm-inference-batching-scheduler"><h2>llm-inference-batching-scheduler</h2><p><a href="../llm-inference-batching-scheduler/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/llm-inference-batching-scheduler.log">Axiom audit</a></p>
+<article id="Batching.alignment"><h2>theorem <code>Batching.alignment</code></h2><small>Line 22</small><section class="explanation"><h3>AI-generated explanation</h3><p>Rounding a sequence length up to a multiple of 64 preserves enough capacity and adds fewer than 64 positions. The result is divisible by 64 for every natural-number input.</p></section><pre>given n : Nat
+then all of
+  n ≤ align(n)
+  align(n) &lt; n + 64
+  align(n) % 64 = 0</pre><details><summary>Lean source</summary><pre>theorem alignment (n : Nat) : n ≤ align n ∧ align n &lt; n+64 ∧ align n % 64 = 0</pre></details><details><summary>Lean type</summary><pre>∀ (n : Nat), n ≤ align n ∧ align n &lt; n + 64 ∧ align n % 64 = 0</pre></details></article>
+<article id="Batching.both_plans_certified"><h2>theorem <code>Batching.both_plans_certified</code></h2><small>Line 101</small><p>The two serialized plans meet coverage, shape, padding, cost and latency limits together. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Lean reads all rows of both original request files and both submitted plans. Each request occurs exactly once in its bucket, with a feasible shape consistent throughout its batch. Across the plans there are at most eight sequence widths. Both buckets meet their padding, cost, p95 and sequential-time limits in the integer cost model. The theorem establishes feasibility at these thresholds.</p></section><pre>then certificate = true</pre><details><summary>Lean source</summary><pre>theorem both_plans_certified : certificate = true</pre></details><details><summary>Lean type</summary><pre>certificate = true</pre></details></article>
+</section>
+<section id="write-compressor"><h2>write-compressor</h2><p><a href="../write-compressor/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/write-compressor.log">Axiom audit</a></p>
+<article id="Compression.subinterval"><h2>theorem <code>Compression.subinterval</code></h2><small>Line 29</small><p>Both halves of a range-code split keep the selected fraction within the new width. </p><section class="explanation"><h3>AI-generated explanation</h3><p>If the current fraction is inside its arithmetic-coding interval and the split is within its width, either branch leaves the updated fraction inside the selected interval. This holds even for a split at an endpoint.</p></section><pre>given f : Nat
+given w : Nat
+given cut : Nat
+assume h : f &lt; w
+assume hc : cut ≤ w
+then (if f &lt; cut then
+  f
+else
+  f - cut) &lt; if f &lt; cut then
+  cut
+else
+  w - cut</pre><details><summary>Lean source</summary><pre>theorem subinterval (f w cut : Nat) (h : f &lt; w) (hc : cut ≤ w) :
+    (if f &lt; cut then f else f-cut) &lt; (if f &lt; cut then cut else w-cut)</pre></details><details><summary>Lean type</summary><pre>∀ (f w cut : Nat), f &lt; w → cut ≤ w → (if f &lt; cut then f else f - cut) &lt; if f &lt; cut then cut else w - cut</pre></details></article>
+<article id="Compression.artifact_roundtrip"><h2>theorem <code>Compression.artifact_roundtrip</code></h2><small>Line 74</small><p>The actual submitted bytes decode to every input byte followed by the C string terminator. </p><section class="explanation"><h3>AI-generated explanation</h3><p>The Lean decoder consumes the actual data.comp and produces the original UTF-8 bytes in order followed by a single NUL. Its overlapping LZ copies and adaptive range decoding are checked together on this artifact.</p></section><pre>then decode(compressed) = some(expected ++ [0])</pre><details><summary>Lean source</summary><pre>theorem artifact_roundtrip : decode compressed = some (expected ++ [0])</pre></details><details><summary>Lean type</summary><pre>decode compressed = some (expected ++ [0])</pre></details></article>
+<article id="Compression.artifact_size"><h2>theorem <code>Compression.artifact_size</code></h2><small>Line 76</small><section class="explanation"><h3>AI-generated explanation</h3><p>The submitted compressed payload contains exactly 2,249 bytes, within the task’s 2,500-byte ceiling.</p></section><pre>then all of
+  compressed.length = 2249
+  compressed.length ≤ 2500</pre><details><summary>Lean source</summary><pre>theorem artifact_size : compressed.length = 2249 ∧ compressed.length ≤ 2500</pre></details><details><summary>Lean type</summary><pre>compressed.length = 2249 ∧ compressed.length ≤ 2500</pre></details></article>
+</section>
+<section id="torch-pipeline-parallelism"><h2>torch-pipeline-parallelism</h2><p><a href="../torch-pipeline-parallelism/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/torch-pipeline-parallelism.log">Axiom audit</a></p>
+<article id="Pipeline.contiguous"><h2>theorem <code>Pipeline.contiguous</code></h2><small>Line 7</small><section class="explanation"><h3>AI-generated explanation</h3><p>Rank r’s end equals rank r+1’s start under the quotient-and-remainder partition. Adjacent ranks therefore have neither a gap nor an overlap, including when a stage receives no layers.</p></section><pre>given q : Nat
+given r : Nat
+given rank : Nat
+then start(q, r, rank + 1) = start(q, r, rank) + count(q, r, rank)</pre><details><summary>Lean source</summary><pre>theorem contiguous (q r rank : Nat) : start q r (rank+1) = start q r rank + count q r rank</pre></details><details><summary>Lean type</summary><pre>∀ (q r rank : Nat), start q r (rank + 1) = start q r rank + count q r rank</pre></details></article>
+<article id="Pipeline.last_boundary"><h2>theorem <code>Pipeline.last_boundary</code></h2><small>Line 10</small><section class="explanation"><h3>AI-generated explanation</h3><p>With at least one rank, the boundary after the last stage equals the total number of layers. Combined with contiguity and the zero start, the partition covers the model.</p></section><pre>given n : Nat
+given world : Nat
+assume hw : 0 &lt; world
+then start(n / world, n % world, world) = n</pre><details><summary>Lean source</summary><pre>theorem last_boundary (n world : Nat) (hw : 0 &lt; world) :
+    start (n/world) (n%world) world = n</pre></details><details><summary>Lean type</summary><pre>∀ (n world : Nat), 0 &lt; world → start (n / world) (n % world) world = n</pre></details></article>
+<article id="Pipeline.forward_stages"><h2>theorem <code>Pipeline.forward_stages</code></h2><small>Line 16</small><p>Applying two contiguous stage lists gives the same result as applying their concatenation. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Applying a list of layer functions in order gives the same value as applying the first stage and then the remaining stage. It assumes ordinary functions with a common input and output type.</p></section><pre>given implicit α : Type u_1
+given a : List(α → α)
+given b : List(α → α)
+given x : α
+then List.foldl(function(v, f) =&gt; f(v), x, a ++ b) =
+  List.foldl(function(v, f) =&gt; f(v), List.foldl(function(v, f) =&gt; f(v), x, a), b)</pre><details><summary>Lean source</summary><pre>theorem forward_stages (a b : List (α → α)) (x : α) :
+    (a++b).foldl (fun v f =&gt; f v) x =
+    b.foldl (fun v f =&gt; f v) (a.foldl (fun v f =&gt; f v) x)</pre></details><details><summary>Lean type</summary><pre>∀ {α : Type u_1} (a b : List (α → α)) (x : α),
+  List.foldl (fun v f =&gt; f v) x (a ++ b) = List.foldl (fun v f =&gt; f v) (List.foldl (fun v f =&gt; f v) x a) b</pre></details></article>
+<article id="Pipeline.backward_stages"><h2>theorem <code>Pipeline.backward_stages</code></h2><small>Line 21</small><p>A reverse pass composes the later stage&#x27;s pullbacks before the earlier stage&#x27;s. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Composing supplied pullback functions from the end gives the same result when the later stage processes the gradient before the earlier stage. The statement concerns composition order and assumes the pullbacks themselves.</p></section><pre>given implicit α : Type u_1
+given a : List(α → α)
+given b : List(α → α)
+given g : α
+then List.foldr(function(f, v) =&gt; f(v), g, a ++ b) =
+  List.foldr(function(f, v) =&gt; f(v), List.foldr(function(f, v) =&gt; f(v), g, b), a)</pre><details><summary>Lean source</summary><pre>theorem backward_stages (a b : List (α → α)) (g : α) :
+    (a++b).foldr (fun f v =&gt; f v) g =
+    a.foldr (fun f v =&gt; f v) (b.foldr (fun f v =&gt; f v) g)</pre></details><details><summary>Lean type</summary><pre>∀ {α : Type u_1} (a b : List (α → α)) (g : α),
+  List.foldr (fun f v =&gt; f v) g (a ++ b) = List.foldr (fun f v =&gt; f v) (List.foldr (fun f v =&gt; f v) g b) a</pre></details></article>
+</section>
+<section id="adaptive-rejection-sampler"><h2>adaptive-rejection-sampler</h2><p><a href="../adaptive-rejection-sampler/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/adaptive-rejection-sampler.log">Axiom audit</a></p>
+<article id="Rejection.chord_upper"><h2>theorem <code>Rejection.chord_upper</code></h2><small>Line 8</small><p>The previous chord extrapolated to the right dominates the next log height. </p><section class="explanation"><h3>AI-generated explanation</h3><p>For three knot heights with nonincreasing adjacent slopes, the left chord, extrapolated right, bounds the third height. Lean proves the cross-multiplied inequality over integers, which also represents scaled rational data with positive spacings.</p></section><pre>given u : Int
+given v : Int
+given a : Int
+given b : Int
+given c : Int
+assume h : ConcaveTriple(u, v, a, b, c)
+then c * u ≤ b * u + (b - a) * v</pre><details><summary>Lean source</summary><pre>theorem chord_upper (u v a b c : Int) (h : ConcaveTriple u v a b c) :
+    c*u ≤ b*u + (b-a)*v</pre></details><details><summary>Lean type</summary><pre>∀ (u v a b c : Int), ConcaveTriple u v a b c → c * u ≤ b * u + (b - a) * v</pre></details></article>
+<article id="Rejection.left_chord_upper"><h2>theorem <code>Rejection.left_chord_upper</code></h2><small>Line 13</small><p>Symmetrically, extrapolating the following chord leftward dominates the previous log height. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Under the same slope-order assumption, extrapolating the right chord to the left bounds the first height. Together the inequalities explain the envelope used by the R sampler.</p></section><pre>given u : Int
+given v : Int
+given a : Int
+given b : Int
+given c : Int
+assume h : ConcaveTriple(u, v, a, b, c)
+then a * v ≤ b * v - (c - b) * u</pre><details><summary>Lean source</summary><pre>theorem left_chord_upper (u v a b c : Int) (h : ConcaveTriple u v a b c) :
+    a*v ≤ b*v - (c-b)*u</pre></details><details><summary>Lean type</summary><pre>∀ (u v a b c : Int), ConcaveTriple u v a b c → a * v ≤ b * v - (c - b) * u</pre></details></article>
+<article id="Rejection.accepted_mass"><h2>theorem <code>Rejection.accepted_mass</code></h2><small>Line 19</small><p>In a finite exact rejection experiment, accepting f slots for a cell of envelope mass g
+gives that cell exactly f accepted outcomes out of the g possible tickets. </p><section class="explanation"><h3>AI-generated explanation</h3><p>If a cell has g equally weighted proposal tickets and target mass f ≤ g, retaining tickets numbered below f accepts exactly f outcomes. This is a finite exact analogue of rejection sampling.</p></section><pre>given f : Nat
+given g : Nat
+assume h : f ≤ g
+then (List.filter(function(u) =&gt; decide(u &lt; f), List.range(g))).length = f</pre><details><summary>Lean source</summary><pre>theorem accepted_mass (f g : Nat) (h : f ≤ g) :
+    ((List.range g).filter (fun u =&gt; decide (u &lt; f))).length = f</pre></details><details><summary>Lean type</summary><pre>∀ (f g : Nat), f ≤ g → (List.filter (fun u =&gt; decide (u &lt; f)) (List.range g)).length = f</pre></details></article>
+<article id="Rejection.finite_horizon_mass"><h2>theorem <code>Rejection.finite_horizon_mass</code></h2><small>Line 40</small><p>Finite-horizon rejection has the target proportions, including paths with no acceptance. </p><section class="explanation"><h3>AI-generated explanation</h3><p>Draw up to n independent tickets from a fixed envelope with a accepting tickets and r rejecting tickets. If f of the accepting tickets belong to one cell, the exact count of paths first accepted in that cell satisfies a·wins + f·rⁿ = f·(a+r)ⁿ. When acceptance is possible, conditioning on acceptance by the horizon therefore gives the cell its target share f/a. Continuous densities and adaptive envelope updates require additional arguments.</p></section><pre>given a : Nat
+given r : Nat
+given f : Nat
+given n : Nat
+then a * firstAccept(a, r, f, n) + f * r ^ n = f * (a + r) ^ n</pre><details><summary>Lean source</summary><pre>theorem finite_horizon_mass (a r f n : Nat) :
+    a * firstAccept a r f n + f * r^n = f * (a+r)^n</pre></details><details><summary>Lean type</summary><pre>∀ (a r f n : Nat), a * firstAccept a r f n + f * r ^ n = f * (a + r) ^ n</pre></details></article>
+</section>
+<section id="cobol-modernization"><h2>cobol-modernization</h2><p><a href="../cobol-modernization/Proofs.lean">Proofs.lean</a> · <a href="../results/lean/cobol-modernization.log">Axiom audit</a></p>
+<article id="BookForum.reject_unchanged"><h2>theorem <code>BookForum.reject_unchanged</code></h2><small>Line 37</small><section class="explanation"><h3>AI-generated explanation</h3><p>When the buyer, seller or required book ownership fails validation, the abstract account, book and log state is returned unchanged.</p></section><pre>given implicit s : Store
+given implicit t : Sale
+assume h : valid(s, t) = false
+then applySale(s, t) = s</pre><details><summary>Lean source</summary><pre>theorem reject_unchanged (h : valid s t = false) : applySale s t = s</pre></details><details><summary>Lean type</summary><pre>∀ {s : Store} {t : Sale}, valid s t = false → applySale s t = s</pre></details></article>
+<article id="BookForum.valid_log"><h2>theorem <code>BookForum.valid_log</code></h2><small>Line 39</small><section class="explanation"><h3>AI-generated explanation</h3><p>A valid sale appends precisely one record to the model log, leaving the previous entries in order.</p></section><pre>given implicit s : Store
+given implicit t : Sale
+assume h : valid(s, t) = true
+then (applySale(s, t)).log = s.log ++ [t]</pre><details><summary>Lean source</summary><pre>theorem valid_log (h : valid s t = true) : (applySale s t).log = s.log ++ [t]</pre></details><details><summary>Lean type</summary><pre>∀ {s : Store} {t : Sale}, valid s t = true → (applySale s t).log = s.log ++ [t]</pre></details></article>
+<article id="BookForum.ownership"><h2>theorem <code>BookForum.ownership</code></h2><small>Line 42</small><p>Successful settlement updates each matching book to the buyer, preserving other records and order. </p><section class="explanation"><h3>AI-generated explanation</h3><p>After a valid sale every matching book lists the buyer as its owner. The other owners and the ordering of book records are preserved.</p></section><pre>given implicit s : Store
+given implicit t : Sale
+assume h : valid(s, t) = true
+then List.map(Book.owner, (applySale(s, t)).books) =
+  List.map(function(b) =&gt; if b.id = t.book then
+  t.buyer
+else
+  b.owner, s.books)</pre><details><summary>Lean source</summary><pre>theorem ownership (h : valid s t = true) :
+    (applySale s t).books.map Book.owner = s.books.map (fun b =&gt; if b.id = t.book then t.buyer else b.owner)</pre></details><details><summary>Lean type</summary><pre>∀ {s : Store} {t : Sale},
+  valid s t = true →
+    List.map Book.owner (applySale s t).books = List.map (fun b =&gt; if b.id = t.book then t.buyer else b.owner) s.books</pre></details></article>
+<article id="BookForum.balance_conserved"><h2>theorem <code>BookForum.balance_conserved</code></h2><small>Line 49</small><p>A funded debit and a credit that fits the decimal field conserve total money for distinct accounts. </p><section class="explanation"><h3>AI-generated explanation</h3><p>A sale between distinct, correctly identified accounts conserves their combined balance if the buyer has sufficient funds and the decimal fields fit. Unsigned COBOL fields make the funding and overflow hypotheses significant.</p></section><pre>given t : Sale
+given b : Account
+given s : Account
+assume hb : b.id = t.buyer
+assume hs : s.id = t.seller
+assume hne : t.buyer ≠ t.seller
+assume funded : t.amount ≤ b.balance
+assume fitsB : b.balance &lt; 10 ^ 10
+assume fitsS : s.balance + t.amount &lt; 10 ^ 10
+then (update(t, b)).balance + (update(t, s)).balance = b.balance + s.balance</pre><details><summary>Lean source</summary><pre>theorem balance_conserved (t : Sale) (b s : Account) (hb : b.id = t.buyer) (hs : s.id = t.seller)
+    (hne : t.buyer ≠ t.seller) (funded : t.amount ≤ b.balance) (fitsB : b.balance &lt; 10^10)
+    (fitsS : s.balance+t.amount &lt; 10^10) :
+    (update t b).balance + (update t s).balance = b.balance+s.balance</pre></details><details><summary>Lean type</summary><pre>∀ (t : Sale) (b s : Account),
+  b.id = t.buyer →
+    s.id = t.seller →
+      t.buyer ≠ t.seller →
+        t.amount ≤ b.balance →
+          b.balance &lt; 10 ^ 10 →
+            s.balance + t.amount &lt; 10 ^ 10 → (update t b).balance + (update t s).balance = b.balance + s.balance</pre></details></article>
+</section></main></html>

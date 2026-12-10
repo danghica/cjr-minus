@@ -1,0 +1,102 @@
+{
+  "toolchain": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "tasks": {
+    "adaptive-rejection-sampler": {
+      "passed": true,
+      "theorems": [
+        "Rejection.chord_upper",
+        "Rejection.left_chord_upper",
+        "Rejection.accepted_mass",
+        "Rejection.finite_horizon_mass"
+      ],
+      "sha256": "e04e6f75fc0755c7ac319612fccc98f2847b12fbd2534c1b665c8343df427745"
+    },
+    "circuit-fibsqrt": {
+      "passed": true,
+      "theorems": [
+        "CircuitFib.restoring_step",
+        "CircuitFib.root_correct",
+        "CircuitFib.fibonacci_join",
+        "CircuitFib.gate_budget",
+        "CircuitFib.netlist_probes",
+        "CircuitFib.square_edges_certified"
+      ],
+      "sha256": "e4aac81f904b9e23c44b22fefcec61b1761efd06f5d7aacdd02d5b083d232c3b"
+    },
+    "cobol-modernization": {
+      "passed": true,
+      "theorems": [
+        "BookForum.reject_unchanged",
+        "BookForum.valid_log",
+        "BookForum.ownership",
+        "BookForum.balance_conserved"
+      ],
+      "sha256": "4bc7cb848bbc8f8a707e1b0811b205724f0e35a1e8adab9070dd4b361433f47d"
+    },
+    "fix-ocaml-gc": {
+      "passed": true,
+      "theorems": [
+        "SweepPool.next_boundary",
+        "SweepPool.sweep_extent",
+        "SweepPool.live_projection"
+      ],
+      "sha256": "7825d367c17ad8131b62b37d19fd8900b903f538293c79e98cc9cf42f2239a36"
+    },
+    "llm-inference-batching-scheduler": {
+      "passed": true,
+      "theorems": [
+        "Batching.alignment",
+        "Batching.both_plans_certified"
+      ],
+      "sha256": "f1b583938ee87f6b974e88e425d7372bdbb2f9590a7670f5eb23a43ec27a5d2b"
+    },
+    "make-mips-interpreter": {
+      "passed": true,
+      "theorems": [
+        "MipsWord.immediate_correct",
+        "MipsWord.addiu_correct",
+        "MipsWord.branch_target"
+      ],
+      "sha256": "c0411c56df2b5a8ef5c16e760b1b0335c3742cca08ec0192d19de8aecbe6e953"
+    },
+    "regex-chess": {
+      "passed": true,
+      "theorems": [
+        "RegexMoves.attacked_iff",
+        "RegexMoves.retained_iff",
+        "RegexMoves.serialized_budget"
+      ],
+      "sha256": "0ae61502983bdb9777a16f6987b122b7a4e38c3841bd2e914653cf4308acd772"
+    },
+    "schemelike-metacircular-eval": {
+      "passed": true,
+      "theorems": [
+        "SchemeScope.sound",
+        "SchemeScope.complete",
+        "SchemeScope.evaluation_iff",
+        "SchemeScope.scan_append",
+        "SchemeScope.lexical_lookup"
+      ],
+      "sha256": "4e5c989db514737dcd9caaaa23b8759bde755ceb4cd6ef2ada468bc9e00437e2"
+    },
+    "torch-pipeline-parallelism": {
+      "passed": true,
+      "theorems": [
+        "Pipeline.contiguous",
+        "Pipeline.last_boundary",
+        "Pipeline.forward_stages",
+        "Pipeline.backward_stages"
+      ],
+      "sha256": "945d658383843722a5c51f0de039482fc5318c2af9293aeb53258b9a02bb85ad"
+    },
+    "write-compressor": {
+      "passed": true,
+      "theorems": [
+        "Compression.subinterval",
+        "Compression.artifact_roundtrip",
+        "Compression.artifact_size"
+      ],
+      "sha256": "d4fa36c03b4c5aa8f5aeea8f62e2ba6cf56f2ae5394871d74c16775b7df681a4"
+    }
+  }
+}

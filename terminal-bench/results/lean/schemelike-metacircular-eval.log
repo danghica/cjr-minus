@@ -1,0 +1,5 @@
+'SchemeScope.sound' depends on axioms: [propext, Quot.sound]
+'SchemeScope.complete' depends on axioms: [propext, Quot.sound]
+'SchemeScope.evaluation_iff' depends on axioms: [propext, Quot.sound]
+'SchemeScope.scan_append' depends on axioms: [propext]
+'SchemeScope.lexical_lookup' depends on axioms: [propext, Quot.sound]

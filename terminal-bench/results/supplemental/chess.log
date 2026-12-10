@@ -1,0 +1,9 @@
+start: 20 distinct legal successors expected; count and designated FEN checks passed.
+published three escapes: 3 distinct legal successors expected; count and designated FEN checks passed.
+both castles: 26 distinct legal successors expected; count and designated FEN checks passed.
+castle through attack: 12 distinct legal successors expected; count and designated FEN checks passed.
+legal en passant: 7 distinct legal successors expected; count and designated FEN checks passed.
+en passant uncovers rook: 6 distinct legal successors expected; count and designated FEN checks passed.
+queen promotion: 6 distinct legal successors expected; count and designated FEN checks passed.
+checkmate: 0 distinct legal successors expected; count and designated FEN checks passed.
+stalemate: 0 distinct legal successors expected; count and designated FEN checks passed.

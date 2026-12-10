@@ -1,0 +1,9 @@
+/Users/danghica/cjrminus/terminal-bench/.runtime/ml/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+tests/test_outputs.py:134: UserWarning: Full backward hook is firing when gradients are computed with respect to module outputs since no inputs require gradients. See https://docs.pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.register_full_backward_hook for more details.
+/Users/danghica/cjrminus/terminal-bench/torch-pipeline-parallelism/submission/pipeline_parallel.py:42: UserWarning: Full backward hook is firing when gradients are computed with respect to module outputs since no inputs require gradients. See https://docs.pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.register_full_backward_hook for more details.
+  output.backward()
+world size 1: original LLaMA activation, gradient, stage-size and AFAB assertions passed using thread transport.
+/Users/danghica/cjrminus/terminal-bench/torch-pipeline-parallelism/submission/pipeline_parallel.py:46: UserWarning: Full backward hook is firing when gradients are computed with respect to module outputs since no inputs require gradients. See https://docs.pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.register_full_backward_hook for more details.
+  output.backward(grad)
+world size 2: original LLaMA activation, gradient, stage-size and AFAB assertions passed using thread transport.

@@ -1,0 +1,6 @@
+'CircuitFib.restoring_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitFib.root_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircuitFib.fibonacci_join' depends on axioms: [propext, Quot.sound]
+'CircuitFib.gate_budget' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'CircuitFib.netlist_probes' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'CircuitFib.square_edges_certified' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]

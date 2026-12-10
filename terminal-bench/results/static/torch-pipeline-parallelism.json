@@ -1,0 +1,38 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796909456.44846,
+            "stop": 1796909456.521687
+        },
+        "tests": [
+            {
+                "name": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py::test_pipeline_parallel_exists",
+                "status": "passed",
+                "duration": 0.00026308301312383264,
+                "start": 1796909456.5206451,
+                "stop": 1796909456.5210261,
+                "retries": 0,
+                "file_path": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py"
+            },
+            {
+                "name": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py::test_no_hooks_in_pipeline_parallel",
+                "status": "passed",
+                "duration": 0.00041841699567157775,
+                "start": 1796909456.5211039,
+                "stop": 1796909456.521599,
+                "retries": 0,
+                "file_path": "var/folders/rp/f7c7ks250k3cwj4_096s5sqw0000gn/T/tmpirprlwdz/test_selected.py"
+            }
+        ]
+    }
+}
