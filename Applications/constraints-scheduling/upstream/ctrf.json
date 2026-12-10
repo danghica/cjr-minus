@@ -1,0 +1,56 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 0,
+            "failed": 3,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796903760.1366558,
+            "stop": 1796903760.4033751
+        },
+        "tests": [
+            {
+                "name": "Applications/constraints-scheduling/upstream/tests/test_outputs.py::test_structure_event_title_attendees_duration_window",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0019667500018840656,
+                "start": 1796903760.343071,
+                "stop": 1796903760.3723662,
+                "retries": 0,
+                "file_path": "Applications/constraints-scheduling/upstream/tests/test_outputs.py",
+                "trace": "Applications/constraints-scheduling/upstream/tests/test_outputs.py:97: in test_structure_event_title_attendees_duration_window\n    c = _r(\"/app/meeting_scheduled.ics\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nApplications/constraints-scheduling/upstream/tests/test_outputs.py:14: in _r\n    return Path(p).read_text()\n           ^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/cjr-scheduler-benchmark.RauqNX/app/meeting_scheduled.ics'",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "Applications/constraints-scheduling/upstream/tests/test_outputs.py::test_constraints_conflicts_business_hours",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.002157666989660356,
+                "start": 1796903760.372503,
+                "stop": 1796903760.38917,
+                "retries": 0,
+                "file_path": "Applications/constraints-scheduling/upstream/tests/test_outputs.py",
+                "trace": "Applications/constraints-scheduling/upstream/tests/test_outputs.py:134: in test_constraints_conflicts_business_hours\n    c = _r(\"/app/meeting_scheduled.ics\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nApplications/constraints-scheduling/upstream/tests/test_outputs.py:14: in _r\n    return Path(p).read_text()\n           ^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/cjr-scheduler-benchmark.RauqNX/app/meeting_scheduled.ics'",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "Applications/constraints-scheduling/upstream/tests/test_outputs.py::test_earliest_tiebreakers_and_carol_buffer",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00024958399444585666,
+                "start": 1796903760.389266,
+                "stop": 1796903760.403276,
+                "retries": 0,
+                "file_path": "Applications/constraints-scheduling/upstream/tests/test_outputs.py",
+                "trace": "Applications/constraints-scheduling/upstream/tests/test_outputs.py:150: in test_earliest_tiebreakers_and_carol_buffer\n    c = _r(\"/app/meeting_scheduled.ics\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nApplications/constraints-scheduling/upstream/tests/test_outputs.py:14: in _r\n    return Path(p).read_text()\n           ^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_local.py:546: in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_abc.py:632: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/private/tmp/cjr-scheduler-benchmark.RauqNX/python/cpython-3.13.9-macos-aarch64-none/lib/python3.13/pathlib/_local.py:537: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/cjr-scheduler-benchmark.RauqNX/app/meeting_scheduled.ics'",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

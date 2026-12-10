@@ -1,13 +1,48 @@
 {
+  "12f805d31ce6864c2c9ee623a27662a7858c3b84cf674ea4c289962e0eb418ad": {
+    "id": "Scheduling.run_optimal",
+    "model": "Codex in this chat",
+    "text": "Suppose the search returns minute m. That slot satisfies every hard constraint. Among all other feasible minutes, none has a better preference rank, and every minute with the same penalty starts at or after m. A later slot can therefore win if it satisfies a higher-priority preference."
+  },
+  "14dc9421448dc02336c309b9a4f7783a0e0f375596391250415c3e89d10c82bb": {
+    "id": "Scheduling.key_lt_iff",
+    "model": "Codex in this chat",
+    "text": "For two feasible starts, the first has a smaller search key exactly when it has a better preference rank, or when their penalties are equal and the first starts earlier. Ranks compare unmet preferences tier by tier in the configured order. In the benchmark, avoiding Monday therefore takes priority over obtaining a morning slot."
+  },
+  "1537d2555183228e68d2cbf9db261f3f93f61129048215fde18a1252136f9af6": {
+    "id": "Scheduling.window_iff",
+    "model": "Codex in this chat",
+    "text": "A slot satisfies a weekly window exactly when it starts on the specified UTC weekday, starts at or after opening, and finishes at or before closing on that day’s clock. The comparisons include both boundaries. With a 09:00–18:00 window, a one-hour meeting may start at 17:00 and finish at 18:00."
+  },
   "1c8058dfae21db3f10fc8ccdab93451b6a090c538b772cad636f65ec56ceda1b": {
     "id": "Cjr.LinkedList.MergeSort.sort_all_results",
     "model": "Codex in this chat",
     "text": "Take any completed run of merge sort on a list representing xs in a bounded heap. Whatever reference that run returned, the list at that reference contains exactly the integers from xs in nondecreasing order, counting duplicates. The run also preserved every previously occupied heap cell."
   },
+  "340d2e5367e9c2c89d2baa031393c0c688c2bd23b1c1704b394c88f4b9087f0d": {
+    "id": "Scheduling.UTC.read_formatted",
+    "model": "Codex in this chat",
+    "text": "Take any UTC second t for which the Gregorian conversion returns fields f. Encoding f as bytes and passing those bytes through the UTC reader returns precisely t. This checks the instant carried by the string as well as its spelling, including the final Z."
+  },
+  "3c712e6e988845c069af4e0b4c3c0a435853ef78d7c0dd9892ce5d14a0e71125": {
+    "id": "Scheduling.informational_ignored",
+    "model": "Codex in this chat",
+    "text": "Choose any attendee name, preference rule and tier absent from the request’s priority list. Adding that preference for the matching attendee leaves the entire search result equal, including the possibility that neither request has a feasible slot. Bob’s afternoon window is an instance because its tier is informational."
+  },
   "3f930c3afadfa675e5741ce14a7cafe46e66a5c48fb0d05ae27584d72520c739": {
     "id": "Cjr.LinkedList.MergeSort.sort_no_stuck",
     "model": "Codex in this chat",
     "text": "Follow any finite sequence of steps from a valid input list in a bounded heap. If execution reaches a point where no further step is possible, the current expression is already a returned list reference. That list is a sorted permutation of the input, and the original heap cells retain their contents."
+  },
+  "410cedb86e8a6d06cd06613c66cf82c6a312782cde4a8e087c54341df4567563": {
+    "id": "Scheduling.mem_grid",
+    "model": "Codex in this chat",
+    "text": "Minute m belongs to the search grid exactly when the first minute of the horizon is at or before m and m is strictly before the end minute. Because m is a natural number of minutes, the grid includes every whole minute in that interval. The separate feasibility check determines whether the meeting also finishes inside the horizon."
+  },
+  "430b220e277eb46723f314a930833a3877735839bb2dfb04ca8a958008ef94eb": {
+    "id": "Scheduling.requiredLines",
+    "model": "Codex in this chat",
+    "text": "This definition lists the logical lines expected for one meeting. After the calendar opener and version and product headers comes a single event with its UID, three timestamps, summary and organizer. Mapping over the roster adds one ATTENDEE line per entry, in order, before the two closing lines. The format theorem compares the writer’s output with this list."
   },
   "5ee39eff5cbd69d9d79cfeeabba702bb0a6440b865bc5e48d1e7f4a32384538f": {
     "id": "Cjr.LinkedList.MergeSort.sort_terminates",
@@ -19,9 +54,54 @@
     "model": "Codex in this chat",
     "text": "The argument can itself be a program that computes the input list. If that expression models xs and the initial heap satisfies the allocation bound, sorting the expression finishes and returns a reference to a sorted permutation of xs. Cells present before the expression ran still hold their original values."
   },
+  "61acdb141e1b0701eacc88f7db597bbcb4fbdac1fc4e2fa72780c76301ac231e": {
+    "id": "Scheduling.UTC.readFields",
+    "model": "Codex in this chat",
+    "text": "The reader accepts exactly 16 bytes, checks the positions of T and Z, and checks that every remaining byte is an ASCII digit. It returns the six decimal fields when those checks succeed. Calendar validity, such as whether a month has a 31st day, is checked when the fields are converted to seconds by UTC.read."
+  },
+  "63802345cccf0d00277ddc700cc5a1d7ce48b99f0d7b744311f3588a96d41688": {
+    "id": "Scheduling.required_headers_event_attendees",
+    "model": "Codex in this chat",
+    "text": "For any meeting, unfolding the lines written by the serializer gives the independently specified requiredLines for that meeting. This fixes the VERSION:2.0 and PRODID headers, the event boundaries, and the position and multiplicity of attendee lines. The result still permits a long logical line to span several physical lines."
+  },
   "6bac1be50d5b34960b4d6a95eb4996f4c28e3636fc074a7d54c7e66e3e103cdf": {
     "id": "Cjr.LinkedList.MergeSort.sort_correct",
     "model": "Codex in this chat",
     "text": "Suppose p points to a linked list containing xs and all occupied object addresses are below the heap’s next allocation address. Merge sort finishes and returns a reference to a list containing the same integers in nondecreasing order, with every duplicate preserved. Heap cells that existed before the call keep their contents."
+  },
+  "6cb115d9525fe40e79d0faca32463ff7e0e592b1f201b019d57b5b38422ace4c": {
+    "id": "Scheduling.technical_requirements",
+    "model": "Codex in this chat",
+    "text": "Suppose the byte-array scheduler returns a calendar. There is a roster obtained by decoding the input calendars and a start minute that is optimal for that roster. The output encodes the requested title, organizer, UID and original attendee addresses. Its three timestamps decode to the supplied creation time, the chosen start, and the start plus the requested duration. This guarantee applies to successful calls."
+  },
+  "6f2fffbc942bb0142012d0c493bb31d5b6eeafbf3ba7659af48990f82fdaff20": {
+    "id": "Scheduling.search_correct",
+    "model": "Codex in this chat",
+    "text": "For any request and initial CJR state, the composed search expression finishes under the CJR evaluation semantics and returns the encoded mathematical solution. The final state equals the initial state. This connects the expression executed by the interpreter to the search specification."
+  },
+  "7c00e0d0e6236fae02d28ee525134874367436ae21f49db71f8e807f03b87c35": {
+    "id": "Scheduling.ICS.output_format",
+    "model": "Codex in this chat",
+    "text": "For any meeting value, the bytes produced by the writer form a sequence of physical calendar lines that unfolds to the meeting’s logical properties in order. The WireLines relation accounts for CRLF endings and the space at the start of a continuation line. This is a formatting theorem for the calendar profile produced by this writer."
+  },
+  "7fe6f75d35e902286adc21c90a099a978214674a89fbe5a17db02612ae61454a": {
+    "id": "Scheduling.one_second_overlap",
+    "model": "Codex in this chat",
+    "text": "For any start minute and any positive duration, an existing event occupying just the first second of the proposed meeting rules out that start. The result holds with a zero buffer. This demonstrates how second-precision conflicts are respected even though proposed starts lie on whole minutes."
+  },
+  "9b42339d7091baf60de73c5e17160d9ff086fe7f82e0ae0224738378740725b6": {
+    "id": "Scheduling.file_delimiters_and_metadata",
+    "model": "Codex in this chat",
+    "text": "If scheduling succeeds, the returned byte array starts with BEGIN:VCALENDAR followed by CRLF and ends with END:VCALENDAR followed by CRLF. The same success hypothesis also implies that the supplied envelope passed validation and that every attendee address in the request passed the mailbox check."
+  },
+  "af58c49f852c93526c0f5dd76813283777ad709a3e268b6876eae09d820b21dc": {
+    "id": "Scheduling.UTC.Fields.bytes",
+    "model": "Codex in this chat",
+    "text": "The encoder uses four decimal digits for the year and two each for month, day, hour, minute and second. It inserts the ASCII letter T between date and time and appends Z, producing the 16 bytes of YYYYMMDDTHHMMSSZ. The read_formatted theorem supplies the semantic guarantee for fields obtained from a representable instant."
+  },
+  "bca82665926996adec919730fc38c09984e7397717da93bbc192a23f4f67ca46": {
+    "id": "Scheduling.earliest_without_ranked_preferences",
+    "model": "Codex in this chat",
+    "text": "When the request has an empty list of ranked tiers and the search returns minute m, every feasible start t satisfies m ≤ t. An earlier start would have to violate at least one hard constraint."
   }
 }

@@ -1,0 +1,31 @@
+{
+  "startUTC": "20240115T090000Z",
+  "endUTC": "20240119T180000Z",
+  "durationMinutes": 60,
+  "title": "Team Planning Meeting",
+  "organizer": "scheduler@example.com",
+  "priorities": ["avoid-day", "preferred-hours"],
+  "businessHours": [{"days":[1,2,3,4,5],"opens":"09:00","closes":"18:00"}],
+  "attendees": [
+    {
+      "email": "alice@example.com", "calendar": "/app/alice_calendar.ics",
+      "availability": [{"days":[1,2,3,4,5],"opens":"09:00","closes":"14:00"}],
+      "preferences": [{"tier":"preferred-hours","windows":[{"days":[1,2,3,4,5],"opens":"09:00","closes":"12:00"}]}]
+    },
+    {
+      "email": "bob@example.com", "calendar": "/app/bob_calendar.ics",
+      "availability": [
+        {"days":[1,3,5],"opens":"10:00","closes":"18:00"},
+        {"days":[2,4],"opens":"10:00","closes":"16:30"}
+      ],
+      "preferences": [{"tier":"informational","windows":[{"days":[1,2,3,4,5],"opens":"13:00","closes":"17:00"}]}]
+    },
+    {
+      "email": "carol@example.com", "calendar": "/app/carol_calendar.ics",
+      "availability": [{"days":[1,2,3,4,5],"opens":"09:00","closes":"17:00"}],
+      "breaks": [{"days":[1,2,3,4,5],"opens":"12:00","closes":"12:30"}],
+      "buffer": {"after":"16:45","minutes":15},
+      "preferences": [{"tier":"avoid-day","avoidDays":[1]}]
+    }
+  ]
+}
