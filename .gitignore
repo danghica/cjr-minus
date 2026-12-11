@@ -1,6 +1,11 @@
 .lake/
 .DS_Store
 __pycache__/
+/terminal-bench/.runtime/
+/terminal-bench/results/harbor/
+/terminal-bench/results/linux/*/run.*/
+/terminal-bench/results/linux/.preflight.log
+/terminal-bench/sanitize-git-repo/upstream/tests/test_outputs.py
 
 # Other work sharing this directory
 /Telegram_Cangjie/

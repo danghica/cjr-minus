@@ -1,0 +1,11 @@
+**
+!lakefile.toml
+!lake-manifest.json
+!lean-toolchain
+!Cjr.lean
+!Cjr/
+!Cjr/**
+!terminal-bench/
+!terminal-bench/constraints-scheduling/
+!terminal-bench/constraints-scheduling/**
+**/__pycache__/

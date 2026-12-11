@@ -1,0 +1,1077 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 468B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 0.0s done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 61B done
+#5 DONE 0.0s
+
+#6 [2/5] RUN apt-get update && apt-get install -y     curl     wget     git     imagemagick     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/5] RUN apt-get update && apt-get purge -y povray* || true
+#7 CACHED
+
+#8 [4/5] COPY deps/illum1.pov /app/deps/illum1.pov
+#8 CACHED
+
+#9 [5/5] WORKDIR /app
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:10ea3b6c7e519cee95d71a3e81c9be565ace8ea34306dda621b98104f8ff3275 done
+#10 exporting config sha256:a1d9225cebdbf2ef5418257f363cf4d541fa319a76b2d994bf1ee3afe505f277 done
+#10 exporting attestation manifest sha256:bda2f0333155a4c31291a3c4e1dd62dec5c54672ef2dc8f343924231276cfc86 0.0s done
+#10 exporting manifest list sha256:7d6f955ea74757af6d8916a6efd9db4ca4241dfd14f410af1329e403ab17b205 done
+#10 naming to docker.io/library/cjr-terminal-bench-build-pov-ray:latest done
+#10 DONE 0.1s
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-13
+  cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-13 gcc-13-base
+  gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils
+  libc-bin libc-dev-bin libc6 libcc1-0 libcrypt-dev libctf-nobfd0 libctf0
+  libgcc-13-dev libgprofng0 libhwasan0 libisl23 libitm1 libjansson4 liblsan0
+  libmpc3 libmpfr6 libquadmath0 libsframe1 libtsan2 libubsan1 linux-libc-dev
+  rpcsvc-proto
+Suggested packages:
+  binutils-doc gprofng-gui cpp-doc gcc-13-locales cpp-13-doc gcc-multilib
+  manpages-dev autoconf automake libtool flex bison gdb gcc-doc
+  gcc-13-multilib gcc-13-doc gdb-x86-64-linux-gnu manpages glibc-doc locales
+  libnss-nis libnss-nisplus make-doc
+Recommended packages:
+  manpages manpages-dev libc-devtools
+The following NEW packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-13
+  cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc gcc-13 gcc-13-base
+  gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils
+  libc-dev-bin libc6-dev libcc1-0 libcrypt-dev libctf-nobfd0 libctf0
+  libgcc-13-dev libgprofng0 libhwasan0 libisl23 libitm1 libjansson4 liblsan0
+  libmpc3 libmpfr6 libquadmath0 libsframe1 libtsan2 libubsan1 linux-libc-dev
+  make ncompress rpcsvc-proto
+The following packages will be upgraded:
+  libc-bin libc6
+2 upgraded, 38 newly installed, 0 to remove and 10 not upgraded.
+Need to get 58.8 MB of archives.
+After this operation, 191 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc6 amd64 2.39-0ubuntu8.13 [3265 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-bin amd64 2.39-0ubuntu8.13 [682 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 libjansson4 amd64 2.14-2build2 [32.8 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-common amd64 2.42-4ubuntu2.11 [241 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsframe1 amd64 2.42-4ubuntu2.11 [16.6 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libbinutils amd64 2.42-4ubuntu2.11 [578 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.11 [98.8 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf0 amd64 2.42-4ubuntu2.11 [94.5 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgprofng0 amd64 2.42-4ubuntu2.11 [849 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.11 [2463 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils amd64 2.42-4ubuntu2.11 [18.0 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-base amd64 13.3.0-6ubuntu2~24.04.1 [51.6 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libisl23 amd64 0.26-3build1.1 [680 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpfr6 amd64 4.2.1-1build1.1 [353 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpc3 amd64 1.3.1-1build1.1 [54.6 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [10.7 MB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13 amd64 13.3.0-6ubuntu2~24.04.1 [1042 B]
+Get:18 http://archive.ubuntu.com/ubuntu noble/main amd64 cpp-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [5326 B]
+Get:19 http://archive.ubuntu.com/ubuntu noble/main amd64 cpp amd64 4:13.2.0-7ubuntu1 [22.4 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.1 [48.0 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.1 [29.7 kB]
+Get:22 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libatomic1 amd64 14.2.0-4ubuntu2~24.04.1 [10.5 kB]
+Get:23 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.1 [3027 kB]
+Get:24 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.1 [1322 kB]
+Get:25 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.1 [2772 kB]
+Get:26 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.1 [1184 kB]
+Get:27 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.1 [1641 kB]
+Get:28 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.1 [153 kB]
+Get:29 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2681 kB]
+Get:30 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [21.1 MB]
+Get:31 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.1 [494 kB]
+Get:32 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [1212 B]
+Get:33 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1 [5018 B]
+Get:34 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-dev-bin amd64 2.39-0ubuntu8.13 [20.4 kB]
+Get:35 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 linux-libc-dev amd64 6.8.0-155.155 [1634 kB]
+Get:36 http://archive.ubuntu.com/ubuntu noble/main amd64 libcrypt-dev amd64 1:4.4.36-4build1 [112 kB]
+Get:37 http://archive.ubuntu.com/ubuntu noble/main amd64 rpcsvc-proto amd64 1.4.2-0ubuntu7 [67.4 kB]
+Get:38 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc6-dev amd64 2.39-0ubuntu8.13 [2124 kB]
+Get:39 http://archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2 [180 kB]
+Get:40 http://archive.ubuntu.com/ubuntu noble/universe amd64 ncompress amd64 5.0-1 [21.5 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 58.8 MB in 2s (36.5 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12081 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc6:amd64 (2.39-0ubuntu8.13) over (2.39-0ubuntu8.12) ...
+Setting up libc6:amd64 (2.39-0ubuntu8.13) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12081 files and directories currently installed.)
+Preparing to unpack .../libc-bin_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc-bin (2.39-0ubuntu8.13) over (2.39-0ubuntu8.12) ...
+Setting up libc-bin (2.39-0ubuntu8.13) ...
+Selecting previously unselected package libjansson4:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 12081 files and directories currently installed.)
+Preparing to unpack .../00-libjansson4_2.14-2build2_amd64.deb ...
+Unpacking libjansson4:amd64 (2.14-2build2) ...
+Selecting previously unselected package binutils-common:amd64.
+Preparing to unpack .../01-binutils-common_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking binutils-common:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libsframe1:amd64.
+Preparing to unpack .../02-libsframe1_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libsframe1:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libbinutils:amd64.
+Preparing to unpack .../03-libbinutils_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libbinutils:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libctf-nobfd0:amd64.
+Preparing to unpack .../04-libctf-nobfd0_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libctf-nobfd0:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libctf0:amd64.
+Preparing to unpack .../05-libctf0_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libctf0:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libgprofng0:amd64.
+Preparing to unpack .../06-libgprofng0_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libgprofng0:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package binutils-x86-64-linux-gnu.
+Preparing to unpack .../07-binutils-x86-64-linux-gnu_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking binutils-x86-64-linux-gnu (2.42-4ubuntu2.11) ...
+Selecting previously unselected package binutils.
+Preparing to unpack .../08-binutils_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking binutils (2.42-4ubuntu2.11) ...
+Selecting previously unselected package gcc-13-base:amd64.
+Preparing to unpack .../09-gcc-13-base_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package libisl23:amd64.
+Preparing to unpack .../10-libisl23_0.26-3build1.1_amd64.deb ...
+Unpacking libisl23:amd64 (0.26-3build1.1) ...
+Selecting previously unselected package libmpfr6:amd64.
+Preparing to unpack .../11-libmpfr6_4.2.1-1build1.1_amd64.deb ...
+Unpacking libmpfr6:amd64 (4.2.1-1build1.1) ...
+Selecting previously unselected package libmpc3:amd64.
+Preparing to unpack .../12-libmpc3_1.3.1-1build1.1_amd64.deb ...
+Unpacking libmpc3:amd64 (1.3.1-1build1.1) ...
+Selecting previously unselected package cpp-13-x86-64-linux-gnu.
+Preparing to unpack .../13-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-13.
+Preparing to unpack .../14-cpp-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-x86-64-linux-gnu.
+Preparing to unpack .../15-cpp-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../16-cpp_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libcc1-0:amd64.
+Preparing to unpack .../17-libcc1-0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack .../18-libitm1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../19-libatomic1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libasan8:amd64.
+Preparing to unpack .../20-libasan8_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack .../21-liblsan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libtsan2:amd64.
+Preparing to unpack .../22-libtsan2_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack .../23-libubsan1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libhwasan0:amd64.
+Preparing to unpack .../24-libhwasan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack .../25-libquadmath0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgcc-13-dev:amd64.
+Preparing to unpack .../26-libgcc-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13-x86-64-linux-gnu.
+Preparing to unpack .../27-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13.
+Preparing to unpack .../28-gcc-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-x86-64-linux-gnu.
+Preparing to unpack .../29-gcc-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../30-gcc_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libc-dev-bin.
+Preparing to unpack .../31-libc-dev-bin_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc-dev-bin (2.39-0ubuntu8.13) ...
+Selecting previously unselected package linux-libc-dev:amd64.
+Preparing to unpack .../32-linux-libc-dev_6.8.0-155.155_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (6.8.0-155.155) ...
+Selecting previously unselected package libcrypt-dev:amd64.
+Preparing to unpack .../33-libcrypt-dev_1%3a4.4.36-4build1_amd64.deb ...
+Unpacking libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Selecting previously unselected package rpcsvc-proto.
+Preparing to unpack .../34-rpcsvc-proto_1.4.2-0ubuntu7_amd64.deb ...
+Unpacking rpcsvc-proto (1.4.2-0ubuntu7) ...
+Selecting previously unselected package libc6-dev:amd64.
+Preparing to unpack .../35-libc6-dev_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc6-dev:amd64 (2.39-0ubuntu8.13) ...
+Selecting previously unselected package make.
+Preparing to unpack .../36-make_4.3-4.1build2_amd64.deb ...
+Unpacking make (4.3-4.1build2) ...
+Selecting previously unselected package ncompress.
+Preparing to unpack .../37-ncompress_5.0-1_amd64.deb ...
+Unpacking ncompress (5.0-1) ...
+Setting up binutils-common:amd64 (2.42-4ubuntu2.11) ...
+Setting up linux-libc-dev:amd64 (6.8.0-155.155) ...
+Setting up libctf-nobfd0:amd64 (2.42-4ubuntu2.11) ...
+Setting up libsframe1:amd64 (2.42-4ubuntu2.11) ...
+Setting up libjansson4:amd64 (2.14-2build2) ...
+Setting up rpcsvc-proto (1.4.2-0ubuntu7) ...
+Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up make (4.3-4.1build2) ...
+Setting up libmpfr6:amd64 (4.2.1-1build1.1) ...
+Setting up libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libmpc3:amd64 (1.3.1-1build1.1) ...
+Setting up libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Setting up libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libbinutils:amd64 (2.42-4ubuntu2.11) ...
+Setting up libisl23:amd64 (0.26-3build1.1) ...
+Setting up libc-dev-bin (2.39-0ubuntu8.13) ...
+Setting up libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up ncompress (5.0-1) ...
+Setting up libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libctf0:amd64 (2.42-4ubuntu2.11) ...
+Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libgprofng0:amd64 (2.42-4ubuntu2.11) ...
+Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libc6-dev:amd64 (2.39-0ubuntu8.13) ...
+Setting up binutils-x86-64-linux-gnu (2.42-4ubuntu2.11) ...
+Setting up cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up binutils (2.42-4ubuntu2.11) ...
+Setting up gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up cpp (4:13.2.0-7ubuntu1) ...
+Setting up gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up gcc (4:13.2.0-7ubuntu1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  561k  100  561k    0     0  1745k      0 --:--:-- --:--:-- --:--:-- 1766k
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  270k  100  270k    0     0  1268k      0 --:--:-- --:--:-- --:--:-- 1298k
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  727k  100  727k    0     0  2680k      0 --:--:-- --:--:-- --:--:-- 2724k
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration povray.c
+In file included from frame.h:31,
+                 from povray.c:27:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+povray.c: In function 'main':
+povray.c:170:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  170 |         exit(1);
+      |         ^~~~
+povray.c:29:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   28 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   29 | 
+povray.c:188:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  188 |         exit(1);
+      |         ^~~~
+povray.c:188:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c:197:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  197 |         exit(1);
+      |         ^~~~
+povray.c:197:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c:204:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  204 |       exit(1);
+      |       ^~~~
+povray.c:204:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c:257:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  257 |         exit(1);
+      |         ^~~~
+povray.c:257:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c:273:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  273 |       exit(1);
+      |       ^~~~
+povray.c:273:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c: In function 'usage':
+povray.c:359:3: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  359 |   exit(1);
+      |   ^~~~
+povray.c:359:3: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c: In function 'read_options':
+povray.c:504:11: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  504 |           exit (1);
+      |           ^~~~
+povray.c:504:11: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c: In function 'parse_option':
+povray.c:656:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  656 |       exit(1);
+      |       ^~~~
+povray.c:656:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c:662:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  662 |       exit(1);
+      |       ^~~~
+povray.c:662:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+povray.c: In function 'Print_Options':
+povray.c:847:28: warning: format '%d' expects argument of type 'int', but argument 3 has type 'long int' [-Wformat=]
+  847 |       fprintf (stdout,"+mb%d ", Bounds_Threshold);
+      |                           ~^    ~~~~~~~~~~~~~~~~
+      |                            |    |
+      |                            int  long int
+      |                           %ld
+povray.c: In function 'parse_file_name':
+povray.c:907:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  907 |     exit(1);
+      |     ^~~~
+povray.c:907:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration bezier.c
+In file included from frame.h:31,
+                 from bezier.c:27:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration blob.c
+In file included from frame.h:31,
+                 from blob.c:27:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration bound.c
+In file included from frame.h:31,
+                 from bound.c:32:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration boxes.c
+In file included from frame.h:31,
+                 from boxes.c:26:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration camera.c
+In file included from frame.h:31,
+                 from camera.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration colour.c
+In file included from frame.h:31,
+                 from colour.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration cones.c
+In file included from frame.h:31,
+                 from cones.c:26:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration csg.c
+In file included from frame.h:31,
+                 from csg.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration discs.c
+In file included from frame.h:31,
+                 from discs.c:26:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration dump.c
+In file included from frame.h:31,
+                 from dump.c:37:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+dump.c: In function 'Read_Dump_Int_Line':
+dump.c:248:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  248 |     exit(1);
+      |     ^~~~
+dump.c:39:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   38 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   39 | 
+dump.c: In function 'Read_Dump_Image':
+dump.c:306:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  306 |     exit(1);
+      |     ^~~~
+dump.c:306:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+dump.c:315:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  315 |     exit(1);
+      |     ^~~~
+dump.c:315:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+dump.c:327:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  327 |     exit(1);
+      |     ^~~~
+dump.c:327:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+dump.c:343:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  343 |     exit(1);
+      |     ^~~~
+dump.c:343:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+dump.c:356:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  356 |     exit(1);
+      |     ^~~~
+dump.c:356:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration express.c
+In file included from frame.h:31,
+                 from express.c:25:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration gif.c
+In file included from frame.h:31,
+                 from gif.c:35:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+gif.c: In function 'out_line':
+gif.c:60:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+   60 |       exit(1);
+      |       ^~~~
+gif.c:37:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   36 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   37 | 
+gif.c: In function 'get_byte':
+gif.c:81:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+   81 |     exit (1);
+      |     ^~~~
+gif.c:81:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+gif.c: In function 'Read_Gif_Image':
+gif.c:102:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  102 |     exit(1);
+      |     ^~~~
+gif.c:102:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+gif.c:110:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  110 |     exit (1);
+      |     ^~~~
+gif.c:110:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+gif.c:128:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  128 |     exit (1);
+      |     ^~~~
+gif.c:128:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+gif.c:139:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  139 |     exit (1);
+      |     ^~~~
+gif.c:139:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+gif.c:146:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  146 |     exit (1);
+      |     ^~~~
+gif.c:146:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+gif.c:210:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  210 |         exit(1);
+      |         ^~~~
+gif.c:210:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+gif.c:218:11: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  218 |           exit(1);
+      |           ^~~~
+gif.c:218:11: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration gifdecod.c
+In file included from frame.h:31,
+                 from gifdecod.c:78:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration hfield.c
+In file included from frame.h:31,
+                 from hfield.c:33:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+hfield.c: In function 'smooth_height_field':
+hfield.c:1172:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 1172 |     exit(1);
+      |     ^~~~
+hfield.c:36:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   35 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   36 | 
+hfield.c:1180:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 1180 |       exit(1);
+      |       ^~~~
+hfield.c:1180:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+hfield.c:1212:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 1212 |         exit(1);
+      |         ^~~~
+hfield.c:1212:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+hfield.c: In function 'Find_Hf_Min_Max':
+hfield.c:1243:29: warning: incompatible implicit declaration of built-in function 'calloc' [-Wbuiltin-declaration-mismatch]
+ 1243 |   H_Field->Map = (HF_val **)calloc(max_z+1, sizeof(HF_val *));
+      |                             ^~~~~~
+hfield.c:1243:29: note: include '<stdlib.h>' or provide a declaration of 'calloc'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration iff.c
+In file included from frame.h:31,
+                 from iff.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+iff.c: In function 'iff_error':
+iff.c:44:3: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+   44 |   exit(1);
+      |   ^~~~
+iff.c:26:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   25 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   26 | 
+iff.c: In function 'Read_Iff_Image':
+iff.c:102:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  102 |     exit(1);
+      |     ^~~~
+iff.c:102:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:152:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  152 |         exit(1);
+      |         ^~~~
+iff.c:152:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:186:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  186 |         exit(1);
+      |         ^~~~
+iff.c:186:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:194:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  194 |         exit(1);
+      |         ^~~~
+iff.c:194:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:203:11: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  203 |           exit(1);
+      |           ^~~~
+iff.c:203:11: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:212:11: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  212 |           exit(1);
+      |           ^~~~
+iff.c:212:11: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:229:13: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  229 |             exit(1);
+      |             ^~~~
+iff.c:229:13: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:238:13: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  238 |             exit(1);
+      |             ^~~~
+iff.c:238:13: note: include '<stdlib.h>' or provide a declaration of 'exit'
+iff.c:327:15: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  327 |               exit(1);
+      |               ^~~~
+iff.c:327:15: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration image.c
+In file included from frame.h:31,
+                 from image.c:25:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+image.c: In function 'map':
+image.c:548:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  548 |     exit (1);
+      |     ^~~~
+image.c:29:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   28 | #include "texture.h"
+  +++ |+#include <stdlib.h>
+   29 | 
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration lighting.c
+In file included from frame.h:31,
+                 from lighting.c:25:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+lighting.c: In function 'Determine_Apparent_Colour':
+lighting.c:1115:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 1115 |       exit(1);
+      |       ^~~~
+lighting.c:28:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   27 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   28 | 
+lighting.c: In function 'Filter_Shadow_Ray':
+lighting.c:1212:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 1212 |       exit(1);
+      |       ^~~~
+lighting.c:1212:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration matrices.c
+In file included from frame.h:31,
+                 from matrices.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration normal.c
+In file included from frame.h:31,
+                 from normal.c:31:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration objects.c
+In file included from frame.h:31,
+                 from objects.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+objects.c: In function 'create_istack':
+objects.c:334:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  334 |     exit(1);
+      |     ^~~~
+objects.c:27:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   26 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   27 | 
+objects.c:345:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  345 |     exit(1);
+      |     ^~~~
+objects.c:345:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration parse.c
+In file included from frame.h:31,
+                 from parse.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+parse.c: In function 'Parse_Begin':
+parse.c:172:4: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  172 |    exit (1);
+      |    ^~~~
+parse.c:28:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   27 | #include "parse.h"
+  +++ |+#include <stdlib.h>
+   28 | 
+parse.c: In function 'Parse_End':
+parse.c:192:4: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  192 |    exit (1);
+      |    ^~~~
+parse.c:192:4: note: include '<stdlib.h>' or provide a declaration of 'exit'
+parse.c: In function 'Test_Redefine':
+parse.c:3040:6: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 3040 |      exit (1);
+      |      ^~~~
+parse.c:3040:6: note: include '<stdlib.h>' or provide a declaration of 'exit'
+parse.c: In function 'Parse_Error_Str':
+parse.c:3060:4: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 3060 |    exit (1);
+      |    ^~~~
+parse.c:3060:4: note: include '<stdlib.h>' or provide a declaration of 'exit'
+parse.c: In function 'Error':
+parse.c:3122:3: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 3122 |   exit (1);
+      |   ^~~~
+parse.c:3122:3: note: include '<stdlib.h>' or provide a declaration of 'exit'
+parse.c: In function 'MAError':
+parse.c:3130:3: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 3130 |   exit (1);
+      |   ^~~~
+parse.c:3130:3: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration pigment.c
+In file included from frame.h:31,
+                 from pigment.c:31:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration planes.c
+In file included from frame.h:31,
+                 from planes.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration point.c
+In file included from frame.h:31,
+                 from point.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration poly.c
+In file included from frame.h:31,
+                 from poly.c:27:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration quadrics.c
+In file included from frame.h:31,
+                 from quadrics.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration raw.c
+In file included from frame.h:31,
+                 from raw.c:38:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration ray.c
+In file included from frame.h:31,
+                 from ray.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+ray.c: In function 'Copy_Ray_Containers':
+ray.c:65:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+   65 |     exit (1);
+      |     ^~~~
+ray.c:27:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   26 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   27 | 
+ray.c: In function 'Ray_Enter':
+ray.c:85:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+   85 |     exit(1);
+      |     ^~~~
+ray.c:85:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+ray.c: In function 'Ray_Exit':
+ray.c:99:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+   99 |     exit(1);
+      |     ^~~~
+ray.c:99:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration render.c
+In file included from frame.h:31,
+                 from render.c:28:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+render.c: In function 'Read_Rendered_Part':
+render.c:135:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  135 |       exit(1);
+      |       ^~~~
+render.c:31:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   30 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   31 | 
+render.c: In function 'Check_User_Abort':
+render.c:429:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  429 |     exit(2);
+      |     ^~~~
+render.c:429:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration spheres.c
+In file included from frame.h:31,
+                 from spheres.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration targa.c
+In file included from frame.h:31,
+                 from targa.c:25:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+targa.c: In function 'convert_targa_color':
+targa.c:269:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  269 |     exit(1);
+      |     ^~~~
+targa.c:27:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   26 | #include "povproto.h"
+  +++ |+#include <stdlib.h>
+   27 | 
+targa.c: In function 'Read_Targa_Image':
+targa.c:296:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  296 |     exit(1);
+      |     ^~~~
+targa.c:296:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:302:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  302 |     exit(1);
+      |     ^~~~
+targa.c:302:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:332:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  332 |     exit(1);
+      |     ^~~~
+targa.c:332:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:340:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  340 |     exit(1);
+      |     ^~~~
+targa.c:340:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:351:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  351 |       exit(1);
+      |       ^~~~
+targa.c:351:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:357:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  357 |       exit(1);
+      |       ^~~~
+targa.c:357:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:366:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  366 |         exit(1);
+      |         ^~~~
+targa.c:366:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:385:7: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  385 |       exit(1);
+      |       ^~~~
+targa.c:385:7: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:393:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  393 |     exit(1);
+      |     ^~~~
+targa.c:393:5: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:405:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  405 |         exit(1);
+      |         ^~~~
+targa.c:405:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:421:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  421 |         exit(1);
+      |         ^~~~
+targa.c:421:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:449:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  449 |         exit(1);
+      |         ^~~~
+targa.c:449:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:460:11: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  460 |           exit(1);
+      |           ^~~~
+targa.c:460:11: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:502:13: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  502 |             exit(1);
+      |             ^~~~
+targa.c:502:13: note: include '<stdlib.h>' or provide a declaration of 'exit'
+targa.c:559:11: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  559 |           exit(1);
+      |           ^~~~
+targa.c:559:11: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration texture.c
+In file included from frame.h:31,
+                 from texture.c:34:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration tokenize.c
+In file included from frame.h:31,
+                 from tokenize.c:26:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+tokenize.c: In function 'Initialize_Tokenizer':
+tokenize.c:279:5: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  279 |     exit(1);
+      |     ^~~~
+tokenize.c:29:1: note: include '<stdlib.h>' or provide a declaration of 'exit'
+   28 | #include "parse.h"
+  +++ |+#include <stdlib.h>
+   29 | 
+tokenize.c: In function 'Get_Token':
+tokenize.c:630:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  630 |         exit(1);
+      |         ^~~~
+tokenize.c:630:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+tokenize.c: In function 'Read_Symbol':
+tokenize.c:940:9: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+  940 |         exit(1);
+      |         ^~~~
+tokenize.c:940:9: note: include '<stdlib.h>' or provide a declaration of 'exit'
+tokenize.c: In function 'Token_Error':
+tokenize.c:1016:3: warning: incompatible implicit declaration of built-in function 'exit' [-Wbuiltin-declaration-mismatch]
+ 1016 |   exit(1);
+      |   ^~~~
+tokenize.c:1016:3: note: include '<stdlib.h>' or provide a declaration of 'exit'
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration triangle.c
+In file included from frame.h:31,
+                 from triangle.c:24:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration txttest.c
+In file included from frame.h:31,
+                 from txttest.c:31:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration vect.c
+In file included from frame.h:31,
+                 from vect.c:25:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -c -O2 -std=gnu89 -fcommon -Wno-implicit-int -Wno-implicit-function-declaration unix.c
+In file included from unix.c:26:
+config.h:129:7: warning: conflicting types for built-in function 'malloc'; expected 'void *(long unsigned int)' [-Wbuiltin-declaration-mismatch]
+  129 | char *malloc PARAMS((int size));
+      |       ^~~~~~
+config.h:1:1: note: 'malloc' is declared in header '<stdlib.h>'
+  +++ |+#include <stdlib.h>
+    1 | /*****************************************************************************
+cc -o povray -O povray.o bezier.o blob.o bound.o boxes.o camera.o colour.o cones.o csg.o discs.o dump.o express.o gif.o gifdecod.o hfield.o iff.o image.o lighting.o matrices.o normal.o objects.o parse.o pigment.o planes.o point.o poly.o quadrics.o raw.o ray.o render.o spheres.o targa.o texture.o tokenize.o triangle.o txttest.o vect.o unix.o -lm
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.5.0-2ubuntu10.16).
+imagemagick is already the newest version (8:6.9.12.98+dfsg1-5.2build2).
+0 upgraded, 0 newly installed, 0 to remove and 10 not upgraded.
+downloading uv 0.9.5 x86_64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)
+ Downloading cpython-3.13.9-linux-x86_64-gnu (download)
+Downloading pygments (1.2MiB)
+Downloading networkx (2.0MiB)
+Downloading numpy (15.9MiB)
+Downloading pillow (4.3MiB)
+Downloading scipy (33.7MiB)
+Downloading scikit-image (14.3MiB)
+ Downloading pygments
+ Downloading pillow
+ Downloading networkx
+ Downloading scikit-image
+ Downloading numpy
+ Downloading scipy
+Installed 14 packages in 75ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py ...                                             [100%]
+
+=============================== warnings summary ===============================
+../root/.cache/uv/archive-v0/ZxkaJUIXNBUQ0FyYq-1yC/lib/python3.13/site-packages/_pytest/cacheprovider.py:475
+  /root/.cache/uv/archive-v0/ZxkaJUIXNBUQ0FyYq-1yC/lib/python3.13/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-zja0wacc'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________________________ test_illum1_render_and_verify _________________________
+----------------------------- Captured stdout call -----------------------------
+SSIM score: 0.8731
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_illum1_render_and_verify
+PASSED ../tests/test_outputs.py::test_povray_version
+PASSED ../tests/test_outputs.py::test_povray_built_from_correct_source
+========================= 3 passed, 1 warning in 8.98s =========================

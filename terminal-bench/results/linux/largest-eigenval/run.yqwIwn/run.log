@@ -1,0 +1,167 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 346B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.00kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#5 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.0s done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [3/5] RUN pip install numpy==2.3.0
+#7 2.371 Collecting numpy==2.3.0
+#7 2.476   Downloading numpy-2.3.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (62 kB)
+#7 2.546 Downloading numpy-2.3.0-cp313-cp313-manylinux_2_28_x86_64.whl (16.6 MB)
+#7 3.374    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 21.1 MB/s  0:00:00
+#7 3.527 Installing collected packages: numpy
+#7 5.101 Successfully installed numpy-2.3.0
+#7 5.101 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 5.102 
+#7 5.102 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+#7 5.102 [notice] To update, run: pip install --upgrade pip
+#7 DONE 5.3s
+
+#8 [4/5] COPY src/eigen.py /app/eigen.py
+#8 DONE 0.0s
+
+#9 [5/5] COPY src/eval.py /app/eval.py
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 1.9s done
+#10 exporting manifest sha256:abab6300246661208614ede5bd88882a5c391ae9ff244317f1129f24fee9262a
+#10 exporting manifest sha256:abab6300246661208614ede5bd88882a5c391ae9ff244317f1129f24fee9262a done
+#10 exporting config sha256:7afa446afd3852c571193e3aeef80987657f0c37213682fc1c6eb588870c61d3 done
+#10 exporting attestation manifest sha256:4c168ede04b41475883c4b5441f76f832453f2ad20831b2e6c38a13d3319d053 0.0s done
+#10 exporting manifest list sha256:c85590030eefd90ee4ce3e605ba491c022ef2a38e4a89ef6c9fd045f582ac5d8 done
+#10 naming to docker.io/library/cjr-terminal-bench-largest-eigenval:latest done
+#10 DONE 2.0s
+Requirement already satisfied: numpy==2.3.0 in /usr/local/lib/python3.13/site-packages (2.3.0)
+Collecting scipy==1.15.3
+  Downloading scipy-1.15.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Downloading scipy-1.15.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.3/37.3 MB 80.6 MB/s  0:00:00
+Installing collected packages: scipy
+Successfully installed scipy-1.15.3
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Collecting pytest==8.4.1
+  Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+Collecting pytest-json-ctrf==0.3.5
+  Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl.metadata (3.3 kB)
+Collecting iniconfig>=1 (from pytest==8.4.1)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=20 (from pytest==8.4.1)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.7.2 (from pytest==8.4.1)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+Downloading pytest_json_ctrf-0.3.5-py3-none-any.whl (6.8 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 30.5 MB/s  0:00:00
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-json-ctrf
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.1 pytest-json-ctrf-0.3.5
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 27 items
+
+../tests/test_outputs.py ...........................                     [100%]
+
+==================================== PASSES ====================================
+_______________________________ test_speedup[2] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 2x2 (ref): 0.000018 seconds
+Median time for 2x2: 0.000008 seconds
+_______________________________ test_speedup[3] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 3x3 (ref): 0.000022 seconds
+Median time for 3x3: 0.000013 seconds
+_______________________________ test_speedup[4] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 4x4 (ref): 0.000029 seconds
+Median time for 4x4: 0.000019 seconds
+_______________________________ test_speedup[5] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 5x5 (ref): 0.000040 seconds
+Median time for 5x5: 0.000029 seconds
+_______________________________ test_speedup[6] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 6x6 (ref): 0.000046 seconds
+Median time for 6x6: 0.000038 seconds
+_______________________________ test_speedup[7] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 7x7 (ref): 0.000057 seconds
+Median time for 7x7: 0.000049 seconds
+_______________________________ test_speedup[8] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 8x8 (ref): 0.000069 seconds
+Median time for 8x8: 0.000064 seconds
+_______________________________ test_speedup[9] ________________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 9x9 (ref): 0.000088 seconds
+Median time for 9x9: 0.000074 seconds
+_______________________________ test_speedup[10] _______________________________
+----------------------------- Captured stdout call -----------------------------
+Median time for 10x10 (ref): 0.000104 seconds
+Median time for 10x10: 0.000090 seconds
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_eigen_pair[2]
+PASSED ../tests/test_outputs.py::test_eigen_pair[3]
+PASSED ../tests/test_outputs.py::test_eigen_pair[4]
+PASSED ../tests/test_outputs.py::test_eigen_pair[5]
+PASSED ../tests/test_outputs.py::test_eigen_pair[6]
+PASSED ../tests/test_outputs.py::test_eigen_pair[7]
+PASSED ../tests/test_outputs.py::test_eigen_pair[8]
+PASSED ../tests/test_outputs.py::test_eigen_pair[9]
+PASSED ../tests/test_outputs.py::test_eigen_pair[10]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[2]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[3]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[4]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[5]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[6]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[7]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[8]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[9]
+PASSED ../tests/test_outputs.py::test_dominance_eigenvalue[10]
+PASSED ../tests/test_outputs.py::test_speedup[2]
+PASSED ../tests/test_outputs.py::test_speedup[3]
+PASSED ../tests/test_outputs.py::test_speedup[4]
+PASSED ../tests/test_outputs.py::test_speedup[5]
+PASSED ../tests/test_outputs.py::test_speedup[6]
+PASSED ../tests/test_outputs.py::test_speedup[7]
+PASSED ../tests/test_outputs.py::test_speedup[8]
+PASSED ../tests/test_outputs.py::test_speedup[9]
+PASSED ../tests/test_outputs.py::test_speedup[10]
+============================== 27 passed in 0.83s ==============================

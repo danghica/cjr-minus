@@ -4,6 +4,7 @@ set -eu
 task=$1
 src=$2
 case "$task" in
+  constraints-scheduling) sh "$src/install.sh" ;;
   circuit-fibsqrt) cp "$src/gates.txt" . ;;
   write-compressor) cp "$src/data.comp" . ;;
   schemelike-metacircular-eval) cp "$src/eval.scm" . ;;
@@ -17,12 +18,19 @@ case "$task" in
     python3 "$src/repair.py" ;;
   torch-pipeline-parallelism) cp "$src/pipeline_parallel.py" . ;;
   make-mips-interpreter)
-    cp "$src/vm.js" . ;;
+    cp "$src/vm.js" .
+    python3 "$src/prepare-wad.py" ;;
   adaptive-rejection-sampler)
     cp "$src/ars.R" .
     if ! command -v Rscript >/dev/null; then
       apt-get update && apt-get install -y r-base-core
     fi
     Rscript -e 'source("ars.R"); test()' ;;
-  *) echo "Unknown task: $task" >&2; exit 2 ;;
+  *)
+    if [ -f "$src/install.sh" ]; then
+      sh "$src/install.sh"
+    else
+      echo "Unknown task: $task (provide submission/install.sh)" >&2
+      exit 2
+    fi ;;
 esac

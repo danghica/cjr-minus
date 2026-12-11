@@ -1,0 +1,1985 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 325B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 done
+#4 DONE 0.0s
+
+#5 [2/3] WORKDIR /app
+#5 CACHED
+
+#6 [3/3] RUN apt-get update && apt-get install -y     git     curl     cmake     wget
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:d81edf58f7cc9d530a346b22e4f5c9277d28d42cb6ceb90e2c688a92d6294950 done
+#7 exporting config sha256:d28ffce90174a254352b5c3a7a211d4e7ccd99b455ba810c32256bd9932164f5 done
+#7 exporting attestation manifest sha256:3400c9d2c6dd99fa20a94316333a4d1b2b2b648c760738abacfde5c93c91d51f done
+#7 exporting manifest list sha256:1504f9d1eb09dc6343377ceb158cf5038158cb6111d8497756b4bc315603bc46 done
+#7 naming to docker.io/library/cjr-terminal-bench-caffe-cifar-10:latest done
+#7 unpacking to docker.io/library/cjr-terminal-bench-caffe-cifar-10:latest done
+#7 DONE 0.0s
+Hit:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+Hit:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease
+Hit:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease
+Hit:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+make is already the newest version (4.3-4.1build2).
+make set to manually installed.
+ca-certificates is already the newest version (20261130ubuntu0.24.04.1).
+ca-certificates set to manually installed.
+The following additional packages will be installed:
+  g++-13 g++-13-aarch64-linux-gnu g++-aarch64-linux-gnu hdf5-helpers
+  libaec-dev libaec0 libboost-atomic1.83-dev libboost-atomic1.83.0
+  libboost-chrono1.83-dev libboost-chrono1.83.0t64 libboost-date-time1.83-dev
+  libboost-date-time1.83.0 libboost-filesystem1.83-dev
+  libboost-filesystem1.83.0 libboost-serialization1.83-dev
+  libboost-serialization1.83.0 libboost-system1.83-dev libboost-system1.83.0
+  libboost-thread1.83-dev libboost-thread1.83.0 libboost1.83-dev
+  libcurl4-openssl-dev libgflags2.2 libgfortran5 libgoogle-glog0v6t64
+  libhdf5-103-1t64 libhdf5-cpp-103-1t64 libhdf5-fortran-102t64
+  libhdf5-hl-100t64 libhdf5-hl-cpp-100t64 libhdf5-hl-fortran-100t64
+  libjpeg-dev libjpeg-turbo8-dev libjpeg8-dev liblmdb0 libopenblas-pthread-dev
+  libopenblas0 libopenblas0-pthread libprotobuf-lite32t64 libprotobuf32t64
+  libprotoc32t64 libssl-dev libstdc++-13-dev libsz2 zlib1g-dev
+Suggested packages:
+  gcc-13-doc libboost1.83-doc libboost-container1.83-dev
+  libboost-context1.83-dev libboost-contract1.83-dev
+  libboost-coroutine1.83-dev libboost-exception1.83-dev libboost-fiber1.83-dev
+  libboost-graph-parallel1.83-dev libboost-graph1.83-dev
+  libboost-iostreams1.83-dev libboost-json1.83-dev libboost-locale1.83-dev
+  libboost-log1.83-dev libboost-math1.83-dev libboost-mpi-python1.83-dev
+  libboost-mpi1.83-dev libboost-nowide1.83-dev libboost-numpy1.83-dev
+  libboost-program-options1.83-dev libboost-python1.83-dev
+  libboost-random1.83-dev libboost-regex1.83-dev libboost-stacktrace1.83-dev
+  libboost-test1.83-dev libboost-timer1.83-dev libboost-type-erasure1.83-dev
+  libboost-url1.83-dev libboost-wave1.83-dev libboost1.83-tools-dev
+  libmpfrc++-dev libntl-dev libcurl4-doc libidn-dev libkrb5-dev libldap2-dev
+  librtmp-dev libssh2-1-dev pkg-config libhdf5-doc libssl-doc libstdc++-13-doc
+  protobuf-mode-el
+Recommended packages:
+  lmdb-doc
+The following NEW packages will be installed:
+  g++ g++-13 g++-13-aarch64-linux-gnu g++-aarch64-linux-gnu hdf5-helpers
+  libaec-dev libaec0 libboost-atomic1.83-dev libboost-atomic1.83.0
+  libboost-chrono1.83-dev libboost-chrono1.83.0t64 libboost-date-time1.83-dev
+  libboost-date-time1.83.0 libboost-filesystem-dev libboost-filesystem1.83-dev
+  libboost-filesystem1.83.0 libboost-serialization1.83-dev
+  libboost-serialization1.83.0 libboost-system-dev libboost-system1.83-dev
+  libboost-system1.83.0 libboost-thread-dev libboost-thread1.83-dev
+  libboost-thread1.83.0 libboost1.83-dev libcurl4-openssl-dev libgflags-dev
+  libgflags2.2 libgfortran5 libgoogle-glog-dev libgoogle-glog0v6t64
+  libhdf5-103-1t64 libhdf5-cpp-103-1t64 libhdf5-dev libhdf5-fortran-102t64
+  libhdf5-hl-100t64 libhdf5-hl-cpp-100t64 libhdf5-hl-fortran-100t64
+  libjpeg-dev libjpeg-turbo8-dev libjpeg8-dev liblmdb-dev liblmdb0
+  libopenblas-dev libopenblas-pthread-dev libopenblas0 libopenblas0-pthread
+  libprotobuf-dev libprotobuf-lite32t64 libprotobuf32t64 libprotoc32t64
+  libssl-dev libstdc++-13-dev libsz2 protobuf-compiler zlib1g-dev
+0 upgraded, 56 newly installed, 0 to remove and 10 not upgraded.
+Need to get 49.8 MB of archives.
+After this operation, 368 MB of additional disk space will be used.
+Get:1 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 liblmdb0 arm64 0.9.31-1build1 [48.1 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libstdc++-13-dev arm64 13.3.0-6ubuntu2~24.04.1 [2397 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 g++-13-aarch64-linux-gnu arm64 13.3.0-6ubuntu2~24.04.1 [10.9 MB]
+Get:4 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 g++-13 arm64 13.3.0-6ubuntu2~24.04.1 [16.0 kB]
+Get:5 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 g++-aarch64-linux-gnu arm64 4:13.2.0-7ubuntu1 [962 B]
+Get:6 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 g++ arm64 4:13.2.0-7ubuntu1 [1082 B]
+Get:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 hdf5-helpers arm64 1.10.10+repack-3.1ubuntu4 [15.8 kB]
+Get:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libaec0 arm64 1.1.2-1build1 [22.1 kB]
+Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost1.83-dev arm64 1.83.0-2.1ubuntu3.3 [10.7 MB]
+Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-atomic1.83.0 arm64 1.83.0-2.1ubuntu3.3 [239 kB]
+Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-atomic1.83-dev arm64 1.83.0-2.1ubuntu3.3 [235 kB]
+Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-chrono1.83.0t64 arm64 1.83.0-2.1ubuntu3.3 [244 kB]
+Get:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-chrono1.83-dev arm64 1.83.0-2.1ubuntu3.3 [245 kB]
+Get:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-date-time1.83.0 arm64 1.83.0-2.1ubuntu3.3 [236 kB]
+Get:15 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-serialization1.83.0 arm64 1.83.0-2.1ubuntu3.3 [335 kB]
+Get:16 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-serialization1.83-dev arm64 1.83.0-2.1ubuntu3.3 [392 kB]
+Get:17 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-date-time1.83-dev arm64 1.83.0-2.1ubuntu3.3 [239 kB]
+Get:18 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-filesystem1.83.0 arm64 1.83.0-2.1ubuntu3.3 [281 kB]
+Get:19 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-system1.83.0 arm64 1.83.0-2.1ubuntu3.3 [236 kB]
+Get:20 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-system1.83-dev arm64 1.83.0-2.1ubuntu3.3 [231 kB]
+Get:21 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libboost-filesystem1.83-dev arm64 1.83.0-2.1ubuntu3.3 [301 kB]
+Get:22 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libboost-filesystem-dev arm64 1.83.0.1ubuntu2 [4094 B]
+Get:23 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libboost-system-dev arm64 1.83.0.1ubuntu2 [4204 B]
+Get:24 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-thread1.83.0 arm64 1.83.0-2.1ubuntu3.3 [275 kB]
+Get:25 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libboost-thread1.83-dev arm64 1.83.0-2.1ubuntu3.3 [284 kB]
+Get:26 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libboost-thread-dev arm64 1.83.0.1ubuntu2 [4088 B]
+Get:27 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libcurl4-openssl-dev arm64 8.5.0-2ubuntu10.16 [456 kB]
+Get:28 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libgflags2.2 arm64 2.2.2-2build1 [66.4 kB]
+Get:29 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libgflags-dev arm64 2.2.2-2build1 [98.1 kB]
+Get:30 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libgfortran5 arm64 14.2.0-4ubuntu2~24.04.1 [439 kB]
+Get:31 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libgoogle-glog0v6t64 arm64 0.6.0-2.1build1 [62.8 kB]
+Get:32 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libgoogle-glog-dev arm64 0.6.0-2.1build1 [107 kB]
+Get:33 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libsz2 arm64 1.1.2-1build1 [5284 B]
+Get:34 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhdf5-103-1t64 arm64 1.10.10+repack-3.1ubuntu4 [1192 kB]
+Get:35 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhdf5-cpp-103-1t64 arm64 1.10.10+repack-3.1ubuntu4 [121 kB]
+Get:36 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhdf5-fortran-102t64 arm64 1.10.10+repack-3.1ubuntu4 [86.4 kB]
+Get:37 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhdf5-hl-100t64 arm64 1.10.10+repack-3.1ubuntu4 [55.8 kB]
+Get:38 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhdf5-hl-fortran-100t64 arm64 1.10.10+repack-3.1ubuntu4 [30.9 kB]
+Get:39 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhdf5-hl-cpp-100t64 arm64 1.10.10+repack-3.1ubuntu4 [11.0 kB]
+Get:40 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 zlib1g-dev arm64 1:1.3.dfsg-3.1ubuntu2.3 [894 kB]
+Get:41 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libjpeg-turbo8-dev arm64 2.1.5-2ubuntu2 [305 kB]
+Get:42 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libjpeg8-dev arm64 8c-2ubuntu11 [1484 B]
+Get:43 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 libjpeg-dev arm64 8c-2ubuntu11 [1482 B]
+Get:44 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libaec-dev arm64 1.1.2-1build1 [19.2 kB]
+Get:45 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libssl-dev arm64 3.0.13-0ubuntu3.18 [2382 kB]
+Get:46 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhdf5-dev arm64 1.10.10+repack-3.1ubuntu4 [3038 kB]
+Get:47 http://ports.ubuntu.com/ubuntu-ports noble/main arm64 liblmdb-dev arm64 0.9.31-1build1 [64.4 kB]
+Get:48 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libopenblas0-pthread arm64 0.3.26+ds-1ubuntu0.1 [5462 kB]
+Get:49 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libopenblas0 arm64 0.3.26+ds-1ubuntu0.1 [6192 B]
+Get:50 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libopenblas-pthread-dev arm64 0.3.26+ds-1ubuntu0.1 [3791 kB]
+Get:51 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 libopenblas-dev arm64 0.3.26+ds-1ubuntu0.1 [19.6 kB]
+Get:52 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libprotobuf-lite32t64 arm64 3.21.12-8.2ubuntu0.4 [221 kB]
+Get:53 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libprotobuf32t64 arm64 3.21.12-8.2ubuntu0.4 [859 kB]
+Get:54 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libprotoc32t64 arm64 3.21.12-8.2ubuntu0.4 [637 kB]
+Get:55 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 libprotobuf-dev arm64 3.21.12-8.2ubuntu0.4 [1417 kB]
+Get:56 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 protobuf-compiler arm64 3.21.12-8.2ubuntu0.4 [28.7 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 49.8 MB in 1s (33.6 MB/s)
+Selecting previously unselected package liblmdb0:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 17218 files and directories currently installed.)
+Preparing to unpack .../00-liblmdb0_0.9.31-1build1_arm64.deb ...
+Unpacking liblmdb0:arm64 (0.9.31-1build1) ...
+Selecting previously unselected package libstdc++-13-dev:arm64.
+Preparing to unpack .../01-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.1_arm64.deb ...
+Unpacking libstdc++-13-dev:arm64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-13-aarch64-linux-gnu.
+Preparing to unpack .../02-g++-13-aarch64-linux-gnu_13.3.0-6ubuntu2~24.04.1_arm64.deb ...
+Unpacking g++-13-aarch64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-13.
+Preparing to unpack .../03-g++-13_13.3.0-6ubuntu2~24.04.1_arm64.deb ...
+Unpacking g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-aarch64-linux-gnu.
+Preparing to unpack .../04-g++-aarch64-linux-gnu_4%3a13.2.0-7ubuntu1_arm64.deb ...
+Unpacking g++-aarch64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package g++.
+Preparing to unpack .../05-g++_4%3a13.2.0-7ubuntu1_arm64.deb ...
+Unpacking g++ (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package hdf5-helpers.
+Preparing to unpack .../06-hdf5-helpers_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking hdf5-helpers (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package libaec0:arm64.
+Preparing to unpack .../07-libaec0_1.1.2-1build1_arm64.deb ...
+Unpacking libaec0:arm64 (1.1.2-1build1) ...
+Selecting previously unselected package libboost1.83-dev:arm64.
+Preparing to unpack .../08-libboost1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-atomic1.83.0:arm64.
+Preparing to unpack .../09-libboost-atomic1.83.0_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-atomic1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-atomic1.83-dev:arm64.
+Preparing to unpack .../10-libboost-atomic1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-atomic1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-chrono1.83.0t64:arm64.
+Preparing to unpack .../11-libboost-chrono1.83.0t64_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-chrono1.83.0t64:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-chrono1.83-dev:arm64.
+Preparing to unpack .../12-libboost-chrono1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-chrono1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-date-time1.83.0:arm64.
+Preparing to unpack .../13-libboost-date-time1.83.0_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-date-time1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-serialization1.83.0:arm64.
+Preparing to unpack .../14-libboost-serialization1.83.0_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-serialization1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-serialization1.83-dev:arm64.
+Preparing to unpack .../15-libboost-serialization1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-serialization1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-date-time1.83-dev:arm64.
+Preparing to unpack .../16-libboost-date-time1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-date-time1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-filesystem1.83.0:arm64.
+Preparing to unpack .../17-libboost-filesystem1.83.0_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-filesystem1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-system1.83.0:arm64.
+Preparing to unpack .../18-libboost-system1.83.0_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-system1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-system1.83-dev:arm64.
+Preparing to unpack .../19-libboost-system1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-system1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-filesystem1.83-dev:arm64.
+Preparing to unpack .../20-libboost-filesystem1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-filesystem1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-filesystem-dev:arm64.
+Preparing to unpack .../21-libboost-filesystem-dev_1.83.0.1ubuntu2_arm64.deb ...
+Unpacking libboost-filesystem-dev:arm64 (1.83.0.1ubuntu2) ...
+Selecting previously unselected package libboost-system-dev:arm64.
+Preparing to unpack .../22-libboost-system-dev_1.83.0.1ubuntu2_arm64.deb ...
+Unpacking libboost-system-dev:arm64 (1.83.0.1ubuntu2) ...
+Selecting previously unselected package libboost-thread1.83.0:arm64.
+Preparing to unpack .../23-libboost-thread1.83.0_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-thread1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-thread1.83-dev:arm64.
+Preparing to unpack .../24-libboost-thread1.83-dev_1.83.0-2.1ubuntu3.3_arm64.deb ...
+Unpacking libboost-thread1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Selecting previously unselected package libboost-thread-dev:arm64.
+Preparing to unpack .../25-libboost-thread-dev_1.83.0.1ubuntu2_arm64.deb ...
+Unpacking libboost-thread-dev:arm64 (1.83.0.1ubuntu2) ...
+Selecting previously unselected package libcurl4-openssl-dev:arm64.
+Preparing to unpack .../26-libcurl4-openssl-dev_8.5.0-2ubuntu10.16_arm64.deb ...
+Unpacking libcurl4-openssl-dev:arm64 (8.5.0-2ubuntu10.16) ...
+Selecting previously unselected package libgflags2.2.
+Preparing to unpack .../27-libgflags2.2_2.2.2-2build1_arm64.deb ...
+Unpacking libgflags2.2 (2.2.2-2build1) ...
+Selecting previously unselected package libgflags-dev.
+Preparing to unpack .../28-libgflags-dev_2.2.2-2build1_arm64.deb ...
+Unpacking libgflags-dev (2.2.2-2build1) ...
+Selecting previously unselected package libgfortran5:arm64.
+Preparing to unpack .../29-libgfortran5_14.2.0-4ubuntu2~24.04.1_arm64.deb ...
+Unpacking libgfortran5:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgoogle-glog0v6t64.
+Preparing to unpack .../30-libgoogle-glog0v6t64_0.6.0-2.1build1_arm64.deb ...
+Unpacking libgoogle-glog0v6t64 (0.6.0-2.1build1) ...
+Selecting previously unselected package libgoogle-glog-dev.
+Preparing to unpack .../31-libgoogle-glog-dev_0.6.0-2.1build1_arm64.deb ...
+Unpacking libgoogle-glog-dev (0.6.0-2.1build1) ...
+Selecting previously unselected package libsz2:arm64.
+Preparing to unpack .../32-libsz2_1.1.2-1build1_arm64.deb ...
+Unpacking libsz2:arm64 (1.1.2-1build1) ...
+Selecting previously unselected package libhdf5-103-1t64:arm64.
+Preparing to unpack .../33-libhdf5-103-1t64_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking libhdf5-103-1t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package libhdf5-cpp-103-1t64:arm64.
+Preparing to unpack .../34-libhdf5-cpp-103-1t64_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking libhdf5-cpp-103-1t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package libhdf5-fortran-102t64:arm64.
+Preparing to unpack .../35-libhdf5-fortran-102t64_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking libhdf5-fortran-102t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package libhdf5-hl-100t64:arm64.
+Preparing to unpack .../36-libhdf5-hl-100t64_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking libhdf5-hl-100t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package libhdf5-hl-fortran-100t64:arm64.
+Preparing to unpack .../37-libhdf5-hl-fortran-100t64_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking libhdf5-hl-fortran-100t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package libhdf5-hl-cpp-100t64:arm64.
+Preparing to unpack .../38-libhdf5-hl-cpp-100t64_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking libhdf5-hl-cpp-100t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package zlib1g-dev:arm64.
+Preparing to unpack .../39-zlib1g-dev_1%3a1.3.dfsg-3.1ubuntu2.3_arm64.deb ...
+Unpacking zlib1g-dev:arm64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+Selecting previously unselected package libjpeg-turbo8-dev:arm64.
+Preparing to unpack .../40-libjpeg-turbo8-dev_2.1.5-2ubuntu2_arm64.deb ...
+Unpacking libjpeg-turbo8-dev:arm64 (2.1.5-2ubuntu2) ...
+Selecting previously unselected package libjpeg8-dev:arm64.
+Preparing to unpack .../41-libjpeg8-dev_8c-2ubuntu11_arm64.deb ...
+Unpacking libjpeg8-dev:arm64 (8c-2ubuntu11) ...
+Selecting previously unselected package libjpeg-dev:arm64.
+Preparing to unpack .../42-libjpeg-dev_8c-2ubuntu11_arm64.deb ...
+Unpacking libjpeg-dev:arm64 (8c-2ubuntu11) ...
+Selecting previously unselected package libaec-dev:arm64.
+Preparing to unpack .../43-libaec-dev_1.1.2-1build1_arm64.deb ...
+Unpacking libaec-dev:arm64 (1.1.2-1build1) ...
+Selecting previously unselected package libssl-dev:arm64.
+Preparing to unpack .../44-libssl-dev_3.0.13-0ubuntu3.18_arm64.deb ...
+Unpacking libssl-dev:arm64 (3.0.13-0ubuntu3.18) ...
+Selecting previously unselected package libhdf5-dev.
+Preparing to unpack .../45-libhdf5-dev_1.10.10+repack-3.1ubuntu4_arm64.deb ...
+Unpacking libhdf5-dev (1.10.10+repack-3.1ubuntu4) ...
+Selecting previously unselected package liblmdb-dev:arm64.
+Preparing to unpack .../46-liblmdb-dev_0.9.31-1build1_arm64.deb ...
+Unpacking liblmdb-dev:arm64 (0.9.31-1build1) ...
+Selecting previously unselected package libopenblas0-pthread:arm64.
+Preparing to unpack .../47-libopenblas0-pthread_0.3.26+ds-1ubuntu0.1_arm64.deb ...
+Unpacking libopenblas0-pthread:arm64 (0.3.26+ds-1ubuntu0.1) ...
+Selecting previously unselected package libopenblas0:arm64.
+Preparing to unpack .../48-libopenblas0_0.3.26+ds-1ubuntu0.1_arm64.deb ...
+Unpacking libopenblas0:arm64 (0.3.26+ds-1ubuntu0.1) ...
+Selecting previously unselected package libopenblas-pthread-dev:arm64.
+Preparing to unpack .../49-libopenblas-pthread-dev_0.3.26+ds-1ubuntu0.1_arm64.deb ...
+Unpacking libopenblas-pthread-dev:arm64 (0.3.26+ds-1ubuntu0.1) ...
+Selecting previously unselected package libopenblas-dev:arm64.
+Preparing to unpack .../50-libopenblas-dev_0.3.26+ds-1ubuntu0.1_arm64.deb ...
+Unpacking libopenblas-dev:arm64 (0.3.26+ds-1ubuntu0.1) ...
+Selecting previously unselected package libprotobuf-lite32t64:arm64.
+Preparing to unpack .../51-libprotobuf-lite32t64_3.21.12-8.2ubuntu0.4_arm64.deb ...
+Unpacking libprotobuf-lite32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+Selecting previously unselected package libprotobuf32t64:arm64.
+Preparing to unpack .../52-libprotobuf32t64_3.21.12-8.2ubuntu0.4_arm64.deb ...
+Unpacking libprotobuf32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+Selecting previously unselected package libprotoc32t64:arm64.
+Preparing to unpack .../53-libprotoc32t64_3.21.12-8.2ubuntu0.4_arm64.deb ...
+Unpacking libprotoc32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+Selecting previously unselected package libprotobuf-dev:arm64.
+Preparing to unpack .../54-libprotobuf-dev_3.21.12-8.2ubuntu0.4_arm64.deb ...
+Unpacking libprotobuf-dev:arm64 (3.21.12-8.2ubuntu0.4) ...
+Selecting previously unselected package protobuf-compiler.
+Preparing to unpack .../55-protobuf-compiler_3.21.12-8.2ubuntu0.4_arm64.deb ...
+Unpacking protobuf-compiler (3.21.12-8.2ubuntu0.4) ...
+Setting up libprotobuf-lite32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+Setting up liblmdb0:arm64 (0.9.31-1build1) ...
+Setting up libprotobuf32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+Setting up libjpeg-turbo8-dev:arm64 (2.1.5-2ubuntu2) ...
+Setting up hdf5-helpers (1.10.10+repack-3.1ubuntu4) ...
+Setting up libboost-date-time1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libboost-system1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libboost-thread1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libboost-filesystem1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libaec0:arm64 (1.1.2-1build1) ...
+Setting up libboost-atomic1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libboost-serialization1.83.0:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libboost-chrono1.83.0t64:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libcurl4-openssl-dev:arm64 (8.5.0-2ubuntu10.16) ...
+Setting up libssl-dev:arm64 (3.0.13-0ubuntu3.18) ...
+Setting up liblmdb-dev:arm64 (0.9.31-1build1) ...
+Setting up libgfortran5:arm64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up zlib1g-dev:arm64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+Setting up libprotoc32t64:arm64 (3.21.12-8.2ubuntu0.4) ...
+Setting up libjpeg8-dev:arm64 (8c-2ubuntu11) ...
+Setting up libsz2:arm64 (1.1.2-1build1) ...
+Setting up libstdc++-13-dev:arm64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libgflags2.2 (2.2.2-2build1) ...
+Setting up g++-13-aarch64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libboost1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libopenblas0-pthread:arm64 (0.3.26+ds-1ubuntu0.1) ...
+update-alternatives: using /usr/lib/aarch64-linux-gnu/openblas-pthread/libblas.so.3 to provide /usr/lib/aarch64-linux-gnu/libblas.so.3 (libblas.so.3-aarch64-linux-gnu) in auto mode
+update-alternatives: using /usr/lib/aarch64-linux-gnu/openblas-pthread/liblapack.so.3 to provide /usr/lib/aarch64-linux-gnu/liblapack.so.3 (liblapack.so.3-aarch64-linux-gnu) in auto mode
+update-alternatives: using /usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblas.so.0 to provide /usr/lib/aarch64-linux-gnu/libopenblas.so.0 (libopenblas.so.0-aarch64-linux-gnu) in auto mode
+Setting up libboost-chrono1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up protobuf-compiler (3.21.12-8.2ubuntu0.4) ...
+Setting up libaec-dev:arm64 (1.1.2-1build1) ...
+Setting up libboost-serialization1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libjpeg-dev:arm64 (8c-2ubuntu11) ...
+Setting up libprotobuf-dev:arm64 (3.21.12-8.2ubuntu0.4) ...
+Setting up libboost-date-time1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libgflags-dev (2.2.2-2build1) ...
+Setting up libboost-atomic1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libopenblas0:arm64 (0.3.26+ds-1ubuntu0.1) ...
+Setting up g++-aarch64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up libboost-system1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libhdf5-103-1t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Setting up libgoogle-glog0v6t64 (0.6.0-2.1build1) ...
+Setting up libopenblas-pthread-dev:arm64 (0.3.26+ds-1ubuntu0.1) ...
+update-alternatives: using /usr/lib/aarch64-linux-gnu/openblas-pthread/libblas.so to provide /usr/lib/aarch64-linux-gnu/libblas.so (libblas.so-aarch64-linux-gnu) in auto mode
+update-alternatives: using /usr/lib/aarch64-linux-gnu/openblas-pthread/liblapack.so to provide /usr/lib/aarch64-linux-gnu/liblapack.so (liblapack.so-aarch64-linux-gnu) in auto mode
+update-alternatives: using /usr/lib/aarch64-linux-gnu/openblas-pthread/libopenblas.so to provide /usr/lib/aarch64-linux-gnu/libopenblas.so (libopenblas.so-aarch64-linux-gnu) in auto mode
+Setting up libboost-thread1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libhdf5-hl-100t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Setting up libboost-system-dev:arm64 (1.83.0.1ubuntu2) ...
+Setting up libhdf5-cpp-103-1t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Setting up libhdf5-fortran-102t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Setting up libboost-filesystem1.83-dev:arm64 (1.83.0-2.1ubuntu3.3) ...
+Setting up libopenblas-dev:arm64 (0.3.26+ds-1ubuntu0.1) ...
+Setting up g++ (4:13.2.0-7ubuntu1) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/c++.1.gz because associated file /usr/share/man/man1/g++.1.gz (of link group c++) doesn't exist
+Setting up libgoogle-glog-dev (0.6.0-2.1build1) ...
+Setting up libhdf5-hl-cpp-100t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Setting up libboost-filesystem-dev:arm64 (1.83.0.1ubuntu2) ...
+Setting up libboost-thread-dev:arm64 (1.83.0.1ubuntu2) ...
+Setting up libhdf5-hl-fortran-100t64:arm64 (1.10.10+repack-3.1ubuntu4) ...
+Setting up libhdf5-dev (1.10.10+repack-3.1ubuntu4) ...
+update-alternatives: using /usr/lib/aarch64-linux-gnu/pkgconfig/hdf5-serial.pc to provide /usr/lib/aarch64-linux-gnu/pkgconfig/hdf5.pc (hdf5.pc) in auto mode
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+Cloning into '/app/caffe'...
+Note: switching to 'eeebdab16155d34ff8f5f42137da7df4d1c7eab0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+PROTOC src/caffe/proto/caffe.proto
+protoc --proto_path=src/caffe/proto --cpp_out=.build_release/src/caffe/proto src/caffe/proto/caffe.proto
+CXX .build_release/src/caffe/proto/caffe.pb.cc
+g++ .build_release/src/caffe/proto/caffe.pb.cc -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/proto/caffe.pb.o 2> .build_release/src/caffe/proto/caffe.pb.o.warnings.txt \
+	|| (cat .build_release/src/caffe/proto/caffe.pb.o.warnings.txt; exit 1)
+CXX src/caffe/common.cpp
+g++ src/caffe/common.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/common.o 2> .build_release/src/caffe/common.o.warnings.txt \
+	|| (cat .build_release/src/caffe/common.o.warnings.txt; exit 1)
+CXX src/caffe/internal_thread.cpp
+g++ src/caffe/internal_thread.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/internal_thread.o 2> .build_release/src/caffe/internal_thread.o.warnings.txt \
+	|| (cat .build_release/src/caffe/internal_thread.o.warnings.txt; exit 1)
+CXX src/caffe/layers/absval_layer.cpp
+g++ src/caffe/layers/absval_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/absval_layer.o 2> .build_release/src/caffe/layers/absval_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/absval_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/scale_layer.cpp
+g++ src/caffe/layers/scale_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/scale_layer.o 2> .build_release/src/caffe/layers/scale_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/scale_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/softmax_loss_layer.cpp
+g++ src/caffe/layers/softmax_loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/softmax_loss_layer.o 2> .build_release/src/caffe/layers/softmax_loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/softmax_loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/hdf5_data_layer.cpp
+g++ src/caffe/layers/hdf5_data_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/hdf5_data_layer.o 2> .build_release/src/caffe/layers/hdf5_data_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/hdf5_data_layer.o.warnings.txt; exit 1)
+src/caffe/layers/hdf5_data_layer.cpp: In member function 'virtual void caffe::HDF5DataLayer<Dtype>::LoadHDF5FileData(const char*)':
+src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/algorithm:61,
+                 from ./include/caffe/blob.hpp:4,
+                 from ./include/caffe/layers/hdf5_data_layer.hpp:9,
+                 from src/caffe/layers/hdf5_data_layer.cpp:17:
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In member function 'virtual void caffe::HDF5DataLayer<Dtype>::LayerSetUp(const std::vector<caffe::Blob<Dtype>*>&, const std::vector<caffe::Blob<Dtype>*>&)':
+src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In member function 'void caffe::HDF5DataLayer<Dtype>::Next()':
+src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::LayerSetUp(const std::vector<caffe::Blob<Dtype>*>&, const std::vector<caffe::Blob<Dtype>*>&) [with Dtype = float]':
+src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::Next() [with Dtype = float]':
+src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::LoadHDF5FileData(const char*) [with Dtype = float]':
+src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::LayerSetUp(const std::vector<caffe::Blob<Dtype>*>&, const std::vector<caffe::Blob<Dtype>*>&) [with Dtype = double]':
+src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:107:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  107 |     std::random_shuffle(file_permutation_.begin(), file_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::Next() [with Dtype = double]':
+src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:146:30: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  146 |           std::random_shuffle(file_permutation_.begin(),
+      |           ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  147 |                               file_permutation_.end());
+      |                               ~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:156:26: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+  156 |       std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp: In instantiation of 'void caffe::HDF5DataLayer<Dtype>::LoadHDF5FileData(const char*) [with Dtype = double]':
+src/caffe/layers/hdf5_data_layer.cpp:183:1:   required from here
+src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+src/caffe/layers/hdf5_data_layer.cpp:64:24: warning: 'void std::random_shuffle(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<unsigned int*, vector<unsigned int> >]' is deprecated: use 'std::shuffle' instead [-Wdeprecated-declarations]
+   64 |     std::random_shuffle(data_permutation_.begin(), data_permutation_.end());
+      |     ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/13/bits/stl_algo.h:4581:5: note: declared here
+ 4581 |     random_shuffle(_RandomAccessIterator __first, _RandomAccessIterator __last)
+      |     ^~~~~~~~~~~~~~
+CXX src/caffe/layers/batch_reindex_layer.cpp
+g++ src/caffe/layers/batch_reindex_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/batch_reindex_layer.o 2> .build_release/src/caffe/layers/batch_reindex_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/batch_reindex_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_softmax_layer.cpp
+g++ src/caffe/layers/cudnn_softmax_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_softmax_layer.o 2> .build_release/src/caffe/layers/cudnn_softmax_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_softmax_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/hdf5_output_layer.cpp
+g++ src/caffe/layers/hdf5_output_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/hdf5_output_layer.o 2> .build_release/src/caffe/layers/hdf5_output_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/hdf5_output_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/deconv_layer.cpp
+g++ src/caffe/layers/deconv_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/deconv_layer.o 2> .build_release/src/caffe/layers/deconv_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/deconv_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/flatten_layer.cpp
+g++ src/caffe/layers/flatten_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/flatten_layer.o 2> .build_release/src/caffe/layers/flatten_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/flatten_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/batch_norm_layer.cpp
+g++ src/caffe/layers/batch_norm_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/batch_norm_layer.o 2> .build_release/src/caffe/layers/batch_norm_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/batch_norm_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_conv_layer.cpp
+g++ src/caffe/layers/cudnn_conv_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_conv_layer.o 2> .build_release/src/caffe/layers/cudnn_conv_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_conv_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/log_layer.cpp
+g++ src/caffe/layers/log_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/log_layer.o 2> .build_release/src/caffe/layers/log_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/log_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/sigmoid_layer.cpp
+g++ src/caffe/layers/sigmoid_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/sigmoid_layer.o 2> .build_release/src/caffe/layers/sigmoid_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/sigmoid_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/prelu_layer.cpp
+g++ src/caffe/layers/prelu_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/prelu_layer.o 2> .build_release/src/caffe/layers/prelu_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/prelu_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/bias_layer.cpp
+g++ src/caffe/layers/bias_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/bias_layer.o 2> .build_release/src/caffe/layers/bias_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/bias_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/lstm_layer.cpp
+g++ src/caffe/layers/lstm_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/lstm_layer.o 2> .build_release/src/caffe/layers/lstm_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/lstm_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/multinomial_logistic_loss_layer.cpp
+g++ src/caffe/layers/multinomial_logistic_loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/multinomial_logistic_loss_layer.o 2> .build_release/src/caffe/layers/multinomial_logistic_loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/multinomial_logistic_loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_pooling_layer.cpp
+g++ src/caffe/layers/cudnn_pooling_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_pooling_layer.o 2> .build_release/src/caffe/layers/cudnn_pooling_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_pooling_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_lcn_layer.cpp
+g++ src/caffe/layers/cudnn_lcn_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_lcn_layer.o 2> .build_release/src/caffe/layers/cudnn_lcn_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_lcn_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/input_layer.cpp
+g++ src/caffe/layers/input_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/input_layer.o 2> .build_release/src/caffe/layers/input_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/input_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/im2col_layer.cpp
+g++ src/caffe/layers/im2col_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/im2col_layer.o 2> .build_release/src/caffe/layers/im2col_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/im2col_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/rnn_layer.cpp
+g++ src/caffe/layers/rnn_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/rnn_layer.o 2> .build_release/src/caffe/layers/rnn_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/rnn_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/argmax_layer.cpp
+g++ src/caffe/layers/argmax_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/argmax_layer.o 2> .build_release/src/caffe/layers/argmax_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/argmax_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/base_conv_layer.cpp
+g++ src/caffe/layers/base_conv_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/base_conv_layer.o 2> .build_release/src/caffe/layers/base_conv_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/base_conv_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/lrn_layer.cpp
+g++ src/caffe/layers/lrn_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/lrn_layer.o 2> .build_release/src/caffe/layers/lrn_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/lrn_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/softmax_layer.cpp
+g++ src/caffe/layers/softmax_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/softmax_layer.o 2> .build_release/src/caffe/layers/softmax_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/softmax_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/recurrent_layer.cpp
+g++ src/caffe/layers/recurrent_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/recurrent_layer.o 2> .build_release/src/caffe/layers/recurrent_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/recurrent_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/crop_layer.cpp
+g++ src/caffe/layers/crop_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/crop_layer.o 2> .build_release/src/caffe/layers/crop_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/crop_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/data_layer.cpp
+g++ src/caffe/layers/data_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/data_layer.o 2> .build_release/src/caffe/layers/data_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/data_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/sigmoid_cross_entropy_loss_layer.cpp
+g++ src/caffe/layers/sigmoid_cross_entropy_loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/sigmoid_cross_entropy_loss_layer.o 2> .build_release/src/caffe/layers/sigmoid_cross_entropy_loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/sigmoid_cross_entropy_loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/pooling_layer.cpp
+g++ src/caffe/layers/pooling_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/pooling_layer.o 2> .build_release/src/caffe/layers/pooling_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/pooling_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/relu_layer.cpp
+g++ src/caffe/layers/relu_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/relu_layer.o 2> .build_release/src/caffe/layers/relu_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/relu_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/bnll_layer.cpp
+g++ src/caffe/layers/bnll_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/bnll_layer.o 2> .build_release/src/caffe/layers/bnll_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/bnll_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/slice_layer.cpp
+g++ src/caffe/layers/slice_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/slice_layer.o 2> .build_release/src/caffe/layers/slice_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/slice_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/image_data_layer.cpp
+g++ src/caffe/layers/image_data_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/image_data_layer.o 2> .build_release/src/caffe/layers/image_data_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/image_data_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/neuron_layer.cpp
+g++ src/caffe/layers/neuron_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/neuron_layer.o 2> .build_release/src/caffe/layers/neuron_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/neuron_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/lstm_unit_layer.cpp
+g++ src/caffe/layers/lstm_unit_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/lstm_unit_layer.o 2> .build_release/src/caffe/layers/lstm_unit_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/lstm_unit_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/power_layer.cpp
+g++ src/caffe/layers/power_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/power_layer.o 2> .build_release/src/caffe/layers/power_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/power_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/base_data_layer.cpp
+g++ src/caffe/layers/base_data_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/base_data_layer.o 2> .build_release/src/caffe/layers/base_data_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/base_data_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/reduction_layer.cpp
+g++ src/caffe/layers/reduction_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/reduction_layer.o 2> .build_release/src/caffe/layers/reduction_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/reduction_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/conv_layer.cpp
+g++ src/caffe/layers/conv_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/conv_layer.o 2> .build_release/src/caffe/layers/conv_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/conv_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/concat_layer.cpp
+g++ src/caffe/layers/concat_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/concat_layer.o 2> .build_release/src/caffe/layers/concat_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/concat_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_tanh_layer.cpp
+g++ src/caffe/layers/cudnn_tanh_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_tanh_layer.o 2> .build_release/src/caffe/layers/cudnn_tanh_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_tanh_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/threshold_layer.cpp
+g++ src/caffe/layers/threshold_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/threshold_layer.o 2> .build_release/src/caffe/layers/threshold_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/threshold_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_lrn_layer.cpp
+g++ src/caffe/layers/cudnn_lrn_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_lrn_layer.o 2> .build_release/src/caffe/layers/cudnn_lrn_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_lrn_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/dummy_data_layer.cpp
+g++ src/caffe/layers/dummy_data_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/dummy_data_layer.o 2> .build_release/src/caffe/layers/dummy_data_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/dummy_data_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/parameter_layer.cpp
+g++ src/caffe/layers/parameter_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/parameter_layer.o 2> .build_release/src/caffe/layers/parameter_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/parameter_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/euclidean_loss_layer.cpp
+g++ src/caffe/layers/euclidean_loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/euclidean_loss_layer.o 2> .build_release/src/caffe/layers/euclidean_loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/euclidean_loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/hinge_loss_layer.cpp
+g++ src/caffe/layers/hinge_loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/hinge_loss_layer.o 2> .build_release/src/caffe/layers/hinge_loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/hinge_loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/filter_layer.cpp
+g++ src/caffe/layers/filter_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/filter_layer.o 2> .build_release/src/caffe/layers/filter_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/filter_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_sigmoid_layer.cpp
+g++ src/caffe/layers/cudnn_sigmoid_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_sigmoid_layer.o 2> .build_release/src/caffe/layers/cudnn_sigmoid_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_sigmoid_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/mvn_layer.cpp
+g++ src/caffe/layers/mvn_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/mvn_layer.o 2> .build_release/src/caffe/layers/mvn_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/mvn_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/silence_layer.cpp
+g++ src/caffe/layers/silence_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/silence_layer.o 2> .build_release/src/caffe/layers/silence_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/silence_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/exp_layer.cpp
+g++ src/caffe/layers/exp_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/exp_layer.o 2> .build_release/src/caffe/layers/exp_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/exp_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/dropout_layer.cpp
+g++ src/caffe/layers/dropout_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/dropout_layer.o 2> .build_release/src/caffe/layers/dropout_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/dropout_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/reshape_layer.cpp
+g++ src/caffe/layers/reshape_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/reshape_layer.o 2> .build_release/src/caffe/layers/reshape_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/reshape_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/loss_layer.cpp
+g++ src/caffe/layers/loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/loss_layer.o 2> .build_release/src/caffe/layers/loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/cudnn_relu_layer.cpp
+g++ src/caffe/layers/cudnn_relu_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/cudnn_relu_layer.o 2> .build_release/src/caffe/layers/cudnn_relu_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/cudnn_relu_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/contrastive_loss_layer.cpp
+g++ src/caffe/layers/contrastive_loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/contrastive_loss_layer.o 2> .build_release/src/caffe/layers/contrastive_loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/contrastive_loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/tanh_layer.cpp
+g++ src/caffe/layers/tanh_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/tanh_layer.o 2> .build_release/src/caffe/layers/tanh_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/tanh_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/accuracy_layer.cpp
+g++ src/caffe/layers/accuracy_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/accuracy_layer.o 2> .build_release/src/caffe/layers/accuracy_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/accuracy_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/window_data_layer.cpp
+g++ src/caffe/layers/window_data_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/window_data_layer.o 2> .build_release/src/caffe/layers/window_data_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/window_data_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/infogain_loss_layer.cpp
+g++ src/caffe/layers/infogain_loss_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/infogain_loss_layer.o 2> .build_release/src/caffe/layers/infogain_loss_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/infogain_loss_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/memory_data_layer.cpp
+g++ src/caffe/layers/memory_data_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/memory_data_layer.o 2> .build_release/src/caffe/layers/memory_data_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/memory_data_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/elu_layer.cpp
+g++ src/caffe/layers/elu_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/elu_layer.o 2> .build_release/src/caffe/layers/elu_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/elu_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/spp_layer.cpp
+g++ src/caffe/layers/spp_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/spp_layer.o 2> .build_release/src/caffe/layers/spp_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/spp_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/split_layer.cpp
+g++ src/caffe/layers/split_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/split_layer.o 2> .build_release/src/caffe/layers/split_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/split_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/inner_product_layer.cpp
+g++ src/caffe/layers/inner_product_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/inner_product_layer.o 2> .build_release/src/caffe/layers/inner_product_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/inner_product_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/embed_layer.cpp
+g++ src/caffe/layers/embed_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/embed_layer.o 2> .build_release/src/caffe/layers/embed_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/embed_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/tile_layer.cpp
+g++ src/caffe/layers/tile_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/tile_layer.o 2> .build_release/src/caffe/layers/tile_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/tile_layer.o.warnings.txt; exit 1)
+CXX src/caffe/layers/eltwise_layer.cpp
+g++ src/caffe/layers/eltwise_layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layers/eltwise_layer.o 2> .build_release/src/caffe/layers/eltwise_layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layers/eltwise_layer.o.warnings.txt; exit 1)
+CXX src/caffe/util/signal_handler.cpp
+g++ src/caffe/util/signal_handler.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/signal_handler.o 2> .build_release/src/caffe/util/signal_handler.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/signal_handler.o.warnings.txt; exit 1)
+CXX src/caffe/util/blocking_queue.cpp
+g++ src/caffe/util/blocking_queue.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/blocking_queue.o 2> .build_release/src/caffe/util/blocking_queue.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/blocking_queue.o.warnings.txt; exit 1)
+CXX src/caffe/util/insert_splits.cpp
+g++ src/caffe/util/insert_splits.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/insert_splits.o 2> .build_release/src/caffe/util/insert_splits.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/insert_splits.o.warnings.txt; exit 1)
+CXX src/caffe/util/benchmark.cpp
+g++ src/caffe/util/benchmark.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/benchmark.o 2> .build_release/src/caffe/util/benchmark.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/benchmark.o.warnings.txt; exit 1)
+In file included from /usr/include/boost/bind/detail/requires_cxx11.hpp:9,
+                 from /usr/include/boost/bind/bind.hpp:24,
+                 from /usr/include/boost/bind.hpp:29,
+                 from src/caffe/util/signal_handler.cpp:1:
+/usr/include/boost/bind.hpp:36:1: note: '#pragma message: The practice of declaring the Bind placeholders (_1, _2, ...) in the global namespace is deprecated. Please use <boost/bind/bind.hpp> + using namespace boost::placeholders, or define BOOST_BIND_GLOBAL_PLACEHOLDERS to retain the current behavior.'
+   36 | BOOST_PRAGMA_MESSAGE(
+      | ^~~~~~~~~~~~~~~~~~~~
+CXX src/caffe/util/io.cpp
+g++ src/caffe/util/io.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/io.o 2> .build_release/src/caffe/util/io.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/io.o.warnings.txt; exit 1)
+CXX src/caffe/util/db.cpp
+g++ src/caffe/util/db.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/db.o 2> .build_release/src/caffe/util/db.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/db.o.warnings.txt; exit 1)
+CXX src/caffe/util/cudnn.cpp
+g++ src/caffe/util/cudnn.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/cudnn.o 2> .build_release/src/caffe/util/cudnn.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/cudnn.o.warnings.txt; exit 1)
+CXX src/caffe/util/hdf5.cpp
+g++ src/caffe/util/hdf5.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/hdf5.o 2> .build_release/src/caffe/util/hdf5.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/hdf5.o.warnings.txt; exit 1)
+CXX src/caffe/util/upgrade_proto.cpp
+g++ src/caffe/util/upgrade_proto.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/upgrade_proto.o 2> .build_release/src/caffe/util/upgrade_proto.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/upgrade_proto.o.warnings.txt; exit 1)
+CXX src/caffe/util/math_functions.cpp
+g++ src/caffe/util/math_functions.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/math_functions.o 2> .build_release/src/caffe/util/math_functions.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/math_functions.o.warnings.txt; exit 1)
+CXX src/caffe/util/db_leveldb.cpp
+g++ src/caffe/util/db_leveldb.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/db_leveldb.o 2> .build_release/src/caffe/util/db_leveldb.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/db_leveldb.o.warnings.txt; exit 1)
+CXX src/caffe/util/db_lmdb.cpp
+g++ src/caffe/util/db_lmdb.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/db_lmdb.o 2> .build_release/src/caffe/util/db_lmdb.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/db_lmdb.o.warnings.txt; exit 1)
+CXX src/caffe/util/im2col.cpp
+g++ src/caffe/util/im2col.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/util/im2col.o 2> .build_release/src/caffe/util/im2col.o.warnings.txt \
+	|| (cat .build_release/src/caffe/util/im2col.o.warnings.txt; exit 1)
+CXX src/caffe/syncedmem.cpp
+g++ src/caffe/syncedmem.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/syncedmem.o 2> .build_release/src/caffe/syncedmem.o.warnings.txt \
+	|| (cat .build_release/src/caffe/syncedmem.o.warnings.txt; exit 1)
+CXX src/caffe/solver.cpp
+g++ src/caffe/solver.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/solver.o 2> .build_release/src/caffe/solver.o.warnings.txt \
+	|| (cat .build_release/src/caffe/solver.o.warnings.txt; exit 1)
+CXX src/caffe/parallel.cpp
+g++ src/caffe/parallel.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/parallel.o 2> .build_release/src/caffe/parallel.o.warnings.txt \
+	|| (cat .build_release/src/caffe/parallel.o.warnings.txt; exit 1)
+CXX src/caffe/solvers/sgd_solver.cpp
+g++ src/caffe/solvers/sgd_solver.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/solvers/sgd_solver.o 2> .build_release/src/caffe/solvers/sgd_solver.o.warnings.txt \
+	|| (cat .build_release/src/caffe/solvers/sgd_solver.o.warnings.txt; exit 1)
+CXX src/caffe/solvers/nesterov_solver.cpp
+g++ src/caffe/solvers/nesterov_solver.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/solvers/nesterov_solver.o 2> .build_release/src/caffe/solvers/nesterov_solver.o.warnings.txt \
+	|| (cat .build_release/src/caffe/solvers/nesterov_solver.o.warnings.txt; exit 1)
+CXX src/caffe/solvers/adam_solver.cpp
+g++ src/caffe/solvers/adam_solver.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/solvers/adam_solver.o 2> .build_release/src/caffe/solvers/adam_solver.o.warnings.txt \
+	|| (cat .build_release/src/caffe/solvers/adam_solver.o.warnings.txt; exit 1)
+CXX src/caffe/solvers/adadelta_solver.cpp
+g++ src/caffe/solvers/adadelta_solver.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/solvers/adadelta_solver.o 2> .build_release/src/caffe/solvers/adadelta_solver.o.warnings.txt \
+	|| (cat .build_release/src/caffe/solvers/adadelta_solver.o.warnings.txt; exit 1)
+CXX src/caffe/solvers/rmsprop_solver.cpp
+g++ src/caffe/solvers/rmsprop_solver.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/solvers/rmsprop_solver.o 2> .build_release/src/caffe/solvers/rmsprop_solver.o.warnings.txt \
+	|| (cat .build_release/src/caffe/solvers/rmsprop_solver.o.warnings.txt; exit 1)
+CXX src/caffe/solvers/adagrad_solver.cpp
+g++ src/caffe/solvers/adagrad_solver.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/solvers/adagrad_solver.o 2> .build_release/src/caffe/solvers/adagrad_solver.o.warnings.txt \
+	|| (cat .build_release/src/caffe/solvers/adagrad_solver.o.warnings.txt; exit 1)
+CXX src/caffe/data_transformer.cpp
+g++ src/caffe/data_transformer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/data_transformer.o 2> .build_release/src/caffe/data_transformer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/data_transformer.o.warnings.txt; exit 1)
+CXX src/caffe/layer_factory.cpp
+g++ src/caffe/layer_factory.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layer_factory.o 2> .build_release/src/caffe/layer_factory.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layer_factory.o.warnings.txt; exit 1)
+CXX src/caffe/blob.cpp
+g++ src/caffe/blob.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/blob.o 2> .build_release/src/caffe/blob.o.warnings.txt \
+	|| (cat .build_release/src/caffe/blob.o.warnings.txt; exit 1)
+CXX src/caffe/layer.cpp
+g++ src/caffe/layer.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/layer.o 2> .build_release/src/caffe/layer.o.warnings.txt \
+	|| (cat .build_release/src/caffe/layer.o.warnings.txt; exit 1)
+CXX src/caffe/net.cpp
+g++ src/caffe/net.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/src/caffe/net.o 2> .build_release/src/caffe/net.o.warnings.txt \
+	|| (cat .build_release/src/caffe/net.o.warnings.txt; exit 1)
+CXX tools/test_net.cpp
+g++ tools/test_net.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/test_net.o 2> .build_release/tools/test_net.o.warnings.txt \
+	|| (cat .build_release/tools/test_net.o.warnings.txt; exit 1)
+CXX tools/compute_image_mean.cpp
+g++ tools/compute_image_mean.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/compute_image_mean.o 2> .build_release/tools/compute_image_mean.o.warnings.txt \
+	|| (cat .build_release/tools/compute_image_mean.o.warnings.txt; exit 1)
+CXX tools/caffe.cpp
+g++ tools/caffe.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/caffe.o 2> .build_release/tools/caffe.o.warnings.txt \
+	|| (cat .build_release/tools/caffe.o.warnings.txt; exit 1)
+CXX tools/net_speed_benchmark.cpp
+g++ tools/net_speed_benchmark.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/net_speed_benchmark.o 2> .build_release/tools/net_speed_benchmark.o.warnings.txt \
+	|| (cat .build_release/tools/net_speed_benchmark.o.warnings.txt; exit 1)
+CXX tools/upgrade_solver_proto_text.cpp
+g++ tools/upgrade_solver_proto_text.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/upgrade_solver_proto_text.o 2> .build_release/tools/upgrade_solver_proto_text.o.warnings.txt \
+	|| (cat .build_release/tools/upgrade_solver_proto_text.o.warnings.txt; exit 1)
+CXX tools/extract_features.cpp
+g++ tools/extract_features.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/extract_features.o 2> .build_release/tools/extract_features.o.warnings.txt \
+	|| (cat .build_release/tools/extract_features.o.warnings.txt; exit 1)
+CXX tools/device_query.cpp
+g++ tools/device_query.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/device_query.o 2> .build_release/tools/device_query.o.warnings.txt \
+	|| (cat .build_release/tools/device_query.o.warnings.txt; exit 1)
+CXX tools/finetune_net.cpp
+g++ tools/finetune_net.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/finetune_net.o 2> .build_release/tools/finetune_net.o.warnings.txt \
+	|| (cat .build_release/tools/finetune_net.o.warnings.txt; exit 1)
+CXX tools/upgrade_net_proto_binary.cpp
+g++ tools/upgrade_net_proto_binary.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/upgrade_net_proto_binary.o 2> .build_release/tools/upgrade_net_proto_binary.o.warnings.txt \
+	|| (cat .build_release/tools/upgrade_net_proto_binary.o.warnings.txt; exit 1)
+CXX tools/train_net.cpp
+g++ tools/train_net.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/train_net.o 2> .build_release/tools/train_net.o.warnings.txt \
+	|| (cat .build_release/tools/train_net.o.warnings.txt; exit 1)
+CXX tools/convert_imageset.cpp
+g++ tools/convert_imageset.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/convert_imageset.o 2> .build_release/tools/convert_imageset.o.warnings.txt \
+	|| (cat .build_release/tools/convert_imageset.o.warnings.txt; exit 1)
+CXX tools/upgrade_net_proto_text.cpp
+g++ tools/upgrade_net_proto_text.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/tools/upgrade_net_proto_text.o 2> .build_release/tools/upgrade_net_proto_text.o.warnings.txt \
+	|| (cat .build_release/tools/upgrade_net_proto_text.o.warnings.txt; exit 1)
+CXX examples/mnist/convert_mnist_data.cpp
+g++ examples/mnist/convert_mnist_data.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/examples/mnist/convert_mnist_data.o 2> .build_release/examples/mnist/convert_mnist_data.o.warnings.txt \
+	|| (cat .build_release/examples/mnist/convert_mnist_data.o.warnings.txt; exit 1)
+CXX examples/siamese/convert_mnist_siamese_data.cpp
+g++ examples/siamese/convert_mnist_siamese_data.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/examples/siamese/convert_mnist_siamese_data.o 2> .build_release/examples/siamese/convert_mnist_siamese_data.o.warnings.txt \
+	|| (cat .build_release/examples/siamese/convert_mnist_siamese_data.o.warnings.txt; exit 1)
+CXX examples/cifar10/convert_cifar_data.cpp
+g++ examples/cifar10/convert_cifar_data.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/examples/cifar10/convert_cifar_data.o 2> .build_release/examples/cifar10/convert_cifar_data.o.warnings.txt \
+	|| (cat .build_release/examples/cifar10/convert_cifar_data.o.warnings.txt; exit 1)
+CXX examples/cpp_classification/classification.cpp
+g++ examples/cpp_classification/classification.cpp -MMD -MP -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -c -o .build_release/examples/cpp_classification/classification.o 2> .build_release/examples/cpp_classification/classification.o.warnings.txt \
+	|| (cat .build_release/examples/cpp_classification/classification.o.warnings.txt; exit 1)
+AR -o .build_release/lib/libcaffe.a
+ar rcs .build_release/lib/libcaffe.a .build_release/src/caffe/proto/caffe.pb.o .build_release/src/caffe/common.o .build_release/src/caffe/internal_thread.o .build_release/src/caffe/layers/absval_layer.o .build_release/src/caffe/layers/scale_layer.o .build_release/src/caffe/layers/softmax_loss_layer.o .build_release/src/caffe/layers/hdf5_data_layer.o .build_release/src/caffe/layers/batch_reindex_layer.o .build_release/src/caffe/layers/cudnn_softmax_layer.o .build_release/src/caffe/layers/hdf5_output_layer.o .build_release/src/caffe/layers/deconv_layer.o .build_release/src/caffe/layers/flatten_layer.o .build_release/src/caffe/layers/batch_norm_layer.o .build_release/src/caffe/layers/cudnn_conv_layer.o .build_release/src/caffe/layers/log_layer.o .build_release/src/caffe/layers/sigmoid_layer.o .build_release/src/caffe/layers/prelu_layer.o .build_release/src/caffe/layers/bias_layer.o .build_release/src/caffe/layers/lstm_layer.o .build_release/src/caffe/layers/multinomial_logistic_loss_layer.o .build_release/src/caffe/layers/cudnn_pooling_layer.o .build_release/src/caffe/layers/cudnn_lcn_layer.o .build_release/src/caffe/layers/input_layer.o .build_release/src/caffe/layers/im2col_layer.o .build_release/src/caffe/layers/rnn_layer.o .build_release/src/caffe/layers/argmax_layer.o .build_release/src/caffe/layers/base_conv_layer.o .build_release/src/caffe/layers/lrn_layer.o .build_release/src/caffe/layers/softmax_layer.o .build_release/src/caffe/layers/recurrent_layer.o .build_release/src/caffe/layers/crop_layer.o .build_release/src/caffe/layers/data_layer.o .build_release/src/caffe/layers/sigmoid_cross_entropy_loss_layer.o .build_release/src/caffe/layers/pooling_layer.o .build_release/src/caffe/layers/relu_layer.o .build_release/src/caffe/layers/bnll_layer.o .build_release/src/caffe/layers/slice_layer.o .build_release/src/caffe/layers/image_data_layer.o .build_release/src/caffe/layers/neuron_layer.o .build_release/src/caffe/layers/lstm_unit_layer.o .build_release/src/caffe/layers/power_layer.o .build_release/src/caffe/layers/base_data_layer.o .build_release/src/caffe/layers/reduction_layer.o .build_release/src/caffe/layers/conv_layer.o .build_release/src/caffe/layers/concat_layer.o .build_release/src/caffe/layers/cudnn_tanh_layer.o .build_release/src/caffe/layers/threshold_layer.o .build_release/src/caffe/layers/cudnn_lrn_layer.o .build_release/src/caffe/layers/dummy_data_layer.o .build_release/src/caffe/layers/parameter_layer.o .build_release/src/caffe/layers/euclidean_loss_layer.o .build_release/src/caffe/layers/hinge_loss_layer.o .build_release/src/caffe/layers/filter_layer.o .build_release/src/caffe/layers/cudnn_sigmoid_layer.o .build_release/src/caffe/layers/mvn_layer.o .build_release/src/caffe/layers/silence_layer.o .build_release/src/caffe/layers/exp_layer.o .build_release/src/caffe/layers/dropout_layer.o .build_release/src/caffe/layers/reshape_layer.o .build_release/src/caffe/layers/loss_layer.o .build_release/src/caffe/layers/cudnn_relu_layer.o .build_release/src/caffe/layers/contrastive_loss_layer.o .build_release/src/caffe/layers/tanh_layer.o .build_release/src/caffe/layers/accuracy_layer.o .build_release/src/caffe/layers/window_data_layer.o .build_release/src/caffe/layers/infogain_loss_layer.o .build_release/src/caffe/layers/memory_data_layer.o .build_release/src/caffe/layers/elu_layer.o .build_release/src/caffe/layers/spp_layer.o .build_release/src/caffe/layers/split_layer.o .build_release/src/caffe/layers/inner_product_layer.o .build_release/src/caffe/layers/embed_layer.o .build_release/src/caffe/layers/tile_layer.o .build_release/src/caffe/layers/eltwise_layer.o .build_release/src/caffe/util/signal_handler.o .build_release/src/caffe/util/blocking_queue.o .build_release/src/caffe/util/insert_splits.o .build_release/src/caffe/util/benchmark.o .build_release/src/caffe/util/io.o .build_release/src/caffe/util/db.o .build_release/src/caffe/util/cudnn.o .build_release/src/caffe/util/hdf5.o .build_release/src/caffe/util/upgrade_proto.o .build_release/src/caffe/util/math_functions.o .build_release/src/caffe/util/db_leveldb.o .build_release/src/caffe/util/db_lmdb.o .build_release/src/caffe/util/im2col.o .build_release/src/caffe/syncedmem.o .build_release/src/caffe/solver.o .build_release/src/caffe/parallel.o .build_release/src/caffe/solvers/sgd_solver.o .build_release/src/caffe/solvers/nesterov_solver.o .build_release/src/caffe/solvers/adam_solver.o .build_release/src/caffe/solvers/adadelta_solver.o .build_release/src/caffe/solvers/rmsprop_solver.o .build_release/src/caffe/solvers/adagrad_solver.o .build_release/src/caffe/data_transformer.o .build_release/src/caffe/layer_factory.o .build_release/src/caffe/blob.o .build_release/src/caffe/layer.o .build_release/src/caffe/net.o
+LD -o .build_release/lib/libcaffe.so.1.0.0
+g++ -shared -o .build_release/lib/libcaffe.so.1.0.0 .build_release/src/caffe/proto/caffe.pb.o .build_release/src/caffe/common.o .build_release/src/caffe/internal_thread.o .build_release/src/caffe/layers/absval_layer.o .build_release/src/caffe/layers/scale_layer.o .build_release/src/caffe/layers/softmax_loss_layer.o .build_release/src/caffe/layers/hdf5_data_layer.o .build_release/src/caffe/layers/batch_reindex_layer.o .build_release/src/caffe/layers/cudnn_softmax_layer.o .build_release/src/caffe/layers/hdf5_output_layer.o .build_release/src/caffe/layers/deconv_layer.o .build_release/src/caffe/layers/flatten_layer.o .build_release/src/caffe/layers/batch_norm_layer.o .build_release/src/caffe/layers/cudnn_conv_layer.o .build_release/src/caffe/layers/log_layer.o .build_release/src/caffe/layers/sigmoid_layer.o .build_release/src/caffe/layers/prelu_layer.o .build_release/src/caffe/layers/bias_layer.o .build_release/src/caffe/layers/lstm_layer.o .build_release/src/caffe/layers/multinomial_logistic_loss_layer.o .build_release/src/caffe/layers/cudnn_pooling_layer.o .build_release/src/caffe/layers/cudnn_lcn_layer.o .build_release/src/caffe/layers/input_layer.o .build_release/src/caffe/layers/im2col_layer.o .build_release/src/caffe/layers/rnn_layer.o .build_release/src/caffe/layers/argmax_layer.o .build_release/src/caffe/layers/base_conv_layer.o .build_release/src/caffe/layers/lrn_layer.o .build_release/src/caffe/layers/softmax_layer.o .build_release/src/caffe/layers/recurrent_layer.o .build_release/src/caffe/layers/crop_layer.o .build_release/src/caffe/layers/data_layer.o .build_release/src/caffe/layers/sigmoid_cross_entropy_loss_layer.o .build_release/src/caffe/layers/pooling_layer.o .build_release/src/caffe/layers/relu_layer.o .build_release/src/caffe/layers/bnll_layer.o .build_release/src/caffe/layers/slice_layer.o .build_release/src/caffe/layers/image_data_layer.o .build_release/src/caffe/layers/neuron_layer.o .build_release/src/caffe/layers/lstm_unit_layer.o .build_release/src/caffe/layers/power_layer.o .build_release/src/caffe/layers/base_data_layer.o .build_release/src/caffe/layers/reduction_layer.o .build_release/src/caffe/layers/conv_layer.o .build_release/src/caffe/layers/concat_layer.o .build_release/src/caffe/layers/cudnn_tanh_layer.o .build_release/src/caffe/layers/threshold_layer.o .build_release/src/caffe/layers/cudnn_lrn_layer.o .build_release/src/caffe/layers/dummy_data_layer.o .build_release/src/caffe/layers/parameter_layer.o .build_release/src/caffe/layers/euclidean_loss_layer.o .build_release/src/caffe/layers/hinge_loss_layer.o .build_release/src/caffe/layers/filter_layer.o .build_release/src/caffe/layers/cudnn_sigmoid_layer.o .build_release/src/caffe/layers/mvn_layer.o .build_release/src/caffe/layers/silence_layer.o .build_release/src/caffe/layers/exp_layer.o .build_release/src/caffe/layers/dropout_layer.o .build_release/src/caffe/layers/reshape_layer.o .build_release/src/caffe/layers/loss_layer.o .build_release/src/caffe/layers/cudnn_relu_layer.o .build_release/src/caffe/layers/contrastive_loss_layer.o .build_release/src/caffe/layers/tanh_layer.o .build_release/src/caffe/layers/accuracy_layer.o .build_release/src/caffe/layers/window_data_layer.o .build_release/src/caffe/layers/infogain_loss_layer.o .build_release/src/caffe/layers/memory_data_layer.o .build_release/src/caffe/layers/elu_layer.o .build_release/src/caffe/layers/spp_layer.o .build_release/src/caffe/layers/split_layer.o .build_release/src/caffe/layers/inner_product_layer.o .build_release/src/caffe/layers/embed_layer.o .build_release/src/caffe/layers/tile_layer.o .build_release/src/caffe/layers/eltwise_layer.o .build_release/src/caffe/util/signal_handler.o .build_release/src/caffe/util/blocking_queue.o .build_release/src/caffe/util/insert_splits.o .build_release/src/caffe/util/benchmark.o .build_release/src/caffe/util/io.o .build_release/src/caffe/util/db.o .build_release/src/caffe/util/cudnn.o .build_release/src/caffe/util/hdf5.o .build_release/src/caffe/util/upgrade_proto.o .build_release/src/caffe/util/math_functions.o .build_release/src/caffe/util/db_leveldb.o .build_release/src/caffe/util/db_lmdb.o .build_release/src/caffe/util/im2col.o .build_release/src/caffe/syncedmem.o .build_release/src/caffe/solver.o .build_release/src/caffe/parallel.o .build_release/src/caffe/solvers/sgd_solver.o .build_release/src/caffe/solvers/nesterov_solver.o .build_release/src/caffe/solvers/adam_solver.o .build_release/src/caffe/solvers/adadelta_solver.o .build_release/src/caffe/solvers/rmsprop_solver.o .build_release/src/caffe/solvers/adagrad_solver.o .build_release/src/caffe/data_transformer.o .build_release/src/caffe/layer_factory.o .build_release/src/caffe/blob.o .build_release/src/caffe/layer.o .build_release/src/caffe/net.o -Wl,-soname,libcaffe.so.1.0.0 -Wl,-rpath,\$ORIGIN/../lib -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas
+CXX/LD -o .build_release/tools/test_net.bin
+CXX/LD -o .build_release/tools/compute_image_mean.bin
+g++ .build_release/tools/test_net.o -o .build_release/tools/test_net.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+g++ .build_release/tools/compute_image_mean.o -o .build_release/tools/compute_image_mean.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/caffe.bin
+g++ .build_release/tools/caffe.o -o .build_release/tools/caffe.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/net_speed_benchmark.bin
+g++ .build_release/tools/net_speed_benchmark.o -o .build_release/tools/net_speed_benchmark.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/upgrade_solver_proto_text.bin
+g++ .build_release/tools/upgrade_solver_proto_text.o -o .build_release/tools/upgrade_solver_proto_text.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/extract_features.bin
+g++ .build_release/tools/extract_features.o -o .build_release/tools/extract_features.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/device_query.bin
+g++ .build_release/tools/device_query.o -o .build_release/tools/device_query.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/finetune_net.bin
+g++ .build_release/tools/finetune_net.o -o .build_release/tools/finetune_net.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/upgrade_net_proto_binary.bin
+g++ .build_release/tools/upgrade_net_proto_binary.o -o .build_release/tools/upgrade_net_proto_binary.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/train_net.bin
+g++ .build_release/tools/train_net.o -o .build_release/tools/train_net.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/convert_imageset.bin
+g++ .build_release/tools/convert_imageset.o -o .build_release/tools/convert_imageset.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/tools/upgrade_net_proto_text.bin
+g++ .build_release/tools/upgrade_net_proto_text.o -o .build_release/tools/upgrade_net_proto_text.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../lib
+CXX/LD -o .build_release/examples/mnist/convert_mnist_data.bin
+g++ .build_release/examples/mnist/convert_mnist_data.o -o .build_release/examples/mnist/convert_mnist_data.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../../lib
+CXX/LD -o .build_release/examples/siamese/convert_mnist_siamese_data.bin
+g++ .build_release/examples/siamese/convert_mnist_siamese_data.o -o .build_release/examples/siamese/convert_mnist_siamese_data.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../../lib
+CXX/LD -o .build_release/examples/cifar10/convert_cifar_data.bin
+g++ .build_release/examples/cifar10/convert_cifar_data.o -o .build_release/examples/cifar10/convert_cifar_data.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../../lib
+CXX/LD -o .build_release/examples/cpp_classification/classification.bin
+g++ .build_release/examples/cpp_classification/classification.o -o .build_release/examples/cpp_classification/classification.bin -pthread -fPIC -DCAFFE_VERSION=1.0.0 -DNDEBUG -O2 -DUSE_LMDB -DCPU_ONLY -I/usr/include/hdf5/serial -I.build_release/src -I./src -I./include -I/usr/include/aarch64-linux-gnu/openblas-pthread -Wall -Wno-sign-compare -lcaffe -L/usr/lib/aarch64-linux-gnu/hdf5/serial -L/usr/lib/aarch64-linux-gnu/openblas-pthread -L.build_release/lib  -lglog -lgflags -lprotobuf -lboost_system -lboost_filesystem -lm -lhdf5_hl -lhdf5 -llmdb -lboost_thread -lstdc++ -lopenblas \
+	-Wl,-rpath,\$ORIGIN/../../lib
+/tmp/tmp.MIjxhmIIJK/cifar.tar.gz: OK
+Creating lmdb...
+I20261211 19:03:51.326376  1995 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_train_lmdb
+I20261211 19:03:51.326622  1995 convert_cifar_data.cpp:52] Writing Training data
+I20261211 19:03:51.326630  1995 convert_cifar_data.cpp:55] Training Batch 1
+I20261211 19:03:51.365348  1995 convert_cifar_data.cpp:55] Training Batch 2
+I20261211 19:03:51.390973  1995 convert_cifar_data.cpp:55] Training Batch 3
+I20261211 19:03:51.424283  1995 convert_cifar_data.cpp:55] Training Batch 4
+I20261211 19:03:51.461453  1995 convert_cifar_data.cpp:55] Training Batch 5
+I20261211 19:03:51.913895  1995 convert_cifar_data.cpp:73] Writing Testing data
+I20261211 19:03:51.914220  1995 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_test_lmdb
+Computing image mean...
+I20261211 19:03:51.973155  1997 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_train_lmdb
+I20261211 19:03:51.973369  1997 compute_image_mean.cpp:67] Starting iteration
+I20261211 19:03:52.003010  1997 compute_image_mean.cpp:92] Processed 10000 files.
+I20261211 19:03:52.030196  1997 compute_image_mean.cpp:92] Processed 20000 files.
+I20261211 19:03:52.059067  1997 compute_image_mean.cpp:92] Processed 30000 files.
+I20261211 19:03:52.085393  1997 compute_image_mean.cpp:92] Processed 40000 files.
+I20261211 19:03:52.108875  1997 compute_image_mean.cpp:92] Processed 50000 files.
+I20261211 19:03:52.108909  1997 compute_image_mean.cpp:105] Write to examples/cifar10/mean.binaryproto
+I20261211 19:03:52.109055  1997 compute_image_mean.cpp:111] Number of channels: 3
+I20261211 19:03:52.109066  1997 compute_image_mean.cpp:116] mean_value channel [0]: 125.307
+I20261211 19:03:52.109086  1997 compute_image_mean.cpp:116] mean_value channel [1]: 122.95
+I20261211 19:03:52.109090  1997 compute_image_mean.cpp:116] mean_value channel [2]: 113.865
+Done.
+I20261211 19:03:52.118005  2001 caffe.cpp:211] Use CPU.
+I20261211 19:03:52.118148  2001 solver.cpp:44] Initializing solver from parameters: 
+test_iter: 100
+test_interval: 500
+base_lr: 0.003
+display: 20
+max_iter: 500
+lr_policy: "fixed"
+weight_decay: 0.0001
+snapshot: 500
+snapshot_prefix: "examples/cifar10/cifar10_quick"
+solver_mode: CPU
+random_seed: 21
+net: "examples/cifar10/cifar10_quick_train_test.prototxt"
+train_state {
+  level: 0
+  stage: ""
+}
+type: "Adam"
+I20261211 19:03:52.118244  2001 solver.cpp:87] Creating training net from net file: examples/cifar10/cifar10_quick_train_test.prototxt
+I20261211 19:03:52.118506  2001 net.cpp:294] The NetState phase (0) differed from the phase (1) specified by a rule in layer test
+I20261211 19:03:52.118512  2001 net.cpp:294] The NetState phase (0) differed from the phase (1) specified by a rule in layer accuracy
+I20261211 19:03:52.118515  2001 net.cpp:51] Initializing net from parameters: 
+name: "CIFAR10 short CPU training"
+state {
+  phase: TRAIN
+  level: 0
+  stage: ""
+}
+layer {
+  name: "train"
+  type: "Data"
+  top: "data"
+  top: "label"
+  include {
+    phase: TRAIN
+  }
+  transform_param {
+    scale: 0.0078125
+    mirror: true
+    mean_file: "examples/cifar10/mean.binaryproto"
+  }
+  data_param {
+    source: "examples/cifar10/cifar10_train_lmdb"
+    batch_size: 100
+    backend: LMDB
+  }
+}
+layer {
+  name: "conv1"
+  type: "Convolution"
+  bottom: "data"
+  top: "conv1"
+  convolution_param {
+    num_output: 32
+    bias_term: false
+    pad: 1
+    kernel_size: 3
+    weight_filler {
+      type: "msra"
+    }
+  }
+}
+layer {
+  name: "bn1"
+  type: "BatchNorm"
+  bottom: "conv1"
+  top: "conv1"
+  batch_norm_param {
+    moving_average_fraction: 0.9
+  }
+}
+layer {
+  name: "scale1"
+  type: "Scale"
+  bottom: "conv1"
+  top: "conv1"
+  scale_param {
+    bias_term: true
+  }
+}
+layer {
+  name: "relu1"
+  type: "ReLU"
+  bottom: "conv1"
+  top: "conv1"
+}
+layer {
+  name: "pool1"
+  type: "Pooling"
+  bottom: "conv1"
+  top: "pool1"
+  pooling_param {
+    pool: MAX
+    kernel_size: 2
+    stride: 2
+  }
+}
+layer {
+  name: "conv2"
+  type: "Convolution"
+  bottom: "pool1"
+  top: "conv2"
+  convolution_param {
+    num_output: 64
+    bias_term: false
+    pad: 1
+    kernel_size: 3
+    weight_filler {
+      type: "msra"
+    }
+  }
+}
+layer {
+  name: "bn2"
+  type: "BatchNorm"
+  bottom: "conv2"
+  top: "conv2"
+  batch_norm_param {
+    moving_average_fraction: 0.9
+  }
+}
+layer {
+  name: "scale2"
+  type: "Scale"
+  bottom: "conv2"
+  top: "conv2"
+  scale_param {
+    bias_term: true
+  }
+}
+layer {
+  name: "relu2"
+  type: "ReLU"
+  bottom: "conv2"
+  top: "conv2"
+}
+layer {
+  name: "pool2"
+  type: "Pooling"
+  bottom: "conv2"
+  top: "pool2"
+  pooling_param {
+    pool: MAX
+    kernel_size: 2
+    stride: 2
+  }
+}
+layer {
+  name: "conv3"
+  type: "Convolution"
+  bottom: "pool2"
+  top: "conv3"
+  convolution_param {
+    num_output: 112
+    bias_term: false
+    pad: 1
+    kernel_size: 3
+    weight_filler {
+      type: "msra"
+    }
+  }
+}
+layer {
+  name: "bn3"
+  type: "BatchNorm"
+  bottom: "conv3"
+  top: "conv3"
+  batch_norm_param {
+    moving_average_fraction: 0.9
+  }
+}
+layer {
+  name: "scale3"
+  type: "Scale"
+  bottom: "conv3"
+  top: "conv3"
+  scale_param {
+    bias_term: true
+  }
+}
+layer {
+  name: "relu3"
+  type: "ReLU"
+  bottom: "conv3"
+  top: "conv3"
+}
+layer {
+  name: "pool3"
+  type: "Pooling"
+  bottom: "conv3"
+  top: "pool3"
+  pooling_param {
+    pool: AVE
+    kernel_size: 2
+    stride: 2
+  }
+}
+layer {
+  name: "dropout"
+  type: "Dropout"
+  bottom: "pool3"
+  top: "pool3"
+  dropout_param {
+    dropout_ratio: 0.15
+  }
+}
+layer {
+  name: "logits"
+  type: "InnerProduct"
+  bottom: "pool3"
+  top: "logits"
+  inner_product_param {
+    num_output: 10
+    weight_filler {
+      type: "xavier"
+    }
+    bias_filler {
+      type: "constant"
+    }
+  }
+}
+layer {
+  name: "loss"
+  type: "SoftmaxWithLoss"
+  bottom: "logits"
+  bottom: "label"
+  top: "loss"
+}
+I20261211 19:03:52.118570  2001 layer_factory.hpp:77] Creating layer train
+I20261211 19:03:52.118686  2001 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_train_lmdb
+I20261211 19:03:52.118700  2001 net.cpp:84] Creating Layer train
+I20261211 19:03:52.118705  2001 net.cpp:380] train -> data
+I20261211 19:03:52.118728  2001 net.cpp:380] train -> label
+I20261211 19:03:52.118830  2001 data_transformer.cpp:25] Loading mean file from: examples/cifar10/mean.binaryproto
+I20261211 19:03:52.118912  2001 data_layer.cpp:45] output data size: 100,3,32,32
+I20261211 19:03:52.118980  2001 net.cpp:122] Setting up train
+I20261211 19:03:52.118989  2001 net.cpp:129] Top shape: 100 3 32 32 (307200)
+I20261211 19:03:52.118999  2001 net.cpp:129] Top shape: 100 (100)
+I20261211 19:03:52.119014  2001 net.cpp:137] Memory required for data: 1229200
+I20261211 19:03:52.119026  2001 layer_factory.hpp:77] Creating layer conv1
+I20261211 19:03:52.119040  2001 net.cpp:84] Creating Layer conv1
+I20261211 19:03:52.119051  2001 net.cpp:406] conv1 <- data
+I20261211 19:03:52.119061  2001 net.cpp:380] conv1 -> conv1
+I20261211 19:03:52.119611  2001 net.cpp:122] Setting up conv1
+I20261211 19:03:52.119628  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.119635  2001 net.cpp:137] Memory required for data: 14336400
+I20261211 19:03:52.119644  2001 layer_factory.hpp:77] Creating layer bn1
+I20261211 19:03:52.119652  2001 net.cpp:84] Creating Layer bn1
+I20261211 19:03:52.119653  2001 net.cpp:406] bn1 <- conv1
+I20261211 19:03:52.119655  2001 net.cpp:367] bn1 -> conv1 (in-place)
+I20261211 19:03:52.119753  2001 net.cpp:122] Setting up bn1
+I20261211 19:03:52.119765  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.119771  2001 net.cpp:137] Memory required for data: 27443600
+I20261211 19:03:52.119776  2001 layer_factory.hpp:77] Creating layer scale1
+I20261211 19:03:52.119783  2001 net.cpp:84] Creating Layer scale1
+I20261211 19:03:52.119788  2001 net.cpp:406] scale1 <- conv1
+I20261211 19:03:52.119793  2001 net.cpp:367] scale1 -> conv1 (in-place)
+I20261211 19:03:52.119802  2001 layer_factory.hpp:77] Creating layer scale1
+I20261211 19:03:52.119818  2001 net.cpp:122] Setting up scale1
+I20261211 19:03:52.119822  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.119823  2001 net.cpp:137] Memory required for data: 40550800
+I20261211 19:03:52.119827  2001 layer_factory.hpp:77] Creating layer relu1
+I20261211 19:03:52.119828  2001 net.cpp:84] Creating Layer relu1
+I20261211 19:03:52.119831  2001 net.cpp:406] relu1 <- conv1
+I20261211 19:03:52.119832  2001 net.cpp:367] relu1 -> conv1 (in-place)
+I20261211 19:03:52.119835  2001 net.cpp:122] Setting up relu1
+I20261211 19:03:52.119836  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.119838  2001 net.cpp:137] Memory required for data: 53658000
+I20261211 19:03:52.119839  2001 layer_factory.hpp:77] Creating layer pool1
+I20261211 19:03:52.119843  2001 net.cpp:84] Creating Layer pool1
+I20261211 19:03:52.119844  2001 net.cpp:406] pool1 <- conv1
+I20261211 19:03:52.119846  2001 net.cpp:380] pool1 -> pool1
+I20261211 19:03:52.119851  2001 net.cpp:122] Setting up pool1
+I20261211 19:03:52.119853  2001 net.cpp:129] Top shape: 100 32 16 16 (819200)
+I20261211 19:03:52.119855  2001 net.cpp:137] Memory required for data: 56934800
+I20261211 19:03:52.119856  2001 layer_factory.hpp:77] Creating layer conv2
+I20261211 19:03:52.119863  2001 net.cpp:84] Creating Layer conv2
+I20261211 19:03:52.119863  2001 net.cpp:406] conv2 <- pool1
+I20261211 19:03:52.119866  2001 net.cpp:380] conv2 -> conv2
+I20261211 19:03:52.119938  2001 net.cpp:122] Setting up conv2
+I20261211 19:03:52.119949  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.119953  2001 net.cpp:137] Memory required for data: 63488400
+I20261211 19:03:52.119956  2001 layer_factory.hpp:77] Creating layer bn2
+I20261211 19:03:52.119959  2001 net.cpp:84] Creating Layer bn2
+I20261211 19:03:52.119961  2001 net.cpp:406] bn2 <- conv2
+I20261211 19:03:52.119966  2001 net.cpp:367] bn2 -> conv2 (in-place)
+I20261211 19:03:52.119978  2001 net.cpp:122] Setting up bn2
+I20261211 19:03:52.119983  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.119985  2001 net.cpp:137] Memory required for data: 70042000
+I20261211 19:03:52.119988  2001 layer_factory.hpp:77] Creating layer scale2
+I20261211 19:03:52.119998  2001 net.cpp:84] Creating Layer scale2
+I20261211 19:03:52.120000  2001 net.cpp:406] scale2 <- conv2
+I20261211 19:03:52.120004  2001 net.cpp:367] scale2 -> conv2 (in-place)
+I20261211 19:03:52.120008  2001 layer_factory.hpp:77] Creating layer scale2
+I20261211 19:03:52.120018  2001 net.cpp:122] Setting up scale2
+I20261211 19:03:52.120020  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.120023  2001 net.cpp:137] Memory required for data: 76595600
+I20261211 19:03:52.120024  2001 layer_factory.hpp:77] Creating layer relu2
+I20261211 19:03:52.120026  2001 net.cpp:84] Creating Layer relu2
+I20261211 19:03:52.120028  2001 net.cpp:406] relu2 <- conv2
+I20261211 19:03:52.120033  2001 net.cpp:367] relu2 -> conv2 (in-place)
+I20261211 19:03:52.120036  2001 net.cpp:122] Setting up relu2
+I20261211 19:03:52.120040  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.120042  2001 net.cpp:137] Memory required for data: 83149200
+I20261211 19:03:52.120043  2001 layer_factory.hpp:77] Creating layer pool2
+I20261211 19:03:52.120048  2001 net.cpp:84] Creating Layer pool2
+I20261211 19:03:52.120050  2001 net.cpp:406] pool2 <- conv2
+I20261211 19:03:52.120051  2001 net.cpp:380] pool2 -> pool2
+I20261211 19:03:52.120054  2001 net.cpp:122] Setting up pool2
+I20261211 19:03:52.120056  2001 net.cpp:129] Top shape: 100 64 8 8 (409600)
+I20261211 19:03:52.120059  2001 net.cpp:137] Memory required for data: 84787600
+I20261211 19:03:52.120059  2001 layer_factory.hpp:77] Creating layer conv3
+I20261211 19:03:52.120061  2001 net.cpp:84] Creating Layer conv3
+I20261211 19:03:52.120064  2001 net.cpp:406] conv3 <- pool2
+I20261211 19:03:52.120069  2001 net.cpp:380] conv3 -> conv3
+I20261211 19:03:52.120251  2001 net.cpp:122] Setting up conv3
+I20261211 19:03:52.120254  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.120256  2001 net.cpp:137] Memory required for data: 87654800
+I20261211 19:03:52.120265  2001 layer_factory.hpp:77] Creating layer bn3
+I20261211 19:03:52.120268  2001 net.cpp:84] Creating Layer bn3
+I20261211 19:03:52.120270  2001 net.cpp:406] bn3 <- conv3
+I20261211 19:03:52.120271  2001 net.cpp:367] bn3 -> conv3 (in-place)
+I20261211 19:03:52.120276  2001 net.cpp:122] Setting up bn3
+I20261211 19:03:52.120277  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.120280  2001 net.cpp:137] Memory required for data: 90522000
+I20261211 19:03:52.120281  2001 layer_factory.hpp:77] Creating layer scale3
+I20261211 19:03:52.120283  2001 net.cpp:84] Creating Layer scale3
+I20261211 19:03:52.120285  2001 net.cpp:406] scale3 <- conv3
+I20261211 19:03:52.120286  2001 net.cpp:367] scale3 -> conv3 (in-place)
+I20261211 19:03:52.120289  2001 layer_factory.hpp:77] Creating layer scale3
+I20261211 19:03:52.120293  2001 net.cpp:122] Setting up scale3
+I20261211 19:03:52.120296  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.120296  2001 net.cpp:137] Memory required for data: 93389200
+I20261211 19:03:52.120302  2001 layer_factory.hpp:77] Creating layer relu3
+I20261211 19:03:52.120304  2001 net.cpp:84] Creating Layer relu3
+I20261211 19:03:52.120306  2001 net.cpp:406] relu3 <- conv3
+I20261211 19:03:52.120307  2001 net.cpp:367] relu3 -> conv3 (in-place)
+I20261211 19:03:52.120309  2001 net.cpp:122] Setting up relu3
+I20261211 19:03:52.120311  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.120312  2001 net.cpp:137] Memory required for data: 96256400
+I20261211 19:03:52.120314  2001 layer_factory.hpp:77] Creating layer pool3
+I20261211 19:03:52.120316  2001 net.cpp:84] Creating Layer pool3
+I20261211 19:03:52.120317  2001 net.cpp:406] pool3 <- conv3
+I20261211 19:03:52.120321  2001 net.cpp:380] pool3 -> pool3
+I20261211 19:03:52.120323  2001 net.cpp:122] Setting up pool3
+I20261211 19:03:52.120325  2001 net.cpp:129] Top shape: 100 112 4 4 (179200)
+I20261211 19:03:52.120327  2001 net.cpp:137] Memory required for data: 96973200
+I20261211 19:03:52.120328  2001 layer_factory.hpp:77] Creating layer dropout
+I20261211 19:03:52.120365  2001 net.cpp:84] Creating Layer dropout
+I20261211 19:03:52.120373  2001 net.cpp:406] dropout <- pool3
+I20261211 19:03:52.120375  2001 net.cpp:367] dropout -> pool3 (in-place)
+I20261211 19:03:52.120379  2001 net.cpp:122] Setting up dropout
+I20261211 19:03:52.120381  2001 net.cpp:129] Top shape: 100 112 4 4 (179200)
+I20261211 19:03:52.120383  2001 net.cpp:137] Memory required for data: 97690000
+I20261211 19:03:52.120388  2001 layer_factory.hpp:77] Creating layer logits
+I20261211 19:03:52.120391  2001 net.cpp:84] Creating Layer logits
+I20261211 19:03:52.120395  2001 net.cpp:406] logits <- pool3
+I20261211 19:03:52.120397  2001 net.cpp:380] logits -> logits
+I20261211 19:03:52.120472  2001 net.cpp:122] Setting up logits
+I20261211 19:03:52.120476  2001 net.cpp:129] Top shape: 100 10 (1000)
+I20261211 19:03:52.120478  2001 net.cpp:137] Memory required for data: 97694000
+I20261211 19:03:52.120481  2001 layer_factory.hpp:77] Creating layer loss
+I20261211 19:03:52.120483  2001 net.cpp:84] Creating Layer loss
+I20261211 19:03:52.120486  2001 net.cpp:406] loss <- logits
+I20261211 19:03:52.120487  2001 net.cpp:406] loss <- label
+I20261211 19:03:52.120488  2001 net.cpp:380] loss -> loss
+I20261211 19:03:52.120492  2001 layer_factory.hpp:77] Creating layer loss
+I20261211 19:03:52.120498  2001 net.cpp:122] Setting up loss
+I20261211 19:03:52.120500  2001 net.cpp:129] Top shape: (1)
+I20261211 19:03:52.120501  2001 net.cpp:132]     with loss weight 1
+I20261211 19:03:52.120509  2001 net.cpp:137] Memory required for data: 97694004
+I20261211 19:03:52.120512  2001 net.cpp:198] loss needs backward computation.
+I20261211 19:03:52.120514  2001 net.cpp:198] logits needs backward computation.
+I20261211 19:03:52.120515  2001 net.cpp:198] dropout needs backward computation.
+I20261211 19:03:52.120520  2001 net.cpp:198] pool3 needs backward computation.
+I20261211 19:03:52.120523  2001 net.cpp:198] relu3 needs backward computation.
+I20261211 19:03:52.120525  2001 net.cpp:198] scale3 needs backward computation.
+I20261211 19:03:52.120527  2001 net.cpp:198] bn3 needs backward computation.
+I20261211 19:03:52.120528  2001 net.cpp:198] conv3 needs backward computation.
+I20261211 19:03:52.120532  2001 net.cpp:198] pool2 needs backward computation.
+I20261211 19:03:52.120535  2001 net.cpp:198] relu2 needs backward computation.
+I20261211 19:03:52.120537  2001 net.cpp:198] scale2 needs backward computation.
+I20261211 19:03:52.120538  2001 net.cpp:198] bn2 needs backward computation.
+I20261211 19:03:52.120540  2001 net.cpp:198] conv2 needs backward computation.
+I20261211 19:03:52.120541  2001 net.cpp:198] pool1 needs backward computation.
+I20261211 19:03:52.120543  2001 net.cpp:198] relu1 needs backward computation.
+I20261211 19:03:52.120546  2001 net.cpp:198] scale1 needs backward computation.
+I20261211 19:03:52.120548  2001 net.cpp:198] bn1 needs backward computation.
+I20261211 19:03:52.120549  2001 net.cpp:198] conv1 needs backward computation.
+I20261211 19:03:52.120553  2001 net.cpp:200] train does not need backward computation.
+I20261211 19:03:52.120556  2001 net.cpp:242] This network produces output loss
+I20261211 19:03:52.120564  2001 net.cpp:255] Network initialization done.
+I20261211 19:03:52.120658  2001 solver.cpp:172] Creating test net (#0) specified by net file: examples/cifar10/cifar10_quick_train_test.prototxt
+I20261211 19:03:52.120671  2001 net.cpp:294] The NetState phase (1) differed from the phase (0) specified by a rule in layer train
+I20261211 19:03:52.120674  2001 net.cpp:51] Initializing net from parameters: 
+name: "CIFAR10 short CPU training"
+state {
+  phase: TEST
+}
+layer {
+  name: "test"
+  type: "Data"
+  top: "data"
+  top: "label"
+  include {
+    phase: TEST
+  }
+  transform_param {
+    scale: 0.0078125
+    mean_file: "examples/cifar10/mean.binaryproto"
+  }
+  data_param {
+    source: "examples/cifar10/cifar10_test_lmdb"
+    batch_size: 100
+    backend: LMDB
+  }
+}
+layer {
+  name: "conv1"
+  type: "Convolution"
+  bottom: "data"
+  top: "conv1"
+  convolution_param {
+    num_output: 32
+    bias_term: false
+    pad: 1
+    kernel_size: 3
+    weight_filler {
+      type: "msra"
+    }
+  }
+}
+layer {
+  name: "bn1"
+  type: "BatchNorm"
+  bottom: "conv1"
+  top: "conv1"
+  batch_norm_param {
+    moving_average_fraction: 0.9
+  }
+}
+layer {
+  name: "scale1"
+  type: "Scale"
+  bottom: "conv1"
+  top: "conv1"
+  scale_param {
+    bias_term: true
+  }
+}
+layer {
+  name: "relu1"
+  type: "ReLU"
+  bottom: "conv1"
+  top: "conv1"
+}
+layer {
+  name: "pool1"
+  type: "Pooling"
+  bottom: "conv1"
+  top: "pool1"
+  pooling_param {
+    pool: MAX
+    kernel_size: 2
+    stride: 2
+  }
+}
+layer {
+  name: "conv2"
+  type: "Convolution"
+  bottom: "pool1"
+  top: "conv2"
+  convolution_param {
+    num_output: 64
+    bias_term: false
+    pad: 1
+    kernel_size: 3
+    weight_filler {
+      type: "msra"
+    }
+  }
+}
+layer {
+  name: "bn2"
+  type: "BatchNorm"
+  bottom: "conv2"
+  top: "conv2"
+  batch_norm_param {
+    moving_average_fraction: 0.9
+  }
+}
+layer {
+  name: "scale2"
+  type: "Scale"
+  bottom: "conv2"
+  top: "conv2"
+  scale_param {
+    bias_term: true
+  }
+}
+layer {
+  name: "relu2"
+  type: "ReLU"
+  bottom: "conv2"
+  top: "conv2"
+}
+layer {
+  name: "pool2"
+  type: "Pooling"
+  bottom: "conv2"
+  top: "pool2"
+  pooling_param {
+    pool: MAX
+    kernel_size: 2
+    stride: 2
+  }
+}
+layer {
+  name: "conv3"
+  type: "Convolution"
+  bottom: "pool2"
+  top: "conv3"
+  convolution_param {
+    num_output: 112
+    bias_term: false
+    pad: 1
+    kernel_size: 3
+    weight_filler {
+      type: "msra"
+    }
+  }
+}
+layer {
+  name: "bn3"
+  type: "BatchNorm"
+  bottom: "conv3"
+  top: "conv3"
+  batch_norm_param {
+    moving_average_fraction: 0.9
+  }
+}
+layer {
+  name: "scale3"
+  type: "Scale"
+  bottom: "conv3"
+  top: "conv3"
+  scale_param {
+    bias_term: true
+  }
+}
+layer {
+  name: "relu3"
+  type: "ReLU"
+  bottom: "conv3"
+  top: "conv3"
+}
+layer {
+  name: "pool3"
+  type: "Pooling"
+  bottom: "conv3"
+  top: "pool3"
+  pooling_param {
+    pool: AVE
+    kernel_size: 2
+    stride: 2
+  }
+}
+layer {
+  name: "dropout"
+  type: "Dropout"
+  bottom: "pool3"
+  top: "pool3"
+  dropout_param {
+    dropout_ratio: 0.15
+  }
+}
+layer {
+  name: "logits"
+  type: "InnerProduct"
+  bottom: "pool3"
+  top: "logits"
+  inner_product_param {
+    num_output: 10
+    weight_filler {
+      type: "xavier"
+    }
+    bias_filler {
+      type: "constant"
+    }
+  }
+}
+layer {
+  name: "accuracy"
+  type: "Accuracy"
+  bottom: "logits"
+  bottom: "label"
+  top: "accuracy"
+  include {
+    phase: TEST
+  }
+}
+layer {
+  name: "loss"
+  type: "SoftmaxWithLoss"
+  bottom: "logits"
+  bottom: "label"
+  top: "loss"
+}
+I20261211 19:03:52.120735  2001 layer_factory.hpp:77] Creating layer test
+I20261211 19:03:52.120760  2001 db_lmdb.cpp:35] Opened lmdb examples/cifar10/cifar10_test_lmdb
+I20261211 19:03:52.120766  2001 net.cpp:84] Creating Layer test
+I20261211 19:03:52.120769  2001 net.cpp:380] test -> data
+I20261211 19:03:52.120772  2001 net.cpp:380] test -> label
+I20261211 19:03:52.120774  2001 data_transformer.cpp:25] Loading mean file from: examples/cifar10/mean.binaryproto
+I20261211 19:03:52.120792  2001 data_layer.cpp:45] output data size: 100,3,32,32
+I20261211 19:03:52.120836  2001 net.cpp:122] Setting up test
+I20261211 19:03:52.120837  2001 net.cpp:129] Top shape: 100 3 32 32 (307200)
+I20261211 19:03:52.120841  2001 net.cpp:129] Top shape: 100 (100)
+I20261211 19:03:52.120842  2001 net.cpp:137] Memory required for data: 1229200
+I20261211 19:03:52.120843  2001 layer_factory.hpp:77] Creating layer label_test_1_split
+I20261211 19:03:52.120846  2001 net.cpp:84] Creating Layer label_test_1_split
+I20261211 19:03:52.120848  2001 net.cpp:406] label_test_1_split <- label
+I20261211 19:03:52.120854  2001 net.cpp:380] label_test_1_split -> label_test_1_split_0
+I20261211 19:03:52.120858  2001 net.cpp:380] label_test_1_split -> label_test_1_split_1
+I20261211 19:03:52.120862  2001 net.cpp:122] Setting up label_test_1_split
+I20261211 19:03:52.120862  2001 net.cpp:129] Top shape: 100 (100)
+I20261211 19:03:52.120864  2001 net.cpp:129] Top shape: 100 (100)
+I20261211 19:03:52.120865  2001 net.cpp:137] Memory required for data: 1230000
+I20261211 19:03:52.120869  2001 layer_factory.hpp:77] Creating layer conv1
+I20261211 19:03:52.120874  2001 net.cpp:84] Creating Layer conv1
+I20261211 19:03:52.120880  2001 net.cpp:406] conv1 <- data
+I20261211 19:03:52.120882  2001 net.cpp:380] conv1 -> conv1
+I20261211 19:03:52.120889  2001 net.cpp:122] Setting up conv1
+I20261211 19:03:52.120893  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.120898  2001 net.cpp:137] Memory required for data: 14337200
+I20261211 19:03:52.120899  2001 layer_factory.hpp:77] Creating layer bn1
+I20261211 19:03:52.120901  2001 net.cpp:84] Creating Layer bn1
+I20261211 19:03:52.120903  2001 net.cpp:406] bn1 <- conv1
+I20261211 19:03:52.120905  2001 net.cpp:367] bn1 -> conv1 (in-place)
+I20261211 19:03:52.120910  2001 net.cpp:122] Setting up bn1
+I20261211 19:03:52.120913  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.120914  2001 net.cpp:137] Memory required for data: 27444400
+I20261211 19:03:52.120918  2001 layer_factory.hpp:77] Creating layer scale1
+I20261211 19:03:52.120918  2001 net.cpp:84] Creating Layer scale1
+I20261211 19:03:52.120922  2001 net.cpp:406] scale1 <- conv1
+I20261211 19:03:52.120924  2001 net.cpp:367] scale1 -> conv1 (in-place)
+I20261211 19:03:52.120927  2001 layer_factory.hpp:77] Creating layer scale1
+I20261211 19:03:52.120932  2001 net.cpp:122] Setting up scale1
+I20261211 19:03:52.120934  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.120936  2001 net.cpp:137] Memory required for data: 40551600
+I20261211 19:03:52.120939  2001 layer_factory.hpp:77] Creating layer relu1
+I20261211 19:03:52.120940  2001 net.cpp:84] Creating Layer relu1
+I20261211 19:03:52.120942  2001 net.cpp:406] relu1 <- conv1
+I20261211 19:03:52.120944  2001 net.cpp:367] relu1 -> conv1 (in-place)
+I20261211 19:03:52.120946  2001 net.cpp:122] Setting up relu1
+I20261211 19:03:52.120947  2001 net.cpp:129] Top shape: 100 32 32 32 (3276800)
+I20261211 19:03:52.120949  2001 net.cpp:137] Memory required for data: 53658800
+I20261211 19:03:52.120952  2001 layer_factory.hpp:77] Creating layer pool1
+I20261211 19:03:52.120956  2001 net.cpp:84] Creating Layer pool1
+I20261211 19:03:52.120958  2001 net.cpp:406] pool1 <- conv1
+I20261211 19:03:52.120960  2001 net.cpp:380] pool1 -> pool1
+I20261211 19:03:52.120965  2001 net.cpp:122] Setting up pool1
+I20261211 19:03:52.120967  2001 net.cpp:129] Top shape: 100 32 16 16 (819200)
+I20261211 19:03:52.120972  2001 net.cpp:137] Memory required for data: 56935600
+I20261211 19:03:52.120973  2001 layer_factory.hpp:77] Creating layer conv2
+I20261211 19:03:52.120976  2001 net.cpp:84] Creating Layer conv2
+I20261211 19:03:52.120980  2001 net.cpp:406] conv2 <- pool1
+I20261211 19:03:52.120982  2001 net.cpp:380] conv2 -> conv2
+I20261211 19:03:52.121039  2001 net.cpp:122] Setting up conv2
+I20261211 19:03:52.121044  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.121045  2001 net.cpp:137] Memory required for data: 63489200
+I20261211 19:03:52.121047  2001 layer_factory.hpp:77] Creating layer bn2
+I20261211 19:03:52.121052  2001 net.cpp:84] Creating Layer bn2
+I20261211 19:03:52.121053  2001 net.cpp:406] bn2 <- conv2
+I20261211 19:03:52.121057  2001 net.cpp:367] bn2 -> conv2 (in-place)
+I20261211 19:03:52.121063  2001 net.cpp:122] Setting up bn2
+I20261211 19:03:52.121065  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.121066  2001 net.cpp:137] Memory required for data: 70042800
+I20261211 19:03:52.121069  2001 layer_factory.hpp:77] Creating layer scale2
+I20261211 19:03:52.121070  2001 net.cpp:84] Creating Layer scale2
+I20261211 19:03:52.121073  2001 net.cpp:406] scale2 <- conv2
+I20261211 19:03:52.121074  2001 net.cpp:367] scale2 -> conv2 (in-place)
+I20261211 19:03:52.121076  2001 layer_factory.hpp:77] Creating layer scale2
+I20261211 19:03:52.121081  2001 net.cpp:122] Setting up scale2
+I20261211 19:03:52.121085  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.121089  2001 net.cpp:137] Memory required for data: 76596400
+I20261211 19:03:52.121091  2001 layer_factory.hpp:77] Creating layer relu2
+I20261211 19:03:52.121093  2001 net.cpp:84] Creating Layer relu2
+I20261211 19:03:52.121094  2001 net.cpp:406] relu2 <- conv2
+I20261211 19:03:52.121100  2001 net.cpp:367] relu2 -> conv2 (in-place)
+I20261211 19:03:52.121102  2001 net.cpp:122] Setting up relu2
+I20261211 19:03:52.121104  2001 net.cpp:129] Top shape: 100 64 16 16 (1638400)
+I20261211 19:03:52.121105  2001 net.cpp:137] Memory required for data: 83150000
+I20261211 19:03:52.121107  2001 layer_factory.hpp:77] Creating layer pool2
+I20261211 19:03:52.121109  2001 net.cpp:84] Creating Layer pool2
+I20261211 19:03:52.121110  2001 net.cpp:406] pool2 <- conv2
+I20261211 19:03:52.121111  2001 net.cpp:380] pool2 -> pool2
+I20261211 19:03:52.121114  2001 net.cpp:122] Setting up pool2
+I20261211 19:03:52.121119  2001 net.cpp:129] Top shape: 100 64 8 8 (409600)
+I20261211 19:03:52.121120  2001 net.cpp:137] Memory required for data: 84788400
+I20261211 19:03:52.121125  2001 layer_factory.hpp:77] Creating layer conv3
+I20261211 19:03:52.121127  2001 net.cpp:84] Creating Layer conv3
+I20261211 19:03:52.121129  2001 net.cpp:406] conv3 <- pool2
+I20261211 19:03:52.121131  2001 net.cpp:380] conv3 -> conv3
+I20261211 19:03:52.121308  2001 net.cpp:122] Setting up conv3
+I20261211 19:03:52.121310  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.121312  2001 net.cpp:137] Memory required for data: 87655600
+I20261211 19:03:52.121313  2001 layer_factory.hpp:77] Creating layer bn3
+I20261211 19:03:52.121315  2001 net.cpp:84] Creating Layer bn3
+I20261211 19:03:52.121316  2001 net.cpp:406] bn3 <- conv3
+I20261211 19:03:52.121318  2001 net.cpp:367] bn3 -> conv3 (in-place)
+I20261211 19:03:52.121323  2001 net.cpp:122] Setting up bn3
+I20261211 19:03:52.121325  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.121326  2001 net.cpp:137] Memory required for data: 90522800
+I20261211 19:03:52.121328  2001 layer_factory.hpp:77] Creating layer scale3
+I20261211 19:03:52.121330  2001 net.cpp:84] Creating Layer scale3
+I20261211 19:03:52.121331  2001 net.cpp:406] scale3 <- conv3
+I20261211 19:03:52.121333  2001 net.cpp:367] scale3 -> conv3 (in-place)
+I20261211 19:03:52.121335  2001 layer_factory.hpp:77] Creating layer scale3
+I20261211 19:03:52.121340  2001 net.cpp:122] Setting up scale3
+I20261211 19:03:52.121343  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.121347  2001 net.cpp:137] Memory required for data: 93390000
+I20261211 19:03:52.121351  2001 layer_factory.hpp:77] Creating layer relu3
+I20261211 19:03:52.121354  2001 net.cpp:84] Creating Layer relu3
+I20261211 19:03:52.121356  2001 net.cpp:406] relu3 <- conv3
+I20261211 19:03:52.121357  2001 net.cpp:367] relu3 -> conv3 (in-place)
+I20261211 19:03:52.121361  2001 net.cpp:122] Setting up relu3
+I20261211 19:03:52.121363  2001 net.cpp:129] Top shape: 100 112 8 8 (716800)
+I20261211 19:03:52.121366  2001 net.cpp:137] Memory required for data: 96257200
+I20261211 19:03:52.121366  2001 layer_factory.hpp:77] Creating layer pool3
+I20261211 19:03:52.121371  2001 net.cpp:84] Creating Layer pool3
+I20261211 19:03:52.121372  2001 net.cpp:406] pool3 <- conv3
+I20261211 19:03:52.121374  2001 net.cpp:380] pool3 -> pool3
+I20261211 19:03:52.121376  2001 net.cpp:122] Setting up pool3
+I20261211 19:03:52.121378  2001 net.cpp:129] Top shape: 100 112 4 4 (179200)
+I20261211 19:03:52.121379  2001 net.cpp:137] Memory required for data: 96974000
+I20261211 19:03:52.121381  2001 layer_factory.hpp:77] Creating layer dropout
+I20261211 19:03:52.121383  2001 net.cpp:84] Creating Layer dropout
+I20261211 19:03:52.121387  2001 net.cpp:406] dropout <- pool3
+I20261211 19:03:52.121390  2001 net.cpp:367] dropout -> pool3 (in-place)
+I20261211 19:03:52.121392  2001 net.cpp:122] Setting up dropout
+I20261211 19:03:52.121394  2001 net.cpp:129] Top shape: 100 112 4 4 (179200)
+I20261211 19:03:52.121395  2001 net.cpp:137] Memory required for data: 97690800
+I20261211 19:03:52.121397  2001 layer_factory.hpp:77] Creating layer logits
+I20261211 19:03:52.121399  2001 net.cpp:84] Creating Layer logits
+I20261211 19:03:52.121400  2001 net.cpp:406] logits <- pool3
+I20261211 19:03:52.121402  2001 net.cpp:380] logits -> logits
+I20261211 19:03:52.121438  2001 net.cpp:122] Setting up logits
+I20261211 19:03:52.121443  2001 net.cpp:129] Top shape: 100 10 (1000)
+I20261211 19:03:52.121444  2001 net.cpp:137] Memory required for data: 97694800
+I20261211 19:03:52.121445  2001 layer_factory.hpp:77] Creating layer logits_logits_0_split
+I20261211 19:03:52.121448  2001 net.cpp:84] Creating Layer logits_logits_0_split
+I20261211 19:03:52.121450  2001 net.cpp:406] logits_logits_0_split <- logits
+I20261211 19:03:52.121451  2001 net.cpp:380] logits_logits_0_split -> logits_logits_0_split_0
+I20261211 19:03:52.121454  2001 net.cpp:380] logits_logits_0_split -> logits_logits_0_split_1
+I20261211 19:03:52.121456  2001 net.cpp:122] Setting up logits_logits_0_split
+I20261211 19:03:52.121457  2001 net.cpp:129] Top shape: 100 10 (1000)
+I20261211 19:03:52.121459  2001 net.cpp:129] Top shape: 100 10 (1000)
+I20261211 19:03:52.121460  2001 net.cpp:137] Memory required for data: 97702800
+I20261211 19:03:52.121462  2001 layer_factory.hpp:77] Creating layer accuracy
+I20261211 19:03:52.121464  2001 net.cpp:84] Creating Layer accuracy
+I20261211 19:03:52.121469  2001 net.cpp:406] accuracy <- logits_logits_0_split_0
+I20261211 19:03:52.121472  2001 net.cpp:406] accuracy <- label_test_1_split_0
+I20261211 19:03:52.121474  2001 net.cpp:380] accuracy -> accuracy
+I20261211 19:03:52.121477  2001 net.cpp:122] Setting up accuracy
+I20261211 19:03:52.121479  2001 net.cpp:129] Top shape: (1)
+I20261211 19:03:52.121480  2001 net.cpp:137] Memory required for data: 97702804
+I20261211 19:03:52.121481  2001 layer_factory.hpp:77] Creating layer loss
+I20261211 19:03:52.121483  2001 net.cpp:84] Creating Layer loss
+I20261211 19:03:52.121485  2001 net.cpp:406] loss <- logits_logits_0_split_1
+I20261211 19:03:52.121486  2001 net.cpp:406] loss <- label_test_1_split_1
+I20261211 19:03:52.121488  2001 net.cpp:380] loss -> loss
+I20261211 19:03:52.121490  2001 layer_factory.hpp:77] Creating layer loss
+I20261211 19:03:52.121495  2001 net.cpp:122] Setting up loss
+I20261211 19:03:52.121500  2001 net.cpp:129] Top shape: (1)
+I20261211 19:03:52.121501  2001 net.cpp:132]     with loss weight 1
+I20261211 19:03:52.121503  2001 net.cpp:137] Memory required for data: 97702808
+I20261211 19:03:52.121505  2001 net.cpp:198] loss needs backward computation.
+I20261211 19:03:52.121506  2001 net.cpp:200] accuracy does not need backward computation.
+I20261211 19:03:52.121508  2001 net.cpp:198] logits_logits_0_split needs backward computation.
+I20261211 19:03:52.121510  2001 net.cpp:198] logits needs backward computation.
+I20261211 19:03:52.121511  2001 net.cpp:198] dropout needs backward computation.
+I20261211 19:03:52.121513  2001 net.cpp:198] pool3 needs backward computation.
+I20261211 19:03:52.121515  2001 net.cpp:198] relu3 needs backward computation.
+I20261211 19:03:52.121516  2001 net.cpp:198] scale3 needs backward computation.
+I20261211 19:03:52.121517  2001 net.cpp:198] bn3 needs backward computation.
+I20261211 19:03:52.121521  2001 net.cpp:198] conv3 needs backward computation.
+I20261211 19:03:52.121522  2001 net.cpp:198] pool2 needs backward computation.
+I20261211 19:03:52.121524  2001 net.cpp:198] relu2 needs backward computation.
+I20261211 19:03:52.121526  2001 net.cpp:198] scale2 needs backward computation.
+I20261211 19:03:52.121529  2001 net.cpp:198] bn2 needs backward computation.
+I20261211 19:03:52.121531  2001 net.cpp:198] conv2 needs backward computation.
+I20261211 19:03:52.121532  2001 net.cpp:198] pool1 needs backward computation.
+I20261211 19:03:52.121534  2001 net.cpp:198] relu1 needs backward computation.
+I20261211 19:03:52.121537  2001 net.cpp:198] scale1 needs backward computation.
+I20261211 19:03:52.121539  2001 net.cpp:198] bn1 needs backward computation.
+I20261211 19:03:52.121541  2001 net.cpp:198] conv1 needs backward computation.
+I20261211 19:03:52.121542  2001 net.cpp:200] label_test_1_split does not need backward computation.
+I20261211 19:03:52.121544  2001 net.cpp:200] test does not need backward computation.
+I20261211 19:03:52.121546  2001 net.cpp:242] This network produces output accuracy
+I20261211 19:03:52.121549  2001 net.cpp:242] This network produces output loss
+I20261211 19:03:52.121556  2001 net.cpp:255] Network initialization done.
+I20261211 19:03:52.121567  2001 solver.cpp:56] Solver scaffolding done.
+I20261211 19:03:52.121591  2001 caffe.cpp:248] Starting Optimization
+I20261211 19:03:52.121601  2001 solver.cpp:272] Solving CIFAR10 short CPU training
+I20261211 19:03:52.121604  2001 solver.cpp:273] Learning Rate Policy: fixed
+I20261211 19:03:52.121670  2001 solver.cpp:330] Iteration 0, Testing net (#0)
+I20261211 19:03:52.121675  2001 net.cpp:676] Ignoring source layer train
+I20261211 19:03:56.460460  2005 data_layer.cpp:73] Restarting data prefetching from start.
+I20261211 19:03:56.640190  2001 solver.cpp:397]     Test net output #0: accuracy = 0.0942
+I20261211 19:03:56.640239  2001 solver.cpp:397]     Test net output #1: loss = 79.1094 (* 1 = 79.1094 loss)
+I20261211 19:03:56.763198  2001 solver.cpp:218] Iteration 0 (1.86432e-10 iter/s, 4.641s/20 iters), loss = 2.54961
+I20261211 19:03:56.763238  2001 solver.cpp:237]     Train net output #0: loss = 2.54961 (* 1 = 2.54961 loss)
+I20261211 19:03:56.763249  2001 sgd_solver.cpp:105] Iteration 0, lr = 0.003
+I20261211 19:03:58.799486  2001 solver.cpp:218] Iteration 20 (9.82318 iter/s, 2.036s/20 iters), loss = 2.16759
+I20261211 19:03:58.799533  2001 solver.cpp:237]     Train net output #0: loss = 2.16759 (* 1 = 2.16759 loss)
+I20261211 19:03:58.799538  2001 sgd_solver.cpp:105] Iteration 20, lr = 0.003
+I20261211 19:04:00.845650  2001 solver.cpp:218] Iteration 40 (9.77517 iter/s, 2.046s/20 iters), loss = 1.77878
+I20261211 19:04:00.845700  2001 solver.cpp:237]     Train net output #0: loss = 1.77878 (* 1 = 1.77878 loss)
+I20261211 19:04:00.845705  2001 sgd_solver.cpp:105] Iteration 40, lr = 0.003
+I20261211 19:04:02.896745  2001 solver.cpp:218] Iteration 60 (9.75134 iter/s, 2.051s/20 iters), loss = 1.86111
+I20261211 19:04:02.896812  2001 solver.cpp:237]     Train net output #0: loss = 1.86111 (* 1 = 1.86111 loss)
+I20261211 19:04:02.896817  2001 sgd_solver.cpp:105] Iteration 60, lr = 0.003
+I20261211 19:04:04.958848  2001 solver.cpp:218] Iteration 80 (9.69932 iter/s, 2.062s/20 iters), loss = 1.40022
+I20261211 19:04:04.958895  2001 solver.cpp:237]     Train net output #0: loss = 1.40022 (* 1 = 1.40022 loss)
+I20261211 19:04:04.958900  2001 sgd_solver.cpp:105] Iteration 80, lr = 0.003
+I20261211 19:04:07.092065  2001 solver.cpp:218] Iteration 100 (9.37647 iter/s, 2.133s/20 iters), loss = 1.40064
+I20261211 19:04:07.092114  2001 solver.cpp:237]     Train net output #0: loss = 1.40064 (* 1 = 1.40064 loss)
+I20261211 19:04:07.092120  2001 sgd_solver.cpp:105] Iteration 100, lr = 0.003
+I20261211 19:04:09.170552  2001 solver.cpp:218] Iteration 120 (9.62464 iter/s, 2.078s/20 iters), loss = 1.32187
+I20261211 19:04:09.170603  2001 solver.cpp:237]     Train net output #0: loss = 1.32187 (* 1 = 1.32187 loss)
+I20261211 19:04:09.170608  2001 sgd_solver.cpp:105] Iteration 120, lr = 0.003
+I20261211 19:04:11.250156  2001 solver.cpp:218] Iteration 140 (9.62001 iter/s, 2.079s/20 iters), loss = 1.43861
+I20261211 19:04:11.250207  2001 solver.cpp:237]     Train net output #0: loss = 1.43861 (* 1 = 1.43861 loss)
+I20261211 19:04:11.250212  2001 sgd_solver.cpp:105] Iteration 140, lr = 0.003
+I20261211 19:04:13.337893  2001 solver.cpp:218] Iteration 160 (9.58313 iter/s, 2.087s/20 iters), loss = 1.34145
+I20261211 19:04:13.337939  2001 solver.cpp:237]     Train net output #0: loss = 1.34145 (* 1 = 1.34145 loss)
+I20261211 19:04:13.337944  2001 sgd_solver.cpp:105] Iteration 160, lr = 0.003
+I20261211 19:04:15.417871  2001 solver.cpp:218] Iteration 180 (9.62001 iter/s, 2.079s/20 iters), loss = 1.40485
+I20261211 19:04:15.417922  2001 solver.cpp:237]     Train net output #0: loss = 1.40485 (* 1 = 1.40485 loss)
+I20261211 19:04:15.417927  2001 sgd_solver.cpp:105] Iteration 180, lr = 0.003
+I20261211 19:04:17.545248  2001 solver.cpp:218] Iteration 200 (9.40291 iter/s, 2.127s/20 iters), loss = 1.21189
+I20261211 19:04:17.545293  2001 solver.cpp:237]     Train net output #0: loss = 1.21189 (* 1 = 1.21189 loss)
+I20261211 19:04:17.545298  2001 sgd_solver.cpp:105] Iteration 200, lr = 0.003
+I20261211 19:04:19.656590  2001 solver.cpp:218] Iteration 220 (9.47418 iter/s, 2.111s/20 iters), loss = 1.14314
+I20261211 19:04:19.656635  2001 solver.cpp:237]     Train net output #0: loss = 1.14314 (* 1 = 1.14314 loss)
+I20261211 19:04:19.656641  2001 sgd_solver.cpp:105] Iteration 220, lr = 0.003
+I20261211 19:04:21.757012  2001 solver.cpp:218] Iteration 240 (9.52381 iter/s, 2.1s/20 iters), loss = 1.00067
+I20261211 19:04:21.757061  2001 solver.cpp:237]     Train net output #0: loss = 1.00067 (* 1 = 1.00067 loss)
+I20261211 19:04:21.757066  2001 sgd_solver.cpp:105] Iteration 240, lr = 0.003
+I20261211 19:04:23.856768  2001 solver.cpp:218] Iteration 260 (9.52835 iter/s, 2.099s/20 iters), loss = 1.00259
+I20261211 19:04:23.856834  2001 solver.cpp:237]     Train net output #0: loss = 1.00259 (* 1 = 1.00259 loss)
+I20261211 19:04:23.856840  2001 sgd_solver.cpp:105] Iteration 260, lr = 0.003
+I20261211 19:04:25.965202  2001 solver.cpp:218] Iteration 280 (9.48767 iter/s, 2.108s/20 iters), loss = 1.00994
+I20261211 19:04:25.965246  2001 solver.cpp:237]     Train net output #0: loss = 1.00994 (* 1 = 1.00994 loss)
+I20261211 19:04:25.965251  2001 sgd_solver.cpp:105] Iteration 280, lr = 0.003
+I20261211 19:04:28.070096  2001 solver.cpp:218] Iteration 300 (9.5057 iter/s, 2.104s/20 iters), loss = 1.10956
+I20261211 19:04:28.070143  2001 solver.cpp:237]     Train net output #0: loss = 1.10956 (* 1 = 1.10956 loss)
+I20261211 19:04:28.070149  2001 sgd_solver.cpp:105] Iteration 300, lr = 0.003
+I20261211 19:04:30.173527  2001 solver.cpp:218] Iteration 320 (9.51022 iter/s, 2.103s/20 iters), loss = 1.33044
+I20261211 19:04:30.173570  2001 solver.cpp:237]     Train net output #0: loss = 1.33044 (* 1 = 1.33044 loss)
+I20261211 19:04:30.173575  2001 sgd_solver.cpp:105] Iteration 320, lr = 0.003
+I20261211 19:04:32.280095  2001 solver.cpp:218] Iteration 340 (9.49668 iter/s, 2.106s/20 iters), loss = 1.18917
+I20261211 19:04:32.280153  2001 solver.cpp:237]     Train net output #0: loss = 1.18917 (* 1 = 1.18917 loss)
+I20261211 19:04:32.280157  2001 sgd_solver.cpp:105] Iteration 340, lr = 0.003
+I20261211 19:04:34.382611  2001 solver.cpp:218] Iteration 360 (9.51475 iter/s, 2.102s/20 iters), loss = 0.982501
+I20261211 19:04:34.382663  2001 solver.cpp:237]     Train net output #0: loss = 0.982501 (* 1 = 0.982501 loss)
+I20261211 19:04:34.382668  2001 sgd_solver.cpp:105] Iteration 360, lr = 0.003
+I20261211 19:04:36.490721  2001 solver.cpp:218] Iteration 380 (9.48767 iter/s, 2.108s/20 iters), loss = 1.12698
+I20261211 19:04:36.490767  2001 solver.cpp:237]     Train net output #0: loss = 1.12698 (* 1 = 1.12698 loss)
+I20261211 19:04:36.490772  2001 sgd_solver.cpp:105] Iteration 380, lr = 0.003
+I20261211 19:04:38.594388  2001 solver.cpp:218] Iteration 400 (9.51022 iter/s, 2.103s/20 iters), loss = 1.09282
+I20261211 19:04:38.594434  2001 solver.cpp:237]     Train net output #0: loss = 1.09282 (* 1 = 1.09282 loss)
+I20261211 19:04:38.594439  2001 sgd_solver.cpp:105] Iteration 400, lr = 0.003
+I20261211 19:04:40.705506  2001 solver.cpp:218] Iteration 420 (9.47418 iter/s, 2.111s/20 iters), loss = 1.20864
+I20261211 19:04:40.705552  2001 solver.cpp:237]     Train net output #0: loss = 1.20864 (* 1 = 1.20864 loss)
+I20261211 19:04:40.705557  2001 sgd_solver.cpp:105] Iteration 420, lr = 0.003
+I20261211 19:04:42.810808  2001 solver.cpp:218] Iteration 440 (9.50119 iter/s, 2.105s/20 iters), loss = 0.901278
+I20261211 19:04:42.810856  2001 solver.cpp:237]     Train net output #0: loss = 0.901278 (* 1 = 0.901278 loss)
+I20261211 19:04:42.810861  2001 sgd_solver.cpp:105] Iteration 440, lr = 0.003
+I20261211 19:04:45.012979  2001 solver.cpp:218] Iteration 460 (9.08265 iter/s, 2.202s/20 iters), loss = 0.872104
+I20261211 19:04:45.013031  2001 solver.cpp:237]     Train net output #0: loss = 0.872104 (* 1 = 0.872104 loss)
+I20261211 19:04:45.013034  2001 sgd_solver.cpp:105] Iteration 460, lr = 0.003
+I20261211 19:04:47.207870  2001 solver.cpp:218] Iteration 480 (9.11577 iter/s, 2.194s/20 iters), loss = 1.25022
+I20261211 19:04:47.207935  2001 solver.cpp:237]     Train net output #0: loss = 1.25022 (* 1 = 1.25022 loss)
+I20261211 19:04:47.207942  2001 sgd_solver.cpp:105] Iteration 480, lr = 0.003
+I20261211 19:04:48.832602  2004 data_layer.cpp:73] Restarting data prefetching from start.
+I20261211 19:04:49.265883  2001 solver.cpp:447] Snapshotting to binary proto file examples/cifar10/cifar10_quick_iter_500.caffemodel
+I20261211 19:04:49.267254  2001 sgd_solver.cpp:273] Snapshotting solver state to binary proto file examples/cifar10/cifar10_quick_iter_500.solverstate
+I20261211 19:04:49.319517  2001 solver.cpp:310] Iteration 500, loss = 1.06576
+I20261211 19:04:49.319561  2001 solver.cpp:330] Iteration 500, Testing net (#0)
+I20261211 19:04:49.319569  2001 net.cpp:676] Ignoring source layer train
+I20261211 19:04:54.046113  2005 data_layer.cpp:73] Restarting data prefetching from start.
+I20261211 19:04:54.240954  2001 solver.cpp:397]     Test net output #0: accuracy = 0.6452
+I20261211 19:04:54.241003  2001 solver.cpp:397]     Test net output #1: loss = 1.00689 (* 1 = 1.00689 loss)
+I20261211 19:04:54.241009  2001 solver.cpp:315] Optimization Done.
+I20261211 19:04:54.241020  2001 caffe.cpp:259] Optimization Done.
+Train accuracy 0.6456, test accuracy 0.6408
+Hit:1 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+Hit:2 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease
+Hit:3 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease
+Hit:4 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 10 not upgraded.
+downloading uv 0.9.5 aarch64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading cpython-3.13.9-linux-aarch64-gnu (download) (27.1MiB)
+ Downloading cpython-3.13.9-linux-aarch64-gnu (download)
+Downloading pygments (1.2MiB)
+ Downloading pygments
+Installed 6 packages in 4ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+../tests/test_outputs.py ......                                          [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_caffe_version_and_source
+PASSED ../tests/test_outputs.py::test_cifar10_model_exists
+PASSED ../tests/test_outputs.py::test_prototxt_files_exist
+PASSED ../tests/test_outputs.py::test_cpu_only_training_configured
+PASSED ../tests/test_outputs.py::test_training_completed_500_iterations
+PASSED ../tests/test_outputs.py::test_model_accuracy_verification
+============================== 6 passed in 5.25s ===============================

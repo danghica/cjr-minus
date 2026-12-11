@@ -1,0 +1,181 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.native
+#1 transferring dockerfile: 966B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#4 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e done
+#4 DONE 0.0s
+
+#5 [2/5] WORKDIR /app
+#5 CACHED
+
+#6 [3/5] RUN apt-get update && apt-get install -y --no-install-recommends     ca-certificates curl qemu-system-x86 nginx novnc websockify python3 socat     procps net-tools vncsnapshot mtools tesseract-ocr libgl1 libglib2.0-0 file     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [4/5] RUN mkdir -p /app/isos && curl --fail --location --retry 3     https://archive.org/download/win311_202508/win311.img --output /app/isos/win311.img
+#7 CACHED
+
+#8 [5/5] RUN echo 'deb http://deb.debian.org/debian bullseye main' > /etc/apt/sources.list.d/qemu-5.2.list     && apt-get update     && apt-get install -y --no-install-recommends --allow-downgrades        qemu-system-x86=1:5.2+dfsg-11+deb11u3        qemu-system-common=1:5.2+dfsg-11+deb11u3        qemu-system-data=1:5.2+dfsg-11+deb11u3     && rm /etc/apt/sources.list.d/qemu-5.2.list     && rm -rf /var/lib/apt/lists/*
+#8 0.140 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#8 0.239 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 0.274 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 0.312 Get:4 http://deb.debian.org/debian bullseye InRelease [75.1 kB]
+#8 0.353 Get:5 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#8 0.541 Get:6 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#8 0.541 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [390 kB]
+#8 0.577 Get:8 http://deb.debian.org/debian bullseye/main arm64 Packages [7955 kB]
+#8 1.649 Fetched 17.4 MB in 2s (11.0 MB/s)
+#8 1.649 Reading package lists...
+#8 2.176 Reading package lists...
+#8 2.593 Building dependency tree...
+#8 2.705 Reading state information...
+#8 2.795 The following packages were automatically installed and are no longer required:
+#8 2.795   libfuse3-3 libsndio7.0 liburing2
+#8 2.795 Use 'apt autoremove' to remove them.
+#8 2.795 The following additional packages will be installed:
+#8 2.795   liburing1 libva-drm2 libva2 libvirglrenderer1 libvulkan1
+#8 2.795 Suggested packages:
+#8 2.795   samba vde2 qemu-block-extra
+#8 2.795 Recommended packages:
+#8 2.795   va-driver-all | va-driver mesa-vulkan-drivers | vulkan-icd qemu-system-gui
+#8 2.795   qemu-utils ovmf
+#8 2.846 The following NEW packages will be installed:
+#8 2.846   liburing1 libva-drm2 libva2 libvirglrenderer1 libvulkan1
+#8 2.847 The following packages will be DOWNGRADED:
+#8 2.847   qemu-system-common qemu-system-data qemu-system-x86
+#8 2.886 0 upgraded, 5 newly installed, 3 downgraded, 0 to remove and 16 not upgraded.
+#8 2.886 Need to get 9266 kB of archives.
+#8 2.886 After this operation, 12.3 MB disk space will be freed.
+#8 2.886 Get:1 http://deb.debian.org/debian bullseye/main arm64 liburing1 arm64 0.7-3 [8420 B]
+#8 2.901 Get:2 http://deb.debian.org/debian bookworm/main arm64 libva2 arm64 2.17.0-1 [65.2 kB]
+#8 2.918 Get:3 http://deb.debian.org/debian bookworm/main arm64 libva-drm2 arm64 2.17.0-1 [16.3 kB]
+#8 2.935 Get:4 http://deb.debian.org/debian bookworm/main arm64 libvulkan1 arm64 1.3.239.0-1 [111 kB]
+#8 2.941 Get:5 http://deb.debian.org/debian bookworm/main arm64 libvirglrenderer1 arm64 0.10.4-1 [325 kB]
+#8 2.983 Get:6 http://deb.debian.org/debian bullseye/main arm64 qemu-system-x86 arm64 1:5.2+dfsg-11+deb11u3 [5971 kB]
+#8 3.070 Get:7 http://deb.debian.org/debian bullseye/main arm64 qemu-system-common arm64 1:5.2+dfsg-11+deb11u3 [1602 kB]
+#8 3.099 Get:8 http://deb.debian.org/debian bullseye/main arm64 qemu-system-data all 1:5.2+dfsg-11+deb11u3 [1167 kB]
+#8 3.169 debconf: delaying package configuration, since apt-utils is not installed
+#8 3.180 Fetched 9266 kB in 0s (35.7 MB/s)
+#8 3.187 Selecting previously unselected package liburing1:arm64.
+#8 3.187 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 17125 files and directories currently installed.)
+#8 3.225 Preparing to unpack .../0-liburing1_0.7-3_arm64.deb ...
+#8 3.230 Unpacking liburing1:arm64 (0.7-3) ...
+#8 3.237 Selecting previously unselected package libva2:arm64.
+#8 3.238 Preparing to unpack .../1-libva2_2.17.0-1_arm64.deb ...
+#8 3.238 Unpacking libva2:arm64 (2.17.0-1) ...
+#8 3.246 Selecting previously unselected package libva-drm2:arm64.
+#8 3.247 Preparing to unpack .../2-libva-drm2_2.17.0-1_arm64.deb ...
+#8 3.247 Unpacking libva-drm2:arm64 (2.17.0-1) ...
+#8 3.254 Selecting previously unselected package libvulkan1:arm64.
+#8 3.255 Preparing to unpack .../3-libvulkan1_1.3.239.0-1_arm64.deb ...
+#8 3.256 Unpacking libvulkan1:arm64 (1.3.239.0-1) ...
+#8 3.266 Selecting previously unselected package libvirglrenderer1:arm64.
+#8 3.267 Preparing to unpack .../4-libvirglrenderer1_0.10.4-1_arm64.deb ...
+#8 3.267 Unpacking libvirglrenderer1:arm64 (0.10.4-1) ...
+#8 3.291 dpkg: warning: downgrading qemu-system-x86 from 1:7.2+dfsg-7+deb12u18+b3 to 1:5.2+dfsg-11+deb11u3
+#8 3.292 Preparing to unpack .../5-qemu-system-x86_1%3a5.2+dfsg-11+deb11u3_arm64.deb ...
+#8 3.294 Unpacking qemu-system-x86 (1:5.2+dfsg-11+deb11u3) over (1:7.2+dfsg-7+deb12u18+b3) ...
+#8 3.569 dpkg: warning: downgrading qemu-system-common from 1:7.2+dfsg-7+deb12u18+b3 to 1:5.2+dfsg-11+deb11u3
+#8 3.570 Preparing to unpack .../6-qemu-system-common_1%3a5.2+dfsg-11+deb11u3_arm64.deb ...
+#8 3.571 Unpacking qemu-system-common (1:5.2+dfsg-11+deb11u3) over (1:7.2+dfsg-7+deb12u18+b3) ...
+#8 3.649 dpkg: warning: downgrading qemu-system-data from 1:7.2+dfsg-7+deb12u18 to 1:5.2+dfsg-11+deb11u3
+#8 3.649 Preparing to unpack .../7-qemu-system-data_1%3a5.2+dfsg-11+deb11u3_all.deb ...
+#8 3.650 Unpacking qemu-system-data (1:5.2+dfsg-11+deb11u3) over (1:7.2+dfsg-7+deb12u18) ...
+#8 3.718 Setting up libva2:arm64 (2.17.0-1) ...
+#8 3.720 Setting up liburing1:arm64 (0.7-3) ...
+#8 3.721 Setting up qemu-system-data (1:5.2+dfsg-11+deb11u3) ...
+#8 3.722 Setting up libvulkan1:arm64 (1.3.239.0-1) ...
+#8 3.723 Setting up libva-drm2:arm64 (2.17.0-1) ...
+#8 3.724 Setting up libvirglrenderer1:arm64 (0.10.4-1) ...
+#8 3.725 Setting up qemu-system-common (1:5.2+dfsg-11+deb11u3) ...
+#8 3.726 Installing new version of config file /etc/qemu-ifup ...
+#8 3.727 Setting up qemu-system-x86 (1:5.2+dfsg-11+deb11u3) ...
+#8 3.729 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#8 3.734 Processing triggers for mailcap (3.70+nmu1) ...
+#8 DONE 3.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.7s done
+#9 exporting manifest sha256:c10a8282c80d35a9d52f087a248f81dcea4233177ca1e9088e971d2a3746cff4 done
+#9 exporting config sha256:f7ecea0c0d3c7650d5146560a7c8b39d294f4d9095664ffa102e382e01ba2af5 done
+#9 exporting attestation manifest sha256:4b925a57533e1e9b647ae1b9401054e55d4f92e36fbd57004331020cffe40d1b done
+#9 exporting manifest list sha256:2707f3c2a7fae4db9a865d9ad33931367eac6df52326a9dcf8e9626930ef55fa done
+#9 naming to docker.io/library/cjr-terminal-bench-install-windows-3.11:latest done
+#9 unpacking to docker.io/library/cjr-terminal-bench-install-windows-3.11:latest 0.1s done
+#9 DONE 0.9s
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [390 kB]
+Fetched 9327 kB in 1s (11.4 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (7.88.1-10+deb12u15).
+The following packages were automatically installed and are no longer required:
+  libfuse3-3 libsndio7.0 liburing2
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 19 not upgraded.
+downloading uv 0.9.5 aarch64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+mtools is already the newest version (4.0.33-1+really4.0.32-1).
+socat is already the newest version (1.7.4.4-2).
+vncsnapshot is already the newest version (1.2a-5.2).
+tesseract-ocr is already the newest version (5.3.0-2).
+The following packages were automatically installed and are no longer required:
+  libfuse3-3 libsndio7.0 liburing2
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 19 not upgraded.
+Downloading cpython-3.13.9-linux-aarch64-gnu (download) (27.1MiB)
+ Downloading cpython-3.13.9-linux-aarch64-gnu (download)
+Downloading pygments (1.2MiB)
+Downloading opencv-python (40.3MiB)
+Downloading numpy (13.6MiB)
+Downloading pillow (6.2MiB)
+ Downloading pygments
+ Downloading pillow
+ Downloading numpy
+ Downloading opencv-python
+Installed 10 packages in 9ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py ....                                            [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_network_status
+PASSED ../tests/test_outputs.py::test_qemu_running_with_correct_params
+PASSED ../tests/test_outputs.py::test_windows_311_core_files_verification
+PASSED ../tests/test_outputs.py::test_windows_keys_with_visual_feedback
+============================== 4 passed in 4.60s ===============================
