@@ -1,0 +1,97 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 680B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.25kB done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#5 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 0.0s done
+#5 DONE 0.0s
+
+#6 [6/7] RUN chmod 444 /app/oewn.sqlite
+#6 CACHED
+
+#7 [2/7] WORKDIR /app
+#7 CACHED
+
+#8 [4/7] RUN apt-get update && apt-get install -y sqlite3
+#8 CACHED
+
+#9 [3/7] RUN apt-get update && apt-get install -y curl
+#9 CACHED
+
+#10 [5/7] RUN curl -L -o /app/oewn.sqlite "https://huggingface.co/datasets/pimpalgaonkar/terminalbench-sqlite-db/resolve/84e42d43436afd2c21b4d3f94c05383fd3a6f78e/oewn.sqlite"
+#10 CACHED
+
+#11 [7/7] COPY task-deps/my-sql-query.sql /app/my-sql-query.sql
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:b1a6caf2ee3ef0d2b5117b89e40072c06a31df66b012e8c6d508a45710b2b49c done
+#12 exporting config sha256:32397098f0e5804e42cb61d06151d34d379ea588efcbebb3414d8659c76c59f8 done
+#12 exporting attestation manifest sha256:4f071e8075a9f6e3327a471990c4d2f477c125d1ea3f8a42f4c18380751f9b5f done
+#12 exporting manifest list sha256:cb5479865ad0f762990897c19bc392398a9c9ce3ab72cd392483c46d0ccda35f done
+#12 naming to docker.io/library/cjr-terminal-bench-query-optimize:latest done
+#12 DONE 0.0s
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 12 not upgraded.
+downloading uv 0.9.5 x86_64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)
+ Downloading cpython-3.13.9-linux-x86_64-gnu (download)
+Downloading pygments (1.2MiB)
+ Downloading pygments
+Installed 6 packages in 51ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 6 items
+
+../tests/test_outputs.py ......                                          [100%]
+
+==================================== PASSES ====================================
+___________________ test_compare_golden_vs_solution_runtime ____________________
+----------------------------- Captured stdout call -----------------------------
+Running iteration 0 of 5
+{'iterations': 5, 'golden': {'median_s': 0.9832759820001229, 'min_s': 0.9784555539990833, 'max_s': 0.9990101160001359}, 'solution': {'median_s': 0.843083805999413, 'min_s': 0.8243918650005071, 'max_s': 0.8767042680010491}, 'speedup_solution_vs_golden': 1.166284982587849}
+___________________ test_solution_contains_single_sql_query ____________________
+----------------------------- Captured stdout call -----------------------------
+✓ Solution file contains exactly one valid SQL SELECT statement
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_compare_golden_vs_my_sql_query_correctness
+PASSED ../tests/test_outputs.py::test_check_for_db_modifications
+PASSED ../tests/test_outputs.py::test_compare_golden_vs_solution_runtime
+PASSED ../tests/test_outputs.py::test_outputs_match_exactly
+PASSED ../tests/test_outputs.py::test_solution_contains_single_sql_query
+PASSED ../tests/test_outputs.py::test_solution_is_small
+======================== 6 passed in 630.86s (0:10:30) =========================

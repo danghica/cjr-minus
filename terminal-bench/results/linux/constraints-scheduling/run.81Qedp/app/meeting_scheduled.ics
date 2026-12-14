@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//cjrminus//Scheduling//EN
+BEGIN:VEVENT
+UID:59330ad9408584c866e76a8ca053cf0b@cjrminus
+DTSTAMP:20261211T210053Z
+DTSTART:20240117T110000Z
+DTEND:20240117T120000Z
+SUMMARY:Team Planning Meeting
+ORGANIZER:mailto:scheduler@example.com
+ATTENDEE:mailto:alice@example.com
+ATTENDEE:mailto:bob@example.com
+ATTENDEE:mailto:carol@example.com
+END:VEVENT
+END:VCALENDAR

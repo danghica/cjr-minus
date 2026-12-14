@@ -1,0 +1,1201 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 316B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.8.15
+#3 DONE 1.4s
+
+#4 [1/9] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#4 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.0s done
+#4 DONE 0.0s
+
+#5 [2/9] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 1.28kB done
+#7 DONE 0.0s
+
+#8 FROM ghcr.io/astral-sh/uv:0.8.15@sha256:a5727064a0de127bdb7c9d3c1383f3a9ac307d9f2d8a391edc7896c54289ced0
+#8 resolve ghcr.io/astral-sh/uv:0.8.15@sha256:a5727064a0de127bdb7c9d3c1383f3a9ac307d9f2d8a391edc7896c54289ced0 done
+#8 sha256:62e48a8cb359f6e3f4375bbaac58fc12a40797b94590ce447f61d2f3f190c493 0B / 98B 0.2s
+#8 sha256:62e48a8cb359f6e3f4375bbaac58fc12a40797b94590ce447f61d2f3f190c493 98B / 98B 0.3s done
+#8 sha256:b5c1d8a02beb46ee3f43053f7563d00d605bb930f63bfbcececd04a7455f5b80 0B / 21.39MB 0.2s
+#8 sha256:b5c1d8a02beb46ee3f43053f7563d00d605bb930f63bfbcececd04a7455f5b80 10.49MB / 21.39MB 0.6s
+#8 sha256:b5c1d8a02beb46ee3f43053f7563d00d605bb930f63bfbcececd04a7455f5b80 14.68MB / 21.39MB 0.8s
+#8 sha256:b5c1d8a02beb46ee3f43053f7563d00d605bb930f63bfbcececd04a7455f5b80 20.97MB / 21.39MB 0.9s
+#8 sha256:b5c1d8a02beb46ee3f43053f7563d00d605bb930f63bfbcececd04a7455f5b80 21.39MB / 21.39MB 0.9s done
+#8 extracting sha256:b5c1d8a02beb46ee3f43053f7563d00d605bb930f63bfbcececd04a7455f5b80
+#8 extracting sha256:b5c1d8a02beb46ee3f43053f7563d00d605bb930f63bfbcececd04a7455f5b80 0.2s done
+#8 DONE 1.2s
+
+#8 FROM ghcr.io/astral-sh/uv:0.8.15@sha256:a5727064a0de127bdb7c9d3c1383f3a9ac307d9f2d8a391edc7896c54289ced0
+#8 extracting sha256:62e48a8cb359f6e3f4375bbaac58fc12a40797b94590ce447f61d2f3f190c493 done
+#8 DONE 1.2s
+
+#9 [stage-0 3/6] COPY --from=ghcr.io/astral-sh/uv:0.8.15 /uv /uvx /bin/
+#9 DONE 0.1s
+
+#10 [stage-0 4/6] COPY setup.py ./
+#10 DONE 0.0s
+
+#11 [stage-0 5/6] RUN uv run setup.py
+#11 2.114 Downloading aiohttp (1.8MiB)
+#11 2.117 Downloading hf-xet (4.2MiB)
+#11 2.120 Downloading numpy (15.0MiB)
+#11 2.121 Downloading pyarrow (52.5MiB)
+#11 2.194 Downloading pandas (11.4MiB)
+#11 2.851  Downloading hf-xet
+#11 2.933  Downloading aiohttp
+#11 3.730  Downloading numpy
+#11 4.670  Downloading pandas
+#11 4.909  Downloading pyarrow
+#11 5.035 Installed 36 packages in 123ms
+#11 11.14 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+#11 17.64 Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 4435 examples [00:00, 16820.04 examples/s]Generating train split: 9178 examples [00:00, 24227.39 examples/s]Generating train split: 13602 examples [00:00, 23661.64 examples/s]Generating train split: 18137 examples [00:00, 24065.34 examples/s]Generating train split: 22590 examples [00:00, 28432.17 examples/s]Generating train split: 32053 examples [00:01, 41908.74 examples/s]Generating train split: 41546 examples [00:01, 45239.16 examples/s]Generating train split: 50510 examples [00:01, 43553.08 examples/s]Generating train split: 59531 examples [00:01, 41923.98 examples/s]Generating train split: 64140 examples [00:01, 40639.66 examples/s]Generating train split: 73387 examples [00:01, 48721.85 examples/s]Generating train split: 82339 examples [00:02, 54979.64 examples/s]Generating train split: 91398 examples [00:02, 58620.28 examples/s]Generating train split: 100344 examples [00:02, 62806.75 examples/s]Generating train split: 109336 examples [00:02, 57192.08 examples/s]Generating train split: 118215 examples [00:02, 50570.25 examples/s]Generating train split: 127363 examples [00:02, 44980.73 examples/s]Generating train split: 136630 examples [00:03, 49051.10 examples/s]Generating train split: 145869 examples [00:03, 54312.25 examples/s]Generating train split: 154999 examples [00:03, 39291.43 examples/s]Generating train split: 164342 examples [00:03, 38197.32 examples/s]Generating train split: 168803 examples [00:04, 32891.62 examples/s]Generating train split: 173282 examples [00:04, 30412.29 examples/s]Generating train split: 177746 examples [00:04, 29760.73 examples/s]Generating train split: 182003 examples [00:04, 30289.59 examples/s]Generating train split: 186637 examples [00:04, 30059.73 examples/s]Generating train split: 195882 examples [00:04, 34288.88 examples/s]Generating train split: 204917 examples [00:05, 35748.07 examples/s]Generating train split: 209378 examples [00:05, 36097.14 examples/s]Generating train split: 214014 examples [00:05, 32217.88 examples/s]Generating train split: 218473 examples [00:05, 29100.94 examples/s]Generating train split: 223006 examples [00:05, 29823.08 examples/s]Generating train split: 232246 examples [00:06, 36096.34 examples/s]Generating train split: 236617 examples [00:06, 35445.19 examples/s]Generating train split: 241218 examples [00:06, 34452.05 examples/s]Generating train split: 250396 examples [00:06, 38143.00 examples/s]Generating train split: 259470 examples [00:06, 46499.60 examples/s]Generating train split: 268486 examples [00:06, 42816.87 examples/s]Generating train split: 277868 examples [00:07, 45735.85 examples/s]Generating train split: 286955 examples [00:07, 41117.02 examples/s]Generating train split: 291456 examples [00:07, 40188.78 examples/s]Generating train split: 295901 examples [00:07, 39371.70 examples/s]Generating train split: 300440 examples [00:07, 37503.42 examples/s]Generating train split: 304853 examples [00:07, 34194.43 examples/s]Generating train split: 309452 examples [00:08, 30571.39 examples/s]Generating train split: 314057 examples [00:08, 32065.20 examples/s]Generating train split: 318529 examples [00:08, 34085.24 examples/s]Generating train split: 323150 examples [00:08, 33574.88 examples/s]Generating train split: 332325 examples [00:08, 41667.55 examples/s]Generating train split: 341256 examples [00:08, 44106.48 examples/s]Generating train split: 345705 examples [00:08, 42178.94 examples/s]Generating train split: 350356 examples [00:09, 41912.43 examples/s]Generating train split: 356317 examples [00:09, 41846.71 examples/s]Generating train split: 356317 examples [00:09, 38930.48 examples/s]
+#11 36.40 Created mini-shard 1/10000
+#11 36.40 Created mini-shard 11/10000
+#11 36.40 Created mini-shard 21/10000
+#11 36.40 Created mini-shard 31/10000
+#11 36.40 Created mini-shard 41/10000
+#11 36.40 Created mini-shard 51/10000
+#11 36.40 Created mini-shard 61/10000
+#11 36.40 Created mini-shard 71/10000
+#11 36.40 Created mini-shard 81/10000
+#11 36.40 Created mini-shard 91/10000
+#11 36.40 Created mini-shard 101/10000
+#11 36.40 Created mini-shard 111/10000
+#11 36.40 Created mini-shard 121/10000
+#11 36.40 Created mini-shard 131/10000
+#11 36.40 Created mini-shard 141/10000
+#11 36.40 Created mini-shard 151/10000
+#11 36.40 Created mini-shard 161/10000
+#11 36.40 Created mini-shard 171/10000
+#11 36.40 Created mini-shard 181/10000
+#11 36.40 Created mini-shard 191/10000
+#11 36.40 Created mini-shard 201/10000
+#11 36.40 Created mini-shard 211/10000
+#11 36.40 Created mini-shard 221/10000
+#11 36.40 Created mini-shard 231/10000
+#11 36.40 Created mini-shard 241/10000
+#11 36.40 Created mini-shard 251/10000
+#11 36.40 Created mini-shard 261/10000
+#11 36.40 Created mini-shard 271/10000
+#11 36.40 Created mini-shard 281/10000
+#11 36.40 Created mini-shard 291/10000
+#11 36.40 Created mini-shard 301/10000
+#11 36.40 Created mini-shard 311/10000
+#11 36.40 Created mini-shard 321/10000
+#11 36.40 Created mini-shard 331/10000
+#11 36.40 Created mini-shard 341/10000
+#11 36.40 Created mini-shard 351/10000
+#11 36.40 Created mini-shard 361/10000
+#11 36.40 Created mini-shard 371/10000
+#11 36.40 Created mini-shard 381/10000
+#11 36.40 Created mini-shard 391/10000
+#11 36.40 Created mini-shard 401/10000
+#11 36.40 Created mini-shard 411/10000
+#11 36.40 Created mini-shard 421/10000
+#11 36.40 Created mini-shard 431/10000
+#11 36.40 Created mini-shard 441/10000
+#11 36.40 Created mini-shard 451/10000
+#11 36.40 Created mini-shard 461/10000
+#11 36.40 Created mini-shard 471/10000
+#11 36.40 Created mini-shard 481/10000
+#11 36.40 Created mini-shard 491/10000
+#11 36.40 Created mini-shard 501/10000
+#11 36.40 Created mini-shard 511/10000
+#11 36.40 Created mini-shard 521/10000
+#11 36.40 Created mini-shard 531/10000
+#11 36.40 Created mini-shard 541/10000
+#11 36.40 Created mini-shard 551/10000
+#11 36.40 Created mini-shard 561/10000
+#11 36.40 Created mini-shard 571/10000
+#11 36.40 Created mini-shard 581/10000
+#11 36.40 Created mini-shard 591/10000
+#11 36.40 Created mini-shard 601/10000
+#11 36.40 Created mini-shard 611/10000
+#11 36.40 Created mini-shard 621/10000
+#11 36.40 Created mini-shard 631/10000
+#11 36.40 Created mini-shard 641/10000
+#11 36.40 Created mini-shard 651/10000
+#11 36.40 Created mini-shard 661/10000
+#11 36.40 Created mini-shard 671/10000
+#11 36.40 Created mini-shard 681/10000
+#11 36.40 Created mini-shard 691/10000
+#11 36.40 Created mini-shard 701/10000
+#11 36.40 Created mini-shard 711/10000
+#11 36.40 Created mini-shard 721/10000
+#11 36.40 Created mini-shard 731/10000
+#11 36.40 Created mini-shard 741/10000
+#11 36.40 Created mini-shard 751/10000
+#11 36.40 Created mini-shard 761/10000
+#11 36.40 Created mini-shard 771/10000
+#11 36.40 Created mini-shard 781/10000
+#11 36.40 Created mini-shard 791/10000
+#11 36.40 Created mini-shard 801/10000
+#11 36.40 Created mini-shard 811/10000
+#11 36.40 Created mini-shard 821/10000
+#11 36.40 Created mini-shard 831/10000
+#11 36.40 Created mini-shard 841/10000
+#11 36.40 Created mini-shard 851/10000
+#11 36.40 Created mini-shard 861/10000
+#11 36.40 Created mini-shard 871/10000
+#11 36.40 Created mini-shard 881/10000
+#11 36.40 Created mini-shard 891/10000
+#11 36.40 Created mini-shard 901/10000
+#11 36.40 Created mini-shard 911/10000
+#11 36.40 Created mini-shard 921/10000
+#11 36.40 Created mini-shard 931/10000
+#11 36.40 Created mini-shard 941/10000
+#11 36.40 Created mini-shard 951/10000
+#11 36.40 Created mini-shard 961/10000
+#11 36.40 Created mini-shard 971/10000
+#11 36.40 Created mini-shard 981/10000
+#11 36.40 Created mini-shard 991/10000
+#11 36.40 Created mini-shard 1001/10000
+#11 36.40 Created mini-shard 1011/10000
+#11 36.40 Created mini-shard 1021/10000
+#11 36.40 Created mini-shard 1031/10000
+#11 36.40 Created mini-shard 1041/10000
+#11 36.40 Created mini-shard 1051/10000
+#11 36.40 Created mini-shard 1061/10000
+#11 36.40 Created mini-shard 1071/10000
+#11 36.40 Created mini-shard 1081/10000
+#11 36.40 Created mini-shard 1091/10000
+#11 36.40 Created mini-shard 1101/10000
+#11 36.40 Created mini-shard 1111/10000
+#11 36.40 Created mini-shard 1121/10000
+#11 36.40 Created mini-shard 1131/10000
+#11 36.40 Created mini-shard 1141/10000
+#11 36.40 Created mini-shard 1151/10000
+#11 36.40 Created mini-shard 1161/10000
+#11 36.40 Created mini-shard 1171/10000
+#11 36.40 Created mini-shard 1181/10000
+#11 36.40 Created mini-shard 1191/10000
+#11 36.40 Created mini-shard 1201/10000
+#11 36.40 Created mini-shard 1211/10000
+#11 36.40 Created mini-shard 1221/10000
+#11 36.40 Created mini-shard 1231/10000
+#11 36.40 Created mini-shard 1241/10000
+#11 36.40 Created mini-shard 1251/10000
+#11 36.40 Created mini-shard 1261/10000
+#11 36.40 Created mini-shard 1271/10000
+#11 36.40 Created mini-shard 1281/10000
+#11 36.40 Created mini-shard 1291/10000
+#11 36.40 Created mini-shard 1301/10000
+#11 36.40 Created mini-shard 1311/10000
+#11 36.40 Created mini-shard 1321/10000
+#11 36.40 Created mini-shard 1331/10000
+#11 36.40 Created mini-shard 1341/10000
+#11 36.40 Created mini-shard 1351/10000
+#11 36.40 Created mini-shard 1361/10000
+#11 36.40 Created mini-shard 1371/10000
+#11 36.40 Created mini-shard 1381/10000
+#11 36.40 Created mini-shard 1391/10000
+#11 36.40 Created mini-shard 1401/10000
+#11 36.40 Created mini-shard 1411/10000
+#11 36.40 Created mini-shard 1421/10000
+#11 36.40 Created mini-shard 1431/10000
+#11 36.40 Created mini-shard 1441/10000
+#11 36.40 Created mini-shard 1451/10000
+#11 36.40 Created mini-shard 1461/10000
+#11 36.40 Created mini-shard 1471/10000
+#11 36.40 Created mini-shard 1481/10000
+#11 36.40 Created mini-shard 1491/10000
+#11 36.40 Created mini-shard 1501/10000
+#11 36.40 Created mini-shard 1511/10000
+#11 36.40 Created mini-shard 1521/10000
+#11 36.40 Created mini-shard 1531/10000
+#11 36.40 Created mini-shard 1541/10000
+#11 36.40 Created mini-shard 1551/10000
+#11 36.40 Created mini-shard 1561/10000
+#11 36.40 Created mini-shard 1571/10000
+#11 36.40 Created mini-shard 1581/10000
+#11 36.40 Created mini-shard 1591/10000
+#11 36.40 Created mini-shard 1601/10000
+#11 36.40 Created mini-shard 1611/10000
+#11 36.40 Created mini-shard 1621/10000
+#11 36.40 Created mini-shard 1631/10000
+#11 36.40 Created mini-shard 1641/10000
+#11 36.40 Created mini-shard 1651/10000
+#11 36.40 Created mini-shard 1661/10000
+#11 36.40 Created mini-shard 1671/10000
+#11 36.40 Created mini-shard 1681/10000
+#11 36.40 Created mini-shard 1691/10000
+#11 36.40 Created mini-shard 1701/10000
+#11 36.40 Created mini-shard 1711/10000
+#11 36.40 Created mini-shard 1721/10000
+#11 36.40 Created mini-shard 1731/10000
+#11 36.40 Created mini-shard 1741/10000
+#11 36.40 Created mini-shard 1751/10000
+#11 36.40 Created mini-shard 1761/10000
+#11 36.40 Created mini-shard 1771/10000
+#11 36.40 Created mini-shard 1781/10000
+#11 36.40 Created mini-shard 1791/10000
+#11 36.40 Created mini-shard 1801/10000
+#11 36.40 Created mini-shard 1811/10000
+#11 36.40 Created mini-shard 1821/10000
+#11 36.40 Created mini-shard 1831/10000
+#11 36.40 Created mini-shard 1841/10000
+#11 36.40 Created mini-shard 1851/10000
+#11 36.40 Created mini-shard 1861/10000
+#11 36.40 Created mini-shard 1871/10000
+#11 36.40 Created mini-shard 1881/10000
+#11 36.40 Created mini-shard 1891/10000
+#11 36.40 Created mini-shard 1901/10000
+#11 36.40 Created mini-shard 1911/10000
+#11 36.40 Created mini-shard 1921/10000
+#11 36.40 Created mini-shard 1931/10000
+#11 36.40 Created mini-shard 1941/10000
+#11 36.40 Created mini-shard 1951/10000
+#11 36.40 Created mini-shard 1961/10000
+#11 36.40 Created mini-shard 1971/10000
+#11 36.40 Created mini-shard 1981/10000
+#11 36.40 Created mini-shard 1991/10000
+#11 36.40 Created mini-shard 2001/10000
+#11 36.40 Created mini-shard 2011/10000
+#11 36.40 Created mini-shard 2021/10000
+#11 36.40 Created mini-shard 2031/10000
+#11 36.40 Created mini-shard 2041/10000
+#11 36.40 Created mini-shard 2051/10000
+#11 36.40 Created mini-shard 2061/10000
+#11 36.40 Created mini-shard 2071/10000
+#11 36.40 Created mini-shard 2081/10000
+#11 36.40 Created mini-shard 2091/10000
+#11 36.40 Created mini-shard 2101/10000
+#11 36.40 Created mini-shard 2111/10000
+#11 36.40 Created mini-shard 2121/10000
+#11 36.40 Created mini-shard 2131/10000
+#11 36.40 Created mini-shard 2141/10000
+#11 36.40 Created mini-shard 2151/10000
+#11 36.40 Created mini-shard 2161/10000
+#11 36.40 Created mini-shard 2171/10000
+#11 36.40 Created mini-shard 2181/10000
+#11 36.40 Created mini-shard 2191/10000
+#11 36.40 Created mini-shard 2201/10000
+#11 36.40 Created mini-shard 2211/10000
+#11 36.40 Created mini-shard 2221/10000
+#11 36.40 Created mini-shard 2231/10000
+#11 36.40 Created mini-shard 2241/10000
+#11 36.40 Created mini-shard 2251/10000
+#11 36.40 Created mini-shard 2261/10000
+#11 36.40 Created mini-shard 2271/10000
+#11 36.40 Created mini-shard 2281/10000
+#11 36.40 Created mini-shard 2291/10000
+#11 36.40 Created mini-shard 2301/10000
+#11 36.40 Created mini-shard 2311/10000
+#11 36.40 Created mini-shard 2321/10000
+#11 36.40 Created mini-shard 2331/10000
+#11 36.40 Created mini-shard 2341/10000
+#11 36.40 Created mini-shard 2351/10000
+#11 36.40 Created mini-shard 2361/10000
+#11 36.40 Created mini-shard 2371/10000
+#11 36.40 Created mini-shard 2381/10000
+#11 36.40 Created mini-shard 2391/10000
+#11 36.40 Created mini-shard 2401/10000
+#11 36.40 Created mini-shard 2411/10000
+#11 36.40 Created mini-shard 2421/10000
+#11 36.40 Created mini-shard 2431/10000
+#11 36.40 Created mini-shard 2441/10000
+#11 36.40 Created mini-shard 2451/10000
+#11 36.40 Created mini-shard 2461/10000
+#11 36.40 Created mini-shard 2471/10000
+#11 36.40 Created mini-shard 2481/10000
+#11 36.40 Created mini-shard 2491/10000
+#11 36.40 Created mini-shard 2501/10000
+#11 36.40 Created mini-shard 2511/10000
+#11 36.40 Created mini-shard 2521/10000
+#11 36.40 Created mini-shard 2531/10000
+#11 36.40 Created mini-shard 2541/10000
+#11 36.40 Created mini-shard 2551/10000
+#11 36.40 Created mini-shard 2561/10000
+#11 36.40 Created mini-shard 2571/10000
+#11 36.40 Created mini-shard 2581/10000
+#11 36.40 Created mini-shard 2591/10000
+#11 36.40 Created mini-shard 2601/10000
+#11 36.40 Created mini-shard 2611/10000
+#11 36.40 Created mini-shard 2621/10000
+#11 36.40 Created mini-shard 2631/10000
+#11 36.40 Created mini-shard 2641/10000
+#11 36.40 Created mini-shard 2651/10000
+#11 36.40 Created mini-shard 2661/10000
+#11 36.40 Created mini-shard 2671/10000
+#11 36.40 Created mini-shard 2681/10000
+#11 36.40 Created mini-shard 2691/10000
+#11 36.40 Created mini-shard 2701/10000
+#11 36.40 Created mini-shard 2711/10000
+#11 36.40 Created mini-shard 2721/10000
+#11 36.40 Created mini-shard 2731/10000
+#11 36.40 Created mini-shard 2741/10000
+#11 36.40 Created mini-shard 2751/10000
+#11 36.40 Created mini-shard 2761/10000
+#11 44.77 Created mini-shard 2771/10000
+#11 44.77 Created mini-shard 2781/10000
+#11 44.77 Created mini-shard 2791/10000
+#11 44.77 Created mini-shard 2801/10000
+#11 44.77 Created mini-shard 2811/10000
+#11 44.77 Created mini-shard 2821/10000
+#11 44.77 Created mini-shard 2831/10000
+#11 44.77 Created mini-shard 2841/10000
+#11 44.77 Created mini-shard 2851/10000
+#11 44.77 Created mini-shard 2861/10000
+#11 44.77 Created mini-shard 2871/10000
+#11 44.77 Created mini-shard 2881/10000
+#11 44.77 Created mini-shard 2891/10000
+#11 44.77 Created mini-shard 2901/10000
+#11 44.77 Created mini-shard 2911/10000
+#11 44.77 Created mini-shard 2921/10000
+#11 44.77 Created mini-shard 2931/10000
+#11 44.77 Created mini-shard 2941/10000
+#11 44.77 Created mini-shard 2951/10000
+#11 44.77 Created mini-shard 2961/10000
+#11 44.77 Created mini-shard 2971/10000
+#11 44.77 Created mini-shard 2981/10000
+#11 44.77 Created mini-shard 2991/10000
+#11 44.77 Created mini-shard 3001/10000
+#11 44.77 Created mini-shard 3011/10000
+#11 44.77 Created mini-shard 3021/10000
+#11 44.77 Created mini-shard 3031/10000
+#11 44.77 Created mini-shard 3041/10000
+#11 44.77 Created mini-shard 3051/10000
+#11 44.77 Created mini-shard 3061/10000
+#11 44.77 Created mini-shard 3071/10000
+#11 44.77 Created mini-shard 3081/10000
+#11 44.77 Created mini-shard 3091/10000
+#11 44.77 Created mini-shard 3101/10000
+#11 44.77 Created mini-shard 3111/10000
+#11 44.77 Created mini-shard 3121/10000
+#11 44.77 Created mini-shard 3131/10000
+#11 44.77 Created mini-shard 3141/10000
+#11 44.77 Created mini-shard 3151/10000
+#11 44.77 Created mini-shard 3161/10000
+#11 44.77 Created mini-shard 3171/10000
+#11 44.77 Created mini-shard 3181/10000
+#11 44.77 Created mini-shard 3191/10000
+#11 44.77 Created mini-shard 3201/10000
+#11 44.77 Created mini-shard 3211/10000
+#11 44.77 Created mini-shard 3221/10000
+#11 44.77 Created mini-shard 3231/10000
+#11 44.77 Created mini-shard 3241/10000
+#11 44.77 Created mini-shard 3251/10000
+#11 44.77 Created mini-shard 3261/10000
+#11 44.77 Created mini-shard 3271/10000
+#11 44.77 Created mini-shard 3281/10000
+#11 44.77 Created mini-shard 3291/10000
+#11 44.77 Created mini-shard 3301/10000
+#11 44.77 Created mini-shard 3311/10000
+#11 44.77 Created mini-shard 3321/10000
+#11 44.77 Created mini-shard 3331/10000
+#11 44.77 Created mini-shard 3341/10000
+#11 44.77 Created mini-shard 3351/10000
+#11 44.77 Created mini-shard 3361/10000
+#11 44.77 Created mini-shard 3371/10000
+#11 44.77 Created mini-shard 3381/10000
+#11 44.77 Created mini-shard 3391/10000
+#11 44.77 Created mini-shard 3401/10000
+#11 44.77 Created mini-shard 3411/10000
+#11 44.77 Created mini-shard 3421/10000
+#11 44.77 Created mini-shard 3431/10000
+#11 44.77 Created mini-shard 3441/10000
+#11 44.77 Created mini-shard 3451/10000
+#11 44.77 Created mini-shard 3461/10000
+#11 44.77 Created mini-shard 3471/10000
+#11 44.77 Created mini-shard 3481/10000
+#11 44.77 Created mini-shard 3491/10000
+#11 44.77 Created mini-shard 3501/10000
+#11 44.77 Created mini-shard 3511/10000
+#11 44.77 Created mini-shard 3521/10000
+#11 44.77 Created mini-shard 3531/10000
+#11 44.77 Created mini-shard 3541/10000
+#11 44.77 Created mini-shard 3551/10000
+#11 44.77 Created mini-shard 3561/10000
+#11 44.77 Created mini-shard 3571/10000
+#11 44.77 Created mini-shard 3581/10000
+#11 44.77 Created mini-shard 3591/10000
+#11 44.77 Created mini-shard 3601/10000
+#11 44.77 Created mini-shard 3611/10000
+#11 44.77 Created mini-shard 3621/10000
+#11 44.77 Created mini-shard 3631/10000
+#11 44.77 Created mini-shard 3641/10000
+#11 44.77 Created mini-shard 3651/10000
+#11 44.77 Created mini-shard 3661/10000
+#11 44.77 Created mini-shard 3671/10000
+#11 44.77 Created mini-shard 3681/10000
+#11 44.77 Created mini-shard 3691/10000
+#11 44.77 Created mini-shard 3701/10000
+#11 44.77 Created mini-shard 3711/10000
+#11 44.77 Created mini-shard 3721/10000
+#11 44.77 Created mini-shard 3731/10000
+#11 44.77 Created mini-shard 3741/10000
+#11 44.77 Created mini-shard 3751/10000
+#11 44.77 Created mini-shard 3761/10000
+#11 44.77 Created mini-shard 3771/10000
+#11 44.77 Created mini-shard 3781/10000
+#11 44.77 Created mini-shard 3791/10000
+#11 44.77 Created mini-shard 3801/10000
+#11 44.77 Created mini-shard 3811/10000
+#11 44.77 Created mini-shard 3821/10000
+#11 44.77 Created mini-shard 3831/10000
+#11 44.77 Created mini-shard 3841/10000
+#11 44.77 Created mini-shard 3851/10000
+#11 44.77 Created mini-shard 3861/10000
+#11 44.77 Created mini-shard 3871/10000
+#11 44.77 Created mini-shard 3881/10000
+#11 44.77 Created mini-shard 3891/10000
+#11 44.77 Created mini-shard 3901/10000
+#11 44.77 Created mini-shard 3911/10000
+#11 44.77 Created mini-shard 3921/10000
+#11 44.77 Created mini-shard 3931/10000
+#11 44.77 Created mini-shard 3941/10000
+#11 44.77 Created mini-shard 3951/10000
+#11 44.77 Created mini-shard 3961/10000
+#11 44.77 Created mini-shard 3971/10000
+#11 44.77 Created mini-shard 3981/10000
+#11 44.77 Created mini-shard 3991/10000
+#11 44.77 Created mini-shard 4001/10000
+#11 44.77 Created mini-shard 4011/10000
+#11 44.77 Created mini-shard 4021/10000
+#11 44.77 Created mini-shard 4031/10000
+#11 44.77 Created mini-shard 4041/10000
+#11 44.77 Created mini-shard 4051/10000
+#11 44.77 Created mini-shard 4061/10000
+#11 44.77 Created mini-shard 4071/10000
+#11 44.77 Created mini-shard 4081/10000
+#11 44.77 Created mini-shard 4091/10000
+#11 44.77 Created mini-shard 4101/10000
+#11 44.77 Created mini-shard 4111/10000
+#11 44.77 Created mini-shard 4121/10000
+#11 44.77 Created mini-shard 4131/10000
+#11 44.77 Created mini-shard 4141/10000
+#11 44.77 Created mini-shard 4151/10000
+#11 44.77 Created mini-shard 4161/10000
+#11 44.77 Created mini-shard 4171/10000
+#11 44.77 Created mini-shard 4181/10000
+#11 44.77 Created mini-shard 4191/10000
+#11 44.77 Created mini-shard 4201/10000
+#11 44.77 Created mini-shard 4211/10000
+#11 44.77 Created mini-shard 4221/10000
+#11 44.77 Created mini-shard 4231/10000
+#11 44.77 Created mini-shard 4241/10000
+#11 44.77 Created mini-shard 4251/10000
+#11 44.77 Created mini-shard 4261/10000
+#11 44.77 Created mini-shard 4271/10000
+#11 44.77 Created mini-shard 4281/10000
+#11 44.77 Created mini-shard 4291/10000
+#11 44.77 Created mini-shard 4301/10000
+#11 44.77 Created mini-shard 4311/10000
+#11 44.77 Created mini-shard 4321/10000
+#11 44.77 Created mini-shard 4331/10000
+#11 44.77 Created mini-shard 4341/10000
+#11 44.77 Created mini-shard 4351/10000
+#11 44.77 Created mini-shard 4361/10000
+#11 44.77 Created mini-shard 4371/10000
+#11 44.77 Created mini-shard 4381/10000
+#11 44.77 Created mini-shard 4391/10000
+#11 44.77 Created mini-shard 4401/10000
+#11 44.77 Created mini-shard 4411/10000
+#11 44.77 Created mini-shard 4421/10000
+#11 44.77 Created mini-shard 4431/10000
+#11 44.77 Created mini-shard 4441/10000
+#11 44.77 Created mini-shard 4451/10000
+#11 44.77 Created mini-shard 4461/10000
+#11 44.77 Created mini-shard 4471/10000
+#11 44.77 Created mini-shard 4481/10000
+#11 44.77 Created mini-shard 4491/10000
+#11 44.77 Created mini-shard 4501/10000
+#11 44.77 Created mini-shard 4511/10000
+#11 44.77 Created mini-shard 4521/10000
+#11 44.77 Created mini-shard 4531/10000
+#11 44.77 Created mini-shard 4541/10000
+#11 44.77 Created mini-shard 4551/10000
+#11 44.77 Created mini-shard 4561/10000
+#11 44.77 Created mini-shard 4571/10000
+#11 44.77 Created mini-shard 4581/10000
+#11 44.77 Created mini-shard 4591/10000
+#11 44.77 Created mini-shard 4601/10000
+#11 44.77 Created mini-shard 4611/10000
+#11 44.77 Created mini-shard 4621/10000
+#11 44.77 Created mini-shard 4631/10000
+#11 44.77 Created mini-shard 4641/10000
+#11 44.77 Created mini-shard 4651/10000
+#11 44.77 Created mini-shard 4661/10000
+#11 44.77 Created mini-shard 4671/10000
+#11 44.77 Created mini-shard 4681/10000
+#11 44.77 Created mini-shard 4691/10000
+#11 44.77 Created mini-shard 4701/10000
+#11 44.77 Created mini-shard 4711/10000
+#11 44.77 Created mini-shard 4721/10000
+#11 44.77 Created mini-shard 4731/10000
+#11 44.77 Created mini-shard 4741/10000
+#11 44.77 Created mini-shard 4751/10000
+#11 44.77 Created mini-shard 4761/10000
+#11 44.77 Created mini-shard 4771/10000
+#11 44.77 Created mini-shard 4781/10000
+#11 44.77 Created mini-shard 4791/10000
+#11 44.77 Created mini-shard 4801/10000
+#11 44.77 Created mini-shard 4811/10000
+#11 44.77 Created mini-shard 4821/10000
+#11 44.77 Created mini-shard 4831/10000
+#11 44.77 Created mini-shard 4841/10000
+#11 44.77 Created mini-shard 4851/10000
+#11 44.77 Created mini-shard 4861/10000
+#11 44.77 Created mini-shard 4871/10000
+#11 44.77 Created mini-shard 4881/10000
+#11 44.77 Created mini-shard 4891/10000
+#11 44.77 Created mini-shard 4901/10000
+#11 44.77 Created mini-shard 4911/10000
+#11 44.77 Created mini-shard 4921/10000
+#11 44.77 Created mini-shard 4931/10000
+#11 44.77 Created mini-shard 4941/10000
+#11 44.77 Created mini-shard 4951/10000
+#11 44.77 Created mini-shard 4961/10000
+#11 44.77 Created mini-shard 4971/10000
+#11 44.77 Created mini-shard 4981/10000
+#11 44.77 Created mini-shard 4991/10000
+#11 44.77 Created mini-shard 5001/10000
+#11 44.77 Created mini-shard 5011/10000
+#11 44.77 Created mini-shard 5021/10000
+#11 44.77 Created mini-shard 5031/10000
+#11 44.77 Created mini-shard 5041/10000
+#11 44.77 Created mini-shard 5051/10000
+#11 44.77 Created mini-shard 5061/10000
+#11 44.77 Created mini-shard 5071/10000
+#11 44.77 Created mini-shard 5081/10000
+#11 44.77 Created mini-shard 5091/10000
+#11 44.77 Created mini-shard 5101/10000
+#11 44.77 Created mini-shard 5111/10000
+#11 44.77 Created mini-shard 5121/10000
+#11 44.77 Created mini-shard 5131/10000
+#11 44.77 Created mini-shard 5141/10000
+#11 44.77 Created mini-shard 5151/10000
+#11 44.77 Created mini-shard 5161/10000
+#11 44.77 Created mini-shard 5171/10000
+#11 44.77 Created mini-shard 5181/10000
+#11 44.77 Created mini-shard 5191/10000
+#11 44.77 Created mini-shard 5201/10000
+#11 44.77 Created mini-shard 5211/10000
+#11 44.77 Created mini-shard 5221/10000
+#11 44.77 Created mini-shard 5231/10000
+#11 44.77 Created mini-shard 5241/10000
+#11 44.77 Created mini-shard 5251/10000
+#11 44.77 Created mini-shard 5261/10000
+#11 44.77 Created mini-shard 5271/10000
+#11 44.77 Created mini-shard 5281/10000
+#11 44.77 Created mini-shard 5291/10000
+#11 44.77 Created mini-shard 5301/10000
+#11 44.77 Created mini-shard 5311/10000
+#11 44.77 Created mini-shard 5321/10000
+#11 44.77 Created mini-shard 5331/10000
+#11 44.77 Created mini-shard 5341/10000
+#11 44.77 Created mini-shard 5351/10000
+#11 44.77 Created mini-shard 5361/10000
+#11 44.77 Created mini-shard 5371/10000
+#11 44.77 Created mini-shard 5381/10000
+#11 44.77 Created mini-shard 5391/10000
+#11 44.77 Created mini-shard 5401/10000
+#11 44.77 Created mini-shard 5411/10000
+#11 44.77 Created mini-shard 5421/10000
+#11 44.77 Created mini-shard 5431/10000
+#11 44.77 Created mini-shard 5441/10000
+#11 44.77 Created mini-shard 5451/10000
+#11 44.77 Created mini-shard 5461/10000
+#11 44.77 Created mini-shard 5471/10000
+#11 44.77 Created mini-shard 5481/10000
+#11 44.77 Created mini-shard 5491/10000
+#11 44.77 Created mini-shard 5501/10000
+#11 51.98 Created mini-shard 5511/10000
+#11 51.98 Created mini-shard 5521/10000
+#11 51.98 Created mini-shard 5531/10000
+#11 51.98 Created mini-shard 5541/10000
+#11 51.98 Created mini-shard 5551/10000
+#11 51.98 Created mini-shard 5561/10000
+#11 51.98 Created mini-shard 5571/10000
+#11 51.98 Created mini-shard 5581/10000
+#11 51.98 Created mini-shard 5591/10000
+#11 51.98 Created mini-shard 5601/10000
+#11 51.98 Created mini-shard 5611/10000
+#11 51.98 Created mini-shard 5621/10000
+#11 51.98 Created mini-shard 5631/10000
+#11 51.98 Created mini-shard 5641/10000
+#11 51.98 Created mini-shard 5651/10000
+#11 51.98 Created mini-shard 5661/10000
+#11 51.98 Created mini-shard 5671/10000
+#11 51.98 Created mini-shard 5681/10000
+#11 51.98 Created mini-shard 5691/10000
+#11 51.98 Created mini-shard 5701/10000
+#11 51.98 Created mini-shard 5711/10000
+#11 51.98 Created mini-shard 5721/10000
+#11 51.98 Created mini-shard 5731/10000
+#11 51.98 Created mini-shard 5741/10000
+#11 51.98 Created mini-shard 5751/10000
+#11 51.98 Created mini-shard 5761/10000
+#11 51.98 Created mini-shard 5771/10000
+#11 51.98 Created mini-shard 5781/10000
+#11 51.98 Created mini-shard 5791/10000
+#11 51.98 Created mini-shard 5801/10000
+#11 51.98 Created mini-shard 5811/10000
+#11 51.98 Created mini-shard 5821/10000
+#11 51.98 Created mini-shard 5831/10000
+#11 51.98 Created mini-shard 5841/10000
+#11 51.98 Created mini-shard 5851/10000
+#11 51.98 Created mini-shard 5861/10000
+#11 51.98 Created mini-shard 5871/10000
+#11 51.98 Created mini-shard 5881/10000
+#11 51.98 Created mini-shard 5891/10000
+#11 51.98 Created mini-shard 5901/10000
+#11 51.98 Created mini-shard 5911/10000
+#11 51.98 Created mini-shard 5921/10000
+#11 51.98 Created mini-shard 5931/10000
+#11 51.98 Created mini-shard 5941/10000
+#11 51.98 Created mini-shard 5951/10000
+#11 51.98 Created mini-shard 5961/10000
+#11 51.98 Created mini-shard 5971/10000
+#11 51.98 Created mini-shard 5981/10000
+#11 51.98 Created mini-shard 5991/10000
+#11 51.98 Created mini-shard 6001/10000
+#11 51.98 Created mini-shard 6011/10000
+#11 51.98 Created mini-shard 6021/10000
+#11 51.98 Created mini-shard 6031/10000
+#11 51.98 Created mini-shard 6041/10000
+#11 51.98 Created mini-shard 6051/10000
+#11 51.98 Created mini-shard 6061/10000
+#11 51.98 Created mini-shard 6071/10000
+#11 51.98 Created mini-shard 6081/10000
+#11 51.98 Created mini-shard 6091/10000
+#11 51.98 Created mini-shard 6101/10000
+#11 51.98 Created mini-shard 6111/10000
+#11 51.98 Created mini-shard 6121/10000
+#11 51.98 Created mini-shard 6131/10000
+#11 51.98 Created mini-shard 6141/10000
+#11 51.98 Created mini-shard 6151/10000
+#11 51.98 Created mini-shard 6161/10000
+#11 51.98 Created mini-shard 6171/10000
+#11 51.98 Created mini-shard 6181/10000
+#11 51.98 Created mini-shard 6191/10000
+#11 51.98 Created mini-shard 6201/10000
+#11 51.98 Created mini-shard 6211/10000
+#11 51.98 Created mini-shard 6221/10000
+#11 51.98 Created mini-shard 6231/10000
+#11 51.98 Created mini-shard 6241/10000
+#11 51.98 Created mini-shard 6251/10000
+#11 51.98 Created mini-shard 6261/10000
+#11 51.98 Created mini-shard 6271/10000
+#11 51.98 Created mini-shard 6281/10000
+#11 51.98 Created mini-shard 6291/10000
+#11 51.98 Created mini-shard 6301/10000
+#11 51.98 Created mini-shard 6311/10000
+#11 51.98 Created mini-shard 6321/10000
+#11 51.98 Created mini-shard 6331/10000
+#11 51.98 Created mini-shard 6341/10000
+#11 51.98 Created mini-shard 6351/10000
+#11 51.98 Created mini-shard 6361/10000
+#11 51.98 Created mini-shard 6371/10000
+#11 51.98 Created mini-shard 6381/10000
+#11 51.98 Created mini-shard 6391/10000
+#11 51.98 Created mini-shard 6401/10000
+#11 51.98 Created mini-shard 6411/10000
+#11 51.98 Created mini-shard 6421/10000
+#11 51.98 Created mini-shard 6431/10000
+#11 51.98 Created mini-shard 6441/10000
+#11 51.98 Created mini-shard 6451/10000
+#11 51.98 Created mini-shard 6461/10000
+#11 51.98 Created mini-shard 6471/10000
+#11 51.98 Created mini-shard 6481/10000
+#11 51.98 Created mini-shard 6491/10000
+#11 51.98 Created mini-shard 6501/10000
+#11 51.98 Created mini-shard 6511/10000
+#11 51.98 Created mini-shard 6521/10000
+#11 51.98 Created mini-shard 6531/10000
+#11 51.98 Created mini-shard 6541/10000
+#11 51.98 Created mini-shard 6551/10000
+#11 51.98 Created mini-shard 6561/10000
+#11 51.98 Created mini-shard 6571/10000
+#11 51.98 Created mini-shard 6581/10000
+#11 51.98 Created mini-shard 6591/10000
+#11 51.98 Created mini-shard 6601/10000
+#11 51.98 Created mini-shard 6611/10000
+#11 51.98 Created mini-shard 6621/10000
+#11 51.98 Created mini-shard 6631/10000
+#11 51.98 Created mini-shard 6641/10000
+#11 51.98 Created mini-shard 6651/10000
+#11 51.98 Created mini-shard 6661/10000
+#11 51.98 Created mini-shard 6671/10000
+#11 51.98 Created mini-shard 6681/10000
+#11 51.98 Created mini-shard 6691/10000
+#11 51.98 Created mini-shard 6701/10000
+#11 51.98 Created mini-shard 6711/10000
+#11 51.98 Created mini-shard 6721/10000
+#11 51.98 Created mini-shard 6731/10000
+#11 51.98 Created mini-shard 6741/10000
+#11 51.98 Created mini-shard 6751/10000
+#11 51.98 Created mini-shard 6761/10000
+#11 51.98 Created mini-shard 6771/10000
+#11 51.98 Created mini-shard 6781/10000
+#11 51.98 Created mini-shard 6791/10000
+#11 51.98 Created mini-shard 6801/10000
+#11 51.98 Created mini-shard 6811/10000
+#11 51.98 Created mini-shard 6821/10000
+#11 51.98 Created mini-shard 6831/10000
+#11 51.98 Created mini-shard 6841/10000
+#11 51.98 Created mini-shard 6851/10000
+#11 51.98 Created mini-shard 6861/10000
+#11 51.98 Created mini-shard 6871/10000
+#11 51.98 Created mini-shard 6881/10000
+#11 51.98 Created mini-shard 6891/10000
+#11 51.98 Created mini-shard 6901/10000
+#11 51.98 Created mini-shard 6911/10000
+#11 51.98 Created mini-shard 6921/10000
+#11 51.98 Created mini-shard 6931/10000
+#11 51.98 Created mini-shard 6941/10000
+#11 51.98 Created mini-shard 6951/10000
+#11 51.98 Created mini-shard 6961/10000
+#11 51.98 Created mini-shard 6971/10000
+#11 51.98 Created mini-shard 6981/10000
+#11 51.98 Created mini-shard 6991/10000
+#11 51.98 Created mini-shard 7001/10000
+#11 51.98 Created mini-shard 7011/10000
+#11 51.98 Created mini-shard 7021/10000
+#11 51.98 Created mini-shard 7031/10000
+#11 51.98 Created mini-shard 7041/10000
+#11 51.98 Created mini-shard 7051/10000
+#11 51.98 Created mini-shard 7061/10000
+#11 51.98 Created mini-shard 7071/10000
+#11 51.98 Created mini-shard 7081/10000
+#11 51.98 Created mini-shard 7091/10000
+#11 51.98 Created mini-shard 7101/10000
+#11 51.98 Created mini-shard 7111/10000
+#11 51.98 Created mini-shard 7121/10000
+#11 51.98 Created mini-shard 7131/10000
+#11 51.98 Created mini-shard 7141/10000
+#11 51.98 Created mini-shard 7151/10000
+#11 51.98 Created mini-shard 7161/10000
+#11 51.98 Created mini-shard 7171/10000
+#11 51.98 Created mini-shard 7181/10000
+#11 51.98 Created mini-shard 7191/10000
+#11 51.98 Created mini-shard 7201/10000
+#11 51.98 Created mini-shard 7211/10000
+#11 51.98 Created mini-shard 7221/10000
+#11 51.98 Created mini-shard 7231/10000
+#11 51.98 Created mini-shard 7241/10000
+#11 51.98 Created mini-shard 7251/10000
+#11 51.98 Created mini-shard 7261/10000
+#11 51.98 Created mini-shard 7271/10000
+#11 51.98 Created mini-shard 7281/10000
+#11 51.98 Created mini-shard 7291/10000
+#11 51.98 Created mini-shard 7301/10000
+#11 51.98 Created mini-shard 7311/10000
+#11 51.98 Created mini-shard 7321/10000
+#11 51.98 Created mini-shard 7331/10000
+#11 51.98 Created mini-shard 7341/10000
+#11 51.98 Created mini-shard 7351/10000
+#11 51.98 Created mini-shard 7361/10000
+#11 51.98 Created mini-shard 7371/10000
+#11 51.98 Created mini-shard 7381/10000
+#11 51.98 Created mini-shard 7391/10000
+#11 51.98 Created mini-shard 7401/10000
+#11 51.98 Created mini-shard 7411/10000
+#11 51.98 Created mini-shard 7421/10000
+#11 51.98 Created mini-shard 7431/10000
+#11 51.98 Created mini-shard 7441/10000
+#11 51.98 Created mini-shard 7451/10000
+#11 51.98 Created mini-shard 7461/10000
+#11 51.98 Created mini-shard 7471/10000
+#11 51.98 Created mini-shard 7481/10000
+#11 51.98 Created mini-shard 7491/10000
+#11 51.98 Created mini-shard 7501/10000
+#11 51.98 Created mini-shard 7511/10000
+#11 51.98 Created mini-shard 7521/10000
+#11 51.98 Created mini-shard 7531/10000
+#11 51.98 Created mini-shard 7541/10000
+#11 51.98 Created mini-shard 7551/10000
+#11 51.98 Created mini-shard 7561/10000
+#11 51.98 Created mini-shard 7571/10000
+#11 51.98 Created mini-shard 7581/10000
+#11 51.98 Created mini-shard 7591/10000
+#11 51.98 Created mini-shard 7601/10000
+#11 51.98 Created mini-shard 7611/10000
+#11 51.98 Created mini-shard 7621/10000
+#11 51.98 Created mini-shard 7631/10000
+#11 51.98 Created mini-shard 7641/10000
+#11 51.98 Created mini-shard 7651/10000
+#11 51.98 Created mini-shard 7661/10000
+#11 51.98 Created mini-shard 7671/10000
+#11 51.98 Created mini-shard 7681/10000
+#11 51.98 Created mini-shard 7691/10000
+#11 51.98 Created mini-shard 7701/10000
+#11 51.98 Created mini-shard 7711/10000
+#11 51.98 Created mini-shard 7721/10000
+#11 51.98 Created mini-shard 7731/10000
+#11 51.98 Created mini-shard 7741/10000
+#11 51.98 Created mini-shard 7751/10000
+#11 51.98 Created mini-shard 7761/10000
+#11 51.98 Created mini-shard 7771/10000
+#11 51.98 Created mini-shard 7781/10000
+#11 51.98 Created mini-shard 7791/10000
+#11 51.98 Created mini-shard 7801/10000
+#11 51.98 Created mini-shard 7811/10000
+#11 51.98 Created mini-shard 7821/10000
+#11 51.98 Created mini-shard 7831/10000
+#11 51.98 Created mini-shard 7841/10000
+#11 51.98 Created mini-shard 7851/10000
+#11 51.98 Created mini-shard 7861/10000
+#11 51.98 Created mini-shard 7871/10000
+#11 51.98 Created mini-shard 7881/10000
+#11 51.98 Created mini-shard 7891/10000
+#11 51.98 Created mini-shard 7901/10000
+#11 51.98 Created mini-shard 7911/10000
+#11 51.98 Created mini-shard 7921/10000
+#11 51.98 Created mini-shard 7931/10000
+#11 51.98 Created mini-shard 7941/10000
+#11 51.98 Created mini-shard 7951/10000
+#11 51.98 Created mini-shard 7961/10000
+#11 51.98 Created mini-shard 7971/10000
+#11 51.98 Created mini-shard 7981/10000
+#11 51.98 Created mini-shard 7991/10000
+#11 51.98 Created mini-shard 8001/10000
+#11 51.98 Created mini-shard 8011/10000
+#11 51.98 Created mini-shard 8021/10000
+#11 51.98 Created mini-shard 8031/10000
+#11 51.98 Created mini-shard 8041/10000
+#11 51.98 Created mini-shard 8051/10000
+#11 51.98 Created mini-shard 8061/10000
+#11 51.98 Created mini-shard 8071/10000
+#11 51.98 Created mini-shard 8081/10000
+#11 51.98 Created mini-shard 8091/10000
+#11 51.98 Created mini-shard 8101/10000
+#11 51.98 Created mini-shard 8111/10000
+#11 51.98 Created mini-shard 8121/10000
+#11 51.98 Created mini-shard 8131/10000
+#11 51.98 Created mini-shard 8141/10000
+#11 51.98 Created mini-shard 8151/10000
+#11 51.98 Created mini-shard 8161/10000
+#11 51.98 Created mini-shard 8171/10000
+#11 51.98 Created mini-shard 8181/10000
+#11 51.98 Created mini-shard 8191/10000
+#11 51.98 Created mini-shard 8201/10000
+#11 51.98 Created mini-shard 8211/10000
+#11 51.98 Created mini-shard 8221/10000
+#11 51.98 Created mini-shard 8231/10000
+#11 51.98 Created mini-shard 8241/10000
+#11 57.77 Created mini-shard 8251/10000
+#11 57.77 Created mini-shard 8261/10000
+#11 57.77 Created mini-shard 8271/10000
+#11 57.77 Created mini-shard 8281/10000
+#11 57.77 Created mini-shard 8291/10000
+#11 57.77 Created mini-shard 8301/10000
+#11 57.77 Created mini-shard 8311/10000
+#11 57.77 Created mini-shard 8321/10000
+#11 57.77 Created mini-shard 8331/10000
+#11 57.77 Created mini-shard 8341/10000
+#11 57.77 Created mini-shard 8351/10000
+#11 57.77 Created mini-shard 8361/10000
+#11 57.77 Created mini-shard 8371/10000
+#11 57.77 Created mini-shard 8381/10000
+#11 57.77 Created mini-shard 8391/10000
+#11 57.77 Created mini-shard 8401/10000
+#11 57.77 Created mini-shard 8411/10000
+#11 57.77 Created mini-shard 8421/10000
+#11 57.77 Created mini-shard 8431/10000
+#11 57.77 Created mini-shard 8441/10000
+#11 57.77 Created mini-shard 8451/10000
+#11 57.77 Created mini-shard 8461/10000
+#11 57.77 Created mini-shard 8471/10000
+#11 57.77 Created mini-shard 8481/10000
+#11 57.77 Created mini-shard 8491/10000
+#11 57.77 Created mini-shard 8501/10000
+#11 57.77 Created mini-shard 8511/10000
+#11 57.77 Created mini-shard 8521/10000
+#11 57.77 Created mini-shard 8531/10000
+#11 57.77 Created mini-shard 8541/10000
+#11 57.77 Created mini-shard 8551/10000
+#11 57.77 Created mini-shard 8561/10000
+#11 57.77 Created mini-shard 8571/10000
+#11 57.77 Created mini-shard 8581/10000
+#11 57.77 Created mini-shard 8591/10000
+#11 57.77 Created mini-shard 8601/10000
+#11 57.77 Created mini-shard 8611/10000
+#11 57.77 Created mini-shard 8621/10000
+#11 57.77 Created mini-shard 8631/10000
+#11 57.77 Created mini-shard 8641/10000
+#11 57.77 Created mini-shard 8651/10000
+#11 57.77 Created mini-shard 8661/10000
+#11 57.77 Created mini-shard 8671/10000
+#11 57.77 Created mini-shard 8681/10000
+#11 57.77 Created mini-shard 8691/10000
+#11 57.77 Created mini-shard 8701/10000
+#11 57.77 Created mini-shard 8711/10000
+#11 57.77 Created mini-shard 8721/10000
+#11 57.77 Created mini-shard 8731/10000
+#11 57.77 Created mini-shard 8741/10000
+#11 57.77 Created mini-shard 8751/10000
+#11 57.77 Created mini-shard 8761/10000
+#11 57.77 Created mini-shard 8771/10000
+#11 57.77 Created mini-shard 8781/10000
+#11 57.77 Created mini-shard 8791/10000
+#11 57.77 Created mini-shard 8801/10000
+#11 57.77 Created mini-shard 8811/10000
+#11 57.77 Created mini-shard 8821/10000
+#11 57.77 Created mini-shard 8831/10000
+#11 57.77 Created mini-shard 8841/10000
+#11 57.77 Created mini-shard 8851/10000
+#11 57.77 Created mini-shard 8861/10000
+#11 57.77 Created mini-shard 8871/10000
+#11 57.77 Created mini-shard 8881/10000
+#11 57.77 Created mini-shard 8891/10000
+#11 57.77 Created mini-shard 8901/10000
+#11 57.77 Created mini-shard 8911/10000
+#11 57.77 Created mini-shard 8921/10000
+#11 57.77 Created mini-shard 8931/10000
+#11 57.77 Created mini-shard 8941/10000
+#11 57.77 Created mini-shard 8951/10000
+#11 57.77 Created mini-shard 8961/10000
+#11 57.77 Created mini-shard 8971/10000
+#11 57.77 Created mini-shard 8981/10000
+#11 57.77 Created mini-shard 8991/10000
+#11 57.77 Created mini-shard 9001/10000
+#11 57.77 Created mini-shard 9011/10000
+#11 57.77 Created mini-shard 9021/10000
+#11 57.77 Created mini-shard 9031/10000
+#11 57.77 Created mini-shard 9041/10000
+#11 57.77 Created mini-shard 9051/10000
+#11 57.77 Created mini-shard 9061/10000
+#11 57.77 Created mini-shard 9071/10000
+#11 57.77 Created mini-shard 9081/10000
+#11 57.77 Created mini-shard 9091/10000
+#11 57.77 Created mini-shard 9101/10000
+#11 57.77 Created mini-shard 9111/10000
+#11 57.77 Created mini-shard 9121/10000
+#11 57.77 Created mini-shard 9131/10000
+#11 57.77 Created mini-shard 9141/10000
+#11 57.77 Created mini-shard 9151/10000
+#11 57.77 Created mini-shard 9161/10000
+#11 57.77 Created mini-shard 9171/10000
+#11 57.77 Created mini-shard 9181/10000
+#11 57.77 Created mini-shard 9191/10000
+#11 57.77 Created mini-shard 9201/10000
+#11 57.77 Created mini-shard 9211/10000
+#11 57.77 Created mini-shard 9221/10000
+#11 57.77 Created mini-shard 9231/10000
+#11 57.77 Created mini-shard 9241/10000
+#11 57.77 Created mini-shard 9251/10000
+#11 57.77 Created mini-shard 9261/10000
+#11 57.77 Created mini-shard 9271/10000
+#11 57.77 Created mini-shard 9281/10000
+#11 57.77 Created mini-shard 9291/10000
+#11 57.77 Created mini-shard 9301/10000
+#11 57.77 Created mini-shard 9311/10000
+#11 57.77 Created mini-shard 9321/10000
+#11 57.77 Created mini-shard 9331/10000
+#11 57.77 Created mini-shard 9341/10000
+#11 57.77 Created mini-shard 9351/10000
+#11 57.77 Created mini-shard 9361/10000
+#11 57.77 Created mini-shard 9371/10000
+#11 57.77 Created mini-shard 9381/10000
+#11 57.77 Created mini-shard 9391/10000
+#11 57.77 Created mini-shard 9401/10000
+#11 57.77 Created mini-shard 9411/10000
+#11 57.77 Created mini-shard 9421/10000
+#11 57.77 Created mini-shard 9431/10000
+#11 57.77 Created mini-shard 9441/10000
+#11 57.77 Created mini-shard 9451/10000
+#11 57.77 Created mini-shard 9461/10000
+#11 57.77 Created mini-shard 9471/10000
+#11 57.77 Created mini-shard 9481/10000
+#11 57.77 Created mini-shard 9491/10000
+#11 57.77 Created mini-shard 9501/10000
+#11 57.77 Created mini-shard 9511/10000
+#11 57.77 Created mini-shard 9521/10000
+#11 57.77 Created mini-shard 9531/10000
+#11 57.77 Created mini-shard 9541/10000
+#11 57.77 Created mini-shard 9551/10000
+#11 57.77 Created mini-shard 9561/10000
+#11 57.77 Created mini-shard 9571/10000
+#11 57.77 Created mini-shard 9581/10000
+#11 57.77 Created mini-shard 9591/10000
+#11 57.77 Created mini-shard 9601/10000
+#11 57.77 Created mini-shard 9611/10000
+#11 57.77 Created mini-shard 9621/10000
+#11 57.77 Created mini-shard 9631/10000
+#11 57.77 Created mini-shard 9641/10000
+#11 57.77 Created mini-shard 9651/10000
+#11 57.77 Created mini-shard 9661/10000
+#11 57.77 Created mini-shard 9671/10000
+#11 57.77 Created mini-shard 9681/10000
+#11 57.77 Created mini-shard 9691/10000
+#11 57.77 Created mini-shard 9701/10000
+#11 57.77 Created mini-shard 9711/10000
+#11 57.77 Created mini-shard 9721/10000
+#11 57.77 Created mini-shard 9731/10000
+#11 57.77 Created mini-shard 9741/10000
+#11 57.77 Created mini-shard 9751/10000
+#11 57.77 Created mini-shard 9761/10000
+#11 57.77 Created mini-shard 9771/10000
+#11 57.77 Created mini-shard 9781/10000
+#11 57.77 Created mini-shard 9791/10000
+#11 57.77 Created mini-shard 9801/10000
+#11 57.77 Created mini-shard 9811/10000
+#11 57.77 Created mini-shard 9821/10000
+#11 57.77 Created mini-shard 9831/10000
+#11 57.77 Created mini-shard 9841/10000
+#11 57.77 Created mini-shard 9851/10000
+#11 57.77 Created mini-shard 9861/10000
+#11 57.77 Created mini-shard 9871/10000
+#11 57.77 Created mini-shard 9881/10000
+#11 57.77 Created mini-shard 9891/10000
+#11 DONE 59.0s
+
+#12 [stage-0 6/6] RUN rm setup.py
+#12 DONE 0.5s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 82.1s done
+#13 exporting manifest sha256:d7f6c44af4703acf3f0f5e7827343e402d92653a55d5ba6fdb28d4c014c8e2c7 0.0s done
+#13 exporting config sha256:8827c6599ebd13ccc77d7259ec1ce7caaf409cf74fed86f245cd29fe4fca1a5b done
+#13 exporting attestation manifest sha256:a6cc8f93cfc799692a0e4aeb22ae38f25d156cf864dbb2ca27a2bc6dc845bf43 done
+#13 exporting manifest list sha256:10f6c55717254151c0bc2f58df6c38c9f57063869697ffa51dc64fab9a88119c done
+#13 naming to docker.io/library/cjr-terminal-bench-reshard-c4-data:latest done
+#13 DONE 82.2s
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: .venv
+Resolved 1 package in 140ms
+Audited in 1ms
+Downloading pygments (1.2MiB)
+ Downloading pygments
+Installed 41 packages in 2.37s
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: anyio-4.16.0, json-ctrf-0.3.5
+collected 1 item
+
+../tests/test_outputs.py .                                               [100%]
+
+==================================== PASSES ====================================
+______________________ test_compress_decompress_workflow _______________________
+---------------------------- Captured stdout setup -----------------------------
+Generating test data.
+Generated mini-shard 1/10000
+Generated mini-shard 101/10000
+Generated mini-shard 201/10000
+Generated mini-shard 301/10000
+Generated mini-shard 401/10000
+Generated mini-shard 501/10000
+Generated mini-shard 601/10000
+Generated mini-shard 701/10000
+Generated mini-shard 801/10000
+Generated mini-shard 901/10000
+Generated mini-shard 1001/10000
+Generated mini-shard 1101/10000
+Generated mini-shard 1201/10000
+Generated mini-shard 1301/10000
+Generated mini-shard 1401/10000
+Generated mini-shard 1501/10000
+Generated mini-shard 1601/10000
+Generated mini-shard 1701/10000
+Generated mini-shard 1801/10000
+Generated mini-shard 1901/10000
+Generated mini-shard 2001/10000
+Generated mini-shard 2101/10000
+Generated mini-shard 2201/10000
+Generated mini-shard 2301/10000
+Generated mini-shard 2401/10000
+Generated mini-shard 2501/10000
+Generated mini-shard 2601/10000
+Generated mini-shard 2701/10000
+Generated mini-shard 2801/10000
+Generated mini-shard 2901/10000
+Generated mini-shard 3001/10000
+Generated mini-shard 3101/10000
+Generated mini-shard 3201/10000
+Generated mini-shard 3301/10000
+Generated mini-shard 3401/10000
+Generated mini-shard 3501/10000
+Generated mini-shard 3601/10000
+Generated mini-shard 3701/10000
+Generated mini-shard 3801/10000
+Generated mini-shard 3901/10000
+Generated mini-shard 4001/10000
+Generated mini-shard 4101/10000
+Generated mini-shard 4201/10000
+Generated mini-shard 4301/10000
+Generated mini-shard 4401/10000
+Generated mini-shard 4501/10000
+Generated mini-shard 4601/10000
+Generated mini-shard 4701/10000
+Generated mini-shard 4801/10000
+Generated mini-shard 4901/10000
+Generated mini-shard 5001/10000
+Generated mini-shard 5101/10000
+Generated mini-shard 5201/10000
+Generated mini-shard 5301/10000
+Generated mini-shard 5401/10000
+Generated mini-shard 5501/10000
+Generated mini-shard 5601/10000
+Generated mini-shard 5701/10000
+Generated mini-shard 5801/10000
+Generated mini-shard 5901/10000
+Generated mini-shard 6001/10000
+Generated mini-shard 6101/10000
+Generated mini-shard 6201/10000
+Generated mini-shard 6301/10000
+Generated mini-shard 6401/10000
+Generated mini-shard 6501/10000
+Generated mini-shard 6601/10000
+Generated mini-shard 6701/10000
+Generated mini-shard 6801/10000
+Generated mini-shard 6901/10000
+Generated mini-shard 7001/10000
+Generated mini-shard 7101/10000
+Generated mini-shard 7201/10000
+Generated mini-shard 7301/10000
+Generated mini-shard 7401/10000
+Generated mini-shard 7501/10000
+Generated mini-shard 7601/10000
+Generated mini-shard 7701/10000
+Generated mini-shard 7801/10000
+Generated mini-shard 7901/10000
+Generated mini-shard 8001/10000
+Generated mini-shard 8101/10000
+Generated mini-shard 8201/10000
+Generated mini-shard 8301/10000
+Generated mini-shard 8401/10000
+Generated mini-shard 8501/10000
+Generated mini-shard 8601/10000
+Generated mini-shard 8701/10000
+Generated mini-shard 8801/10000
+Generated mini-shard 8901/10000
+Generated mini-shard 9001/10000
+Generated mini-shard 9101/10000
+Generated mini-shard 9201/10000
+Generated mini-shard 9301/10000
+Generated mini-shard 9401/10000
+Generated mini-shard 9501/10000
+Generated mini-shard 9601/10000
+Generated mini-shard 9701/10000
+Generated mini-shard 9801/10000
+Generated 9898 test files
+---------------------------- Captured stderr setup -----------------------------
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 4628 examples [00:00, 41965.17 examples/s]Generating train split: 14037 examples [00:00, 70053.94 examples/s]Generating train split: 32060 examples [00:00, 86999.89 examples/s]Generating train split: 50561 examples [00:00, 92356.37 examples/s]Generating train split: 68767 examples [00:00, 94873.86 examples/s]Generating train split: 87212 examples [00:00, 96748.59 examples/s]Generating train split: 105527 examples [00:01, 97746.51 examples/s]Generating train split: 119080 examples [00:01, 97454.83 examples/s]Generating train split: 132871 examples [00:01, 97220.37 examples/s]Generating train split: 151171 examples [00:01, 97135.01 examples/s]Generating train split: 169418 examples [00:01, 97889.00 examples/s]Generating train split: 187976 examples [00:01, 98318.45 examples/s]Generating train split: 201256 examples [00:02, 97327.96 examples/s]Generating train split: 215024 examples [00:02, 95786.02 examples/s]Generating train split: 228662 examples [00:02, 91653.71 examples/s]Generating train split: 242080 examples [00:02, 90783.37 examples/s]Generating train split: 260334 examples [00:02, 91180.34 examples/s]Generating train split: 278833 examples [00:02, 92380.87 examples/s]Generating train split: 297116 examples [00:03, 90911.12 examples/s]Generating train split: 310765 examples [00:03, 91187.24 examples/s]Generating train split: 324228 examples [00:03, 90624.09 examples/s]Generating train split: 338040 examples [00:03, 89868.47 examples/s]Generating train split: 347254 examples [00:03, 90043.23 examples/s]Generating train split: 356318 examples [00:03, 89604.83 examples/s]Generating train split: 356318 examples [00:03, 92571.16 examples/s]
+------------------------------ Captured log setup ------------------------------
+WARNING  huggingface_hub.utils._http:_http.py:1043 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+----------------------------- Captured stdout call -----------------------------
+Installing dependencies with uv sync...
+Running compress script: /app/compress.py /app/c4_test_dd98ac9d-eee1-4a0a-88a2-92e009c65a9f/ /app/c4_test_f6d1e7e7-1c28-482f-8e5e-260c447b55ac/
+Compression test passed. Now testing decompression.
+Running decompress script: /app/decompress.py /app/c4_test_f6d1e7e7-1c28-482f-8e5e-260c447b55ac/
+Successfully verified 9898 files match original hashes
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_compress_decompress_workflow
+========================= 1 passed in 60.64s (0:01:00) =========================

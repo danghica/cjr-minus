@@ -47,9 +47,9 @@ root = "TestRaces"
 
 [[lean_lib]]
 name = "Scheduling"
-srcDir = "Applications/constraints-scheduling"
+srcDir = "terminal-bench/constraints-scheduling"
 
 [[lean_exe]]
 name = "schedule"
 root = "ScheduleCLI"
-srcDir = "Applications/constraints-scheduling"
+srcDir = "terminal-bench/constraints-scheduling"

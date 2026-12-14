@@ -1,0 +1,464 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 466B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 1.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 4.35kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#5 DONE 0.1s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0B / 1.29MB 0.2s
+#5 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.2s done
+#5 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 0.2s done
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 7.34MB / 14.47MB 0.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB 0.4s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 6.29MB / 29.84MB 0.5s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 23.07MB / 29.84MB 0.6s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.7s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.7s done
+#5 DONE 1.5s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0.1s done
+#5 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808
+#5 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0.3s done
+#5 DONE 1.9s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 0.0s done
+#5 DONE 1.9s
+
+#6 [2/5] RUN apt-get update && apt-get install -y     tmux     asciinema     && rm -rf /var/lib/apt/lists/*
+#6 0.791 Hit:1 http://deb.debian.org/debian trixie InRelease
+#6 0.802 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#6 0.844 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#6 1.057 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#6 1.432 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#6 1.449 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+#6 2.700 Fetched 10.1 MB in 2s (4706 kB/s)
+#6 2.700 Reading package lists...
+#6 3.929 Reading package lists...
+#6 4.866 Building dependency tree...
+#6 5.015 Reading state information...
+#6 5.196 The following additional packages will be installed:
+#6 5.199   libevent-core-2.1-7t64 libexpat1 libjemalloc2 libpython3-stdlib
+#6 5.199   libpython3.13-minimal libpython3.13-stdlib media-types python3
+#6 5.199   python3-autocommand python3-inflect python3-jaraco.context
+#6 5.199   python3-jaraco.functools python3-minimal python3-more-itertools
+#6 5.199   python3-pkg-resources python3-typeguard python3-typing-extensions python3.13
+#6 5.199   python3.13-minimal
+#6 5.199 Suggested packages:
+#6 5.199   python3-doc python3-tk python3-venv python3-setuptools python3.13-venv
+#6 5.199   python3.13-doc binutils binfmt-support
+#6 5.548 The following NEW packages will be installed:
+#6 5.551   asciinema libevent-core-2.1-7t64 libexpat1 libjemalloc2 libpython3-stdlib
+#6 5.551   libpython3.13-minimal libpython3.13-stdlib media-types python3
+#6 5.551   python3-autocommand python3-inflect python3-jaraco.context
+#6 5.551   python3-jaraco.functools python3-minimal python3-more-itertools
+#6 5.551   python3-pkg-resources python3-typeguard python3-typing-extensions python3.13
+#6 5.552   python3.13-minimal tmux
+#6 5.792 0 upgraded, 21 newly installed, 0 to remove and 8 not upgraded.
+#6 5.792 Need to get 7483 kB of archives.
+#6 5.792 After this operation, 27.9 MB of additional disk space will be used.
+#6 5.792 Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+#6 5.814 Get:2 http://deb.debian.org/debian trixie/main amd64 libpython3.13-minimal amd64 3.13.5-2+deb13u5 [863 kB]
+#6 5.848 Get:3 http://deb.debian.org/debian trixie/main amd64 python3.13-minimal amd64 3.13.5-2+deb13u5 [2225 kB]
+#6 5.885 Get:4 http://deb.debian.org/debian trixie/main amd64 python3-minimal amd64 3.13.5-1 [27.2 kB]
+#6 5.887 Get:5 http://deb.debian.org/debian trixie/main amd64 media-types all 13.0.0 [29.3 kB]
+#6 5.890 Get:6 http://deb.debian.org/debian trixie/main amd64 libpython3.13-stdlib amd64 3.13.5-2+deb13u5 [1959 kB]
+#6 5.908 Get:7 http://deb.debian.org/debian trixie/main amd64 python3.13 amd64 3.13.5-2+deb13u5 [757 kB]
+#6 5.914 Get:8 http://deb.debian.org/debian trixie/main amd64 libpython3-stdlib amd64 3.13.5-1 [10.2 kB]
+#6 5.915 Get:9 http://deb.debian.org/debian trixie/main amd64 python3 amd64 3.13.5-1 [28.2 kB]
+#6 5.915 Get:10 http://deb.debian.org/debian trixie/main amd64 python3-autocommand all 2.2.2-3 [13.6 kB]
+#6 5.919 Get:11 http://deb.debian.org/debian trixie/main amd64 python3-more-itertools all 10.7.0-1 [67.4 kB]
+#6 5.919 Get:12 http://deb.debian.org/debian trixie/main amd64 python3-typing-extensions all 4.13.2-1 [90.5 kB]
+#6 5.919 Get:13 http://deb.debian.org/debian trixie/main amd64 python3-typeguard all 4.4.2-1 [37.3 kB]
+#6 5.919 Get:14 http://deb.debian.org/debian trixie/main amd64 python3-inflect all 7.3.1-2 [32.4 kB]
+#6 5.919 Get:15 http://deb.debian.org/debian trixie/main amd64 python3-jaraco.context all 6.0.1-1+deb13u1 [8492 B]
+#6 5.924 Get:16 http://deb.debian.org/debian trixie/main amd64 python3-jaraco.functools all 4.1.0-1 [12.0 kB]
+#6 5.940 Get:17 http://deb.debian.org/debian trixie/main amd64 python3-pkg-resources all 78.1.1-0.1 [224 kB]
+#6 5.943 Get:18 http://deb.debian.org/debian trixie/main amd64 asciinema all 2.4.0-1 [74.4 kB]
+#6 5.957 Get:19 http://deb.debian.org/debian trixie/main amd64 libevent-core-2.1-7t64 amd64 2.1.13-stable-1~deb13u1 [133 kB]
+#6 5.963 Get:20 http://deb.debian.org/debian trixie/main amd64 libjemalloc2 amd64 5.3.0-3 [274 kB]
+#6 5.965 Get:21 http://deb.debian.org/debian trixie/main amd64 tmux amd64 3.5a-3 [490 kB]
+#6 6.613 debconf: unable to initialize frontend: Dialog
+#6 6.613 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 6.613 debconf: falling back to frontend: Readline
+#6 6.614 debconf: unable to initialize frontend: Readline
+#6 6.614 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 21.)
+#6 6.614 debconf: falling back to frontend: Teletype
+#6 6.777 debconf: unable to initialize frontend: Teletype
+#6 6.777 debconf: (This frontend requires a controlling tty.)
+#6 6.777 debconf: falling back to frontend: Noninteractive
+#6 7.778 Fetched 7483 kB in 0s (21.0 MB/s)
+#6 8.015 Selecting previously unselected package libexpat1:amd64.
+#6 8.015 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#6 8.028 Preparing to unpack .../libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+#6 8.049 Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#6 9.317 Selecting previously unselected package libpython3.13-minimal:amd64.
+#6 9.317 Preparing to unpack .../libpython3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+#6 9.330 Unpacking libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+#6 9.769 Selecting previously unselected package python3.13-minimal.
+#6 9.770 Preparing to unpack .../python3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+#6 9.860 Unpacking python3.13-minimal (3.13.5-2+deb13u5) ...
+#6 10.23 Setting up libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+#6 10.29 Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#6 10.31 Setting up python3.13-minimal (3.13.5-2+deb13u5) ...
+#6 12.20 Selecting previously unselected package python3-minimal.
+#6 12.21 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5991 files and directories currently installed.)
+#6 12.23 Preparing to unpack .../python3-minimal_3.13.5-1_amd64.deb ...
+#6 12.24 Unpacking python3-minimal (3.13.5-1) ...
+#6 12.55 Selecting previously unselected package media-types.
+#6 12.56 Preparing to unpack .../media-types_13.0.0_all.deb ...
+#6 12.59 Unpacking media-types (13.0.0) ...
+#6 13.01 Selecting previously unselected package libpython3.13-stdlib:amd64.
+#6 13.02 Preparing to unpack .../libpython3.13-stdlib_3.13.5-2+deb13u5_amd64.deb ...
+#6 13.02 Unpacking libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+#6 13.49 Selecting previously unselected package python3.13.
+#6 13.49 Preparing to unpack .../python3.13_3.13.5-2+deb13u5_amd64.deb ...
+#6 13.51 Unpacking python3.13 (3.13.5-2+deb13u5) ...
+#6 13.88 Selecting previously unselected package libpython3-stdlib:amd64.
+#6 13.88 Preparing to unpack .../libpython3-stdlib_3.13.5-1_amd64.deb ...
+#6 13.89 Unpacking libpython3-stdlib:amd64 (3.13.5-1) ...
+#6 14.08 Setting up python3-minimal (3.13.5-1) ...
+#6 15.18 Selecting previously unselected package python3.
+#6 15.18 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6445 files and directories currently installed.)
+#6 15.19 Preparing to unpack .../00-python3_3.13.5-1_amd64.deb ...
+#6 15.26 Unpacking python3 (3.13.5-1) ...
+#6 15.60 Selecting previously unselected package python3-autocommand.
+#6 15.60 Preparing to unpack .../01-python3-autocommand_2.2.2-3_all.deb ...
+#6 15.61 Unpacking python3-autocommand (2.2.2-3) ...
+#6 15.76 Selecting previously unselected package python3-more-itertools.
+#6 15.76 Preparing to unpack .../02-python3-more-itertools_10.7.0-1_all.deb ...
+#6 15.78 Unpacking python3-more-itertools (10.7.0-1) ...
+#6 15.94 Selecting previously unselected package python3-typing-extensions.
+#6 15.94 Preparing to unpack .../03-python3-typing-extensions_4.13.2-1_all.deb ...
+#6 15.95 Unpacking python3-typing-extensions (4.13.2-1) ...
+#6 16.11 Selecting previously unselected package python3-typeguard.
+#6 16.11 Preparing to unpack .../04-python3-typeguard_4.4.2-1_all.deb ...
+#6 16.12 Unpacking python3-typeguard (4.4.2-1) ...
+#6 16.33 Selecting previously unselected package python3-inflect.
+#6 16.33 Preparing to unpack .../05-python3-inflect_7.3.1-2_all.deb ...
+#6 16.35 Unpacking python3-inflect (7.3.1-2) ...
+#6 16.58 Selecting previously unselected package python3-jaraco.context.
+#6 16.58 Preparing to unpack .../06-python3-jaraco.context_6.0.1-1+deb13u1_all.deb ...
+#6 16.58 Unpacking python3-jaraco.context (6.0.1-1+deb13u1) ...
+#6 16.84 Selecting previously unselected package python3-jaraco.functools.
+#6 16.84 Preparing to unpack .../07-python3-jaraco.functools_4.1.0-1_all.deb ...
+#6 16.85 Unpacking python3-jaraco.functools (4.1.0-1) ...
+#6 17.06 Selecting previously unselected package python3-pkg-resources.
+#6 17.06 Preparing to unpack .../08-python3-pkg-resources_78.1.1-0.1_all.deb ...
+#6 17.06 Unpacking python3-pkg-resources (78.1.1-0.1) ...
+#6 17.36 Selecting previously unselected package asciinema.
+#6 17.36 Preparing to unpack .../09-asciinema_2.4.0-1_all.deb ...
+#6 17.36 Unpacking asciinema (2.4.0-1) ...
+#6 17.54 Selecting previously unselected package libevent-core-2.1-7t64:amd64.
+#6 17.54 Preparing to unpack .../10-libevent-core-2.1-7t64_2.1.13-stable-1~deb13u1_amd64.deb ...
+#6 17.54 Unpacking libevent-core-2.1-7t64:amd64 (2.1.13-stable-1~deb13u1) ...
+#6 17.83 Selecting previously unselected package libjemalloc2:amd64.
+#6 17.83 Preparing to unpack .../11-libjemalloc2_5.3.0-3_amd64.deb ...
+#6 17.83 Unpacking libjemalloc2:amd64 (5.3.0-3) ...
+#6 18.05 Selecting previously unselected package tmux.
+#6 18.05 Preparing to unpack .../12-tmux_3.5a-3_amd64.deb ...
+#6 18.05 Unpacking tmux (3.5a-3) ...
+#6 18.27 Setting up media-types (13.0.0) ...
+#6 18.29 Setting up libjemalloc2:amd64 (5.3.0-3) ...
+#6 18.30 Setting up libevent-core-2.1-7t64:amd64 (2.1.13-stable-1~deb13u1) ...
+#6 18.32 Setting up libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+#6 18.33 Setting up tmux (3.5a-3) ...
+#6 18.39 Setting up libpython3-stdlib:amd64 (3.13.5-1) ...
+#6 18.40 Setting up python3.13 (3.13.5-2+deb13u5) ...
+#6 19.82 Setting up python3 (3.13.5-1) ...
+#6 19.98 running python rtupdate hooks for python3.13...
+#6 19.98 running python post-rtupdate hooks for python3.13...
+#6 20.66 Setting up python3-autocommand (2.2.2-3) ...
+#6 21.46 Setting up python3-typing-extensions (4.13.2-1) ...
+#6 22.43 Setting up python3-more-itertools (10.7.0-1) ...
+#6 23.44 Setting up python3-jaraco.functools (4.1.0-1) ...
+#6 24.17 Setting up python3-jaraco.context (6.0.1-1+deb13u1) ...
+#6 24.84 Setting up python3-typeguard (4.4.2-1) ...
+#6 28.14 Setting up python3-inflect (7.3.1-2) ...
+#6 29.08 Setting up python3-pkg-resources (78.1.1-0.1) ...
+#6 30.30 Setting up asciinema (2.4.0-1) ...
+#6 31.33 Processing triggers for debianutils (5.23.2) ...
+#6 32.12 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#6 DONE 32.4s
+
+#7 [3/5] RUN pip install pandas==2.2.3 pyarrow==17.0.0
+#7 2.811 Collecting pandas==2.2.3
+#7 2.882   Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+#7 2.913      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 3.2 MB/s eta 0:00:00
+#7 3.069 Collecting pyarrow==17.0.0
+#7 3.089   Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#7 3.450 Collecting numpy>=1.23.2 (from pandas==2.2.3)
+#7 3.468   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#7 3.519 Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+#7 3.536   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#7 3.618 Collecting pytz>=2020.1 (from pandas==2.2.3)
+#7 3.637   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#7 3.695 Collecting tzdata>=2022.7 (from pandas==2.2.3)
+#7 3.721   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#7 3.765 Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+#7 3.953    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 91.3 MB/s eta 0:00:00
+#7 3.975 Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (39.9 MB)
+#7 4.580    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 30.4 MB/s eta 0:00:00
+#7 4.597 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#7 4.775    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 88.3 MB/s eta 0:00:00
+#7 4.792 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#7 4.806    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 7.4 MB/s eta 0:00:00
+#7 4.825 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#7 4.836    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 51.4 MB/s eta 0:00:00
+#7 4.855 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#7 4.864    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 49.6 MB/s eta 0:00:00
+#7 5.211 Installing collected packages: pytz, tzdata, numpy, python-dateutil, pyarrow, pandas
+#7 11.39 Successfully installed numpy-2.4.6 pandas-2.2.3 pyarrow-17.0.0 python-dateutil-4.0.0 pytz-2026.6 tzdata-2026.6
+#7 11.39 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 11.54 
+#7 11.54 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#7 11.54 [notice] To update, run: pip install --upgrade pip
+#7 DONE 12.7s
+
+#8 [4/5] WORKDIR /app
+#8 DONE 1.2s
+
+#9 [5/5] COPY data /data
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 8.0s done
+#10 exporting manifest sha256:e117e579896fa329604001544bc4fa0a2ffb27a9da7442c4b55d25a3b87856b6 done
+#10 exporting config sha256:b61f7fee5db66468c6920c38734033add1874367a9ecee93e9e724650755c073 done
+#10 exporting attestation manifest sha256:a37729500f1c9f58f079178a3d35511f0a2f2d2f3fd82bc5dd68abfafea22838 done
+#10 exporting manifest list sha256:f9c4927d7b4ffd4e2ad152110238fdc515394e6092d5e29be94422788192bbee done
+#10 naming to docker.io/library/cjr-terminal-bench-multi-source-data-merger:latest done
+#10 DONE 8.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - UndefinedVar: Usage of undefined variable '$PYTHONPATH' (line 19)
+Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+Fetched 10.2 MB in 1s (9194 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  bash-completion krb5-locales libbrotli1 libcom-err2 libcurl4t64
+  libgnutls30t64 libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1
+  libkrb5-3 libkrb5support0 libldap-common libldap2 libnghttp2-14 libnghttp3-9
+  libp11-kit0 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules
+  libsasl2-modules-db libssh2-1t64 libtasn1-6 libunistring5 publicsuffix
+Suggested packages:
+  gnutls-bin krb5-doc krb5-user libsasl2-modules-gssapi-mit
+  | libsasl2-modules-gssapi-heimdal libsasl2-modules-ldap libsasl2-modules-otp
+  libsasl2-modules-sql
+The following NEW packages will be installed:
+  bash-completion curl krb5-locales libbrotli1 libcom-err2 libcurl4t64
+  libgnutls30t64 libgssapi-krb5-2 libidn2-0 libk5crypto3 libkeyutils1
+  libkrb5-3 libkrb5support0 libldap-common libldap2 libnghttp2-14 libnghttp3-9
+  libp11-kit0 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules
+  libsasl2-modules-db libssh2-1t64 libtasn1-6 libunistring5 publicsuffix
+0 upgraded, 27 newly installed, 0 to remove and 8 not upgraded.
+Need to get 5708 kB of archives.
+After this operation, 18.3 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian trixie/main amd64 bash-completion all 1:2.16.0-7 [319 kB]
+Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 krb5-locales all 1.21.3-5+deb13u2 [102 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+Get:4 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u2 [34.0 kB]
+Get:5 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u2 [82.0 kB]
+Get:7 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u2 [328 kB]
+Get:9 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u2 [139 kB]
+Get:10 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+Get:11 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+Get:12 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+Get:13 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+Get:14 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+Get:15 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u2 [75.4 kB]
+Get:16 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+Get:17 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+Get:18 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+Get:19 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+Get:20 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+Get:21 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+Get:22 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+Get:23 http://deb.debian.org/debian trixie/main amd64 libcurl4t64 amd64 8.14.1-2+deb13u7 [392 kB]
+Get:24 http://deb.debian.org/debian trixie/main amd64 curl amd64 8.14.1-2+deb13u7 [270 kB]
+Get:25 http://deb.debian.org/debian trixie/main amd64 libldap-common all 2.6.10+dfsg-1 [35.1 kB]
+Get:26 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules amd64 2.1.28+dfsg1-9 [66.7 kB]
+Get:27 http://deb.debian.org/debian trixie/main amd64 publicsuffix all 20250328.1952-0.1 [296 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 27.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Fetched 5708 kB in 0s (14.5 MB/s)
+Selecting previously unselected package bash-completion.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6739 files and directories currently installed.)
+Preparing to unpack .../00-bash-completion_1%3a2.16.0-7_all.deb ...
+Unpacking bash-completion (1:2.16.0-7) ...
+Selecting previously unselected package krb5-locales.
+Preparing to unpack .../01-krb5-locales_1.21.3-5+deb13u2_all.deb ...
+Unpacking krb5-locales (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../02-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Selecting previously unselected package libkrb5support0:amd64.
+Preparing to unpack .../03-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libcom-err2:amd64.
+Preparing to unpack .../04-libcom-err2_1.47.2-3+b12_amd64.deb ...
+Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+Selecting previously unselected package libk5crypto3:amd64.
+Preparing to unpack .../05-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libkeyutils1:amd64.
+Preparing to unpack .../06-libkeyutils1_1.6.3-6_amd64.deb ...
+Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+Selecting previously unselected package libkrb5-3:amd64.
+Preparing to unpack .../07-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+Preparing to unpack .../08-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libunistring5:amd64.
+Preparing to unpack .../09-libunistring5_1.3-2_amd64.deb ...
+Unpacking libunistring5:amd64 (1.3-2) ...
+Selecting previously unselected package libidn2-0:amd64.
+Preparing to unpack .../10-libidn2-0_2.3.8-2_amd64.deb ...
+Unpacking libidn2-0:amd64 (2.3.8-2) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../11-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../12-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libldap2:amd64.
+Preparing to unpack .../13-libldap2_2.6.10+dfsg-1_amd64.deb ...
+Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../14-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Selecting previously unselected package libnghttp3-9:amd64.
+Preparing to unpack .../15-libnghttp3-9_1.8.0-1_amd64.deb ...
+Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+Selecting previously unselected package libpsl5t64:amd64.
+Preparing to unpack .../16-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Selecting previously unselected package libp11-kit0:amd64.
+Preparing to unpack .../17-libp11-kit0_0.25.5-3_amd64.deb ...
+Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+Selecting previously unselected package libtasn1-6:amd64.
+Preparing to unpack .../18-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Selecting previously unselected package libgnutls30t64:amd64.
+Preparing to unpack .../19-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../20-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Selecting previously unselected package libssh2-1t64:amd64.
+Preparing to unpack .../21-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Selecting previously unselected package libcurl4t64:amd64.
+Preparing to unpack .../22-libcurl4t64_8.14.1-2+deb13u7_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+Selecting previously unselected package curl.
+Preparing to unpack .../23-curl_8.14.1-2+deb13u7_amd64.deb ...
+Unpacking curl (8.14.1-2+deb13u7) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../24-libldap-common_2.6.10+dfsg-1_all.deb ...
+Unpacking libldap-common (2.6.10+dfsg-1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../25-libsasl2-modules_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../26-publicsuffix_20250328.1952-0.1_all.deb ...
+Unpacking publicsuffix (20250328.1952-0.1) ...
+Setting up libkeyutils1:amd64 (1.6.3-6) ...
+Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Setting up libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Setting up krb5-locales (1.21.3-5+deb13u2) ...
+Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+Setting up libldap-common (2.6.10+dfsg-1) ...
+Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Setting up bash-completion (1:2.16.0-7) ...
+Setting up libp11-kit0:amd64 (0.25.5-3) ...
+Setting up libunistring5:amd64 (1.3-2) ...
+Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Setting up publicsuffix (20250328.1952-0.1) ...
+Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+Setting up libidn2-0:amd64 (2.3.8-2) ...
+Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Setting up libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+Setting up curl (8.14.1-2+deb13u7) ...
+Processing triggers for libc-bin (2.41-12+deb13u5) ...
+downloading uv 0.9.5 x86_64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading pygments (1.2MiB)
+Downloading pandas (11.7MiB)
+Downloading pyarrow (45.5MiB)
+Downloading numpy (15.0MiB)
+ Downloading pygments
+ Downloading numpy
+ Downloading pandas
+ Downloading pyarrow
+Installed 12 packages in 89ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py ...                                             [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_output_files_exist
+PASSED ../tests/test_outputs.py::test_merged_data_exact_values
+PASSED ../tests/test_outputs.py::test_conflict_report_values
+============================== 3 passed in 1.67s ===============================

@@ -1,0 +1,10 @@
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates clang curl gcc-mips-linux-gnu git llvm lld make nodejs \
+    && rm -rf /var/lib/apt/lists/*
+RUN git clone https://github.com/ozkl/doomgeneric /app/doomgeneric \
+    && git -C /app/doomgeneric checkout --detach b94eba35b7cf4b2002857c7c625aeb24e99f979e
+COPY task-deps/doomgeneric_img.c /app/doomgeneric/doomgeneric/
+COPY task-deps/vm.js /app/

@@ -1,0 +1,261 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.cpu
+#1 transferring dockerfile: 369B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#4 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 done
+#4 DONE 0.0s
+
+#5 [2/5] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 5.24MB 0.0s done
+#6 DONE 0.0s
+
+#7 [3/5] COPY weights.pt dataset.pt /app/
+#7 DONE 0.0s
+
+#8 [4/5] RUN apt-get update && apt-get install -y --no-install-recommends nano curl && rm -rf /var/lib/apt/lists/*
+#8 0.378 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#8 0.437 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#8 0.437 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#8 1.015 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#8 1.847 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#8 2.376 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+#8 2.438 Fetched 9429 kB in 2s (4342 kB/s)
+#8 2.438 Reading package lists...
+#8 2.899 Reading package lists...
+#8 3.339 Building dependency tree...
+#8 3.466 Reading state information...
+#8 3.590 The following additional packages will be installed:
+#8 3.590   libbrotli1 libcurl4 libgssapi-krb5-2 libk5crypto3 libkeyutils1 libkrb5-3
+#8 3.590   libkrb5support0 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1 libsasl2-2
+#8 3.590   libsasl2-modules-db libssh2-1
+#8 3.591 Suggested packages:
+#8 3.591   krb5-doc krb5-user hunspell
+#8 3.591 Recommended packages:
+#8 3.591   krb5-locales libldap-common publicsuffix libsasl2-modules
+#8 3.706 The following NEW packages will be installed:
+#8 3.707   curl libbrotli1 libcurl4 libgssapi-krb5-2 libk5crypto3 libkeyutils1
+#8 3.707   libkrb5-3 libkrb5support0 libldap-2.5-0 libnghttp2-14 libpsl5 librtmp1
+#8 3.707   libsasl2-2 libsasl2-modules-db libssh2-1 nano
+#8 3.876 0 upgraded, 16 newly installed, 0 to remove and 16 not upgraded.
+#8 3.876 Need to get 2893 kB of archives.
+#8 3.876 After this operation, 8668 kB of additional disk space will be used.
+#8 3.876 Get:1 http://deb.debian.org/debian bookworm/main amd64 nano amd64 7.2-1+deb12u1 [690 kB]
+#8 4.051 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+#8 4.058 Get:3 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+#8 4.059 Get:4 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+#8 4.065 Get:5 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+#8 4.066 Get:6 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+#8 4.119 Get:7 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+#8 4.121 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+#8 4.121 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+#8 4.122 Get:10 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#8 4.123 Get:11 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+#8 4.124 Get:12 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#8 4.124 Get:13 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#8 4.125 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#8 4.127 Get:15 http://deb.debian.org/debian bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u15 [392 kB]
+#8 4.171 Get:16 http://deb.debian.org/debian bookworm/main amd64 curl amd64 7.88.1-10+deb12u15 [316 kB]
+#8 4.368 debconf: delaying package configuration, since apt-utils is not installed
+#8 4.428 Fetched 2893 kB in 0s (6546 kB/s)
+#8 4.678 Selecting previously unselected package nano.
+#8 4.678 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6645 files and directories currently installed.)
+#8 4.687 Preparing to unpack .../00-nano_7.2-1+deb12u1_amd64.deb ...
+#8 4.703 Unpacking nano (7.2-1+deb12u1) ...
+#8 4.885 Selecting previously unselected package libbrotli1:amd64.
+#8 4.885 Preparing to unpack .../01-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+#8 4.885 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#8 4.998 Selecting previously unselected package libkrb5support0:amd64.
+#8 4.998 Preparing to unpack .../02-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+#8 5.000 Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#8 5.105 Selecting previously unselected package libk5crypto3:amd64.
+#8 5.106 Preparing to unpack .../03-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+#8 5.107 Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#8 5.212 Selecting previously unselected package libkeyutils1:amd64.
+#8 5.212 Preparing to unpack .../04-libkeyutils1_1.6.3-2_amd64.deb ...
+#8 5.213 Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+#8 5.330 Selecting previously unselected package libkrb5-3:amd64.
+#8 5.330 Preparing to unpack .../05-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+#8 5.332 Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#8 5.531 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#8 5.532 Preparing to unpack .../06-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+#8 5.534 Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#8 5.759 Selecting previously unselected package libsasl2-modules-db:amd64.
+#8 5.759 Preparing to unpack .../07-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#8 5.762 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 6.032 Selecting previously unselected package libsasl2-2:amd64.
+#8 6.033 Preparing to unpack .../08-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+#8 6.037 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 6.349 Selecting previously unselected package libldap-2.5-0:amd64.
+#8 6.351 Preparing to unpack .../09-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#8 6.354 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 6.793 Selecting previously unselected package libnghttp2-14:amd64.
+#8 6.794 Preparing to unpack .../10-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+#8 6.797 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#8 7.167 Selecting previously unselected package libpsl5:amd64.
+#8 7.170 Preparing to unpack .../11-libpsl5_0.21.2-1_amd64.deb ...
+#8 7.172 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#8 7.510 Selecting previously unselected package librtmp1:amd64.
+#8 7.510 Preparing to unpack .../12-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#8 7.510 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#8 7.984 Selecting previously unselected package libssh2-1:amd64.
+#8 7.985 Preparing to unpack .../13-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#8 7.989 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#8 8.237 Selecting previously unselected package libcurl4:amd64.
+#8 8.238 Preparing to unpack .../14-libcurl4_7.88.1-10+deb12u15_amd64.deb ...
+#8 8.239 Unpacking libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#8 8.444 Selecting previously unselected package curl.
+#8 8.446 Preparing to unpack .../15-curl_7.88.1-10+deb12u15_amd64.deb ...
+#8 8.450 Unpacking curl (7.88.1-10+deb12u15) ...
+#8 8.674 Setting up libkeyutils1:amd64 (1.6.3-2) ...
+#8 8.682 Setting up libpsl5:amd64 (0.21.2-1) ...
+#8 8.689 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+#8 8.696 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+#8 8.701 Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+#8 8.706 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 8.715 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#8 8.718 Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+#8 8.725 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+#8 8.728 Setting up nano (7.2-1+deb12u1) ...
+#8 8.794 update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+#8 8.798 update-alternatives: warning: skip creation of /usr/share/man/man1/editor.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group editor) doesn't exist
+#8 8.835 update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+#8 8.837 update-alternatives: warning: skip creation of /usr/share/man/man1/pico.1.gz because associated file /usr/share/man/man1/nano.1.gz (of link group pico) doesn't exist
+#8 8.847 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#8 8.851 Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+#8 8.855 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 8.856 Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+#8 8.882 Setting up libcurl4:amd64 (7.88.1-10+deb12u15) ...
+#8 8.884 Setting up curl (7.88.1-10+deb12u15) ...
+#8 8.887 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#8 DONE 9.1s
+
+#9 [5/5] RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+#9 2.737 Looking in indexes: https://download.pytorch.org/whl/cpu
+#9 3.060 Collecting torch==2.7.1
+#9 3.247   Downloading torch-2.7.1%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (27 kB)
+#9 3.313 Collecting filelock (from torch==2.7.1)
+#9 3.435   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+#9 3.464 Collecting typing-extensions>=4.10.0 (from torch==2.7.1)
+#9 3.482   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 3.509 Collecting setuptools (from torch==2.7.1)
+#9 3.531   Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+#9 3.571 Collecting sympy>=1.13.3 (from torch==2.7.1)
+#9 3.590   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+#9 3.641 Collecting networkx (from torch==2.7.1)
+#9 3.663   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+#9 3.691 Collecting jinja2 (from torch==2.7.1)
+#9 3.710   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 3.755 Collecting fsspec (from torch==2.7.1)
+#9 3.774   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+#9 3.826 Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.7.1)
+#9 3.848   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+#9 3.886 Collecting MarkupSafe>=2.0 (from jinja2->torch==2.7.1)
+#9 3.906   Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 3.950 Downloading torch-2.7.1%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl (175.8 MB)
+#9 5.583    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 175.8/175.8 MB 110.7 MB/s  0:00:01
+#9 5.611 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#9 5.733    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 71.8 MB/s  0:00:00
+#9 5.755 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#9 5.759    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 756.6 MB/s  0:00:00
+#9 5.779 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 5.798 Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+#9 5.817 Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#9 5.836 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 5.859 Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 5.881 Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+#9 5.900    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 112.1 MB/s  0:00:00
+#9 5.921 Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+#9 5.981    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 19.0 MB/s  0:00:00
+#9 6.764 Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+#9 22.15 
+#9 22.16 Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.14.0 torch-2.7.1+cpu typing-extensions-4.16.0
+#9 22.16 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 23.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 16.9s done
+#10 exporting manifest sha256:5dd34542f52dfc322a27fbffda00689c91a3e9e1e10b0c20aff75931f650ab92 done
+#10 exporting config sha256:a0ab00049f6b939a66efd2ca976e5bb6fe0d85c6261b4c552ad5646e1728cf2f done
+#10 exporting attestation manifest sha256:507a0a83e398bb0bd080930cf4e427210bd6176c996a7413e465fb75da193a05 0.0s done
+#10 exporting manifest list sha256:8239a2f28bf650815d30e57c48a47061d3fb5f54f7e6efd636aceac721555cc2 done
+#10 naming to docker.io/library/cjr-terminal-bench-pytorch-model-recovery:latest done
+#10 DONE 17.0s
+/usr/local/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:276: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:81.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+MSE before: 1.5551759
+MSE after: 0.014099199
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+Fetched 9429 kB in 2s (4728 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (7.88.1-10+deb12u15).
+0 upgraded, 0 newly installed, 0 to remove and 16 not upgraded.
+downloading uv 0.9.5 x86_64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading sympy (6.0MiB)
+Downloading setuptools (1.2MiB)
+Downloading torch (167.7MiB)
+Downloading networkx (2.0MiB)
+Downloading pygments (1.2MiB)
+ Downloading pygments
+ Downloading setuptools
+ Downloading networkx
+ Downloading sympy
+ Downloading torch
+Installed 16 packages in 306ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py .....                                           [100%]
+
+=============================== warnings summary ===============================
+../root/.cache/uv/archive-v0/HbyrhNdiXUIX6FswKMFM0/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:276
+  /root/.cache/uv/archive-v0/HbyrhNdiXUIX6FswKMFM0/lib/python3.13/site-packages/torch/_subclasses/functional_tensor.py:276: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:81.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+
+test_outputs.py::test_model_loss
+  /root/.cache/uv/archive-v0/HbyrhNdiXUIX6FswKMFM0/lib/python3.13/site-packages/torch/nn/modules/transformer.py:382: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.self_attn.batch_first was not True(use batch_first for better inference performance)
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_weights_file_unchanged
+PASSED ../tests/test_outputs.py::test_model_file_exists
+PASSED ../tests/test_outputs.py::test_model_loads_weights
+PASSED ../tests/test_outputs.py::test_state_dicts_match
+PASSED ../tests/test_outputs.py::test_model_loss
+======================== 5 passed, 2 warnings in 3.58s =========================

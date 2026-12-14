@@ -1,0 +1,220 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.arm64
+#1 transferring dockerfile: 503B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#4 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e done
+#4 DONE 0.0s
+
+#5 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends       qemu-system-x86 qemu-utils wget ca-certificates openssh-client       inetutils-telnet netcat-openbsd expect tmux asciinema xorriso     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/4] WORKDIR /app
+#6 CACHED
+
+#7 [4/4] RUN wget -q https://dl-cdn.alpinelinux.org/alpine/v3.19/releases/x86_64/alpine-extended-3.19.0-x86_64.iso -O alpine.iso     && qemu-img create -f qcow2 alpine-disk.qcow2 32G
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:820f8f2d0982ace5d674a72b0ea429bef0c69a841788c2df78965e08ba4f90fb done
+#8 exporting config sha256:81e73cef58775eb513873c5a66b95154f481849f64228e7662ed54172811aa88 0.0s done
+#8 exporting attestation manifest sha256:d4c68079cb102211800995aa6471e5c337bfc8dea662ea6ef5f48134584442e9 0.0s done
+#8 exporting manifest list sha256:c5a62ebb005292ee9ece210a9d63e7958b343a186efbc4d406abe4a1edc7c881 0.0s done
+#8 naming to docker.io/library/cjr-terminal-bench-qemu-alpine-ssh:latest done
+#8 unpacking to docker.io/library/cjr-terminal-bench-qemu-alpine-ssh:latest done
+#8 DONE 0.1s
+xorriso 1.5.4 : RockRidge filesystem manipulator, libburnia project.
+
+Copying of file objects from ISO image to disk filesystem is: Enabled
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :     522 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/app/alpine.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito , MBR isohybrid cyl-align-on GPT
+Media summary: 1 session, 489984 data blocks,  957m data, 11.9g free
+Volume id    : 'alpine-ext 3.19.0 x86_64'
+xorriso : UPDATE :       1 files restored ( 11601k) in 1 seconds = 8.6xD
+Extracted from ISO image: file '/boot/vmlinuz-lts'='/app/serial-boot/vmlinuz'
+xorriso : UPDATE :       1 files restored ( 20006k) in 1 seconds = 14.8xD
+Extracted from ISO image: file '/boot/initramfs-lts'='/app/serial-boot/initramfs'
+spawn telnet 127.0.0.1 6665
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+7  0%                                             8[0K7  6% ##                                          8[0K7 13% #####                                       8[0K7 13% ######                                      8[0K7 14% ######                                      8[0K7 15% ######                                      8[0K7 17% #######                                     8[0K7 18% ########                                    8[0K7 19% ########                                    8[0K7 20% ########                                    8[0K7 20% #########                                   8[0K7 21% #########                                   8[0K7 22% #########                                   8[0K7 22% ##########                                  8[0K7 23% ##########                                  8[0K7 24% ##########                                  8[0K7 25% ###########                                 8[0K7 26% ###########                                 8[0K7 27% ###########                                 8[0K7 27% ############                                8[0K7 28% ############                                8[0K7 29% ############                                8[0K7 29% #############                               8[0K7 30% #############                               8[0K7 31% #############                               8[0K7 31% ##############                              8[0K7 32% ##############                              8[0K7 33% ##############                              8[0K7 34% ##############                              8[0K7 35% ###############                             8[0K7 36% ###############                             8[0K7 36% ################                            8[0K7 37% ################                            8[0K7 38% ################                            8[0K7 38% #################                           8[0K7 39% #################                           8[0K7 41% ##################                          8[0K7 42% ##################                          8[0K7 60% ##########################                  8[0K7 78% ##################################          8[0K7 79% ###################################         8[0K7 80% ###################################         8[0K7 81% ###################################         8[0K7 86% ######################################      8[0K7 87% ######################################      8[0K7 89% #######################################     8[0K7 90% #######################################     8[0K7 90% ########################################    8[0K7 91% ########################################    8[0K7 92% ########################################    8[0K7 93% ########################################    8[0K7 93% #########################################   8[0K7100% ############################################8[0K
+
+   OpenRC 0.52.1 is starting up Linux 6.6.4-1-lts (x86_64)
+
+ * /proc is already mounted
+ * Mounting /run ... [ ok ]
+ * /run/openrc: creating directory
+ * /run/lock: creating directory
+ * /run/lock: correcting owner
+ * Caching service dependencies ... [ ok ]
+ * Remounting devtmpfs on /dev ... [ ok ]
+ * Mounting /dev/mqueue ... [ ok ]
+ * Mounting modloop  ... * Verifying modloop
+ [ ok ]
+ * Mounting security filesystem ... [ ok ]
+ * Mounting debug filesystem ... [ ok ]
+ * Mounting persistent storage (pstore) filesystem ... [ ok ]
+ * Starting busybox mdev ... [ ok ]
+ * Scanning hardware for mdev ... [ ok ]
+ * Loading hardware drivers ... [ ok ]
+ * Loading modules ... [ ok ]
+ * Setting system clock using the hardware clock [UTC] ... [ ok ]
+ * Checking local filesystems  ... [ ok ]
+ * Remounting filesystems ... [ ok ]
+ * Mounting local filesystems ... [ ok ]
+ * Configuring kernel parameters ... [ ok ]
+ * Migrating /var/lock to /run/lock ... [ ok ]
+ * Creating user login records ... [ ok ]
+ * Cleaning /tmp directory ... [ ok ]
+ * Setting hostname ... [ ok ]
+ * Starting busybox syslog ... [ ok ]
+ * Starting firstboot ... [ ok ]
+
+Welcome to Alpine Linux 3.19
+Kernel 6.6.4-1-lts on an x86_64 (/dev/ttyS0)
+
+localhost login: root
+Welcome to Alpine!
+
+The Alpine Wiki contains a large amount of how-to guides and general
+information about administrating Alpine systems.
+See <https://wiki.alpinelinux.org/>.
+
+You can setup the system with the command: setup-alpine
+
+You may change this message by editing /etc/motd.
+
+localhost:~# [6nstty -echo
+localhost:~# (1/11) Installing openssh-keygen (9.5_p1-r0)
+7  0%                                             8[0K(2/11) Installing ncurses-terminfo-base (6.4_p20231125-r0)
+7  8% ███                                         8[0K7  9% ███                                         8[0K7  9% ████                                        8[0K7 10% ████                                        8[0K(3/11) Installing libncursesw (6.4_p20231125-r0)
+7 11% █████                                       8[0K(4/11) Installing libedit (20230828.3.1-r3)
+7 16% ███████                                     8[0K(5/11) Installing openssh-client-common (9.5_p1-r0)
+7 19% ████████                                    8[0K7 28% ████████████                                8[0K7 31% █████████████                               8[0K7 35% ███████████████                             8[0K7 41% ██████████████████                          8[0K7 47% █████████████████████                       8[0K7 48% █████████████████████                       8[0K7 55% ████████████████████████                    8[0K(6/11) Installing openssh-client-default (9.5_p1-r0)
+7 62% ███████████████████████████                 8[0K(7/11) Installing openssh-sftp-server (9.5_p1-r0)
+7 75% █████████████████████████████████           8[0K(8/11) Installing openssh-server-common (9.5_p1-r0)
+7 78% ██████████████████████████████████          8[0K(9/11) Installing openssh-server-common-openrc (9.5_p1-r0)
+7 78% ██████████████████████████████████          8[0K(10/11) Installing openssh-server (9.5_p1-r0)
+7 79% ██████████████████████████████████          8[0K(11/11) Installing openssh (9.5_p1-r0)
+7 93% █████████████████████████████████████████   8[0K7100% ████████████████████████████████████████████8[0KExecuting busybox-1.36.1-r15.trigger
+OK: 17 MiB in 38 packages
+chpasswd: password for 'root' changed
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 
+CJR_SSH_READY
+localhost:~# # 127.0.0.1:2222 SSH-2.0-OpenSSH_9.5
+# 127.0.0.1:2222 SSH-2.0-OpenSSH_9.5
+# 127.0.0.1:2222 SSH-2.0-OpenSSH_9.5
+# 127.0.0.1:2222 SSH-2.0-OpenSSH_9.5
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [390 kB]
+Fetched 9327 kB in 1s (7552 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libbrotli1 libcurl4 libldap-2.5-0 libldap-common libnghttp2-14 librtmp1
+  libssh2-1
+The following NEW packages will be installed:
+  curl libbrotli1 libcurl4 libldap-2.5-0 libldap-common libnghttp2-14 librtmp1
+  libssh2-1 sshpass
+0 upgraded, 9 newly installed, 0 to remove and 16 not upgraded.
+Need to get 1454 kB of archives.
+After this operation, 3710 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 libbrotli1 arm64 1.0.9-2+deb12u1 [267 kB]
+Get:2 http://deb.debian.org/debian bookworm/main arm64 libldap-2.5-0 arm64 2.5.13+dfsg-5 [171 kB]
+Get:3 http://deb.debian.org/debian bookworm/main arm64 libnghttp2-14 arm64 1.52.0-1+deb12u3 [69.0 kB]
+Get:4 http://deb.debian.org/debian bookworm/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b2 [59.4 kB]
+Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 libssh2-1 arm64 1.10.0-3+deb12u1 [169 kB]
+Get:6 http://deb.debian.org/debian bookworm/main arm64 libcurl4 arm64 7.88.1-10+deb12u15 [367 kB]
+Get:7 http://deb.debian.org/debian bookworm/main arm64 curl arm64 7.88.1-10+deb12u15 [310 kB]
+Get:8 http://deb.debian.org/debian bookworm/main arm64 libldap-common all 2.5.13+dfsg-5 [29.3 kB]
+Get:9 http://deb.debian.org/debian bookworm/main arm64 sshpass arm64 1.09-1 [12.5 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 1454 kB in 0s (8619 kB/s)
+Selecting previously unselected package libbrotli1:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 10454 files and directories currently installed.)
+Preparing to unpack .../0-libbrotli1_1.0.9-2+deb12u1_arm64.deb ...
+Unpacking libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+Selecting previously unselected package libldap-2.5-0:arm64.
+Preparing to unpack .../1-libldap-2.5-0_2.5.13+dfsg-5_arm64.deb ...
+Unpacking libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+Selecting previously unselected package libnghttp2-14:arm64.
+Preparing to unpack .../2-libnghttp2-14_1.52.0-1+deb12u3_arm64.deb ...
+Unpacking libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+Selecting previously unselected package librtmp1:arm64.
+Preparing to unpack .../3-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_arm64.deb ...
+Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+Selecting previously unselected package libssh2-1:arm64.
+Preparing to unpack .../4-libssh2-1_1.10.0-3+deb12u1_arm64.deb ...
+Unpacking libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+Selecting previously unselected package libcurl4:arm64.
+Preparing to unpack .../5-libcurl4_7.88.1-10+deb12u15_arm64.deb ...
+Unpacking libcurl4:arm64 (7.88.1-10+deb12u15) ...
+Selecting previously unselected package curl.
+Preparing to unpack .../6-curl_7.88.1-10+deb12u15_arm64.deb ...
+Unpacking curl (7.88.1-10+deb12u15) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../7-libldap-common_2.5.13+dfsg-5_all.deb ...
+Unpacking libldap-common (2.5.13+dfsg-5) ...
+Selecting previously unselected package sshpass.
+Preparing to unpack .../8-sshpass_1.09-1_arm64.deb ...
+Unpacking sshpass (1.09-1) ...
+Setting up libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+Setting up libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+Setting up libldap-common (2.5.13+dfsg-5) ...
+Setting up sshpass (1.09-1) ...
+Setting up libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+Setting up libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+Setting up libcurl4:arm64 (7.88.1-10+deb12u15) ...
+Setting up curl (7.88.1-10+deb12u15) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+downloading uv 0.9.5 aarch64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading cpython-3.13.9-linux-aarch64-gnu (download) (27.1MiB)
+ Downloading cpython-3.13.9-linux-aarch64-gnu (download)
+Downloading pygments (1.2MiB)
+ Downloading pygments
+Installed 6 packages in 14ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 1 item
+
+../tests/test_outputs.py .                                               [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_sshpass
+============================== 1 passed in 0.62s ===============================

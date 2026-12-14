@@ -7,7 +7,7 @@
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="/" aria-label="SaltPlayer home"><span class="brand-icon">s.</span>salt<span>player</span></a>
+    <a class="brand" href="/" aria-label="SaltPlayer home"><span class="brand-icon" aria-hidden="true">♫</span>Salt<span>Player</span></a>
     <p class="eyebrow">YOUR COLLECTION</p>
     <nav aria-label="Music library">
       <button data-page="0"><span>♫</span> Songs <small id="song-count">0</small></button>
@@ -29,6 +29,10 @@
       <span class="breadcrumb">LIBRARY <span>/</span> <strong id="breadcrumb">Songs</strong></span>
       <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search your music" aria-label="Search current collection" autocomplete="off"><kbd>⌘ K</kbd></label>
     </header>
+    <section class="library-hero" id="library-hero" hidden aria-label="Your music collection">
+      <div class="hero-copy"><p class="eyebrow">A WORLD OF YOUR OWN</p><h2>Made for<br>your moments.</h2><p>Your favorites. Your memories. All together.</p><button class="hero-button" data-import>＋ Add your music</button></div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-cover"><span>salt / sessions</span><strong>Feel<br>every<br>note.</strong><small>YOUR MUSIC, ON REPEAT</small></div><div class="hero-record"></div><span class="hero-note">♪</span></div>
+    </section>
     <section class="page-heading">
       <div><p class="eyebrow" id="page-kicker">A SPACE FOR YOUR SOUND</p><h1 id="page-title">Songs<span>.</span></h1><p id="page-subtitle">Your whole collection, together.</p></div>
       <div class="heading-actions"><button id="new-playlist" class="secondary" hidden>＋ New playlist</button><button id="import" class="primary">＋ Import music</button></div>

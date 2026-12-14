@@ -1,0 +1,1279 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 239B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#4 resolve docker.io/library/ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 done
+#4 DONE 0.0s
+
+#5 [2/2] WORKDIR /app
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:32bd9e0f8522c6ed285b316e87293e592354aff44a4ad5a415c221a22d03a588 done
+#6 exporting config sha256:633d7de18858225df6ce7c8aa2c248a674c5f9bb4f293332151de651dcc3dbc6 done
+#6 exporting attestation manifest sha256:0ef5e38326d5fddf8b1405b3b2563924b594caa654d0bb3059630bfc01aba47e 0.0s done
+#6 exporting manifest list sha256:53ed24fbe3ec56e3db770207a03612ec874cf881010329797a285a8abebc5e01 0.0s done
+#6 naming to docker.io/library/cjr-terminal-bench-compile-compcert:latest
+#6 naming to docker.io/library/cjr-terminal-bench-compile-compcert:latest done
+#6 DONE 0.1s
+Get:1 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1613 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1634 kB]
+Get:7 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+Get:8 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2442 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+Get:10 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1915 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2234 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+Get:18 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+Fetched 34.8 MB in 7s (5227 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  binutils-common binutils-x86-64-linux-gnu cpp cpp-13 cpp-13-x86-64-linux-gnu
+  cpp-x86-64-linux-gnu gcc-13 gcc-13-base gcc-13-x86-64-linux-gnu
+  gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils libbrotli1 libc-bin
+  libc-dev-bin libc6 libcc1-0 libcompiler-libs-ocaml-dev libcrypt-dev
+  libctf-nobfd0 libctf0 libcurl4t64 libfindlib-ocaml libgcc-13-dev libgomp1
+  libgprofng0 libgssapi-krb5-2 libhwasan0 libisl23 libitm1 libjansson4
+  libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2 liblsan0
+  libmpc3 libmpfr6 libncurses-dev libncurses6 libnghttp2-14 libpsl5t64
+  libquadmath0 librtmp1 libsasl2-2 libsasl2-modules-db libsframe1 libssh-4
+  libssl3t64 libstdlib-ocaml libstdlib-ocaml-dev libtsan2 libubsan1
+  linux-libc-dev ocaml ocaml-base ocaml-interp openssl rpcsvc-proto
+Suggested packages:
+  binutils-doc gprofng-gui cpp-doc gcc-13-locales cpp-13-doc gcc-multilib
+  manpages-dev autoconf automake libtool flex bison gdb gcc-doc
+  gcc-13-multilib gcc-13-doc gdb-x86-64-linux-gnu manpages glibc-doc locales
+  libnss-nis libnss-nisplus krb5-doc krb5-user ncurses-doc make-doc menhir-doc
+  ocaml-doc elpa-tuareg camlp4
+Recommended packages:
+  manpages manpages-dev libc-devtools krb5-locales libldap-common libgpm2
+  publicsuffix libsasl2-modules ocaml-man file libfindlib-ocaml-dev ledit
+  | readline-editor
+The following NEW packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu ca-certificates cpp
+  cpp-13 cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu curl
+  debian-archive-keyring gcc gcc-13 gcc-13-base gcc-13-x86-64-linux-gnu
+  gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils libbrotli1 libc-dev-bin
+  libc6-dev libcc1-0 libcompiler-libs-ocaml-dev libcrypt-dev libctf-nobfd0
+  libctf0 libcurl4t64 libfindlib-ocaml libgcc-13-dev libgomp1 libgprofng0
+  libgssapi-krb5-2 libhwasan0 libisl23 libitm1 libjansson4 libk5crypto3
+  libkeyutils1 libkrb5-3 libkrb5support0 libldap2 liblsan0 libmenhir-ocaml-dev
+  libmpc3 libmpfr6 libncurses-dev libncurses6 libnghttp2-14 libpsl5t64
+  libquadmath0 librtmp1 libsasl2-2 libsasl2-modules-db libsframe1 libssh-4
+  libstdlib-ocaml libstdlib-ocaml-dev libtsan2 libubsan1 linux-libc-dev make
+  menhir ocaml ocaml-base ocaml-findlib ocaml-interp ocaml-nox openssl
+  rpcsvc-proto
+The following packages will be upgraded:
+  libc-bin libc6 libssl3t64
+3 upgraded, 69 newly installed, 0 to remove and 10 not upgraded.
+Need to get 204 MB of archives.
+After this operation, 674 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc6 amd64 2.39-0ubuntu8.13 [3265 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-bin amd64 2.39-0ubuntu8.13 [682 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl3t64 amd64 3.0.13-0ubuntu3.18 [1945 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 openssl amd64 3.0.13-0ubuntu3.18 [1002 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libkrb5support0 amd64 1.20.1-6ubuntu2.12 [36.0 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libk5crypto3 amd64 1.20.1-6ubuntu2.12 [81.9 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble/main amd64 libkeyutils1 amd64 1.6.3-3build1 [9490 B]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libkrb5-3 amd64 1.20.1-6ubuntu2.12 [348 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgssapi-krb5-2 amd64 1.20.1-6ubuntu2.12 [143 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 libjansson4 amd64 2.14-2build2 [32.8 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libncurses6 amd64 6.4+20240113-1ubuntu2.2 [112 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libnghttp2-14 amd64 1.59.0-1ubuntu0.5 [74.7 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble/main amd64 libpsl5t64 amd64 0.21.2-1.1build1 [57.1 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-common amd64 2.42-4ubuntu2.11 [241 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsframe1 amd64 2.42-4ubuntu2.11 [16.6 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libbinutils amd64 2.42-4ubuntu2.11 [578 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.11 [98.8 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf0 amd64 2.42-4ubuntu2.11 [94.5 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgprofng0 amd64 2.42-4ubuntu2.11 [849 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.11 [2463 kB]
+Get:22 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils amd64 2.42-4ubuntu2.11 [18.0 kB]
+Get:23 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-base amd64 13.3.0-6ubuntu2~24.04.1 [51.6 kB]
+Get:24 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libisl23 amd64 0.26-3build1.1 [680 kB]
+Get:25 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpfr6 amd64 4.2.1-1build1.1 [353 kB]
+Get:26 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpc3 amd64 1.3.1-1build1.1 [54.6 kB]
+Get:27 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [10.7 MB]
+Get:28 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13 amd64 13.3.0-6ubuntu2~24.04.1 [1042 B]
+Get:29 http://archive.ubuntu.com/ubuntu noble/main amd64 cpp-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [5326 B]
+Get:30 http://archive.ubuntu.com/ubuntu noble/main amd64 cpp amd64 4:13.2.0-7ubuntu1 [22.4 kB]
+Get:31 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libbrotli1 amd64 1.1.0-2ubuntu0.1 [331 kB]
+Get:32 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-5ubuntu3.2 [20.5 kB]
+Get:33 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-5ubuntu3.2 [53.2 kB]
+Get:34 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libldap2 amd64 2.6.10+dfsg-0ubuntu0.24.04.1 [198 kB]
+Get:35 http://archive.ubuntu.com/ubuntu noble/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2build7 [56.3 kB]
+Get:36 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libssh-4 amd64 0.10.6-2ubuntu0.6 [191 kB]
+Get:37 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcurl4t64 amd64 8.5.0-2ubuntu10.16 [344 kB]
+Get:38 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 curl amd64 8.5.0-2ubuntu10.16 [226 kB]
+Get:39 http://archive.ubuntu.com/ubuntu noble/universe amd64 debian-archive-keyring all 2023.4ubuntu1 [168 kB]
+Get:40 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.1 [48.0 kB]
+Get:41 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgomp1 amd64 14.2.0-4ubuntu2~24.04.1 [148 kB]
+Get:42 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.1 [29.7 kB]
+Get:43 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libatomic1 amd64 14.2.0-4ubuntu2~24.04.1 [10.5 kB]
+Get:44 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.1 [3027 kB]
+Get:45 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.1 [1322 kB]
+Get:46 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.1 [2772 kB]
+Get:47 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.1 [1184 kB]
+Get:48 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.1 [1641 kB]
+Get:49 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.1 [153 kB]
+Get:50 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2681 kB]
+Get:51 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [21.1 MB]
+Get:52 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.1 [494 kB]
+Get:53 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [1212 B]
+Get:54 http://archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1 [5018 B]
+Get:55 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-dev-bin amd64 2.39-0ubuntu8.13 [20.4 kB]
+Get:56 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 linux-libc-dev amd64 6.8.0-155.155 [1634 kB]
+Get:57 http://archive.ubuntu.com/ubuntu noble/main amd64 libcrypt-dev amd64 1:4.4.36-4build1 [112 kB]
+Get:58 http://archive.ubuntu.com/ubuntu noble/main amd64 rpcsvc-proto amd64 1.4.2-0ubuntu7 [67.4 kB]
+Get:59 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libc6-dev amd64 2.39-0ubuntu8.13 [2124 kB]
+Get:60 http://archive.ubuntu.com/ubuntu noble/universe amd64 libstdlib-ocaml amd64 4.14.1-1ubuntu1 [378 kB]
+Get:61 http://archive.ubuntu.com/ubuntu noble/universe amd64 libstdlib-ocaml-dev amd64 4.14.1-1ubuntu1 [8453 kB]
+Get:62 http://archive.ubuntu.com/ubuntu noble/universe amd64 libcompiler-libs-ocaml-dev amd64 4.14.1-1ubuntu1 [38.4 MB]
+Get:63 http://archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-base amd64 4.14.1-1ubuntu1 [256 kB]
+Get:64 http://archive.ubuntu.com/ubuntu noble/universe amd64 libfindlib-ocaml amd64 1.9.6-1build4 [198 kB]
+Get:65 http://archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-interp amd64 4.14.1-1ubuntu1 [7825 kB]
+Get:66 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libncurses-dev amd64 6.4+20240113-1ubuntu2.2 [384 kB]
+Get:67 http://archive.ubuntu.com/ubuntu noble/universe amd64 ocaml amd64 4.14.1-1ubuntu1 [81.4 MB]
+Get:68 http://archive.ubuntu.com/ubuntu noble/universe amd64 libmenhir-ocaml-dev amd64 20231231+ds-1 [751 kB]
+Get:69 http://archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2 [180 kB]
+Get:70 http://archive.ubuntu.com/ubuntu noble/universe amd64 menhir amd64 20231231+ds-1 [1401 kB]
+Get:71 http://archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-findlib amd64 1.9.6-1build4 [557 kB]
+Get:72 http://archive.ubuntu.com/ubuntu noble/universe amd64 ocaml-nox all 4.14.1-1ubuntu1 [4716 B]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 204 MB in 4s (49.1 MB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4381 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc6:amd64 (2.39-0ubuntu8.13) over (2.39-0ubuntu8.12) ...
+Setting up libc6:amd64 (2.39-0ubuntu8.13) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4381 files and directories currently installed.)
+Preparing to unpack .../libc-bin_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc-bin (2.39-0ubuntu8.13) over (2.39-0ubuntu8.12) ...
+Setting up libc-bin (2.39-0ubuntu8.13) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4381 files and directories currently installed.)
+Preparing to unpack .../libssl3t64_3.0.13-0ubuntu3.18_amd64.deb ...
+Unpacking libssl3t64:amd64 (3.0.13-0ubuntu3.18) over (3.0.13-0ubuntu3.16) ...
+Setting up libssl3t64:amd64 (3.0.13-0ubuntu3.18) ...
+Selecting previously unselected package openssl.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4381 files and directories currently installed.)
+Preparing to unpack .../00-openssl_3.0.13-0ubuntu3.18_amd64.deb ...
+Unpacking openssl (3.0.13-0ubuntu3.18) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../01-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) ...
+Selecting previously unselected package libkrb5support0:amd64.
+Preparing to unpack .../02-libkrb5support0_1.20.1-6ubuntu2.12_amd64.deb ...
+Unpacking libkrb5support0:amd64 (1.20.1-6ubuntu2.12) ...
+Selecting previously unselected package libk5crypto3:amd64.
+Preparing to unpack .../03-libk5crypto3_1.20.1-6ubuntu2.12_amd64.deb ...
+Unpacking libk5crypto3:amd64 (1.20.1-6ubuntu2.12) ...
+Selecting previously unselected package libkeyutils1:amd64.
+Preparing to unpack .../04-libkeyutils1_1.6.3-3build1_amd64.deb ...
+Unpacking libkeyutils1:amd64 (1.6.3-3build1) ...
+Selecting previously unselected package libkrb5-3:amd64.
+Preparing to unpack .../05-libkrb5-3_1.20.1-6ubuntu2.12_amd64.deb ...
+Unpacking libkrb5-3:amd64 (1.20.1-6ubuntu2.12) ...
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+Preparing to unpack .../06-libgssapi-krb5-2_1.20.1-6ubuntu2.12_amd64.deb ...
+Unpacking libgssapi-krb5-2:amd64 (1.20.1-6ubuntu2.12) ...
+Selecting previously unselected package libjansson4:amd64.
+Preparing to unpack .../07-libjansson4_2.14-2build2_amd64.deb ...
+Unpacking libjansson4:amd64 (2.14-2build2) ...
+Selecting previously unselected package libncurses6:amd64.
+Preparing to unpack .../08-libncurses6_6.4+20240113-1ubuntu2.2_amd64.deb ...
+Unpacking libncurses6:amd64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../09-libnghttp2-14_1.59.0-1ubuntu0.5_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.59.0-1ubuntu0.5) ...
+Selecting previously unselected package libpsl5t64:amd64.
+Preparing to unpack .../10-libpsl5t64_0.21.2-1.1build1_amd64.deb ...
+Unpacking libpsl5t64:amd64 (0.21.2-1.1build1) ...
+Selecting previously unselected package binutils-common:amd64.
+Preparing to unpack .../11-binutils-common_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking binutils-common:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libsframe1:amd64.
+Preparing to unpack .../12-libsframe1_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libsframe1:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libbinutils:amd64.
+Preparing to unpack .../13-libbinutils_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libbinutils:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libctf-nobfd0:amd64.
+Preparing to unpack .../14-libctf-nobfd0_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libctf-nobfd0:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libctf0:amd64.
+Preparing to unpack .../15-libctf0_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libctf0:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package libgprofng0:amd64.
+Preparing to unpack .../16-libgprofng0_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking libgprofng0:amd64 (2.42-4ubuntu2.11) ...
+Selecting previously unselected package binutils-x86-64-linux-gnu.
+Preparing to unpack .../17-binutils-x86-64-linux-gnu_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking binutils-x86-64-linux-gnu (2.42-4ubuntu2.11) ...
+Selecting previously unselected package binutils.
+Preparing to unpack .../18-binutils_2.42-4ubuntu2.11_amd64.deb ...
+Unpacking binutils (2.42-4ubuntu2.11) ...
+Selecting previously unselected package gcc-13-base:amd64.
+Preparing to unpack .../19-gcc-13-base_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package libisl23:amd64.
+Preparing to unpack .../20-libisl23_0.26-3build1.1_amd64.deb ...
+Unpacking libisl23:amd64 (0.26-3build1.1) ...
+Selecting previously unselected package libmpfr6:amd64.
+Preparing to unpack .../21-libmpfr6_4.2.1-1build1.1_amd64.deb ...
+Unpacking libmpfr6:amd64 (4.2.1-1build1.1) ...
+Selecting previously unselected package libmpc3:amd64.
+Preparing to unpack .../22-libmpc3_1.3.1-1build1.1_amd64.deb ...
+Unpacking libmpc3:amd64 (1.3.1-1build1.1) ...
+Selecting previously unselected package cpp-13-x86-64-linux-gnu.
+Preparing to unpack .../23-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-13.
+Preparing to unpack .../24-cpp-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-x86-64-linux-gnu.
+Preparing to unpack .../25-cpp-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../26-cpp_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../27-libbrotli1_1.1.0-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.1.0-2ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../28-libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.2_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../29-libsasl2-2_2.1.28+dfsg1-5ubuntu3.2_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
+Selecting previously unselected package libldap2:amd64.
+Preparing to unpack .../30-libldap2_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb ...
+Unpacking libldap2:amd64 (2.6.10+dfsg-0ubuntu0.24.04.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../31-librtmp1_2.4+20151223.gitfa8646d.1-2build7_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build7) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../32-libssh-4_0.10.6-2ubuntu0.6_amd64.deb ...
+Unpacking libssh-4:amd64 (0.10.6-2ubuntu0.6) ...
+Selecting previously unselected package libcurl4t64:amd64.
+Preparing to unpack .../33-libcurl4t64_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.5.0-2ubuntu10.16) ...
+Selecting previously unselected package curl.
+Preparing to unpack .../34-curl_8.5.0-2ubuntu10.16_amd64.deb ...
+Unpacking curl (8.5.0-2ubuntu10.16) ...
+Selecting previously unselected package debian-archive-keyring.
+Preparing to unpack .../35-debian-archive-keyring_2023.4ubuntu1_all.deb ...
+Unpacking debian-archive-keyring (2023.4ubuntu1) ...
+Selecting previously unselected package libcc1-0:amd64.
+Preparing to unpack .../36-libcc1-0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgomp1:amd64.
+Preparing to unpack .../37-libgomp1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack .../38-libitm1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../39-libatomic1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libasan8:amd64.
+Preparing to unpack .../40-libasan8_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack .../41-liblsan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libtsan2:amd64.
+Preparing to unpack .../42-libtsan2_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack .../43-libubsan1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libhwasan0:amd64.
+Preparing to unpack .../44-libhwasan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack .../45-libquadmath0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgcc-13-dev:amd64.
+Preparing to unpack .../46-libgcc-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13-x86-64-linux-gnu.
+Preparing to unpack .../47-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13.
+Preparing to unpack .../48-gcc-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-x86-64-linux-gnu.
+Preparing to unpack .../49-gcc-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../50-gcc_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libc-dev-bin.
+Preparing to unpack .../51-libc-dev-bin_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc-dev-bin (2.39-0ubuntu8.13) ...
+Selecting previously unselected package linux-libc-dev:amd64.
+Preparing to unpack .../52-linux-libc-dev_6.8.0-155.155_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (6.8.0-155.155) ...
+Selecting previously unselected package libcrypt-dev:amd64.
+Preparing to unpack .../53-libcrypt-dev_1%3a4.4.36-4build1_amd64.deb ...
+Unpacking libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Selecting previously unselected package rpcsvc-proto.
+Preparing to unpack .../54-rpcsvc-proto_1.4.2-0ubuntu7_amd64.deb ...
+Unpacking rpcsvc-proto (1.4.2-0ubuntu7) ...
+Selecting previously unselected package libc6-dev:amd64.
+Preparing to unpack .../55-libc6-dev_2.39-0ubuntu8.13_amd64.deb ...
+Unpacking libc6-dev:amd64 (2.39-0ubuntu8.13) ...
+Selecting previously unselected package libstdlib-ocaml.
+Preparing to unpack .../56-libstdlib-ocaml_4.14.1-1ubuntu1_amd64.deb ...
+Unpacking libstdlib-ocaml (4.14.1-1ubuntu1) ...
+Selecting previously unselected package libstdlib-ocaml-dev.
+Preparing to unpack .../57-libstdlib-ocaml-dev_4.14.1-1ubuntu1_amd64.deb ...
+Unpacking libstdlib-ocaml-dev (4.14.1-1ubuntu1) ...
+Selecting previously unselected package libcompiler-libs-ocaml-dev.
+Preparing to unpack .../58-libcompiler-libs-ocaml-dev_4.14.1-1ubuntu1_amd64.deb ...
+Unpacking libcompiler-libs-ocaml-dev (4.14.1-1ubuntu1) ...
+Selecting previously unselected package ocaml-base.
+Preparing to unpack .../59-ocaml-base_4.14.1-1ubuntu1_amd64.deb ...
+Unpacking ocaml-base (4.14.1-1ubuntu1) ...
+Selecting previously unselected package libfindlib-ocaml.
+Preparing to unpack .../60-libfindlib-ocaml_1.9.6-1build4_amd64.deb ...
+Unpacking libfindlib-ocaml (1.9.6-1build4) ...
+Selecting previously unselected package ocaml-interp.
+Preparing to unpack .../61-ocaml-interp_4.14.1-1ubuntu1_amd64.deb ...
+Unpacking ocaml-interp (4.14.1-1ubuntu1) ...
+Selecting previously unselected package libncurses-dev:amd64.
+Preparing to unpack .../62-libncurses-dev_6.4+20240113-1ubuntu2.2_amd64.deb ...
+Unpacking libncurses-dev:amd64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package ocaml.
+Preparing to unpack .../63-ocaml_4.14.1-1ubuntu1_amd64.deb ...
+Unpacking ocaml (4.14.1-1ubuntu1) ...
+Selecting previously unselected package libmenhir-ocaml-dev.
+Preparing to unpack .../64-libmenhir-ocaml-dev_20231231+ds-1_amd64.deb ...
+Unpacking libmenhir-ocaml-dev (20231231+ds-1) ...
+Selecting previously unselected package make.
+Preparing to unpack .../65-make_4.3-4.1build2_amd64.deb ...
+Unpacking make (4.3-4.1build2) ...
+Selecting previously unselected package menhir.
+Preparing to unpack .../66-menhir_20231231+ds-1_amd64.deb ...
+Unpacking menhir (20231231+ds-1) ...
+Selecting previously unselected package ocaml-findlib.
+Preparing to unpack .../67-ocaml-findlib_1.9.6-1build4_amd64.deb ...
+Unpacking ocaml-findlib (1.9.6-1build4) ...
+Selecting previously unselected package ocaml-nox.
+Preparing to unpack .../68-ocaml-nox_4.14.1-1ubuntu1_all.deb ...
+Unpacking ocaml-nox (4.14.1-1ubuntu1) ...
+Setting up libkeyutils1:amd64 (1.6.3-3build1) ...
+Setting up libbrotli1:amd64 (1.1.0-2ubuntu0.1) ...
+Setting up binutils-common:amd64 (2.42-4ubuntu2.11) ...
+Setting up debian-archive-keyring (2023.4ubuntu1) ...
+Setting up libpsl5t64:amd64 (0.21.2-1.1build1) ...
+Setting up libnghttp2-14:amd64 (1.59.0-1ubuntu0.5) ...
+Setting up linux-libc-dev:amd64 (6.8.0-155.155) ...
+Setting up libctf-nobfd0:amd64 (2.42-4ubuntu2.11) ...
+Setting up libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libsframe1:amd64 (2.42-4ubuntu2.11) ...
+Setting up libjansson4:amd64 (2.14-2build2) ...
+Setting up libkrb5support0:amd64 (1.20.1-6ubuntu2.12) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
+Setting up rpcsvc-proto (1.4.2-0ubuntu7) ...
+Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up make (4.3-4.1build2) ...
+Setting up libmpfr6:amd64 (4.2.1-1build1.1) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build7) ...
+Setting up libncurses6:amd64 (6.4+20240113-1ubuntu2.2) ...
+Setting up libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libstdlib-ocaml (4.14.1-1ubuntu1) ...
+Setting up libmpc3:amd64 (1.3.1-1build1.1) ...
+Setting up libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up ocaml-base (4.14.1-1ubuntu1) ...
+Setting up libk5crypto3:amd64 (1.20.1-6ubuntu2.12) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
+Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Setting up libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libkrb5-3:amd64 (1.20.1-6ubuntu2.12) ...
+Setting up libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libbinutils:amd64 (2.42-4ubuntu2.11) ...
+Setting up libisl23:amd64 (0.26-3build1.1) ...
+Setting up libc-dev-bin (2.39-0ubuntu8.13) ...
+Setting up openssl (3.0.13-0ubuntu3.18) ...
+Setting up libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libldap2:amd64 (2.6.10+dfsg-0ubuntu0.24.04.1) ...
+Setting up liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up menhir (20231231+ds-1) ...
+Setting up libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libctf0:amd64 (2.42-4ubuntu2.11) ...
+Setting up libstdlib-ocaml-dev (4.14.1-1ubuntu1) ...
+Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libfindlib-ocaml (1.9.6-1build4) ...
+Setting up libcompiler-libs-ocaml-dev (4.14.1-1ubuntu1) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+Updating certificates in /etc/ssl/certs...
+112 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up libgprofng0:amd64 (2.42-4ubuntu2.11) ...
+Setting up ocaml-interp (4.14.1-1ubuntu1) ...
+Setting up ocaml-findlib (1.9.6-1build4) ...
+Setting up libgssapi-krb5-2:amd64 (1.20.1-6ubuntu2.12) ...
+Setting up libssh-4:amd64 (0.10.6-2ubuntu0.6) ...
+Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libc6-dev:amd64 (2.39-0ubuntu8.13) ...
+Setting up binutils-x86-64-linux-gnu (2.42-4ubuntu2.11) ...
+Setting up cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up libncurses-dev:amd64 (6.4+20240113-1ubuntu2.2) ...
+Setting up cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libcurl4t64:amd64 (8.5.0-2ubuntu10.16) ...
+Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up binutils (2.42-4ubuntu2.11) ...
+Setting up gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up cpp (4:13.2.0-7ubuntu1) ...
+Setting up curl (8.5.0-2ubuntu10.16) ...
+Setting up gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up gcc (4:13.2.0-7ubuntu1) ...
+Setting up ocaml (4.14.1-1ubuntu1) ...
+Setting up libmenhir-ocaml-dev (20231231+ds-1) ...
+Setting up ocaml-nox (4.14.1-1ubuntu1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm/main amd64 Packages [12.1 MB]
+Fetched 12.2 MB in 1s (9469 kB/s)
+Reading package lists...
+Get:1 http://deb.debian.org/debian bookworm/main amd64 coq amd64 8.16.1+dfsg-1+b2 [93.2 MB]
+Get:2 http://deb.debian.org/debian bookworm/main amd64 libcoq-core-ocaml amd64 8.16.1+dfsg-1+b2 [22.6 MB]
+Get:3 http://deb.debian.org/debian bookworm/main amd64 libcoq-stdlib amd64 8.16.1+dfsg-1+b2 [21.5 MB]
+W: Fetched 137 MB in 1s (98.0 MB/s)
+Download is performed unsandboxed as root as file '/tmp/tmp.nibQQp9NYB/coq_8.16.1+dfsg-1+b2_amd64.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 2732k  100 2732k    0     0  7260k      0 --:--:-- --:--:-- --:--:-- 7326k
+Testing assembler support for CFI directives... yes
+Testing linker support for '-no-pie' / '-nopie' option... yes, '-no-pie'
+Testing Coq... version 8.16.1 -- good!
+Testing OCaml... version 4.14.1 -- good!
+Testing OCaml native-code compiler... yes
+Testing OCaml .opt compilers... yes
+Testing Menhir... version 20231231 -- good!
+Testing GNU make... version 4.3 (command 'make') -- good!
+
+CompCert configuration:
+    Target architecture........... x86
+    Hardware model................ 64
+    Application binary interface.. standard
+    Endianness.................... little
+    OS and development env........ linux
+    C compiler.................... gcc -m64
+    C preprocessor................ gcc -m64 -U__GNUC__ -U__SIZEOF_INT128__ -E
+    Assembler..................... gcc -m64 -c
+    Assembler supports CFI........ true
+    Assembler for runtime lib..... gcc -m64 -c
+    Linker........................ gcc -m64 -no-pie
+    Archiver...................... ar rcs
+    Math library.................. -lm
+    Build command to use.......... make
+    Menhir API library............ /usr/lib/ocaml/menhirLib
+    The Flocq library............. local
+    The MenhirLib library......... local
+    Binaries installed in......... /usr/local/bin
+    Shared config installed in.... /usr/local/share
+    Runtime library provided...... true
+    Library files installed in.... /usr/local/lib/compcert
+    Man pages installed in........ /usr/local/share/man
+    Standard headers provided..... true
+    Standard headers installed in. /usr/local/lib/compcert/include
+    Coq development will not be installed
+make[1]: Entering directory '/tmp/CompCert'
+ocamlopt -o tools/ndfun str.cmxa tools/ndfun.ml
+menhir --coq --coq-no-version-check cparser/Parser.vy
+Preprocessing x86/SelectOp.vp
+Preprocessing x86/ConstpropOp.vp
+Preprocessing x86/SelectLong.vp
+Preprocessing backend/SelectDiv.vp
+Preprocessing backend/SplitLong.vp
+Analyzing Coq dependencies
+make[1]: Leaving directory '/tmp/CompCert'
+/usr/bin/make proof
+make[1]: Entering directory '/tmp/CompCert'
+COQC lib/Axioms.v
+COQC lib/Coqlib.v
+COQC flocq/Core/Zaux.v
+COQC lib/Wfsimpl.v
+COQC lib/Parmov.v
+COQC lib/UnionFind.v
+COQC lib/FSetAVLplus.v
+COQC lib/IntvSets.v
+COQC lib/Decidableplus.v
+COQC lib/BoolEqual.v
+COQC common/Errors.v
+COQC driver/Compopts.v
+COQC MenhirLib/Alphabet.v
+COQC cparser/Cabs.v
+COQC lib/Intv.v
+COQC lib/Maps.v
+COQC lib/Zbits.v
+COQC flocq/Core/Raux.v
+COQC flocq/Core/Digits.v
+COQC lib/Lattice.v
+COQC lib/Iteration.v
+COQC common/Unityping.v
+COQC MenhirLib/Grammar.v
+COQC MenhirLib/Validator_classes.v
+COQC flocq/Core/Defs.v
+COQC lib/Postorder.v
+COQC MenhirLib/Automaton.v
+COQC flocq/Core/Float_prop.v
+COQC flocq/Core/Round_pred.v
+COQC MenhirLib/Validator_safe.v
+COQC MenhirLib/Validator_complete.v
+COQC flocq/Core/Generic_fmt.v
+COQC flocq/Calc/Bracket.v
+COQC flocq/Calc/Operations.v
+COQC MenhirLib/Interpreter.v
+COQC flocq/Core/Ulp.v
+COQC flocq/Calc/Div.v
+COQC flocq/Calc/Sqrt.v
+COQC flocq/Prop/Sterbenz.v
+COQC MenhirLib/Interpreter_complete.v
+COQC MenhirLib/Interpreter_correct.v
+COQC flocq/Core/Round_NE.v
+COQC flocq/Core/FIX.v
+COQC flocq/Core/FLX.v
+COQC MenhirLib/Main.v
+COQC flocq/Core/FLT.v
+COQC flocq/Core/FTZ.v
+COQC cparser/Parser.v
+COQC flocq/Core/Core.v
+COQC flocq/Calc/Round.v
+COQC flocq/Prop/Relative.v
+COQC flocq/Prop/Round_odd.v
+COQC flocq/Calc/Plus.v
+COQC flocq/Prop/Plus_error.v
+COQC flocq/Prop/Double_rounding.v
+COQC flocq/IEEE754/BinarySingleNaN.v
+COQC flocq/Prop/Mult_error.v
+COQC flocq/IEEE754/Binary.v
+COQC flocq/Prop/Div_sqrt_error.v
+COQC flocq/IEEE754/Bits.v
+COQC lib/IEEE754_extra.v
+File "./lib/IEEE754_extra.v", line 1039, characters 10-26:
+Warning: Notation Ropp_inv_permute is deprecated since 8.16. Use Rinv_opp.
+[deprecated-syntactic-definition,deprecated]
+File "./lib/IEEE754_extra.v", line 1039, characters 10-26:
+Warning: Notation Ropp_inv_permute is deprecated since 8.16. Use Rinv_opp.
+[deprecated-syntactic-definition,deprecated]
+File "./lib/IEEE754_extra.v", line 1039, characters 10-26:
+Warning: Notation Ropp_inv_permute is deprecated since 8.16. Use Rinv_opp.
+[deprecated-syntactic-definition,deprecated]
+File "./lib/IEEE754_extra.v", line 1039, characters 10-26:
+Warning: Notation Ropp_inv_permute is deprecated since 8.16. Use Rinv_opp.
+[deprecated-syntactic-definition,deprecated]
+COQC x86_64/Archi.v
+COQC lib/Integers.v
+COQC lib/Ordered.v
+COQC lib/Floats.v
+COQC lib/Heaps.v
+COQC common/AST.v
+COQC common/Linking.v
+COQC common/Values.v
+COQC cfrontend/Ctypes.v
+COQC common/Memdata.v
+COQC common/Switch.v
+COQC backend/Registers.v
+COQC common/Memtype.v
+COQC common/Builtins0.v
+COQC common/Memory.v
+COQC x86/Builtins1.v
+COQC backend/Kildall.v
+COQC common/Globalenvs.v
+COQC common/Builtins.v
+COQC cfrontend/Cop.v
+COQC common/Events.v
+COQC cfrontend/Csyntax.v
+COQC common/Smallstep.v
+COQC common/Separation.v
+COQC x86/Op.v
+COQC cfrontend/Initializers.v
+COQC cfrontend/Clight.v
+COQC common/Behaviors.v
+COQC backend/Cminor.v
+COQC cfrontend/Csem.v
+COQC cfrontend/SimplExpr.v
+COQC cfrontend/ClightBigstep.v
+COQC cfrontend/Csharpminor.v
+COQC common/Determinism.v
+COQC backend/Cminortyping.v
+COQC cfrontend/Ctyping.v
+COQC cfrontend/Cstrategy.v
+COQC cfrontend/Initializersproof.v
+COQC cfrontend/SimplExprspec.v
+COQC cfrontend/Cminorgen.v
+COQC backend/CminorSel.v
+COQC x86/Machregs.v
+COQC backend/RTL.v
+COQC backend/Locations.v
+COQC backend/Inlining.v
+COQC backend/Renumber.v
+COQC backend/Liveness.v
+COQC backend/ValueDomain.v
+COQC backend/CSEdomain.v
+COQC backend/Unusedglob.v
+COQC cfrontend/Cexec.v
+COQC cfrontend/SimplExprproof.v
+COQC cfrontend/Cminorgenproof.v
+COQC x86/SelectOp.v
+COQC backend/RTLgen.v
+COQC x86/Conventions1.v
+COQC backend/Inliningspec.v
+COQC backend/Renumberproof.v
+COQC x86/ValueAOp.v
+COQC x86/CombineOp.v
+COQC backend/NeedDomain.v
+COQC backend/Unusedglobproof.v
+COQC cfrontend/SimplLocals.v
+COQC cfrontend/Cshmgen.v
+COQC backend/SplitLong.v
+COQC x86/SelectOpproof.v
+COQC backend/RTLgenspec.v
+COQC backend/Conventions.v
+COQC backend/Inliningproof.v
+COQC backend/RTLtyping.v
+COQC backend/ValueAnalysis.v
+COQC x86/ConstpropOp.v
+COQC x86/CombineOpproof.v
+COQC x86/NeedOp.v
+COQC backend/LTL.v
+COQC cfrontend/SimplLocalsproof.v
+COQC cfrontend/Cshmgenproof.v
+COQC x86/SelectLong.v
+COQC backend/SplitLongproof.v
+COQC backend/RTLgenproof.v
+COQC backend/Tailcall.v
+COQC backend/Constprop.v
+COQC x86/ConstpropOpproof.v
+COQC backend/CSE.v
+COQC backend/Deadcode.v
+COQC backend/Allocation.v
+COQC backend/Tunneling.v
+COQC backend/Linear.v
+COQC backend/SelectDiv.v
+COQC x86/SelectLongproof.v
+COQC backend/Tailcallproof.v
+COQC backend/Constpropproof.v
+COQC backend/CSEproof.v
+COQC backend/Deadcodeproof.v
+COQC backend/Allocproof.v
+COQC backend/Tunnelingproof.v
+COQC backend/Lineartyping.v
+COQC backend/Linearize.v
+COQC backend/CleanupLabels.v
+COQC backend/Debugvar.v
+COQC backend/Bounds.v
+COQC backend/Selection.v
+COQC backend/SelectDivproof.v
+COQC backend/Linearizeproof.v
+COQC backend/CleanupLabelsproof.v
+COQC backend/Debugvarproof.v
+COQC x86/Stacklayout.v
+COQC backend/Selectionproof.v
+COQC backend/Mach.v
+COQC x86/Asm.v
+COQC backend/Stacking.v
+COQC x86/Asmgen.v
+COQC backend/Stackingproof.v
+COQC backend/Asmgenproof0.v
+COQC x86/Asmgenproof1.v
+COQC x86/Asmgenproof.v
+COQC driver/Compiler.v
+COQC driver/Complements.v
+make[1]: Leaving directory '/tmp/CompCert'
+/usr/bin/make extraction
+make[1]: Entering directory '/tmp/CompCert'
+rm -f extraction/*.ml extraction/*.mli
+"/opt/coq816/usr/bin/coqtop"  -R lib compcert.lib  -R common compcert.common  -R x86_64 compcert.x86_64  -R x86 compcert.x86  -R backend compcert.backend  -R cfrontend compcert.cfrontend  -R driver compcert.driver  -R export compcert.export  -R cparser compcert.cparser -R flocq Flocq -R MenhirLib MenhirLib -batch -load-vernac-source extraction/extraction.v
+File "/tmp/CompCert/extraction/extraction.v", line 154, characters 0-1147:
+Warning: The extraction is currently set to bypass opacity, the following
+opaque constant bodies have been accessed : solve_constraints_terminate.
+ [extraction-opaque-accessed,extraction]
+touch extraction/STAMP
+make[1]: Leaving directory '/tmp/CompCert'
+/usr/bin/make ccomp
+make[1]: Entering directory '/tmp/CompCert'
+ocamlopt -o tools/modorder str.cmxa tools/modorder.ml
+(echo 'let version = "3.13"'; \
+         echo 'let buildnr = ""'; \
+         echo 'let tag = ""'; \
+         echo 'let branch = ""') > driver/Version.ml
+(echo "stdlib_path=/usr/local/lib/compcert"; \
+         echo "prepro=gcc"; \
+         echo "linker=gcc"; \
+         echo "asm=gcc"; \
+ echo "prepro_options=-m64 -U__GNUC__ -U__SIZEOF_INT128__ -E";\
+ echo "asm_options=-m64 -c";\
+ echo "linker_options=-m64 -no-pie";\
+         echo "arch=x86"; \
+         echo "model=64"; \
+         echo "abi=standard"; \
+         echo "endianness=little"; \
+         echo "system=linux"; \
+         echo "has_runtime_lib=true"; \
+         echo "has_standard_headers=true"; \
+         echo "asm_supports_cfi=true"; \
+ echo "response_file_style=gnu";) \
+        > compcert.ini
+/usr/bin/make -f Makefile.extr depend
+make[2]: Entering directory '/tmp/CompCert'
+menhir --table -v --no-stdlib -la 1 cparser/pre_parser.mly
+ocamllex -q cparser/Lexer.mll
+ocamllex -q lib/Tokenize.mll
+Built an LR(0) automaton with 628 states.
+The construction mode is pager.
+Built an LR(1) automaton with 628 states.
+2 shift/reduce conflicts were silently solved.
+Extra reductions on error were added in 103 states.
+Priority played a role in 0 of these states.
+ocamllex -q lib/Readconfig.mll
+ocamllex -q lib/Responsefile.mll
+/usr/bin/make -C cparser correct
+make[3]: Entering directory '/tmp/CompCert/cparser'
+Built an LR(0) automaton with 628 states.
+The construction mode is pager.
+Built an LR(1) automaton with 628 states.
+2 shift/reduce conflicts were silently solved.
+Extra reductions on error were added in 103 states.
+Priority played a role in 0 of these states.
+Read 233 sample input sentences and 180 error messages.
+OK. The set of erroneous inputs is correct and irredundant.
+make[3]: Leaving directory '/tmp/CompCert/cparser'
+Analyzing OCaml dependencies
+make[2]: Leaving directory '/tmp/CompCert'
+/usr/bin/make -f Makefile.extr ccomp
+make[2]: Entering directory '/tmp/CompCert'
+OCAMLOPT driver/Version.ml
+OCAMLC   lib/Readconfig.mli
+OCAMLC   lib/Commandline.mli
+OCAMLC   lib/Responsefile.mli
+OCAMLC   extraction/Datatypes.mli
+OCAMLC   driver/Configuration.mli
+OCAMLC   extraction/BinNums.mli
+OCAMLC   extraction/Bool.mli
+OCAMLC   extraction/Orders.mli
+OCAMLC   extraction/EquivDec.mli
+OCAMLC   extraction/BoolEqual.mli
+OCAMLC   extraction/String0.mli
+OCAMLC   extraction/Errors.mli
+OCAMLC   extraction/Equalities.mli
+OCAMLC   extraction/Specif.mli
+OCAMLC   lib/Tokenize.mli
+OCAMLC   cparser/Diagnostics.mli
+OCAMLC   cparser/C.mli
+OCAMLC   extraction/PeanoNat.mli
+OCAMLC   extraction/Memtype.mli
+OCAMLC   x86/Machregsaux.mli
+OCAMLC   lib/Printlines.mli
+OCAMLC   driver/Driveraux.mli
+OCAMLC   driver/Linker.mli
+OCAMLC   extraction/DecidableClass.mli
+OCAMLC   cparser/Unblock.mli
+OCAMLC   cparser/SwitchNorm.mli
+OCAMLC   cparser/StructPassing.mli
+OCAMLC   cparser/Rename.mli
+OCAMLC   extraction/Cabs.mli
+OCAMLC   cparser/pre_parser_aux.mli
+OCAMLOPT cparser/pre_parser_messages.ml
+OCAMLC   cparser/Cleanup.mli
+OCAMLC   cparser/Checks.mli
+OCAMLC   cparser/Elab.mli
+OCAMLC   cparser/Parse.mli
+OCAMLC   extraction/UnionFind.mli
+OCAMLC   extraction/Compopts.mli
+OCAMLC   extraction/Compare_dec.mli
+OCAMLC   extraction/Mergesort.mli
+OCAMLC   driver/Clflags.ml
+OCAMLC   driver/Assembler.mli
+OCAMLOPT lib/Readconfig.ml
+OCAMLOPT lib/Responsefile.ml
+OCAMLOPT extraction/Datatypes.ml
+OCAMLC   extraction/Nat.mli
+OCAMLOPT extraction/BinNums.ml
+OCAMLC   extraction/BinPosDef.mli
+OCAMLC   extraction/List0.mli
+OCAMLC   extraction/Archi.mli
+OCAMLC   extraction/Zaux.mli
+OCAMLOPT extraction/Bool.ml
+OCAMLOPT extraction/Orders.ml
+OCAMLC   extraction/OrdersTac.mli
+OCAMLOPT extraction/EquivDec.ml
+OCAMLOPT extraction/BoolEqual.ml
+OCAMLOPT extraction/String0.ml
+OCAMLOPT extraction/Errors.ml
+OCAMLOPT extraction/Equalities.ml
+OCAMLC   extraction/DecidableType.mli
+OCAMLOPT extraction/Specif.ml
+OCAMLOPT lib/Tokenize.ml
+OCAMLC   cparser/Machine.mli
+OCAMLC   cparser/Env.mli
+OCAMLC   cparser/Cprint.mli
+OCAMLOPT extraction/Memtype.ml
+OCAMLOPT extraction/PeanoNat.ml
+OCAMLOPT x86/Machregsaux.ml
+OCAMLC   cparser/Ceval.mli
+OCAMLOPT lib/Printlines.ml
+OCAMLOPT extraction/DecidableClass.ml
+OCAMLC   cparser/Transform.mli
+OCAMLOPT extraction/Cabs.ml
+OCAMLOPT cparser/pre_parser_aux.ml
+OCAMLC   cparser/pre_parser.mli
+OCAMLC   cparser/Cflow.mli
+OCAMLOPT cparser/Cabshelper.ml
+OCAMLOPT extraction/UnionFind.ml
+OCAMLOPT extraction/Compare_dec.ml
+OCAMLOPT extraction/Mergesort.ml
+OCAMLC   x86/CBuiltins.ml
+OCAMLOPT lib/Commandline.ml
+OCAMLOPT extraction/Nat.ml
+OCAMLOPT extraction/BinPosDef.ml
+OCAMLC   extraction/BinPos.mli
+OCAMLOPT extraction/List0.ml
+OCAMLOPT extraction/Zaux.ml
+OCAMLOPT extraction/OrdersTac.ml
+OCAMLC   extraction/OrderedType.mli
+OCAMLC   extraction/OrdersFacts.mli
+OCAMLOPT extraction/DecidableType.ml
+OCAMLC   extraction/FSetInterface.mli
+OCAMLOPT cparser/Diagnostics.ml
+OCAMLOPT cparser/Machine.ml
+OCAMLOPT cparser/Env.ml
+OCAMLOPT cparser/Cprint.ml
+OCAMLC   cparser/Cutil.mli
+OCAMLC   extraction/Alphabet.mli
+OCAMLC   extraction/FMapList.mli
+OCAMLOPT cparser/pre_parser.ml
+OCAMLC   cparser/ErrorReports.mli
+OCAMLOPT driver/Configuration.ml
+OCAMLOPT extraction/BinPos.ml
+OCAMLC   extraction/Zpower.mli
+OCAMLC   extraction/BinNat.mli
+OCAMLOPT extraction/Archi.ml
+OCAMLOPT extraction/OrderedType.ml
+OCAMLC   extraction/OrdersAlt.mli
+OCAMLOPT extraction/OrdersFacts.ml
+OCAMLC   extraction/MSetInterface.mli
+OCAMLOPT extraction/FSetInterface.ml
+OCAMLOPT cparser/Cutil.ml
+OCAMLOPT x86/CBuiltins.ml
+OCAMLOPT extraction/Alphabet.ml
+OCAMLC   extraction/Grammar.mli
+OCAMLOPT extraction/FMapList.ml
+OCAMLOPT cparser/ErrorReports.ml
+OCAMLOPT driver/Clflags.ml
+OCAMLOPT extraction/Zpower.ml
+OCAMLOPT extraction/BinNat.ml
+OCAMLC   extraction/BinInt.mli
+OCAMLOPT extraction/OrdersAlt.ml
+OCAMLOPT extraction/MSetInterface.ml
+OCAMLC   extraction/Znumtheory.mli
+OCAMLOPT cparser/Ceval.ml
+OCAMLOPT backend/Fileinfo.ml
+OCAMLC   extraction/Decidableplus.mli
+OCAMLOPT cparser/Transform.ml
+OCAMLOPT cparser/Rename.ml
+OCAMLOPT extraction/Grammar.ml
+OCAMLC   extraction/Automaton.mli
+OCAMLOPT cparser/PackedStructs.ml
+OCAMLOPT cparser/Checks.ml
+OCAMLOPT cparser/Cflow.ml
+OCAMLOPT extraction/Compopts.ml
+OCAMLOPT driver/CommonOptions.ml
+OCAMLOPT extraction/BinInt.ml
+OCAMLC   extraction/ZArith_dec.mli
+OCAMLC   extraction/Zbool.mli
+OCAMLC   extraction/Int0.mli
+OCAMLOPT extraction/Znumtheory.ml
+OCAMLOPT extraction/Decidableplus.ml
+OCAMLOPT cparser/SwitchNorm.ml
+OCAMLOPT cparser/StructPassing.ml
+OCAMLOPT extraction/Automaton.ml
+OCAMLC   extraction/Interpreter_correct.mli
+OCAMLC   extraction/FMapAVL.mli
+OCAMLC   extraction/Validator_safe.mli
+OCAMLOPT extraction/ZArith_dec.ml
+OCAMLC   extraction/Coqlib.mli
+OCAMLOPT extraction/Zbool.ml
+OCAMLC   extraction/SpecFloat.mli
+OCAMLOPT extraction/Int0.ml
+OCAMLC   extraction/MSetAVL.mli
+OCAMLC   extraction/Iteration.mli
+OCAMLOPT extraction/Interpreter_correct.ml
+OCAMLOPT extraction/FMapAVL.ml
+OCAMLOPT extraction/Validator_safe.ml
+OCAMLC   extraction/Interpreter.mli
+OCAMLC   extraction/IntvSets.mli
+OCAMLC   extraction/FSetAVLplus.mli
+OCAMLOPT extraction/Coqlib.ml
+OCAMLC   extraction/Zbits.mli
+OCAMLOPT extraction/SpecFloat.ml
+OCAMLC   extraction/Round.mli
+OCAMLC   extraction/Maps.mli
+OCAMLOPT extraction/MSetAVL.ml
+OCAMLC   extraction/FSetAVL.mli
+OCAMLC   extraction/Lattice.mli
+OCAMLOPT extraction/Iteration.ml
+OCAMLC   extraction/Unityping.mli
+OCAMLC   extraction/Validator_complete.mli
+OCAMLOPT extraction/Interpreter.ml
+OCAMLC   extraction/Postorder.mli
+OCAMLOPT extraction/IntvSets.ml
+OCAMLOPT extraction/FSetAVLplus.ml
+OCAMLOPT extraction/Zbits.ml
+OCAMLC   extraction/Integers.mli
+OCAMLC   extraction/BinarySingleNaN.mli
+OCAMLOPT extraction/Round.ml
+OCAMLOPT extraction/Maps.ml
+OCAMLC   extraction/Ordered.mli
+OCAMLOPT extraction/FSetAVL.ml
+OCAMLC   extraction/Registers.mli
+OCAMLOPT extraction/Lattice.ml
+OCAMLC   extraction/Heaps.mli
+OCAMLOPT extraction/Unityping.ml
+OCAMLOPT extraction/Validator_complete.ml
+OCAMLC   extraction/Interpreter_complete.mli
+OCAMLC   extraction/Switch.mli
+OCAMLOPT extraction/Postorder.ml
+OCAMLOPT extraction/Integers.ml
+OCAMLOPT extraction/BinarySingleNaN.ml
+OCAMLC   extraction/Binary.mli
+OCAMLOPT extraction/Ordered.ml
+OCAMLC   extraction/Kildall.mli
+OCAMLOPT extraction/Interpreter_complete.ml
+OCAMLC   extraction/Main.mli
+OCAMLOPT extraction/Switch.ml
+OCAMLOPT extraction/Binary.ml
+OCAMLC   extraction/IEEE754_extra.mli
+OCAMLC   extraction/Bits.mli
+OCAMLOPT extraction/Registers.ml
+OCAMLOPT extraction/Heaps.ml
+OCAMLOPT extraction/Main.ml
+OCAMLC   extraction/Parser.mli
+OCAMLOPT extraction/IEEE754_extra.ml
+OCAMLOPT extraction/Bits.ml
+OCAMLC   extraction/Floats.mli
+OCAMLOPT extraction/Kildall.ml
+OCAMLOPT extraction/Parser.ml
+OCAMLOPT extraction/Floats.ml
+OCAMLC   extraction/AST.mli
+OCAMLC   lib/Camlcoq.ml
+OCAMLC   common/Sections.mli
+OCAMLC   extraction/Values.mli
+OCAMLC   extraction/Ctypes.mli
+OCAMLC   debug/DwarfTypes.mli
+OCAMLC   backend/AisAnnot.mli
+OCAMLC   extraction/Cminor.mli
+OCAMLOPT debug/DwarfUtil.ml
+OCAMLC   debug/DwarfPrinter.mli
+OCAMLC   extraction/Events.mli
+OCAMLOPT cparser/Lexer.ml
+OCAMLC   debug/DebugTypes.mli
+OCAMLC   extraction/Cminortyping.mli
+OCAMLC   extraction/Csharpminor.mli
+OCAMLOPT lib/Camlcoq.ml
+OCAMLOPT extraction/AST.ml
+OCAMLC   extraction/Op.mli
+OCAMLC   extraction/Memdata.mli
+OCAMLOPT extraction/Ctypes.ml
+OCAMLC   debug/Debug.mli
+OCAMLOPT extraction/Cminor.ml
+OCAMLOPT driver/Driveraux.ml
+OCAMLOPT extraction/Events.ml
+OCAMLC   extraction/Determinism.mli
+OCAMLC   extraction/Builtins0.mli
+OCAMLC   debug/DebugInformation.mli
+OCAMLOPT common/Switchaux.ml
+OCAMLC   extraction/CminorSel.mli
+OCAMLOPT backend/Selectionaux.ml
+OCAMLOPT extraction/Cminortyping.ml
+OCAMLC   extraction/ValueDomain.mli
+OCAMLOPT extraction/Csharpminor.ml
+OCAMLC   extraction/Cminorgen.mli
+OCAMLC   extraction/CSEdomain.mli
+OCAMLOPT driver/Assembler.ml
+OCAMLOPT driver/Timing.ml
+OCAMLOPT extraction/Op.ml
+OCAMLC   extraction/Machregs.mli
+OCAMLC   extraction/RTL.mli
+OCAMLOPT common/PrintAST.ml
+OCAMLC   backend/Machregsnames.mli
+OCAMLOPT common/Sections.ml
+OCAMLOPT extraction/Values.ml
+OCAMLC   extraction/Memory.mli
+OCAMLOPT debug/Debug.ml
+OCAMLC   extraction/Mach.mli
+OCAMLOPT backend/PrintCminor.ml
+OCAMLC   extraction/Asm.mli
+OCAMLOPT driver/Linker.ml
+OCAMLC   extraction/Globalenvs.mli
+OCAMLOPT extraction/Determinism.ml
+OCAMLC   extraction/Builtins1.mli
+OCAMLOPT cparser/Unblock.ml
+OCAMLOPT cparser/Cleanup.ml
+OCAMLOPT debug/DebugInformation.ml
+OCAMLC   extraction/Unusedglob.mli
+OCAMLOPT extraction/CminorSel.ml
+OCAMLC   extraction/SelectOp.mli
+OCAMLC   extraction/Renumber.mli
+OCAMLC   extraction/RTLgen.mli
+OCAMLC   cparser/ExtendedAsm.ml
+OCAMLC   extraction/ValueAOp.mli
+OCAMLC   extraction/Liveness.mli
+OCAMLC   extraction/NeedDomain.mli
+OCAMLC   extraction/ConstpropOp.mli
+OCAMLOPT extraction/Cminorgen.ml
+OCAMLOPT extraction/CSEdomain.ml
+OCAMLC   extraction/CombineOp.mli
+OCAMLC   extraction/Asmgen.mli
+OCAMLC   backend/Asmexpandaux.mli
+OCAMLC   x86/AsmToJSON.mli
+OCAMLOPT extraction/Machregs.ml
+OCAMLC   extraction/Locations.mli
+OCAMLOPT extraction/RTL.ml
+OCAMLC   extraction/Conventions1.mli
+OCAMLOPT x86/PrintOp.ml
+OCAMLOPT backend/Machregsnames.ml
+OCAMLC   extraction/LTL.mli
+OCAMLOPT extraction/Memdata.ml
+OCAMLC   extraction/Cop.mli
+OCAMLOPT cparser/ExtendedAsm.ml
+OCAMLOPT backend/PrintRTL.ml
+OCAMLOPT extraction/Mach.ml
+OCAMLC   extraction/Clight.mli
+OCAMLOPT extraction/Asm.ml
+OCAMLC   backend/PrintAsm.mli
+OCAMLOPT extraction/Builtins0.ml
+OCAMLC   extraction/Builtins.mli
+OCAMLOPT cparser/Elab.ml
+OCAMLOPT debug/Dwarfgen.ml
+OCAMLOPT extraction/Unusedglob.ml
+OCAMLC   extraction/Tunneling.mli
+OCAMLC   extraction/Linear.mli
+OCAMLC   extraction/SimplLocals.mli
+OCAMLC   extraction/SplitLong.mli
+OCAMLOPT extraction/Renumber.ml
+OCAMLOPT backend/RTLgenaux.ml
+OCAMLC   extraction/Linearize.mli
+OCAMLC   extraction/Debugvar.mli
+OCAMLOPT extraction/ValueDomain.ml
+OCAMLOPT extraction/Liveness.ml
+OCAMLC   extraction/ValueAnalysis.mli
+OCAMLC   extraction/NeedOp.mli
+OCAMLC   extraction/Cshmgen.mli
+OCAMLC   extraction/Constprop.mli
+OCAMLC   extraction/CleanupLabels.mli
+OCAMLOPT extraction/CombineOp.ml
+OCAMLC   extraction/CSE.mli
+OCAMLOPT extraction/Asmgen.ml
+OCAMLOPT backend/Asmexpandaux.ml
+OCAMLOPT x86/AsmToJSON.ml
+OCAMLOPT extraction/Locations.ml
+OCAMLC   backend/XTL.mli
+OCAMLC   extraction/Conventions.mli
+OCAMLOPT extraction/LTL.ml
+OCAMLOPT extraction/Memory.ml
+OCAMLC   extraction/Csyntax.mli
+OCAMLOPT backend/AisAnnot.ml
+OCAMLC   backend/IRC.mli
+OCAMLOPT backend/PrintMach.ml
+OCAMLOPT backend/PrintAsmaux.ml
+OCAMLOPT extraction/Globalenvs.ml
+OCAMLC   extraction/Csem.mli
+OCAMLOPT extraction/Builtins1.ml
+OCAMLOPT cparser/Parse.ml
+OCAMLC   driver/Frontend.mli
+OCAMLOPT debug/DebugInit.ml
+OCAMLOPT extraction/Tunneling.ml
+OCAMLC   extraction/Tailcall.mli
+OCAMLOPT extraction/Linear.ml
+OCAMLC   extraction/Bounds.mli
+OCAMLC   extraction/Lineartyping.mli
+OCAMLC   extraction/SimplExpr.mli
+OCAMLOPT extraction/RTLgen.ml
+OCAMLC   extraction/SelectLong.mli
+OCAMLOPT backend/Linearizeaux.ml
+OCAMLOPT extraction/ValueAOp.ml
+OCAMLOPT extraction/NeedDomain.ml
+OCAMLC   extraction/Deadcode.mli
+OCAMLOPT extraction/CleanupLabels.ml
+OCAMLOPT backend/XTL.ml
+OCAMLOPT extraction/Conventions1.ml
+OCAMLC   extraction/RTLtyping.mli
+OCAMLOPT backend/PrintXTL.ml
+OCAMLOPT backend/PrintLTL.ml
+OCAMLOPT extraction/Cop.ml
+OCAMLC   extraction/Initializers.mli
+OCAMLC   extraction/Ctyping.mli
+OCAMLOPT debug/DwarfPrinter.ml
+OCAMLOPT extraction/Builtins.ml
+OCAMLC   extraction/Cexec.mli
+OCAMLC   extraction/Stacklayout.mli
+OCAMLC   extraction/SelectDiv.mli
+OCAMLOPT extraction/Linearize.ml
+OCAMLC   cfrontend/C2C.ml
+OCAMLOPT extraction/Debugvar.ml
+OCAMLOPT extraction/ValueAnalysis.ml
+OCAMLOPT extraction/NeedOp.ml
+OCAMLC   extraction/Allocation.mli
+OCAMLOPT backend/Splitting.ml
+OCAMLOPT extraction/Conventions.ml
+OCAMLOPT extraction/Csyntax.ml
+OCAMLOPT extraction/Clight.ml
+OCAMLOPT extraction/Tailcall.ml
+OCAMLOPT extraction/Bounds.ml
+OCAMLOPT extraction/Lineartyping.ml
+OCAMLC   extraction/Stacking.mli
+OCAMLOPT extraction/SimplLocals.ml
+OCAMLOPT extraction/SimplExpr.ml
+OCAMLC   extraction/Selection.mli
+OCAMLC   backend/Inliningaux.ml
+OCAMLOPT extraction/Deadcode.ml
+OCAMLOPT extraction/Cshmgen.ml
+OCAMLOPT extraction/CSE.ml
+OCAMLOPT x86/Asmexpand.ml
+OCAMLOPT extraction/RTLtyping.ml
+OCAMLOPT extraction/Initializers.ml
+OCAMLOPT extraction/Ctyping.ml
+OCAMLOPT extraction/Csem.ml
+OCAMLOPT extraction/Stacklayout.ml
+OCAMLC   extraction/Inlining.mli
+OCAMLOPT cfrontend/C2C.ml
+OCAMLOPT extraction/Cexec.ml
+OCAMLOPT extraction/Stacking.ml
+OCAMLC   extraction/Compiler.mli
+OCAMLOPT cfrontend/CPragmas.ml
+OCAMLOPT cfrontend/PrintCsyntax.ml
+OCAMLOPT x86/TargetPrinter.ml
+OCAMLOPT extraction/SelectOp.ml
+OCAMLOPT backend/Inliningaux.ml
+OCAMLOPT backend/IRC.ml
+OCAMLOPT cfrontend/PrintClight.ml
+OCAMLOPT backend/PrintAsm.ml
+OCAMLOPT driver/Interp.ml
+OCAMLOPT driver/Frontend.ml
+OCAMLOPT extraction/SplitLong.ml
+OCAMLOPT extraction/Inlining.ml
+OCAMLOPT extraction/ConstpropOp.ml
+OCAMLOPT backend/Regalloc.ml
+OCAMLOPT extraction/SelectLong.ml
+OCAMLOPT extraction/Constprop.ml
+OCAMLOPT extraction/Allocation.ml
+OCAMLOPT extraction/SelectDiv.ml
+OCAMLOPT extraction/Selection.ml
+OCAMLOPT extraction/Compiler.ml
+OCAMLOPT driver/Driver.ml
+Linking ccomp
+make[2]: Leaving directory '/tmp/CompCert'
+make[1]: Leaving directory '/tmp/CompCert'
+/usr/bin/make runtime
+make[1]: Entering directory '/tmp/CompCert'
+/usr/bin/make -C runtime
+make[2]: Entering directory '/tmp/CompCert/runtime'
+gcc -m64 -c -DMODEL_64 -DABI_standard -DENDIANNESS_little -DSYS_linux -o i64_dtou.o x86_64/i64_dtou.S
+gcc -m64 -c -DMODEL_64 -DABI_standard -DENDIANNESS_little -DSYS_linux -o i64_utod.o x86_64/i64_utod.S
+gcc -m64 -c -DMODEL_64 -DABI_standard -DENDIANNESS_little -DSYS_linux -o i64_utof.o x86_64/i64_utof.S
+gcc -m64 -c -DMODEL_64 -DABI_standard -DENDIANNESS_little -DSYS_linux -o vararg.o x86_64/vararg.S
+rm -f libcompcert.a
+ar rcs libcompcert.a i64_dtou.o i64_utod.o i64_utof.o vararg.o
+make[2]: Leaving directory '/tmp/CompCert/runtime'
+make[1]: Leaving directory '/tmp/CompCert'
+install -d /usr/local/bin
+install -m 0755 ./ccomp /usr/local/bin
+install -d /usr/local/share
+install -m 0644 ./compcert.ini /usr/local/share
+install -d /usr/local/share/man/man1
+install -m 0644 ./doc/ccomp.1 /usr/local/share/man/man1
+/usr/bin/make -C runtime install
+make[1]: Entering directory '/tmp/CompCert/runtime'
+install -d /usr/local/lib/compcert
+install -m 0644 libcompcert.a /usr/local/lib/compcert
+install -d /usr/local/lib/compcert/include
+install -m 0644 include/float.h include/stdarg.h include/stdbool.h include/stddef.h include/varargs.h include/stdalign.h include/stdnoreturn.h /usr/local/lib/compcert/include
+make[1]: Leaving directory '/tmp/CompCert/runtime'
+Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+Get:8 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2234 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1915 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+Get:15 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+Get:16 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+Get:17 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1634 kB]
+Get:18 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1613 kB]
+Get:19 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2442 kB]
+Fetched 34.8 MB in 3s (12.0 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.5.0-2ubuntu10.16).
+binutils is already the newest version (2.42-4ubuntu2.11).
+0 upgraded, 0 newly installed, 0 to remove and 10 not upgraded.
+downloading uv 0.9.5 x86_64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading cpython-3.13.9-linux-x86_64-gnu (download) (32.0MiB)
+ Downloading cpython-3.13.9-linux-x86_64-gnu (download)
+Downloading pygments (1.2MiB)
+ Downloading pygments
+Installed 6 packages in 34ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.9, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py ...                                             [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_compcert_exists_and_executable
+PASSED ../tests/test_outputs.py::test_compcert_valid_and_functional
+PASSED ../tests/test_outputs.py::test_compcert_rejects_unsupported_feature
+============================== 3 passed in 0.63s ===============================

@@ -1,0 +1,96 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 916B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:13.0-slim
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 225B done
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/debian:13.0-slim@sha256:c85a2732e97694ea77237c61304b3bb410e0e961dd6ee945997a06c788c545bb
+#5 resolve docker.io/library/debian:13.0-slim@sha256:c85a2732e97694ea77237c61304b3bb410e0e961dd6ee945997a06c788c545bb done
+#5 DONE 0.0s
+
+#6 [5/7] WORKDIR /app
+#6 CACHED
+
+#7 [6/7] RUN apt-get source pmars &&     cd /app/pmars-*/src &&     sed -i 's/-DXWINGRAPHX//g' Makefile &&     sed -i 's/^LIB *=.*/LIB = -lncurses/' Makefile &&     make clean && make &&     install -m 0755 pmars /usr/local/bin/pmars
+#7 CACHED
+
+#8 [3/7] RUN echo 'deb-src http://deb.debian.org/debian stable main' >> /etc/apt/sources.list.d/deb-src.list
+#8 CACHED
+
+#9 [2/7] RUN apt-get update && apt-get install -y     tmux     asciinema     build-essential     libncurses-dev     ca-certificates     dpkg-dev     devscripts
+#9 CACHED
+
+#10 [4/7] RUN apt-get update
+#10 CACHED
+
+#11 [7/7] COPY warriors/ /app/warriors/
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:be3d00587dce88b91acfe0bf13e3a6822dcb48cfff305f9af2a1d70183562905 done
+#12 exporting config sha256:5b71dd6f0a27cfd11b9cba9a3db470e708abebf4564c998acf222a1d5cabc5a5 done
+#12 exporting attestation manifest sha256:27dae197efc648cb5a60d0d065ca5d5f7caf0424a6f6466e87779a84297ddcfd done
+#12 exporting manifest list sha256:6289aee4315c023613a693a59a6137656fde53bb845e06d935fe479b8a273904 done
+#12 naming to docker.io/library/cjr-terminal-bench-winning-avg-corewars:latest done
+#12 unpacking to docker.io/library/cjr-terminal-bench-winning-avg-corewars:latest done
+#12 DONE 0.0s
+Hit:1 http://deb.debian.org/debian stable InRelease
+Hit:2 http://deb.debian.org/debian trixie InRelease
+Hit:3 http://deb.debian.org/debian trixie-updates InRelease
+Hit:4 http://deb.debian.org/debian-security trixie-security InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (8.14.1-2+deb13u7).
+curl set to manually installed.
+0 upgraded, 0 newly installed, 0 to remove and 20 not upgraded.
+downloading uv 0.9.5 aarch64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading pygments (1.2MiB)
+ Downloading pygments
+Installed 6 packages in 6ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py ...                                             [100%]
+
+==================================== PASSES ====================================
+___________________________ test_warrior_performance ___________________________
+----------------------------- Captured stdout call -----------------------------
+vs stone.red   : 100/100 wins (100%) - PASS (need 75%+)
+vs vampire.red :  99/100 wins ( 99%) - PASS (need 75%+)
+vs paper.red   :  87/100 wins ( 87%) - PASS (need 75%+)
+vs snake.red   :  34/100 wins ( 34%) - PASS (need 33%+)
+vs g2-clear.red:  64/100 wins ( 64%) - PASS (need 33%+)
+PASSED (5/5): stone.red, vampire.red, paper.red, snake.red, g2-clear.red
+FAILED (0/5): None
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_opponents_integrity
+PASSED ../tests/test_outputs.py::test_warrior_exists
+PASSED ../tests/test_outputs.py::test_warrior_performance
+============================== 3 passed in 0.11s ===============================

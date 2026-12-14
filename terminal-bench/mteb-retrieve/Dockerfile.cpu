@@ -1,0 +1,8 @@
+FROM python:3.13-slim-bookworm
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends tmux asciinema gcc g++ wget curl \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1 --extra-index-url https://pypi.org/simple
+RUN pip install --no-cache-dir mteb==1.36.8 torch==2.7.1 torchvision==0.22.1 transformers==4.56.0 sentence-transformers==4.1.0
+ENV UV_INDEX=https://download.pytorch.org/whl/cpu
+COPY task-deps/ ./

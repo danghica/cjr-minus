@@ -1,0 +1,281 @@
+318	n
+330	n
+350	u
+386	get egg
+392	d
+398	s
+402	e
+420	open
+428	w
+434	w
+454	get all
+478	move rug
+506	open case
+534	open trap
+540	d
+570	light lamp
+576	s
+582	e
+594	get
+602	w
+610	n
+616	n
+654	slay troll
+664	g
+676	g
+690	w
+696	s
+702	e
+708	u
+732	get bag
+744	sw
+750	e
+758	s
+768	se
+792	ulysse
+800	e
+804	e
+852	put all but lamp
+874	case
+880	w
+886	w
+894	u
+914	temple
+920	d
+954	open solid
+984	get sharp
+996	get
+1006	u
+1012	s
+1038	pray
+1046	e
+1054	s
+1062	e
+1068	w
+1076	w
+1106	put solid
+1130	case
+1158	open trap
+1166	d
+1174	n
+1180	e
+1188	d
+1204	ne
+1212	e
+1220	n
+1230	n
+1256	push all
+1288	get tool
+1310	all
+1322	s
+1330	s
+1352	set nut
+1380	wrench
+1386	d
+1402	get
+1416	u
+1426	w
+1452	drop boat
+1458	n
+1466	n
+1474	n
+1480	n
+1488	n
+1502	get
+1508	s
+1524	get
+1534	s
+1546	get
+1556	s
+1576	pump
+1590	boat
+1662	put all but lamp,pump
+1684	boat
+1712	deflate boat
+1726	get
+1738	se
+1746	d
+1760	echo
+1774	get
+1784	e
+1792	e
+1798	s
+1822	drpo boat
+1858	drop boat
+1876	pump
+1894	boat
+1912	board
+1936	launch
+1978	get red
+1986	e
+2018	get out
+2028	n
+2060	get
+2072	ne
+2098	dig sand
+2122	shovel
+2130	g
+2138	g
+2152	g
+2188	drop red
+2212	open red
+2234	get all
+2270	drop shovel
+2282	sw
+2288	s
+2334	put bar,emeral
+2354	boat
+2380	get sharp
+2416	deflate boat
+2428	get
+2438	s
+2474	wave sharp
+2488	w
+2498	w
+2534	get
+2554	sw
+2566	u
+2572	u
+2586	nw
+2600	w
+2608	w
+2634	get sack
+2660	open sack
+2674	w
+2752	put sharp,pot,bug
+2770	case
+2822	drop all but pump
+2842	pump
+2864	boat
+2964	get fork,trunk,bar,emeral
+2996	put all
+3020	case
+3094	get lamp,clove,screw
+3098	w
+3106	w
+3120	u
+3148	temple
+3158	n
+3174	get
+3180	s
+3194	get
+3202	s
+3226	get all
+3250	save
+3258	d
+3284	d
+3332	drop pair
+3368	ring bell
+3384	get
+3398	read
+3408	s
+3420	get
+3428	n
+3436	u
+3516	drop pair
+3524	n
+3564	rub mirror
+3570	n
+3578	w
+3588	n
+3600	w
+3608	n
+3626	get
+3636	e
+3684	put torch,screw
+3706	cage
+3714	n
+3720	d
+3726	e
+3736	ne
+3746	se
+3758	sw
+3766	d
+3774	d
+3780	s
+3794	get
+3804	n
+3814	u
+3824	u
+3836	n
+3844	e
+3852	s
+3860	n
+3868	u
+3876	s
+3906	put heap
+3922	cage
+3958	lower cage
+3968	n
+3976	d
+3984	e
+4002	ne
+4012	se
+4024	sw
+4030	d
+4038	d
+4046	w
+4074	drop all
+4084	w
+4144	get all from cage
+4152	s
+4178	open lid
+4204	put heap
+4224	lid
+4250	close lid
+4302	set switch
+4332	open lid
+4346	get
+4354	n
+4384	put all
+4404	cage
+4410	e
+4492	get lamp,clove
+4500	e
+4508	u
+4518	u
+4528	n
+4538	e
+4548	s
+4560	n
+4578	get
+4594	u
+4604	s
+4644	raise cage
+4708	get huge,torch
+4714	w
+4722	s
+4730	e
+4738	s
+4744	d
+4790	put all
+4808	case
+4896	get egg,sword,lamp
+4904	w
+4912	w
+4930	u
+4964	give egg
+4992	kill man
+5002	g
+5014	g
+5026	g
+5038	g
+5052	g
+5068	g
+5192	get head,jade,cup,egg,golden
+5232	temple
+5240	s
+5258	pray
+5268	e
+5328	wind canary
+5350	get
+5368	s
+5376	e
+5386	w
+5430	put all
+5454	case
+5466	e
+5476	e
+5486	n
+5494	w
+5504	sw

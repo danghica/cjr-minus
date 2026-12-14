@@ -32,7 +32,8 @@ function renderContent(){
   const subtitles=['Your whole collection, together.','Every record has a story.','The people behind your sound.','Good songs belong together.','Make room for your favorites.'];
   const playlist=state.playlists.find(p=>String(p.id)===state.scope);
   const title=state.scope?(state.page===3?playlist?.name||'Playlist':state.scope):names[state.page];
-  $('breadcrumb').textContent=names[state.page];$('page-title').innerHTML=`${esc(title)}<span>.</span>`;
+  $('breadcrumb').textContent=names[state.page];$('page-title').textContent=title;
+  $('library-hero').hidden=state.page!==0||!!state.scope||!!state.search;
   $('page-subtitle').textContent=subtitles[state.page];$('new-playlist').hidden=state.page!==3;
   $('song-count').textContent=state.allTracks.length;
   document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.page)===state.page);b.setAttribute('aria-current',Number(b.dataset.page)===state.page?'page':'false');});

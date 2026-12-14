@@ -1,0 +1,123 @@
+#0 building with "colima-terminal-bench" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.cpu
+#1 transferring dockerfile: 573B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 2.13kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+#5 resolve docker.io/library/python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.0s done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [4/6] RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1 --extra-index-url https://pypi.org/simple
+#7 CACHED
+
+#8 [3/6] RUN apt-get update && apt-get install -y --no-install-recommends tmux asciinema gcc g++ wget curl     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [5/6] RUN pip install --no-cache-dir mteb==1.36.8 torch==2.7.1 torchvision==0.22.1 transformers==4.56.0 sentence-transformers==4.1.0
+#9 CACHED
+
+#10 [6/6] COPY task-deps/ ./
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:26bcb37475f4d44c3f3ca7345e10e98f08911bdb8a15627bcb3f1db455f2afb4 done
+#11 exporting config sha256:60ce9e526d4e3318b230cb6610b9a6ea428b7150f7cb45c2885adb57108cfcf9 done
+#11 exporting attestation manifest sha256:86a4312abab8c91eac5ebe407b9e8caeb76c012d462440c2a6522c88a18f81b3 done
+#11 exporting manifest list sha256:be54c7b1dda092fd47f7059df7ad80deb8db86cd29d3c40b1a45dacdccf55242 done
+#11 naming to docker.io/library/cjr-terminal-bench-mteb-retrieve:latest done
+#11 DONE 0.0s
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:00<00:00,  9.12it/s]Fetching 12 files:  75%|███████▌  | 9/12 [00:00<00:00, 10.24it/s]Fetching 12 files: 100%|██████████| 12/12 [00:02<00:00,  5.59it/s]
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+Fetched 9429 kB in 3s (3681 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (7.88.1-10+deb12u15).
+0 upgraded, 0 newly installed, 0 to remove and 14 not upgraded.
+downloading uv 0.9.5 x86_64-unknown-linux-gnu
+no checksums to verify
+installing to /root/.local/bin
+  uv
+  uvx
+everything's installed!
+
+To add $HOME/.local/bin to your PATH, either restart your shell or run:
+
+    source $HOME/.local/bin/env (sh, bash, zsh)
+    source $HOME/.local/bin/env.fish (fish)
+Downloading setuptools (1.2MiB)
+Downloading aiohttp (1.8MiB)
+Downloading torch (199.8MiB)
+Downloading pyarrow (52.5MiB)
+Downloading hf-xet (4.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading kernels (2.5MiB)
+Downloading numpy (15.9MiB)
+Downloading pillow (6.8MiB)
+Downloading pygments (1.2MiB)
+Downloading mteb (1.8MiB)
+Downloading pandas (11.4MiB)
+Downloading sympy (6.0MiB)
+Downloading networkx (2.0MiB)
+Downloading scikit-learn (9.1MiB)
+Downloading polars-runtime-32 (49.7MiB)
+Downloading transformers (13.4MiB)
+Downloading scipy (33.7MiB)
+Downloading torchvision (1.6MiB)
+ Downloading torchvision
+ Downloading aiohttp
+ Downloading pydantic-core
+ Downloading pygments
+ Downloading kernels
+ Downloading setuptools
+ Downloading tokenizers
+ Downloading networkx
+ Downloading hf-xet
+ Downloading pillow
+ Downloading mteb
+ Downloading sympy
+ Downloading scikit-learn
+ Downloading numpy
+ Downloading polars-runtime-32
+ Downloading scipy
+ Downloading pandas
+ Downloading pyarrow
+ Downloading transformers
+ Downloading torch
+Installed 79 packages in 735ms
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.1, pluggy-1.7.0
+rootdir: /tests
+plugins: anyio-4.16.0, json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py ..                                              [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_result_exists
+PASSED ../tests/test_outputs.py::test_data_matches
+============================== 2 passed in 0.03s ===============================

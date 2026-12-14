@@ -1,0 +1,17 @@
+FROM debian:bookworm-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates curl qemu-system-x86 nginx novnc websockify python3 socat \
+    procps net-tools vncsnapshot mtools tesseract-ocr libgl1 libglib2.0-0 file \
+    && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app/isos && curl --fail --location --retry 3 \
+    https://archive.org/download/win311_202508/win311.img --output /app/isos/win311.img
+# The supplied disk image targets QEMU 5.2.
+RUN echo 'deb http://deb.debian.org/debian bullseye main' > /etc/apt/sources.list.d/qemu-5.2.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends --allow-downgrades \
+       qemu-system-x86=1:5.2+dfsg-11+deb11u3 \
+       qemu-system-common=1:5.2+dfsg-11+deb11u3 \
+       qemu-system-data=1:5.2+dfsg-11+deb11u3 \
+    && rm /etc/apt/sources.list.d/qemu-5.2.list \
+    && rm -rf /var/lib/apt/lists/*

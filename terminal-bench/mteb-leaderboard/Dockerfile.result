@@ -1,0 +1,3 @@
+# The submission and verifier read a text result. No embedding inference runs.
+FROM python:3.13-slim-bookworm
+WORKDIR /app
