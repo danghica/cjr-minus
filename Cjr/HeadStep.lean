@@ -10,7 +10,7 @@ def baseStep (e : Expr) (s : State) : Option (Expr × State) :=
   | .recE f x body => some (.val (.recE f x body), s)
   -- AppS
   | .app (.val (.recE f x body)) (.val v) =>
-      some (substBinder x v (substBinder f (.recE f x body) body), s)
+      some (applyRecBody f x body v, s)
   -- LetS
   | .letE x (.val v) body => some (substBinder x v body, s)
   -- VarBindS

@@ -74,6 +74,7 @@ HARNESSES = {
     "class_upd": "if (classBump() == 0) { 0 } else { 1 }",
     "vtable": "if (run() == 1) { 0 } else { 1 }",
     "factorial": "if (fact(5) == 120) { 0 } else { 1 }",
+    "parameter_shadowing": "if (x(7) == 7) { 0 } else { 1 }",
     "strict_and": "if (strictAnd() == 1) { 0 } else { 1 }",
     "counter": "if (runCounter() == 5) { 0 } else { 1 }",
     "raw": "if (runRaw() == 42) { 0 } else { 1 }",

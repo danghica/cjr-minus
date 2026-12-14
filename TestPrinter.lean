@@ -71,4 +71,4 @@ def main (args : List String) : IO Unit := do
   check "copy disabled by default" (!((printProg copyProg).splitOn "memmove").length > 1)
   check "copy exact opt-in" (((printProgWith rules copyProg).splitOn "memmove").length == 3)
   check "copy body match required" (!((printProgWith {rules with methods := []} copyProg).splitOn "memmove").length > 1)
-  IO.println "Printer checks passed: 8 upstream goldens, 14 emitted programs, literals, layouts, calls, unsupported forms, metadata, and opt-in copy policy."
+  IO.println "Printer checks passed: 8 upstream goldens, 15 emitted programs, literals, layouts, calls, unsupported forms, metadata, and opt-in copy policy."

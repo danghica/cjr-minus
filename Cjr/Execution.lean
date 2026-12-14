@@ -74,7 +74,7 @@ namespace Evaluates
   simp only [Step, step, fillItem, decompose, hh]
   rfl
  theorem app (h₁ : Evaluates f s (.recE self arg body) t) (h₂ : Evaluates a t v u)
-    (hb : Evaluates (substBinder arg v (substBinder self (.recE self arg body) body)) u w z) :
+    (hb : Evaluates (applyRecBody self arg body v) u w z) :
     Evaluates (.app f a) s w z := by
   apply steps_trans (steps_under (.appL a) h₁)
   apply steps_trans (steps_under (.appR (.recE self arg body)) h₂)

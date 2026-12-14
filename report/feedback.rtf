@@ -1,0 +1,140 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;\f1\fmodern\fcharset0 Courier;\f2\froman\fcharset0 Times-Bold;
+\f3\fmodern\fcharset0 Courier-Bold;\f4\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red19\green69\blue113;\red0\green0\blue0;
+}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cspthree\c16444\c33992\c50349;\csgray\c0;
+}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 \'93Integer payload\'94 means the Lean constructor 
+\f1\fs26 Lit.float n
+\f0\fs24  stores an integer 
+\f1\fs26 n
+\f0\fs24 . It has a distinct tag from 
+\f1\fs26 Lit.int n
+\f0\fs24 . For example, 
+\f1\fs26 Lit.float 3
+\f0\fs24  is emitted as 
+\f1\fs26 3.0
+\f0\fs24  in Cangjie, while 
+\f1\fs26 Lit.int 3
+\f0\fs24  is emitted as 
+\f1\fs26 3
+\f0\fs24 . [Syntax.lean (line 43)](sandbox:/Users/danghica/cjrminus/Cjr/Syntax.lean:43) \'b7 [Printer.lean (line 14)](sandbox:/Users/danghica/cjrminus/Cjr/Cangjie/Printer.lean:14)\
+The paper could say it more plainly: 
+\f2\b \'93CJR-minus represents whole-number floating-point literals such as 
+\f3\fs26 3.0
+\f2\fs24 . The core semantics allows them to be stored and passed around, but provides no fractional literals or floating-point arithmetic.\'94
+\f0\b0 \
+\
+\
+A lambda abstraction 
+\f2\b is
+\f0\b0  a function value in CJR-minus. The paper writes it using the same constructor as a recursive function. The self-name is optional, so \\(\\lambda x.\\,e\\) is written \\(\\operatorname\{rec\}(\\_,x,e)\\), or 
+\f1\fs26 Val.recE none (some "x") e
+\f0\fs24  in Lean.\
+On a call, this form substitutes the argument for 
+\f1\fs26 x
+\f0\fs24 . If the function also names itself, as in 
+\f1\fs26 rec(f, x, e)
+\f0\fs24 , the call first substitutes the function itself for 
+\f1\fs26 f
+\f0\fs24 . One constructor therefore covers both ordinary lambda abstraction and recursive function abstraction.
+\f4\fs15\fsmilli7970 \cf3 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+\cf3 \
+\
+\
+
+\fs21\fsmilli10855 \cf4 \
+\
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Yes, if the paper intends the semantics of open terms to respect ordinary lexical scoping. The example shows that renaming a local binder can change what a function returns.\
+For closed programs, the example leaves the question open. The current substitution is safe from this kind of capture if every value substituted during execution is closed. I\'92d make that invariant explicit and prove it for the executions the paper relies on. If open terms are part of the intended semantics, use capture-avoiding substitution.\
+\
+\
+Yes. The Lean proof remains valid for the CJR-minus model, but its guarantee can fail in the generated Cangjie program.\
+For example, Lean can prove that 
+\f1\fs26 x + 1
+\f0\fs24  always returns a value greater than 
+\f1\fs26 x
+\f0\fs24 . At 
+\f1\fs26 x = 2^63 \uc0\u8722  1
+\f0\fs24 , the model returns 
+\f1\fs26 2^63
+\f0\fs24 , which an 
+\f1\fs26 Int64
+\f0\fs24  execution cannot return. So the theorem alone gives no guarantee that the native call returns a greater value.\
+To carry the proof over, you need to show that every intermediate arithmetic result fits in 
+\f1\fs26 Int64
+\f0\fs24  on the executions covered by the proof, and that the emitted operators agree with the model on those inputs.\
+\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 Yes. It\'92s a semantic mismatch on a 
+\f2\b closed term
+\f0\b0 . Cangjie gives the parameter precedence and returns 
+\f1\fs26 7
+\f0\fs24 . The core gives the recursive name precedence and returns the function itself. A Lean proof about that core term therefore cannot justify the same result for the Cangjie version.\
+The checked emitter has no specific check for this binder collision. I\'92d fix 
+\f1\fs26 AppS
+\f0\fs24  so that when the self-name and parameter coincide, it skips the self-substitution and substitutes the argument. That matches Cangjie\'92s scoping rule. [HeadStep.lean (line 11)](sandbox:/Users/danghica/cjrminus/Cjr/HeadStep.lean:11) \'b7 [Emit.lean (line 140)](sandbox:/Users/danghica/cjrminus/Cjr/Cangjie/Emit.lean:140)\
+The mismatch only matters when a function\'92s recursive name and its parameter have the 
+\f2\b same spelling
+\f0\b0 . I found no such collision in the CJR-minus checkout. All ten 
+\f1\fs26 recE
+\f0\fs24  occurrences with two explicitly named binders use different names. For example, factorial uses 
+\f1\fs26 fact
+\f0\fs24  and 
+\f1\fs26 n
+\f0\fs24 , mergesort uses 
+\f1\fs26 mergeSort
+\f0\fs24  and 
+\f1\fs26 p
+\f0\fs24 , and SaltPlayer uses 
+\f1\fs26 queueInsert
+\f0\fs24  and 
+\f1\fs26 args
+\f0\fs24 . [Factorial (line 17)](sandbox:/Users/danghica/cjrminus/Cjr/Examples.lean:17) \'b7 [Mergesort (line 45)](sandbox:/Users/danghica/cjrminus/Cjr/LinkedList/MergeSort/Code.lean:45) \'b7 [SaltPlayer (line 35)](sandbox:/Users/danghica/cjrminus/Applications/saltplayer/Player.lean:35)\
+With distinct names, the self-substitution fills recursive calls and the argument substitution fills parameter references. That explains why the checked examples avoided this bug. The audit covered the local checkout. I couldn\'92t verify the separate Sprouts repository.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \
+\
+\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 The core models 
+\f2\b explicit deallocation
+\f0\b0 , but it has no garbage collector or address reuse.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls1\ilvl0
+\f2\b \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Raw blocks
+\f0\b0  are removed by 
+\f1\fs26 free
+\f0\fs24 . Fresh allocations advance a counter, so a freed address is never assigned to a new block. A later access through a pointer to that address therefore fails.\
+\ls1\ilvl0
+\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Stack slots
+\f0\b0  are removed when their scope exits, including during exception unwinding.\
+\ls1\ilvl0
+\f2\b \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Objects
+\f0\b0  remain in the object store even after they become unreachable. The semantics has no rule that reclaims them.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \strokec2 These are properties of the Lean model. The paper leaves native Cangjie memory management outside that model. [Allocation and deallocation rules (line 55)](sandbox:/Users/danghica/cjrminus/Cjr/HeadStep.lean:55) \'b7 [Exception unwinding (line 41)](sandbox:/Users/danghica/cjrminus/Cjr/Exceptions/Semantics.lean:41)\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 THIS SHOULD BE STATED EXPLITLY IN THE PAPER\
+\
+\
+\
+\
+\
+\
+}

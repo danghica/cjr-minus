@@ -256,10 +256,12 @@ version replacing only `main` with native result assertions. It uses temporary
 files and, on newer macOS systems, a temporary compatible copy of SDK linker
 stubs; it does not edit the installed SDK.
 
-All 17 native cases passed with Cangjie 1.0.5: arithmetic, mutable structures, raw
-cell operations, pointer swap, block summation, class fields, framed calls,
-function tables, factorial, methods, self-referential fields, strict conjunction,
-a mutable counter, raw-memory cleanup, the verified linked-list implementation, its stateful iterator, and mergesort.
+All 18 native cases passed with Cangjie 1.0.5. They cover arithmetic, mutable
+structures, raw cell operations, pointer swap, block summation, class fields,
+framed calls, function tables, factorial, parameter shadowing, methods,
+self-referential fields, strict conjunction, a mutable counter, raw-memory
+cleanup, the verified linked-list implementation, its stateful iterator, and
+mergesort.
 
 ## Verified linked lists
 

@@ -89,7 +89,12 @@ def strictAndBody : Expr := .varBind "x" (int 0)
   (.seq (.binOp .and (.val (.lit (.bool false)))
     (.seq (.assign "x" (int 1)) (.val (.lit (.bool true))))) (.var "x"))
 def strictAnd : Prog := {fns := [{name := "strictAnd", body := strictAndBody, ret := "Int64"}], main := strictAndBody}
+def parameterShadowing : Prog :=
+  { fns := [{name := "x", arg := some "x", body := .var "x", tys := ["Int64"], ret := "Int64"}]
+    main := .app Cjr.Examples.parameterShadowing (int 7) }
+
 def programs : List (String × Prog) := upstream ++ [
   ("factorial", factorial), ("method", method), ("self_reference", selfReference), ("strict_and", strictAnd),
+  ("parameter_shadowing", parameterShadowing),
   ("counter", {fns := [{name := "runCounter", body := Cjr.Examples.counter, ret := "Int64"}], main := Cjr.Examples.counter}), ("raw", {fns := [{name := "runRaw", body := Cjr.Examples.rawRoundTrip, ret := "Int64"}], main := Cjr.Examples.rawRoundTrip})]
 end Cjr.Cangjie.Examples

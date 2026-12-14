@@ -1,0 +1,878 @@
+% Standalone LaTeX source. Build with: latexmk -pdf cjrminus-technical-report.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.93]{inconsolata}
+\usepackage{microtype,booktabs,tabularx,array,ragged2e,enumitem,fancyhdr,titlesec,caption}
+\usepackage{xcolor,listings,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192C38}
+\definecolor{blue}{HTML}{18577A}
+\definecolor{teal}{HTML}{216255}
+\definecolor{paperblue}{HTML}{F1F6F8}
+\definecolor{edge}{HTML}{8FA5AF}
+\definecolor{codeback}{HTML}{F4F6F6}
+\definecolor{commentc}{HTML}{52655F}
+\definecolor{strc}{HTML}{803F23}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,bookmarksnumbered=true,
+ pdftitle={CJR minus: Executable semantics, verification and applications},pdfsubject={Technical report on the cjr-minus repository}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}
+\setlist[itemize]{nosep,leftmargin=1.4em}
+\setlist[enumerate]{nosep,leftmargin=1.8em}
+\newcommand{\cjr}{CJR\ensuremath{^{-}}}
+\newcommand{\id}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fh}[1]{\leavevmode{\small\sffamily\bfseries\color{ink}#1}}
+\newcommand{\focus}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\gh}[2]{\href{https://github.com/danghica/cjr-minus/blob/0896767bdb3bf2b3731e20dfb0295cb06140d460/#1}{#2}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\row}[2]{#1 & #2\\[2pt]}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{0.9em}{.3em}
+\titlespacing*{\subsection}{0pt}{.8em}{.25em}
+\captionsetup{hypcap=false,font=small,labelfont={bf,sf},justification=raggedright,singlelinecheck=false,skip=5pt,labelsep=period}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{ink}CJR\ensuremath{^{-}}}\fancyhead[R]{\small\sffamily\color{ink}Executable semantics, verification and applications}
+\fancyfoot[R]{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\lstdefinelanguage{LeanRef}{morekeywords={theorem,def,let,return,do,if,then,else,some,none,inductive,given,assume,where,match,with,by},morekeywords=[2]{Expr,State,Val,Option,List,Int,Nat,Prop,Represents,Evaluates,Preserves,Sorting,Bounded,Exec,Step},morecomment=[l]{--},morestring=[b]"}
+\lstdefinelanguage{Cangjie}{morekeywords={foreign,func,struct,public,var,init,this,class,mut,prop,get,set,match,case,if,else,let,main,return,true,false},morekeywords=[2]{Int64,UIntNative,Unit,CPointer,ListNode,SplitLists,Bool,Some,None},morecomment=[l]{//},morestring=[b]"}
+\lstset{language=LeanRef,basicstyle=\ttfamily\small,keywordstyle=\bfseries\color{blue},keywordstyle=[2]\color{teal},stringstyle=\color{strc},commentstyle=\color{commentc},backgroundcolor=\color{codeback},frame=l,framerule=1.25pt,rulecolor=\color{edge},xleftmargin=6pt,xrightmargin=1pt,framesep=4pt,breaklines=true,breakatwhitespace=true,showstringspaces=false,keepspaces=true,columns=fullflexible,aboveskip=7pt,belowskip=5pt,literate={∃}{{$\exists$}}1 {∧}{{$\land$}}1 {≤}{{$\leq$}}1 {←}{{$\leftarrow$}}1 {→}{{$\to$}}1 {∀}{{$\forall$}}1 {×}{{$\times$}}1 {·}{{$\cdot$}}1}
+\tikzset{box/.style={draw=edge,fill=paperblue,rounded corners=2pt,inner xsep=7pt,inner ysep=6pt,align=center,font=\small\sffamily,text=ink},alt/.style={box,fill=teal!7,draw=teal!65},wire/.style={-{Stealth[length=2.0mm]},draw=ink,line width=.65pt},lab/.style={font=\footnotesize\sffamily,align=center,text=ink,fill=white,inner sep=1.5pt}}
+\newenvironment{scheme}{\par\smallskip\begin{minipage}{\linewidth}\centering}{\end{minipage}\par\smallskip}
+\newcommand{\fc}[1]{\captionof{figure}{#1}}
+\raggedbottom\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{teal}Technical report\hfill 10 December 2026}\par
+\vspace{5mm}
+{\sffamily\bfseries\color{ink}\fontsize{33}{37}\selectfont CJR\ensuremath{^{-}}}\par
+{\sffamily\Large\color{ink}Executable semantics, verification and applications}\par
+\vspace{2mm}
+\section{Executive summary}
+\cjr{} is a small imperative language implemented as a datatype in Lean~\cite{lean}. A program can allocate memory, update objects, call functions, raise exceptions and start concurrent tasks. Its operational semantics specifies the change to the program and its state at each step. The same terms serve as inputs to the interpreter, to Lean theorems and to a printer that emits Cangjie source.
+
+\begin{scheme}
+\begin{tikzpicture}[node distance=8mm and 15mm]
+\node[box,text width=32mm](req){Program request};
+\node[box,text width=37mm,right=of req](ast){Implement the\\CJR term};
+\node[box,text width=37mm,right=of ast](out){Emit Cangjie,\\compile and test};
+\node[box,text width=32mm,below=of req](prop){Property request};
+\node[alt,text width=37mm,below=of ast](proof){State and prove a\\Lean theorem};
+\node[alt,text width=37mm,below=of out](read){Read the statement\\and review its scope};
+\draw[wire](req)--(ast);\draw[wire](prop)--(proof);\draw[wire](ast)--(proof);\draw[wire](proof)--(read);\draw[wire](read)--node[lab,right]{accept}(out);\draw[wire,dashed](ast)--(out);
+\end{tikzpicture}
+\fc{Development workflow. The dashed arrow supplies the source term to the emitter after review. A change to the requested behaviour or its hypotheses calls for another review of the program and theorem.}
+\end{scheme}
+
+For example, a program request can ask for a persistent integer-list sort. A property request can ask whether every finite input yields an ordered permutation while preserving existing heap cells. Section~\ref{sec:sort} gives the resulting theorem and the separate bound on its execution cost. The \id{lean-readable} tool displays hypotheses and conclusions for review. The scheduling example also has a rendering produced with \id{lean-ir-tool}.
+
+Ten Terminal-Bench submissions have 37 checked Lean theorems and 37 passing upstream test cases on macOS. Their proofs range from properties of mathematical models to checks of the submitted files. A separate meeting scheduler combines interpreted \cjr{} with Lean. It failed the three original-calendar tests at the input parser. Removing blank separator lines from diagnostic copies produced a meeting that passed all three tests.
+
+The webview framework serves controls to a browser and passes input to a \cjr{} event worker. The controls example has a race-freedom theorem for every finite execution prefix under its host contract. SaltPlayer uses an emitted controller for queue changes and playback status. Its local edition plays audio through macOS. Its Railway edition plays audio in the browser.
+
+\smallskip{\small\textbf{Source edition.} \gh{README.md}{\id{danghica/cjr-minus}, revision \id{0896767}}. Theorem names in blue link to declarations at this revision. The recorded native checks use Cangjie 1.0.5.}\par
+
+\clearpage
+\tableofcontents
+\clearpage
+\section{Language and operational semantics}\label{sec:lang}
+\subsection{Terms, values and state}
+\cjr{} is a deep embedding. A Lean value of type \id{Cjr.Expr} represents the program text. Evaluating this Lean value constructs a term. Executing the represented program requires an interpreter step. The syntax is untyped. Layout and signature metadata supply the names and monomorphic types required for emission. The sequential rules reconstruct the CJR core at the \href{https://github.com/danghica/cjr-core/blob/c663bd896f92d4646901786642af823c6a278bed/theories/lang.v}{pinned upstream source}.
+
+\begin{tabularx}{\linewidth}{@{}P{31mm}Y@{}}\toprule
+\fh{Term family}&\fh{Constructs and behaviour}\\\midrule
+Values and names & Literals, recursive closures and structures of values. A closure binds an optional self name and argument. Application evaluates the function and argument before substituting.\\
+Binding & Immutable \id{letE} substitutes the value. Mutable \id{varBind} allocates a stack slot. Reads and assignments in the body refer to its location. Inner bindings shadow outer ones.\\
+Control & Sequencing evaluates its first expression before its second. A conditional selects one branch. A loop unfolds to a conditional with a sequenced body and recursive loop.\\
+Operators & Integer addition, subtraction, multiplication, division, remainder, comparison, equality, bitwise XOR and AND. Boolean AND is strict. Reference equality compares supported handles of the same kind.\\
+Raw memory & Allocate a positive number of zero-initialized cells. Offset adds an integer to a pointer. Load and store require a present cell. Free requires a registered block base.\\
+Aggregates & Structures contain values. A structure-field update replaces the field in a mutable stack binding. Object references designate shared field cells. Construction evaluates fields in order.\\
+Extensions & Nominal exceptions, ordered handlers, cleanup, spawn, future reads and reentrant mutexes use the extended machines described below.\\\bottomrule
+\end{tabularx}
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=30mm] (next) at (0,0){Fresh location\\$\sigma.\mathit{next}$};
+\node[box,text width=35mm] (stack) at (4.65,1.0){Stack slots\\$s\mapsto v$};
+\node[box,text width=35mm] (raw) at (4.65,-1.0){Raw blocks\\base $\mapsto$ length};
+\node[box,text width=36mm] (obj) at (10.1,1.0){Object fields\\$(o,i)\mapsto v$};
+\node[alt,text width=36mm] (cell) at (10.1,-1.0){Raw cells\\address $\mapsto v$};
+\draw[wire](next)--(stack);\draw[wire](next)--(raw);
+\draw[wire](next.north) |- ([yshift=4mm]stack.north) -| (obj.north);
+\draw[wire](raw)--node[lab,above]{covers}(cell);
+\end{tikzpicture}
+\fc{Core storage. The counter supplies fresh stack, block and object locations. A block records its extent separately from its contents. Exception references use a separate counter.}
+\end{scheme}
+
+Integers in the semantics are unbounded. Division truncates toward zero. Division by zero, an absent field or an invalid load has no applicable head rule. A floating literal retains an integer payload and has no arithmetic rules. The well-formedness invariant places allocated locations below the fresh counter and requires recorded blocks to be covered and pairwise disjoint.
+\gh{Cjr/Syntax.lean}{Syntax and operators}. \gh{Cjr/State.lean}{State and invariants}.
+
+\clearpage
+\subsection{One reduction and a complete run}
+Write $\langle e,\sigma\rangle\longrightarrow\langle e',\sigma'\rangle$ for one reduction. An evaluation context $K$ is an expression with a hole at the next strict operand. The interpreter decomposes $e=K[r]$, reduces $r$ by a head rule and fills the hole. This is a small-step operational semantics in the sense of Plotkin~\cite{plotkin}. The core implements 25 upstream head rules and 29 kinds of context item.
+\gh{Cjr/HeadStep.lean}{Head rules}. \gh{Cjr/Semantics.lean}{Contexts and evaluator}.
+
+\begin{lstlisting}
+def step (e : Expr) (s : State) : Option (Expr × State) := do
+  let (ks, redex) := decompose e
+  let (e', s') ← baseStep redex s
+  return (fill ks e', s')
+\end{lstlisting}
+
+For an immutable binding, one head rule is
+$\langle\mathsf{let}\ x=v\ \mathsf{in}\ b,\sigma\rangle\to
+\langle b[v/x],\sigma\rangle$.
+For a mutable binding, the machine stores $v$ at a fresh location $\ell$, rewrites reads and writes of $x$ to use $\ell$, and wraps the body in a \id{pop} frame. The example below starts with an empty stack and uses surface notation for the input.
+
+\begin{scheme}
+\begin{tabularx}{.96\linewidth}{@{}rYll@{}}\toprule
+\fh{Step}&\fh{Residual expression}&\fh{Stack}&\fh{Next}\\\midrule
+0 & $\mathsf{var}\ x=2\ \mathsf{in}\ x+1$ & $\varnothing$ & 0\\
+1 & $\mathsf{pop}_0(\mathsf{loadStack}(0)+1)$ & $0\mapsto 2$ & 1\\
+2 & $\mathsf{pop}_0(2+1)$ & $0\mapsto 2$ & 1\\
+3 & $\mathsf{pop}_0(3)$ & $0\mapsto 2$ & 1\\
+4 & $3$ & $\varnothing$ & 1\\\bottomrule
+\end{tabularx}
+\fc{Execution trace for a mutable local. Returning from the scope deletes the slot. Its address remains below the fresh counter.}
+\end{scheme}
+
+\id{Step} is the graph of the executable function. \id{ContextualStep} independently permits a head rule or a step under one context item. \gh{Cjr/Properties.lean\#L4}{\texttt{decompose\_\allowbreak{}fill}} proves reconstruction of the original term. \gh{Cjr/Semantics.lean\#L192-L193}{\texttt{step\_\allowbreak{}deterministic}} gives uniqueness of the successor. \gh{Cjr/Properties.lean\#L26}{\texttt{step\_\allowbreak{}contextual}} converts an executable step into a contextual derivation. The repository establishes this implication in one direction.
+
+\id{Steps} is the reflexive transitive closure. The fuel-bounded interpreter returns \id{done} for a value, \id{stuck} for an irreducible nonvalue examined with fuel, and \id{timeout} when fuel runs out at a nonvalue. A value can complete with zero fuel. \gh{Cjr/Properties.lean\#L83-L84}{\texttt{run\_\allowbreak{}done\_\allowbreak{}contextual}} relates a completed run to a finite derivation under the contextual rules. A timeout alone leaves termination undecided.
+
+\clearpage
+\subsection{Exceptions, threads and checked emission}
+The exception machine carries a pending normal return or exception and a stack of continuation frames. Constructing a declared exception allocates a fresh identity with a dynamic type. Throwing unwinds to the first matching handler. A catch may specify alternative types or a wildcard. Leaving a mutable scope releases its slot during unwinding. A normal \id{finally} restores the pending completion. A throw from \id{finally} replaces it. \gh{docs/conformance/sequential-exceptions.md}{Exception semantics}.
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=31mm](p) at (0,0){Parent runs\\\id{spawn body}};
+\node[box,text width=35mm](w) at (5.0,0){Pending future\\\id{get} may wait};
+\node[alt,text width=35mm](done) at (10.7,0){Stored result\\value or exception};
+\node[box,text width=35mm](child) at (4.7,-1.6){Child runs with\\a private stack};
+\draw[wire](p)--(w);\draw[wire](p.south) |- (child);
+\draw[wire](child.east) -| node[lab,pos=.30,below]{finish cleanup}(done.south);
+\draw[wire](w)--node[lab,above]{publish}(done);
+\end{tikzpicture}
+\fc{Future lifecycle. Publication records one result. A waiting task resumes with it. Later reads observe the same result.}
+\end{scheme}
+
+Each thread has its own stack and control state. Threads share raw and object storage, exception identities, futures and mutex state. A scheduler chooses an enabled thread. An unavailable choice is diagnosed. A pending future blocks its reader. The main task's completion ends the world, including when a child remains enabled. Synchronized blocks release their acquisition on either return or throw. Capture checks restrict access to parent-local mutable state. \gh{docs/conformance/threads-and-futures.md}{Threads and futures}. \gh{docs/conformance/cangjie-1.0.5.md}{Runtime contract}.
+
+The race monitor records memory events and their ordering. Two overlapping accesses by different threads conflict when at least one writes or ends the relevant lifetime. The detector checks reachability in the happens-before relation~\cite{lamport}, using program order and synchronization events. It compares orderings with and without a synchronization edge for a future read that raises. A conflict that depends on that edge receives a distinct unresolved verdict. A proof for all finite prefixes, such as the controls theorem in Section~\ref{sec:gui}, covers schedules that a single monitored run never visits. \gh{docs/conformance/race-detection.md}{Race semantics}.
+
+\focus{From expressions to Cangjie}
+The checked emitter takes expressions, layouts and function signatures. It rejects unsupported constructs and invalid metadata. For strict conjunction it emits an application that evaluates both arguments before applying native short-circuit conjunction. The emitted program is compiled by the native toolchain. Lean proves properties of terms under the model. The repository tests correspondence at the native boundary. A general proof that emission preserves the semantics is open. \gh{Cjr/Cangjie/Emit.lean}{Checked emitter}. \gh{native-verification.log}{Native checks}.
+
+\clearpage
+\section{Reading formal declarations}\label{sec:reader}
+\id{lean-readable} renders Lean theorems, definitions and abbreviations as text or standalone HTML. Its Lean exporter processes a source file with its imports, retrieves declarations from the elaborated environment and records their source and type. For a theorem, the type supplies its binders, assumptions and conclusion. For a definition, the reader uses the defining terms and equations. Unsupported term syntax retains its Lean spelling. An optional model-generated paragraph is displayed separately. \gh{tools/lean_readable/Export.lean}{Exporter}. \gh{tools/lean_readable/__main__.py}{Renderer}.
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=30mm](src) at (0,0){Lean source\\and imports};
+\node[box,text width=36mm](type) at (4.2,0){Lean elaboration\\and source ranges};
+\node[alt,text width=41mm](view) at (9.0,.8){Readable statement\\and original type};
+\node[box,text width=41mm](deps) at (9.0,-.8){Dependency graph\\and proof references};
+\draw[wire](src)--(type);\draw[wire](type.east)--(view.west);\draw[wire](type.east)--(deps.west);
+\end{tikzpicture}
+\fc{The statement and the dependency graph use the same named Lean declaration. A graph edge runs from the declaration to one it uses.}
+\end{scheme}
+
+\focus{Example of reading a merge theorem}
+\gh{Cjr/LinkedList/MergeSort/Math.lean\#L66}{\texttt{merge\_\allowbreak{}ordered}} requires both arguments to be ordered. It imposes no restriction on how their elements compare across the two lists. The command and its textual output are shown below.
+\begin{lstlisting}[language=bash]
+./lean-readable render Cjr/LinkedList/MergeSort/Math.lean \
+  --name merge_ordered
+\end{lstlisting}
+\begin{lstlisting}
+theorem Cjr.LinkedList.MergeSort.merge_ordered
+given xs : List(Int)
+given ys : List(Int)
+assume Ordered(xs)
+assume Ordered(ys)
+then Ordered(merge(xs, ys))
+\end{lstlisting}
+
+\id{render} selects a full declaration name or a unique suffix. With \id{--output} it writes HTML. \id{build} assembles reference pages and a searchable graph over the selected sources. The graph distinguishes references in statements from references in proofs. Offline mode reads cached or bundled explanations. Automatic mode can generate a missing explanation from the declaration, its type and its readable form. Lean checks the formal declaration. The prose is a reading aid.
+
+The scheduling comparison covers the same 13 theorems and three definitions in both tools. \href{https://github.com/pengzhang91/lean-ir-tool}{\id{lean-ir-tool}} selects structured grammar trees and can render them as formal text and English. Lean accepted the 16 formal renderings in the recorded comparison. A local evaluator produced the English. The Grammatical Framework unique-parse round trip was unavailable for that run. \gh{Applications/constraints-scheduling/theorem-reference.html}{Lean-readable reference}. \gh{Applications/constraints-scheduling/theorem-reference-lean-ir.html}{Alternative reference}.
+
+\clearpage
+\section{Persistent linked-list mergesort}\label{sec:sort}
+\subsection{Representation and algorithm}
+A list reference $p$ names a heap object. Field 0 indicates whether it is nonempty. A false flag represents the empty list. A true flag requires an integer in field 1 and a reference to the represented tail in field 2. The inductive predicate $R_\sigma(p,xs)$, written \id{Represents s p xs} in Lean, relates an object to a finite mathematical list. The allocation condition $B(\sigma)$ requires the address of every existing object field to be below the fresh counter. Other caller data may be present. \gh{Cjr/LinkedList/Heap.lean}{Representation and allocation invariant}.
+
+\id{splitList} traverses the spine recursively. On return it prepends the current head to the second half and swaps the halves. The two lengths are $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$. \id{mergeSort} returns the original reference for an empty or singleton input. Otherwise it sorts both halves and calls \id{mergeLists}. Merge prepends the smaller head, selects the left head on a tie and reuses the remaining suffix when one input becomes empty. The program allocates new nodes without modifying an old field. \gh{Cjr/LinkedList/MergeSort/Code.lean}{CJR definitions}. Appendix~\ref{app:code} contains the complete generated Cangjie program.
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box](in) at (0,0){Input $[5,-1,3,3,0,2]$};
+\node[box](l) at (-3.25,-1.25){Odd positions $[5,3,0]$};
+\node[box](r) at (3.25,-1.25){Even positions $[-1,3,2]$};
+\node[alt](ls) at (-3.25,-2.55){$[0,3,5]$};
+\node[alt](rs) at (3.25,-2.55){$[-1,2,3]$};
+\node[alt](o) at (0,-3.8){Output $[-1,0,2,3,3,5]$};
+\draw[wire](in)--(l);\draw[wire](in)--(r);\draw[wire](l)--node[lab,right]{sort}(ls);\draw[wire](r)--node[lab,right]{sort}(rs);
+\draw[wire](ls)--(o);\draw[wire](rs)--(o);
+\end{tikzpicture}
+\fc{Top-level split and merge for the input constructed by the generated main function. Both occurrences of 3 appear in the result.}
+\end{scheme}
+
+The mathematical specification defines $\operatorname{Ordered}(ys)$ by $ys_i\le ys_j$ for every $i<j$. It defines $\operatorname{Sorting}(xs,ys)$ as $\operatorname{Ordered}(ys)$ together with a permutation of $xs$. Thus each integer occurs equally often in input and output. This specification says nothing about the order of record identities with equal keys. \gh{Cjr/LinkedList/MergeSort/Math.lean}{Mathematical definitions}.
+
+\clearpage
+\subsection{Operational correctness}
+\begin{lstlisting}
+theorem sort_correct (hp : Represents s p xs) (hb : Bounded s) :
+    ∃ output r t, Evaluates (sortList p) s (reference r) t ∧ Represents t r output ∧
+      Sorting xs output ∧ Preserves s t
+\end{lstlisting}
+\smallskip \gh{Cjr/LinkedList/MergeSort/Correctness.lean\#L7-L9}{\texttt{sort\_\allowbreak{}correct}} is the theorem in the namespace \id{Cjr.LinkedList.MergeSort}. Its hypotheses identify the input and constrain allocation in the starting heap. \id{Evaluates} means a finite sequence of the executable \cjr{} reductions ending in the stated value and state.
+
+In mathematical notation, for every $\sigma,p,xs$ satisfying $R_\sigma(p,xs)$ and $B(\sigma)$, there exist a pointer $r$, a state $\tau$ and a list $ys$ such that
+\[
+\begin{gathered}
+\langle\mathsf{sortList}(p),\sigma\rangle \longrightarrow^{*}\langle r,\tau\rangle
+\quad\text{and}\quad R_\tau(r,ys),\\
+ys_i\le ys_j\ (0\le i<j<|ys|),\qquad
+\#_z(ys)=\#_z(xs)\ (z\in\mathbb Z).
+\end{gathered}
+\]
+Here $\#_z$ counts occurrences. In addition, every existing object cell keeps its value, the stack, raw and block maps are identical in $\sigma$ and $\tau$, and $B(\tau)$ holds. A client retaining $p$ can still read the original list after the call.
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=35mm](s) at (0,0){Split represents\\the alternating halves};
+\node[box,text width=35mm](i) at (4.5,0){Induct on the two\\smaller lengths};
+\node[box,text width=35mm](m) at (9,0){Merge represents\\the list merge};
+\node[alt,text width=60mm](t) at (4.5,-1.7){Compose the reductions,\\heap extensions and permutations};
+\draw[wire](s)--(i);\draw[wire](i)--(m);\draw[wire](s.south)--(t.west);\draw[wire](i)--(t);\draw[wire](m.south)--(t.east);
+\end{tikzpicture}
+\fc{Inductive case of the correctness proof. Preservation after sorting the first half keeps the second half represented in the updated heap.}
+\end{scheme}
+
+\gh{Cjr/LinkedList/MergeSort/Helpers.lean\#L22-L24}{\texttt{split\_\allowbreak{}correct}} and \gh{Cjr/LinkedList/MergeSort/Helpers.lean\#L51-L53}{\texttt{merge\_\allowbreak{}correct}} give operational contracts for the helpers. \gh{Cjr/LinkedList/MergeSort/Math.lean\#L66}{\texttt{merge\_\allowbreak{}ordered}} and \gh{Cjr/LinkedList/MergeSort/Math.lean\#L52}{\texttt{merge\_\allowbreak{}perm}} supply the two result properties. Determinism makes the result specification apply to every completed execution. The companion theorems \gh{Cjr/LinkedList/MergeSort/Correctness.lean\#L63-L65}{\texttt{sort\_\allowbreak{}all\_\allowbreak{}results}}, \gh{Cjr/LinkedList/MergeSort/Correctness.lean\#L73-L75}{\texttt{sort\_\allowbreak{}terminates}} and \gh{Cjr/LinkedList/MergeSort/Correctness.lean\#L81-L83}{\texttt{sort\_\allowbreak{}no\_\allowbreak{}stuck}} formalize uniqueness consequences, sufficient finite fuel and successful completion of finite irreducible executions, respectively.
+
+The native checks compile the emitted bodies and exercise split, merge, sort and preservation of the input. They use \id{Int64} payloads. The model quantifies over Lean integers. The exhaustive \cjr{} regression set comprises the $1+3+3^2+3^3+3^4+3^5=364$ lists of length at most five over $\{-1,0,1\}$. \gh{TestMergeSort.lean}{Execution checks}. \gh{native-verification.log}{Native run record}.
+
+\clearpage
+\subsection{Transition counts and bounds}
+One unit of cost is one successful \id{Step}, including a head reduction under a context. Looking up a cell, substituting inside a term and performing a primitive integer operation each contribute through the rule that uses them. Their implementation time and integer bit complexity are outside the count. The initial heap already contains the input. \gh{Cjr/CountedExecution.lean}{Counted relation}. \gh{Cjr/LinkedList/MergeSort/CostModel.lean}{Cost functions}.
+
+Let $T(xs)$ be the exact sort count, $S(n)$ the split count and $M(u,v)$ the merge count. Splitting costs $S(n)=15n+6$. Merging costs 7 when the left input is empty and 9 when only the right input is empty. If both have heads, one comparison branch costs 22 plus the cost of merging the remaining lists. For alternating halves $a,b$ and their sorted forms $a',b'$,
+\[
+\begin{aligned}
+T([])&=3,\qquad T([x])=7,\\
+T(xs)&=T(a)+T(b)+M(a',b')+15n+21 &&(n=|xs|\ge2).
+\end{aligned}
+\]
+Since $M(a',b')\le 22n+9$, internal nodes add at most $37n+30$. With $F(xs)=T(xs)+30$, the upper recurrence becomes $F(xs)\le F(a)+F(b)+37n$. At each split level, the lengths sum to $n$. The balanced split gives the ceiling-log height for the upper bound and at least the floor-log number of levels of split work for the lower bound.
+
+\begin{lstlisting}
+theorem operational_bound (hp : Represents s p xs) (hb : Bounded s) :
+    ∃ r t, Exec (sortSteps xs) (sortList p) s (reference r) t ∧
+      Represents t r (sorted xs) ∧ Preserves s t ∧
+      15*xs.length*xs.length.log2 ≤ sortSteps xs ∧ sortSteps xs ≤ worstBudget xs.length
+\end{lstlisting}
+\gh{Cjr/LinkedList/MergeSort/Bounds.lean\#L109-L112}{\texttt{operational\_\allowbreak{}bound}} constructs an execution of exactly $T(xs)$ transitions with the specified output and preservation. For $n\ge1$,
+\[
+\boxed{15n\lfloor\log_2 n\rfloor\ \le\ T(xs)\ \le\
+       37n\bigl(\lceil\log_2 n\rceil+1\bigr)-30.}
+\]
+The empty-input budget is 3. \gh{Cjr/LinkedList/MergeSort/Bounds.lean\#L117-L119}{\texttt{every\_\allowbreak{}execution\_\allowbreak{}bound}} identifies the count of any completed execution with $T(xs)$. \gh{Cjr/LinkedList/MergeSort/Bounds.lean\#L155-L157}{\texttt{execution\_\allowbreak{}theta}} gives an upper bound of $111n\lfloor\log_2 n\rfloor$ for $n\ge2$, establishing $\Theta(n\log n)$ with the lower bound. \gh{Cjr/LinkedList/MergeSort/Bounds.lean\#L145-L147}{\texttt{budget\_\allowbreak{}suffices}} turns the size-only upper bound into sufficient interpreter fuel.
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\fh{Input}&\fh{Lower bound}&\fh{Exact count}&\fh{Safe fuel}\\\midrule
+$[1,2]$ &30 &94 &118\\
+$[2,1]$ &30 &96 &118\\
+Any 1,000 represented integers &135,000 &input-dependent &406,970\\\bottomrule
+\end{tabularx}
+\par\smallskip The two-element difference comes from the final merge branch. The cost tests independently count successful interpreter steps and compare them with the model. \gh{TestMergeSortCost.lean}{Cost regressions}.
+
+\clearpage
+\section{Terminal-Bench experiments}\label{sec:bench}
+Terminal-Bench 2.0 supplies task-specific environments and executable verifiers~\cite{tb}. This project used the upstream \href{https://github.com/harbor-framework/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6}{archive at revision \id{2fd12b8}}. The ten submissions use the languages and file formats required by their tasks. Their Lean proofs concern specified models or submitted artifacts. The separate meeting scheduler in Section~\ref{sec:sched} uses interpreted \cjr{} expressions within a Lean application.
+
+\begin{tabularx}{\linewidth}{@{}YP{55mm}rr@{}}\toprule
+\fh{Task}&\fh{Proof subject}&\fh{Theorems}&\fh{Tests passed}\\\midrule
+Circuit for Fibonacci of integer square root & Integer recurrence and serialized gates &6&3/3\\
+Scheme-like metacircular evaluator & Core evaluator and name lookup &5&1/1\\
+Chess moves by regular expressions & Attack predicate and JSON structure &3&4/4\\
+OCaml garbage collector & Compressed free runs in a pool &3&1/1\\
+MIPS interpreter & 32-bit immediate and branch arithmetic &3&3/3\\
+Inference batching scheduler & Alignment and two submitted plans &2&6/6\\
+Compressor & Decoder model and submitted bytes &3&3/3\\
+PyTorch pipeline parallelism & Stage partition and composition &4&4/4\\
+Adaptive rejection sampler & Chord bounds and finite ticket model &4&9/9\\
+COBOL modernization & Sale validation and settlement &4&3/3\\\midrule
+\textbf{Ten-task suite}&&\textbf{37}&\textbf{37/37}\\
+Constraint scheduling & Byte-level calendar scheduling &\multicolumn{1}{r}{see \S\ref{sec:sched}}&0/3\\\bottomrule
+\end{tabularx}
+
+The ten-task record combines complete macOS runs of the upstream pytest assertions, with container paths relocated in temporary copies. It records zero failed or skipped cases. The three tests for scheduling used the original calendars. Its diagnostic pass has a different input condition. The repository records no official Linux-container reward for these runs. The 37 theorems and 37 passing cases count different things. \gh{terminal-bench/results/summary.json}{Machine-readable results}. \gh{Applications/constraints-scheduling/upstream/ctrf.json}{Scheduling result}.
+
+The exercise used the upstream reference material. The Scheme and MIPS submissions reuse parts of the archived implementations. The OCaml submission applies the same one-line repair as the reference. The other seven submissions were written for this project. The audit found no \id{sorryAx}. Some finite certificates and bit-vector proofs depend on Lean's native decision procedure and compiler trust. \gh{terminal-bench/REPORT.md}{Experiment and provenance}. \gh{terminal-bench/results/lean/summary.json}{Per-theorem audit}.
+
+\clearpage
+\subsection{Circuit and Scheme evaluator}
+\focus{Circuit for Fibonacci of an integer square root}
+The task supplies a gate interpreter. A submitted sequence of fewer than 32,000 lines must return $F_{\lfloor\sqrt x\rfloor}\bmod 2^{32}$ on unsigned 32-bit input $x$. The submission has 16,226 lines. A restoring recurrence processes the radicand in base four. A second computation obtains the Fibonacci value from the root. All three upstream tests passed. \gh{terminal-bench/circuit-fibsqrt/README.md}{Task description}. \gh{terminal-bench/results/native/circuit-fibsqrt/result.json}{Run record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/circuit-fibsqrt/Proofs.lean\#L10-L12}{\texttt{restoring\_\allowbreak{}step}}}{Appending one base-four digit preserves the square-plus-remainder invariant and the remainder bound.}
+\row{\gh{terminal-bench/circuit-fibsqrt/Proofs.lean\#L17-L21}{\texttt{root\_\allowbreak{}correct}}}{Folding valid digits from a valid initial state produces the floor square root of the accumulated radicand.}
+\row{\gh{terminal-bench/circuit-fibsqrt/Proofs.lean\#L33-L35}{\texttt{fibonacci\_\allowbreak{}join}}}{Two Fibonacci pairs can be combined by the stated product identities.}
+\row{\gh{terminal-bench/circuit-fibsqrt/Proofs.lean\#L45}{\texttt{gate\_\allowbreak{}budget}}}{The serialized submission is below the 32,000-line limit.}
+\row{\gh{terminal-bench/circuit-fibsqrt/Proofs.lean\#L88}{\texttt{netlist\_\allowbreak{}probes}}}{The output wires agree with the specification on a list of 45 probes.}
+\row{\gh{terminal-bench/circuit-fibsqrt/Proofs.lean\#L149}{\texttt{square\_\allowbreak{}edges\_\allowbreak{}certified}}}{The submitted wires return the expected value at both endpoints for every root from 0 through 65,535.}
+\bottomrule\end{tabularx}}\par
+
+For example, $16\le x\le24$ implies $\lfloor\sqrt{x}\rfloor=4$. The endpoint certificate checks the wires for $x=16$ and $x=24$. The arithmetic proof covers $x=20$ as well, but it contains no correspondence theorem connecting the gates on arbitrary inputs to the recurrence. Endpoint agreement alone cannot establish the output in the interior.
+
+\begin{scheme}
+\begin{tikzpicture}[x=1.05cm]
+\draw[line width=.8pt,draw=ink] (0,0)--(8,0);
+\foreach \i in {0,...,8}{\draw[edge] (\i,-.09)--(\i,.09);}
+\fill[teal] (0,0) circle (2.6pt);\fill[teal] (8,0) circle (2.6pt);
+\draw[fill=white,draw=blue] (4,0) circle (2.6pt);
+\node[lab,below] at (0,-.15){$16=4^2$};\node[lab,below] at (4,-.15){$20$};
+\node[lab,below] at (8,-.15){$24=5^2-1$};
+\end{tikzpicture}
+\fc{One square-root interval. Filled points are endpoint checks of the emitted wires. The specification assigns $F_4=3$ throughout the interval.}
+\end{scheme}
+\focus{Scheme-like metacircular evaluator}
+The submitted Scheme evaluator runs user programs and can interpret its own source through successive layers of evaluation. The host test passed all 63 internal program checks, including double interpretation. Lean describes literals, lexical-address variables, addition and single-variable binding, plus a separate model of first-match name lookup. Mutation, I/O and self-interpretation are exercised by the submission. \gh{terminal-bench/results/native/schemelike-metacircular-eval/output.log}{Execution record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/schemelike-metacircular-eval/Proofs.lean\#L21}{\texttt{sound}}}{Every derivation in the four-form fragment gives the same value in the executable evaluator.}
+\row{\gh{terminal-bench/schemelike-metacircular-eval/Proofs.lean\#L29}{\texttt{complete}}}{Every successful evaluation in the fragment admits a derivation.}
+\row{\gh{terminal-bench/schemelike-metacircular-eval/Proofs.lean\#L45}{\texttt{evaluation\_\allowbreak{}iff}}}{The executable and relational accounts of success are equivalent.}
+\row{\gh{terminal-bench/schemelike-metacircular-eval/Proofs.lean\#L55-L56}{\texttt{scan\_\allowbreak{}append}}}{Lookup in concatenated bindings tries the left list first.}
+\row{\gh{terminal-bench/schemelike-metacircular-eval/Proofs.lean\#L64-L65}{\texttt{lexical\_\allowbreak{}lookup}}}{Nested-frame lookup equals first-match lookup after flattening the frames in lexical order.}
+\bottomrule\end{tabularx}}\par
+
+\clearpage
+\subsection{Chess moves and garbage collection}
+\focus{Regular-expression chess}
+An ordered list of regular-expression substitutions transforms a white-to-move Forsyth--Edwards Notation (FEN) position into successor positions. The submission contains 6,188 pattern/replacement pairs. The upstream suite passed the format and budget check and three games, with 108 position checks in the recorded run. A supplemental replay also compared successor FENs with an independent engine. \gh{terminal-bench/results/native/regex-chess/output.log}{Upstream execution}. \gh{terminal-bench/results/supplemental/chess-games.log}{Independent replay}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/regex-chess/Proofs.lean\#L8-L9}{\texttt{attacked\_\allowbreak{}iff}}}{The abstract attack test succeeds exactly when a ray contains the required attacker and every intermediate condition holds.}
+\row{\gh{terminal-bench/regex-chess/Proofs.lean\#L13-L15}{\texttt{retained\_\allowbreak{}iff}}}{The abstract filter retains a candidate exactly when it belongs to the candidate list and no specified attack ray succeeds.}
+\row{\gh{terminal-bench/regex-chess/Proofs.lean\#L27}{\texttt{serialized\_\allowbreak{}budget}}}{The submitted JSON parses as string pairs and satisfies both the byte limit and the rule-count limit.}
+\bottomrule\end{tabularx}}\par
+The attack predicate takes candidate rays as input. Proving full move generation would also require deriving the right candidates and rays from every supported FEN and relating each substitution to that derivation.
+
+\focus{OCaml major-heap sweep}
+The benchmark encodes contiguous free slots in a pool as a run. Using an object header's width for the final increment can misplace the sweep pointer. The repair advances by the pool slot width. The compiler bootstrapped on arm64 macOS. Its 40 internal basic tests passed and counted as one upstream pytest case. \gh{terminal-bench/results/native/fix-ocaml-gc/output.log}{Bootstrap and test record}.
+
+\begin{scheme}
+\begin{tikzpicture}
+\foreach \x/\t in {0/live,1/free,2/free,3/free,4/live}{
+ \draw[draw=edge,fill=paperblue] (\x*1.52,0) rectangle ++(1.52,.62);
+ \node[font=\small\sffamily] at (\x*1.52+.76,.31){\t};}
+\draw[wire] (1.52,-.18)--(1.52,-.55)--node[lab,below]{one encoded run, three slots}(6.08,-.55)--(6.08,-.16);
+\end{tikzpicture}
+\fc{A free run representing three slots advances the modeled pointer by three times the fixed slot width.}
+\end{scheme}
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/fix-ocaml-gc/Proofs.lean\#L22}{\texttt{next\_\allowbreak{}boundary}}}{A compressed block advances the pointer by its expanded slot count times the stride.}
+\row{\gh{terminal-bench/fix-ocaml-gc/Proofs.lean\#L26-L27}{\texttt{sweep\_\allowbreak{}extent}}}{A complete scan finishes at the address obtained by expanding all slots.}
+\row{\gh{terminal-bench/fix-ocaml-gc/Proofs.lean\#L35-L36}{\texttt{live\_\allowbreak{}projection}}}{Removing free slots after expansion preserves exactly the live objects in their original order.}
+\bottomrule\end{tabularx}}\par
+These theorems concern the pool representation and traversal. The compiler bootstrap and runtime tests exercise the C repair in its implementation context.
+
+\clearpage
+\subsection{MIPS execution and inference batching}
+\focus{MIPS interpreter}
+The JavaScript VM loads an ELF image, executes MIPS instructions and handles the system calls needed by the benchmark program. The Lean model treats words as 32-bit bit vectors. The host checks exhausted all 65,536 immediate fields, ran a small ELF returning 7 and booted the patched DOOM executable. Its $640\times400$ frame had similarity 0.9571 against the required 0.95. All three upstream cases passed. The theorem statements cover immediate and branch arithmetic. The loader, other instructions and system calls have execution evidence. \gh{terminal-bench/results/native/make-mips-interpreter/result.json}{Run record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/make-mips-interpreter/Proofs.lean\#L9}{\texttt{immediate\_\allowbreak{}correct}}}{The modeled JavaScript sign extension equals extension of the low 16 bits to a signed 32-bit word.}
+\row{\gh{terminal-bench/make-mips-interpreter/Proofs.lean\#L13-L14}{\texttt{addiu\_\allowbreak{}correct}}}{ADDIU adds the sign-extended immediate to the register modulo $2^{32}$.}
+\row{\gh{terminal-bench/make-mips-interpreter/Proofs.lean\#L18-L19}{\texttt{branch\_\allowbreak{}target}}}{The taken branch adds four to the program counter and then four times the signed immediate, in word arithmetic.}
+\bottomrule\end{tabularx}}\par
+
+\focus{Inference batching scheduler}
+Two files each contain 800 inference requests. Each request must be assigned exactly once to a batch. A batch uses a common tensor shape, and the two plans together may use at most eight shapes. The verifier checks cost, padding, 95th-percentile latency and sequential time in each bucket. All six host cases passed. The regenerated plans matched the certified files byte for byte. \gh{terminal-bench/results/native/llm-inference-batching-scheduler/result.json}{Plan digests and run record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/llm-inference-batching-scheduler/Proofs.lean\#L22}{\texttt{alignment}}}{Rounding up yields a multiple of 64 in the interval $[n,n+64)$.}
+\row{\gh{terminal-bench/llm-inference-batching-scheduler/Proofs.lean\#L101}{\texttt{both\_\allowbreak{}plans\_\allowbreak{}certified}}}{A single check parses both request files and plans, verifies coverage and shapes, and checks all eight metric limits.}
+\bottomrule\end{tabularx}}\par
+
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+\fh{Metric}&\fh{Bucket 1 (value / limit)}&\fh{Bucket 2 (value / limit)}\\\midrule
+Batches &225&96\\
+Cost ($10^9$ model units)&287.439 / 300&44.587 / 48\\
+Padding ratio&0.054378 / 0.055&0.145542 / 0.150\\
+p95 latency ($10^6$ ms)&2.035892 / 2.100&0.195344 / 0.210\\
+Sequential time ($10^6$ ms)&254.153 / 270&27.303 / 32\\\bottomrule
+\end{tabularx}
+\par\smallskip The figures use the benchmark's analytical model and are rounded for display. The certificate uses integer arithmetic. It establishes feasibility for the submitted pair of plans and leaves global optimality open. \gh{terminal-bench/results/summary.json}{Unrounded results}.
+
+\clearpage
+\subsection{Compression and pipeline parallelism}
+\focus{Compressor}
+The task fixes a C decompressor and an input text. It asks for a compatible compressed file of at most 2,500 bytes. The Lean decoder models the range arithmetic, adaptive contexts, literals and overlapping back-references. All three upstream cases passed, including decoding with the supplied C program. \gh{terminal-bench/results/native/write-compressor/result.json}{Run record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/write-compressor/Proofs.lean\#L29-L30}{\texttt{subinterval}}}{An offset inside an interval remains a valid local offset after selecting the lower or upper subinterval.}
+\row{\gh{terminal-bench/write-compressor/Proofs.lean\#L74}{\texttt{artifact\_\allowbreak{}roundtrip}}}{Decoding the actual submitted bytes yields the 4,868 original bytes followed by a zero terminator.}
+\row{\gh{terminal-bench/write-compressor/Proofs.lean\#L76}{\texttt{artifact\_\allowbreak{}size}}}{The submitted file has exactly 2,249 bytes and meets the 2,500-byte limit.}
+\bottomrule\end{tabularx}}\par
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=31mm](b) at (0,0){2,249 compressed\\bytes};
+\node[box,text width=32mm](l) at (4.35,.77){Lean decoder};
+\node[box,text width=32mm](c) at (4.35,-.77){C decompressor};
+\node[alt,text width=39mm](o) at (9,.77){Original bytes\\followed by NUL};
+\node[alt,text width=39mm](p) at (9,-.77){Printed text matches\\the input file};
+\draw[wire](b)--(l);\draw[wire](b)--(c);\draw[wire](l)--(o);\draw[wire](c)--(p);
+\end{tikzpicture}
+\fc{The formal certificate and the native verifier consume the same submitted file. Their output observations differ by the C string terminator.}
+\end{scheme}
+
+\focus{PyTorch pipeline parallelism}
+The implementation partitions a sequence of model layers across workers. Every forward computation precedes the backward phase. The tests use one or two Gloo workers and compare activations and gradients with serial LLaMA, as well as checking stage sizes and execution order. Pytest reports four passed cases. The CTRF reporter combines parameterizations under one name, so its three rows undercount the cases. \gh{terminal-bench/results/native/torch-pipeline-parallelism/output.log}{Pytest console record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/torch-pipeline-parallelism/Proofs.lean\#L7}{\texttt{contiguous}}}{One stage ends at the starting index of the next stage.}
+\row{\gh{terminal-bench/torch-pipeline-parallelism/Proofs.lean\#L10-L11}{\texttt{last\_\allowbreak{}boundary}}}{For a positive worker count, the last partition boundary equals the number of layers.}
+\row{\gh{terminal-bench/torch-pipeline-parallelism/Proofs.lean\#L16-L18}{\texttt{forward\_\allowbreak{}stages}}}{Folding the concatenated layer list forward equals running the earlier stage and then the later stage.}
+\row{\gh{terminal-bench/torch-pipeline-parallelism/Proofs.lean\#L21-L23}{\texttt{backward\_\allowbreak{}stages}}}{Folding supplied pullbacks sends the gradient through the later stage before the earlier stage.}
+\bottomrule\end{tabularx}}\par
+The composition theorems quantify over lists of functions. The gradient calculations and inter-process transport are properties exercised by the PyTorch tests.
+
+\clearpage
+\subsection{Adaptive rejection sampling and COBOL modernization}
+\focus{Adaptive rejection sampling}
+The R submission draws samples from log-concave densities with an adaptive envelope, following the setting of Gilks and Wild~\cite{gilks}. Nine upstream tests passed. For 4,000 seeded draws per distribution, the normal sample had mean 0.0249 and standard deviation 0.9880. The unit exponential sample had mean 1.0221 and standard deviation 1.0225. The proof uses integer chord inequalities and an exact finite rejection model. Floating-point calculations and the continuous sampling law are outside its scope. \gh{terminal-bench/results/native/adaptive-rejection-sampler/output.log}{Test record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/adaptive-rejection-sampler/Proofs.lean\#L8-L9}{\texttt{chord\_\allowbreak{}upper}}}{The preceding chord extrapolated right bounds the next sampled log height under the slope assumption.}
+\row{\gh{terminal-bench/adaptive-rejection-sampler/Proofs.lean\#L13-L14}{\texttt{left\_\allowbreak{}chord\_\allowbreak{}upper}}}{The following chord extrapolated left bounds the preceding sampled log height.}
+\row{\gh{terminal-bench/adaptive-rejection-sampler/Proofs.lean\#L19-L20}{\texttt{accepted\_\allowbreak{}mass}}}{With $f$ acceptable tickets among $g$ tickets, $f\le g$, exactly $f$ are accepted.}
+\row{\gh{terminal-bench/adaptive-rejection-sampler/Proofs.lean\#L40-L41}{\texttt{finite\_\allowbreak{}horizon\_\allowbreak{}mass}}}{For a fixed envelope, the first-accept count gives the target proportions after any finite number of independent attempts, accounting for paths that always reject.}
+\bottomrule\end{tabularx}}\par
+
+\focus{COBOL modernization}
+The Python program reproduces a fixed-record book-sale transaction processor. It reads accounts and book ownership, checks whether a sale is valid, settles accepted transactions and writes the accounts, books and transaction log. The native verifier compared the three output files byte for byte after three transactions. All three upstream cases passed. \gh{terminal-bench/results/native/cobol-modernization/result.json}{Run record}.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{terminal-bench/cobol-modernization/Proofs.lean\#L37}{\texttt{reject\_\allowbreak{}unchanged}}}{If validation fails, processing the sale leaves the entire model state unchanged.}
+\row{\gh{terminal-bench/cobol-modernization/Proofs.lean\#L39}{\texttt{valid\_\allowbreak{}log}}}{A valid sale appends its transaction to the log.}
+\row{\gh{terminal-bench/cobol-modernization/Proofs.lean\#L42-L43}{\texttt{ownership}}}{After a valid sale, records with the sold book ID name the buyer as owner. Other owners stay the same.}
+\row{\gh{terminal-bench/cobol-modernization/Proofs.lean\#L49-L52}{\texttt{balance\_\allowbreak{}conserved}}}{Settlement preserves the sum of the buyer's and seller's balances for distinct matching accounts, sufficient funds and the stated ten-digit bounds.}
+\bottomrule\end{tabularx}}\par
+The conservation result needs the numeric hypotheses because the record format bounds balances. The model describes transaction effects. Agreement with the original COBOL files is the observation made by the native comparison.
+
+\clearpage
+\subsection{Constraint scheduling}\label{sec:sched}
+The meeting scheduler takes a UTC horizon, duration, business hours, ranked preference tiers and a finite nonempty roster with one calendar per attendee. In the benchmark it must find a 60-minute meeting for Alice, Bob and Carol during 15--19 January 2024. Every minute is a possible start. The full meeting must fit each availability window, respect breaks and avoid existing events and required buffers. Carol's Monday avoidance has first priority, Alice's morning preference second. Bob's afternoon preference is informational. Equal ranks are resolved by the earliest start. \gh{Applications/constraints-scheduling/benchmark.json}{Benchmark roster}.
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=33mm](in) at (0,0){Roster and\\calendar bytes};
+\node[box,text width=33mm](decode) at (4.45,0){Decode events\\and UTC fields};
+\node[box,text width=33mm](search) at (8.9,0){Filter minutes\\and rank slots};
+\node[alt,text width=33mm](err) at (0,-1.55){Error on invalid\\calendar input};
+\node[alt,text width=33mm](no) at (4.45,-1.55){No feasible\\meeting};
+\node[alt,text width=33mm](ok) at (8.9,-1.55){Serialize one\\calendar event};
+\draw[wire](in)--(decode);\draw[wire](decode)--(search);\draw[wire](decode.south)--(err.north);\draw[wire](search.south)--(no.north);\draw[wire](search)--(ok);
+\end{tikzpicture}
+\fc{Possible outcomes of scheduling. The byte-level output theorem has the successful serialization branch as its hypothesis.}
+\end{scheme}
+
+The CLI reads files, obtains a creation time and unique identifier and publishes successful output atomically. Lean handles roster JSON, line unfolding, property classification and Gregorian arithmetic. CJR expressions perform byte and decimal operations, event parsing, availability and preference checks, minimum selection and output construction. The proof connects the interpreted segments to \id{scheduleBytes}. The reader supports a UTC subset of iCalendar. The writer emits one VEVENT and folds lines at UTF-8 boundaries~\cite{rfc}. \gh{Applications/constraints-scheduling/README.md}{Supported profile and execution interface}.
+
+\focus{Observed results on the original task}
+On the three original input calendars, the parser rejected the blank line at line 6 of Alice's calendar with \id{missing colon on content line}. The CLI exited with status 1 and wrote no meeting. All three upstream tests failed when they tried to read the missing output. The input-integrity checks that preceded the first read succeeded.
+
+A diagnostic run removed only empty lines from temporary copies. It selected \textbf{Wednesday, 17 January 2024, 11:00--12:00 UTC}. All three upstream tests then passed when the verifier checked this meeting against byte-identical copies of the original calendars. Independently, all seven project CLI regression tests passed during preparation of this report. \gh{Applications/constraints-scheduling/upstream/README.md}{Run conditions}. \gh{Applications/constraints-scheduling/upstream/ctrf.json}{Original results}. \gh{Applications/constraints-scheduling/upstream/diagnostic-ctrf.json}{Diagnostic results}. \gh{Applications/constraints-scheduling/test_cli.py}{CLI regressions}.
+
+\clearpage
+\subsection{Scheduler theorem reference}
+For an admissible request $q$, compare feasible starts by
+$(v_1(m),\ldots,v_k(m),m)$ in lexicographic order. Here $v_i$ counts attendees violating tier $i$, at most once per attendee in that tier. A successful result minimizes this tuple. Calendar conflicts are compared in seconds even though the start grid uses minutes. With zero buffer, touching endpoints are allowed.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{Applications/constraints-scheduling/Scheduling/Grammar.lean\#L80-L81}{\texttt{calendar\_\allowbreak{}iff}}\newline \gh{Applications/constraints-scheduling/Scheduling/Application.lean\#L21-L22}{\texttt{attach\_\allowbreak{}iff}}}{Accepted input bytes satisfy the supported event grammar, and decoded calendars are paired with the corresponding attendees.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Search.lean\#L84}{\texttt{mem\_\allowbreak{}grid}}\newline \gh{Applications/constraints-scheduling/Scheduling/Order.lean\#L87-L89}{\texttt{window\_\allowbreak{}iff}}}{The grid contains exactly the whole minutes between its inclusive start and exclusive end. A window checks the weekday and the entire slot.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Order.lean\#L79-L83}{\texttt{clearOf\_\allowbreak{}iff}}\newline \gh{Applications/constraints-scheduling/Scheduling/Boundaries.lean\#L11-L12}{\texttt{one\_\allowbreak{}second\_\allowbreak{}overlap}}}{A meeting must precede or follow an existing event with the specified gap. A one-second conflict at the start excludes the slot.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Search.lean\#L132-L133}{\texttt{search\_\allowbreak{}correct}}}{The composed CJR search expression evaluates to its specified result and preserves the machine state.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Order.lean\#L42-L44}{\texttt{key\_\allowbreak{}lt\_\allowbreak{}iff}}\newline \gh{Applications/constraints-scheduling/Scheduling/Order.lean\#L61-L63}{\texttt{run\_\allowbreak{}optimal}}}{The selection key implements the preference order. The chosen minute is feasible and earliest at the best attainable rank.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Requirements.lean\#L61-L62}{\texttt{earliest\_\allowbreak{}without\_\allowbreak{}ranked\_\allowbreak{}preferences}}\newline \gh{Applications/constraints-scheduling/Scheduling/Requirements.lean\#L48-L49}{\texttt{informational\_\allowbreak{}ignored}}}{An empty priority list selects the earliest feasible minute. Adding an unranked preference leaves selection unchanged.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Requirements.lean\#L66-L68}{\texttt{no\_\allowbreak{}slot\_\allowbreak{}from\_\allowbreak{}bytes}}\newline \gh{Applications/constraints-scheduling/Scheduling/Requirements.lean\#L71-L73}{\texttt{feasible\_\allowbreak{}from\_\allowbreak{}bytes}}}{For admissible decoded input, exhaustion is equivalent to infeasibility. Feasibility and representable timestamps give an output.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Requirements.lean\#L15}{\texttt{required\_\allowbreak{}headers\_\allowbreak{}event\_\allowbreak{}attendees}}\newline \gh{Applications/constraints-scheduling/Scheduling/Writer.lean\#L122}{\texttt{output\_\allowbreak{}format}}}{The writer's logical lines specify the calendar headers, a single event, its properties and all attendee entries.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Transport.lean\#L93-L97}{\texttt{file\_\allowbreak{}delimiters\_\allowbreak{}and\_\allowbreak{}metadata}}\newline \gh{Applications/constraints-scheduling/Scheduling/Transport.lean\#L47}{\texttt{written\_\allowbreak{}bytes\_\allowbreak{}exact}}}{Successful output has the specified boundary lines and metadata. Packing and unpacking the writer's bytes preserves each octet.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Writer.lean\#L25-L26}{\texttt{chunks\_\allowbreak{}contents}}\newline \gh{Applications/constraints-scheduling/Scheduling/UTC.lean\#L159}{\texttt{read\_\allowbreak{}formatted}}}{Joining folded payload chunks recovers the input. Each chunk has at most 74 bytes. Formatted UTC fields decode to the specified second.}
+\row{\gh{Applications/constraints-scheduling/Scheduling/Boundaries.lean\#L26-L29}{\texttt{technical\_\allowbreak{}requirements}}}{If the CLI's byte-array function returns output, the original inputs decode to a roster, the minute is optimal, timestamps agree and the output carries the required lines.}
+\bottomrule\end{tabularx}}\par
+
+The last implication permits a reader error before any candidate is considered. This explains how the successful-output theorem and the failed original-calendar run can both hold. The feasibility existence theorem requires decoded input. \gh{Applications/constraints-scheduling/CheckProofs.lean}{Proof audit}. \gh{Applications/constraints-scheduling/theorem-reference.html}{Readable requirement index}.
+
+\clearpage
+\section{Webview framework and SaltPlayer}\label{sec:gui}
+\subsection{Webview architecture and interface}
+The webview library lets a compiled Cangjie application serve controls to a local browser. The application creates a view and adds labels, buttons and sliders with integer IDs. The browser sends a form on a click or slider submission. A worker reads events using \id{nextEvent}. It can change text, values and enabled states. Programmatic edits produce no input event. Closing the view admits no more input and wakes waiters. Already accepted input remains available in FIFO order. \gh{Applications/webview/Webview.lean}{CJR interface}. \gh{Applications/webview/Controls.lean}{Controls example}.
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=27mm](b) at (0,0){Browser tab};
+\node[box,text width=33mm](h) at (4.60,1.16){HTTP form handler};
+\node[box,text width=33mm](s) at (4.60,-1.16){HTML stream};
+\node[alt,text width=33mm](state) at (10.6,0){Widget state and\\event queue};
+\node[box,text width=33mm](worker) at (10.6,-2.85){CJR event worker};
+\node[box,text width=33mm](main) at (4.60,-2.85){CJR main task};
+\draw[wire](b.north east)--node[lab,above]{POST}(h.west);
+\draw[wire](h.east)--node[lab,above]{commit}(state.north west);
+\draw[wire](state.south west)--node[lab,above]{capture}(s.east);
+\draw[wire](s.west)--node[lab,below]{stream}(b.south east);
+\draw[wire]([xshift=-6mm]state.south)--node[lab,left]{poll result}([xshift=-6mm]worker.north);
+\draw[wire]([xshift=6mm]worker.north)--node[lab,right]{edit}([xshift=6mm]state.south);
+\draw[wire](main)--node[lab,above]{spawn}(worker);
+\end{tikzpicture}
+\fc{Controls fixture. A view mutex protects widget and queue updates. The network writer sends a captured frame after leaving the critical section.}
+\end{scheme}
+
+For example, applying slider value 51 commits the value and enqueues a change event in one host step. The worker can set a label to \emph{Level changed} and enable Reset. Pressing Reset causes another event. The worker restores the slider to 50. A browser refresh obtains current controls. Closing only the tab leaves the listener available. \gh{Applications/webview/BrowserUI.cj}{View state}. \gh{Applications/webview/BrowserHTTP.cj}{HTTP adapter}.
+
+\focus{Concurrency contract}
+The model treats each host operation on a valid handle as a synchronized action. Callers of \id{fromUtf8} supply a live, readable byte range and order conflicting writes or frees against the read. The host retains a copy. Literal \id{text} allocates, fills and frees its own buffer. The race-freedom theorem covers the CJR instructions, including those memory operations, under this host contract. Native loopback tests exercise the handwritten adapter, form validation and shutdown. \gh{Applications/webview/TestBrowser.cj}{Native interface tests}. \gh{Applications/webview/CONCURRENCY.md}{Model assumptions}.
+
+\clearpage
+\subsection{Memory safety, delivery and observable ordering}
+The controls result quantifies over any finite prefix of the expanded example and any input sequence admitted by the host. If the last event is $e$ and the preceding history is $H$, its conclusion is $\mathit{verdict}(H,e)=\mathsf{none}$. This excludes both a definite race and a conflict whose ordering would depend on a failed future read. A separate compositional theorem accepts client programs satisfying the stated ownership and ordering obligations.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{Applications/webview/Proof/ControlsProof.lean\#L110-L111}{\texttt{controls\_\allowbreak{}raceFree}}\newline \gh{Applications/webview/Proof/RaceFreedom.lean\#L8-L10}{\texttt{api\_\allowbreak{}raceFree}}}{The expanded controls program is race-free on every host prefix. The API result covers clients that satisfy the caller contract.}
+\row{\gh{Applications/webview/Proof/ControlsProof.lean\#L114-L115}{\texttt{text\_\allowbreak{}raceFree}}\newline \gh{Applications/webview/Proof/Lifetime.lean\#L30-L34}{\texttt{fromUtf8\_\allowbreak{}borrow}}}{Literal text construction is race-free for every Lean string. A borrowed readable buffer supplies the bytes copied by the host.}
+\row{\gh{Applications/webview/Proof/RaceFreedom.lean\#L14-L16}{\texttt{simultaneous\_\allowbreak{}captions\_\allowbreak{}disjoint}}\newline \gh{Applications/webview/Proof/Lifetime.lean\#L218-L221}{\texttt{caption\_\allowbreak{}step\_\allowbreak{}enabled}}}{Concurrent literal copies occupy disjoint blocks. The next individual caption operation remains enabled under the caller contract.}
+\row{\gh{Applications/webview/Proof/HostRuns.lean\#L96}{\texttt{overlapping\_\allowbreak{}copy\_\allowbreak{}observations}}\newline \gh{Applications/webview/Proof/HostRuns.lean\#L119}{\texttt{unordered\_\allowbreak{}borrow\_\allowbreak{}free}}}{A checked overlap preserves the main task's buffer after the worker frees its own. Freeing a borrowed buffer before ordering its reader admits a definite race.}
+\row{\gh{Applications/webview/Proof/EventDelivery.lean\#L88-L91}{\texttt{reliable}}\newline \gh{Applications/webview/Proof/EventDelivery.lean\#L150-L151}{\texttt{eventually\_\allowbreak{}delivered}}}{Delivered entries followed by pending entries equal the accepted sequence, with unique tickets. Recurring polls eventually deliver each accepted entry.}
+\row{\gh{Applications/webview/Proof/ViewProtocol.lean\#L195}{\texttt{close\_\allowbreak{}twice}}\newline \gh{Applications/webview/Proof/EventDelivery.lean\#L160-L161}{\texttt{eventually\_\allowbreak{}drained}}\newline \gh{Applications/webview/Proof/EventDelivery.lean\#L171-L173}{\texttt{waiter\_\allowbreak{}observes\_\allowbreak{}closure}}}{Close is idempotent. Recurring polls permanently drain a closed view. A particular waiter that keeps polling eventually observes closure.}
+\row{\gh{Applications/webview/Proof/WorkerShutdown.lean\#L75-L79}{\texttt{fair\_\allowbreak{}shutdown}}\newline \gh{Applications/webview/Proof/ControlsConcurrency.lean\#L123-L126}{\texttt{fixture\_\allowbreak{}fair\_\allowbreak{}join}}}{Fair worker and parent turns suffice for shutdown with finite backlog and handler costs in the loop model. A separate check gives fair join from the concrete fixture's reachable waiting state with drained closure.}
+\bottomrule\end{tabularx}}\par
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[box,text width=29mm](a) at (0,0){Worker reads\\borrowed cell};
+\node[box,text width=30mm](b) at (4.2,0){Worker finishes\\and publishes};
+\node[alt,text width=29mm](c) at (8.4,0){Parent joins\\the worker};
+\node[box,text width=23mm](d) at (8.4,-1.75){Parent frees\\the cell};
+\draw[wire](a)--(b);\draw[wire](b)--(c);\draw[wire](c)--(d);
+\end{tikzpicture}
+\fc{Ordering a borrowed read before deallocation. Joining the reader establishes the cross-thread edge needed by the caller contract.}
+\end{scheme}
+
+The framework assumes the browser and socket may delay input or output. FIFO safety applies to every prefix. Delivery and shutdown require recurring turns or polls. No theorem supplies a wall-clock latency bound. \gh{Applications/webview/Proof/CheckProof.lean}{Webview theorem and axiom audit}.
+
+\clearpage
+\subsection{View revisions and status writes}
+A socket captures a complete view at a particular revision. It may send the frame later. Different sockets may display different revisions. A single setter call changes the view atomically in the model. Multiple calls can be observed separately.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{Applications/webview/Proof/ViewProtocol.lean\#L152-L154}{\texttt{snapshot\_\allowbreak{}origin}}\newline \gh{Applications/webview/Proof/ViewProtocol.lean\#L168-L171}{\texttt{socket\_\allowbreak{}revision\_\allowbreak{}order}}}{Each sent frame matches one earlier capture on that socket. Successive sends on that socket have nondecreasing revisions.}
+\row{\gh{Applications/webview/Proof/ViewProtocol.lean\#L200-L204}{\texttt{slider\_\allowbreak{}commit}}\newline \gh{Applications/webview/Proof/ViewProtocol.lean\#L212-L215}{\texttt{setters\_\allowbreak{}can\_\allowbreak{}be\_\allowbreak{}seen\_\allowbreak{}separately}}}{A valid slider form commits its value and event together. A capture can occur between two separate setter calls.}
+\row{\gh{Applications/webview/Proof/ViewProtocol.lean\#L185-L186}{\texttt{edit\_\allowbreak{}progress}}\newline \gh{Applications/webview/Proof/ControlsConcurrency.lean\#L40-L43}{\texttt{edit\_\allowbreak{}while\_\allowbreak{}waiting}}}{A valid edit takes effect on its application turn. In the expanded fixture main can edit while the worker is blocked on input.}
+\row{\gh{Applications/webview/Proof/ViewProtocol.lean\#L108-L109}{\texttt{queue\_\allowbreak{}projection}}\newline \gh{Applications/webview/Proof/ProtocolABI.lean\#L88-L94}{\texttt{invoke\_\allowbreak{}abi}}}{The view's queue history projects to the delivery model. Host calls agree with the application interface under the theorem's preconditions.}
+\row{\gh{Applications/webview/Proof/StatusOrder.lean\#L100-L103}{\texttt{status\_\allowbreak{}until\_\allowbreak{}next\_\allowbreak{}write}}\newline \gh{Applications/webview/Proof/ControlsConcurrency.lean\#L36}{\texttt{fixture\_\allowbreak{}allows\_\allowbreak{}stale\_\allowbreak{}ready}}}{A caption persists until its next write. A checked fixture execution lets a later startup write overwrite the worker's status.}
+\bottomrule\end{tabularx}}\par
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[font=\small\sffamily\bfseries] at (-2,0){Main task};
+\node[font=\small\sffamily\bfseries] at (-2,-1){Worker};
+\draw[wire](-.7,0)--(10.2,0);\draw[wire](-.7,-1)--(10.2,-1);
+\node[box](a) at (.3,0){Spawn};
+\node[box](b) at (2.95,-1){Receive 51};
+\node[alt](c) at (6.1,-1){Write \emph{Level changed}};
+\node[box](d) at (9.2,0){Write \emph{Ready}};
+\draw[wire](a.south east)--(b.north west);
+\draw[wire,dashed](c.north east)--(d.south west);
+\end{tikzpicture}
+\fc{One permitted execution, in time order from left to right. The dashed arrow marks the next observed write in this schedule.}
+\end{scheme}
+
+The last caption in this execution is \emph{Ready}. The worker and main task perform individually synchronized writes to the same label. The race-freedom theorem controls conflicting memory accesses. The counterexample establishes that the fixture permits this application-level ordering. A stronger status specification would have to impose an order on those two actions.
+
+\clearpage
+\subsection{SaltPlayer architecture and deployment}
+SaltPlayer implements library browsing, playlists, a playback queue, Play Next, removal, shuffle, repeat, seek and volume. CJR expressions in \id{Player.lean} define queue operations, selected position, navigation and status transitions. Both editions use the same emitted Cangjie controller. A host supplies media, persistence and the browser transport. \gh{Applications/saltplayer/Player.lean}{Controller source}. \gh{Applications/saltplayer/README.md}{Local application}.
+
+\begin{scheme}
+\begin{tikzpicture}
+\node[alt,text width=56mm](core) at (0,0){\id{Player.lean}\\emit Cangjie controller};
+\node[box,text width=55mm](l) at (-3.7,-1.7){Local macOS process\\\id{SaltHost.cj} and controller};
+\node[box,text width=55mm](h) at (3.7,-1.7){Railway service\\\id{CloudHost.cj} and controller};
+\node[box,text width=55mm](s) at (-3.7,-3.70){Swift media service\\audio, chooser, metadata, files};
+\node[box,text width=55mm](p) at (3.7,-3.70){Python service\\sessions, SQLite, media ranges};
+\node[alt,text width=55mm](lb) at (-3.7,-5.65){Local UI in browser\\audio on macOS};
+\node[alt,text width=55mm](hb) at (3.7,-5.65){Hosted UI in browser\\audio on listener's device};
+\draw[wire](core)--(l);\draw[wire](core)--(h);
+\draw[wire,<->](l)--node[lab,right]{private pipes}(s);\draw[wire,<->](h)--node[lab,right]{controller protocol}(p);
+\draw[wire,<->](p)--(hb);
+\draw[wire,<->](l.west)--++(-.25,0) |- (lb.west);
+\end{tikzpicture}
+\fc{Local and hosted editions. The local browser communicates with the Cangjie host over loopback. The hosted browser obtains authenticated media from the Python service.}
+\end{scheme}
+
+Locally, the Swift service copies imported tracks, reads metadata and artwork, keeps saved library records and uses Apple frameworks for playback. The browser renders the UI. Acknowledgements and completion events carry generation IDs so an old completion cannot advance a replacement track. Changing the library or playlists persists across restarts. Playback restarts stopped.
+
+The \href{https://saltplayer-production.up.railway.app}{private SaltPlayer deployment on Railway} keeps uploads, playback copies, artwork and SQLite records on a persistent volume. FFprobe reads metadata and FFmpeg produces browser-compatible MP3 copies. Each active player has a controller process and its own queue. Signed-in devices share the library and playlists. A browser reports playback acknowledgements, completion and errors. The hosted test record describes seven audio/container variants and persistence after a restart. \gh{Applications/saltplayer/hosted/README.md}{Deployment and validation}.
+
+\clearpage
+\subsection{SaltPlayer controller theorems}
+The queue stores track occurrences. Two entries can refer to the same track. If the current index $i$ is valid, Play Next produces
+$\mathit{take}(i+1,xs)\mathbin{+\!\!+}[x]\mathbin{+\!\!+}\mathit{drop}(i+1,xs)$.
+This preserves both the selected occurrence and the order of the other entries. An empty queue uses index $-1$. Inserting its first entry selects index 0.
+
+{\small\begin{tabularx}{\linewidth}{@{}P{.355\linewidth}Y@{}}\toprule
+\fh{Lean declaration}&\fh{Interpretation}\\\midrule
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L13-L14}{\texttt{insertModel\_\allowbreak{}length}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L20-L21}{\texttt{insertModel\_\allowbreak{}perm}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L28-L29}{\texttt{playNext\_\allowbreak{}order}}}{Insertion adds one occurrence. The resulting multiset is the old multiset plus the new track. The prefix/suffix equation fixes its position.}
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L39-L40}{\texttt{insert\_\allowbreak{}unfold}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L51-L52}{\texttt{le\_\allowbreak{}eval}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L55-L56}{\texttt{eq\_\allowbreak{}eval}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L63-L65}{\texttt{insert\_\allowbreak{}correct}}}{The emitted insertion body unfolds in the semantics. Integer tests evaluate as specified. Insertion returns a represented model result and preserves pre-existing storage.}
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L161-L163}{\texttt{position\_\allowbreak{}valid}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L168-L169}{\texttt{position\_\allowbreak{}keeps\_\allowbreak{}valid}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L191-L193}{\texttt{position\_\allowbreak{}exec}}}{Normalization returns $-1$ for a nonpositive size and a valid index otherwise. A valid index stays fixed. The exported CJR function implements this model.}
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L178-L179}{\texttt{playNext\_\allowbreak{}keeps\_\allowbreak{}current}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L183-L184}{\texttt{empty\_\allowbreak{}playNext\_\allowbreak{}selects\_\allowbreak{}first}}}{Play Next keeps a valid current index. Normalizing after inserting into an empty queue selects its first entry.}
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L104}{\texttt{shuffle\_\allowbreak{}perm}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L113-L115}{\texttt{shuffle\_\allowbreak{}step\_\allowbreak{}exec}}}{The abstract shuffle preserves occurrences. The CJR insertion step produces a permutation of the accumulator with the new item.}
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L122-L125}{\texttt{shuffle\_\allowbreak{}step\_\allowbreak{}body\_\allowbreak{}correct}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L145-L148}{\texttt{shuffle\_\allowbreak{}run\_\allowbreak{}correct}}}{One exported shuffle step consumes one source node. For any sequence of insertion choices, a complete execution can produce a represented permutation of the source and accumulator and preserve old storage.}
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L213-L214}{\texttt{status\_\allowbreak{}valid}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L219}{\texttt{pause\_\allowbreak{}only\_\allowbreak{}from\_\allowbreak{}playing}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L220}{\texttt{stop\_\allowbreak{}is\_\allowbreak{}stopped}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L221}{\texttt{acknowledged\_\allowbreak{}play}}}{Status remains in the three-state set. Pause changes playing to paused. Stop selects stopped. A play acknowledgement selects playing.}
+\row{\gh{Applications/saltplayer/Proof/PlayerProof.lean\#L229-L231}{\texttt{boundary\_\allowbreak{}preserved}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L238-L240}{\texttt{status\_\allowbreak{}trace\_\allowbreak{}valid}}\newline \gh{Applications/saltplayer/Proof/PlayerProof.lean\#L245-L247}{\texttt{status\_\allowbreak{}exec}}}{A completed update has a normalized index and valid status. Validity extends over finite status event lists. The exported status function evaluates to the model result.}
+\bottomrule\end{tabularx}}\par
+
+\begin{scheme}
+\begin{tikzpicture}[x=1cm]
+\node[box](s) at (0,0){Stopped (0)};
+\node[alt](p) at (4.4,0){Playing (1)};
+\node[box](q) at (8.8,0){Paused (2)};
+\draw[wire](s)--node[lab,above]{ack}(p);
+\draw[wire]([yshift=2pt]p.east)--node[lab,above]{pause}([yshift=2pt]q.west);
+\draw[wire]([yshift=-2pt]q.west)--node[lab,below]{ack}([yshift=-2pt]p.east);
+\draw[wire](p.south)--++(0,-.72)-|node[lab,pos=.27,below]{stop}(s.south);
+\draw[wire](q.south)--++(0,-1.15)-|node[lab,pos=.25,below]{stop}([xshift=-5pt]s.south);
+\end{tikzpicture}
+\fc{Playback status transitions that change the state. An ack is a play acknowledgement. Pausing an already stopped or paused controller leaves its state unchanged.}
+\end{scheme}
+
+The shuffle theorem preserves repeated occurrences. It makes no distributional claim about random permutations. Native controller tests compare 266 position cases, 24 status transitions and 120 insertion/removal traces with an independent model. Audio, HTTP, codecs, persistence and the native compiler remain host and integration concerns. The webview race theorem applies to the controls fixture. SaltPlayer has its own controller theorems. \gh{Applications/saltplayer/test_controller.py}{Controller tests}. \gh{Applications/saltplayer/test_player.py}{Local integration}. \gh{Applications/saltplayer/hosted/test_hosted.py}{Hosted integration}.
+
+\clearpage
+\section{Conclusion}
+The implementations show that \cjr{} is viable for developing data structures and application controllers in the demonstrated fragment. Persistent mergesort uses the modeled heap and emits compilable Cangjie. The meeting scheduler combines executable CJR components with calendar processing in Lean. The controls fixture and SaltPlayer connect CJR code to native services through explicit interfaces. These examples use the language for executable work with stated functional, resource and concurrency requirements.
+
+Writing an implementation and then stating its required properties follows a development sequence familiar from writing a program and its tests. With a deep embedding, the same expression appears in a theorem about execution. For mergesort, the theorem covers every finite represented list in a bounded initial heap. For the controls fixture, the theorem covers every finite schedule prefix admitted by the host. Enumerating representative executions is practical for regression checks. Exhausting the unbounded lengths and interleavings in those two claims by testing is infeasible.
+
+The examples also identify which assumptions matter. The calendar proof explains the result of successful decoding, while the benchmark supplies an input the reader rejects. The webview proof permits two synchronized status writes to occur in an undesirable order. A stronger claim about accepted input or event order requires a corresponding change to the contract or implementation.
+
+Direct operational reasoning, ordinary Lean induction and local invariants suffice for the results reported here. No richer source-language type system or separate program logic was required for these proofs. This is evidence about this set of programs and properties. Extending the guarantee to generated native execution or to the full browser and audio stack would require additional work.
+
+\focus{Reproduction}
+From the repository root with the pinned Lean toolchain, the following commands exercise the main sorting example and render its contract. The application and benchmark instructions specify additional native dependencies.
+\begin{lstlisting}[language=bash]
+lake build
+lake exe test-mergesort
+lake exe test-mergesort-cost
+lake exe estimate-mergesort 1000
+./lean-readable render Cjr/LinkedList/MergeSort/Correctness.lean \
+  --name sort_correct
+lake exe cjr --emit mergesort mergesort.cj
+python3 tests/native_printer.py --only mergesort
+\end{lstlisting}
+\gh{Applications/constraints-scheduling/check.sh}{Scheduler checks}. \gh{terminal-bench/REPORT.md}{Terminal-Bench reproduction}. \gh{Applications/webview/check-race-freedom.sh}{Webview audit}. \gh{Applications/saltplayer/README.md}{SaltPlayer build and tests}.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{lean} L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, pp.~625--635, 2021. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{plotkin} G. D. Plotkin. A structural approach to operational semantics. \emph{Journal of Logic and Algebraic Programming} 60--61, pp.~17--139, 2004. Originally issued as DAIMI FN-19, 1981. \href{https://doi.org/10.1016/j.jlap.2004.05.001}{doi:10.1016/j.jlap.2004.05.001}.
+\bibitem{lamport} L. Lamport. Time, clocks, and the ordering of events in a distributed system. \emph{Communications of the ACM} 21(7), pp.~558--565, 1978. \href{https://doi.org/10.1145/359545.359563}{doi:10.1145/359545.359563}.
+\bibitem{tb} M. A. Merrill, A. G. Shaw, N. Carlini et al. Terminal-Bench: Benchmarking agents on hard, realistic tasks in command line interfaces. 2026. \href{https://arxiv.org/abs/2601.11868}{arXiv:2601.11868}.
+\bibitem{gilks} W. R. Gilks and P. Wild. Adaptive rejection sampling for Gibbs sampling. \emph{Journal of the Royal Statistical Society, Series C (Applied Statistics)} 41(2), pp.~337--348, 1992. \href{https://doi.org/10.2307/2347565}{doi:10.2307/2347565}.
+\bibitem{rfc} B. Desruisseaux, ed. \emph{Internet Calendaring and Scheduling Core Object Specification (iCalendar)}. RFC~5545, September 2009. \href{https://www.rfc-editor.org/rfc/rfc5545}{RFC Editor}.
+\end{thebibliography}
+
+\focus{Project sources}
+The \gh{README.md}{project overview} gives the pinned toolchain and upstream reconstruction. The \gh{verification.log}{core verification log} and \gh{native-verification.log}{Cangjie comparison log} record the original checks. Per-task results and theorem dependencies appear in the \gh{terminal-bench/REPORT.md}{benchmark report}. Application-specific evidence is linked in Sections~\ref{sec:sched} and~\ref{sec:gui}.
+
+\clearpage
+\appendix
+\section{Generated Cangjie program}\label{app:code}
+This is the complete output for \id{mergesort}, including generated declarations, list helpers, the sorting functions and the sample entry point. Regenerating it with the repository executable during preparation of this report gave a byte-for-byte match with the \gh{generated/cangjie/mergesort.cj}{versioned Cangjie file}. Line numbers refer to that file.
+\focus{Types and basic list operations}
+\begin{lstlisting}[language=Cangjie,basicstyle=\ttfamily\fontsize{9.5}{11.1}\selectfont,numbers=left,numberstyle=\ttfamily\scriptsize\color{commentc},numbersep=7pt,xleftmargin=20pt,firstnumber=1]
+// Generated by Cjr.Cangjie from the CJR core terms.
+
+foreign func calloc(count: UIntNative, size: UIntNative): CPointer<Unit>
+foreign func free(ptr: CPointer<Unit>): Unit
+
+struct SplitLists {
+    public var left: ListNode
+    public var right: ListNode
+    public init(left: ListNode, right: ListNode) {
+        this.left = left
+        this.right = right
+    }
+}
+
+class ListNode {
+    public var nonempty: Bool
+    public var value: Int64
+    var next_raw: ?ListNode
+    public mut prop next: ListNode {
+        get() {
+            match (this.next_raw) {
+                case Some(n) => n
+                case None => this
+            }
+        }
+        set(n) { this.next_raw = n }
+    }
+    public init(nonempty: Bool, value: Int64, next: ?ListNode) {
+        this.nonempty = nonempty
+        this.value = value
+        this.next_raw = next
+    }
+}
+
+func empty(): ListNode {
+    ListNode(false, 0, None)
+}
+
+func cons(x: Int64, xs: ListNode): ListNode {
+    ListNode(true, x, xs)
+}
+
+func isEmpty(p: ListNode): Bool {
+    if (p.nonempty) { false } else { true }
+}
+
+func head(p: ListNode): Int64 {
+    p.value
+}
+
+func tail(p: ListNode): ListNode {
+    p.next
+}
+
+\end{lstlisting}
+\clearpage
+\focus{List traversal and alternating split}
+\begin{lstlisting}[language=Cangjie,basicstyle=\ttfamily\fontsize{9.5}{11.1}\selectfont,numbers=left,numberstyle=\ttfamily\scriptsize\color{commentc},numbersep=7pt,xleftmargin=20pt,firstnumber=55]
+func length(p: ListNode): Int64 {
+    if (p.nonempty) {
+        1 + length(p.next)
+    } else {
+        0
+    }
+}
+
+func append(p: ListNode, q: ListNode): ListNode {
+    if (p.nonempty) {
+        ListNode(true, p.value, append(p.next, q))
+    } else {
+        q
+    }
+}
+
+func reverseAux(p: ListNode, q: ListNode): ListNode {
+    if (p.nonempty) {
+        reverseAux(p.next, ListNode(true, p.value, q))
+    } else {
+        q
+    }
+}
+
+func reverse(p: ListNode): ListNode {
+    let nil = empty()
+    reverseAux(p, nil)
+}
+
+func splitList(p: ListNode): SplitLists {
+    if (p.nonempty) {
+        let parts = splitList(p.next)
+        SplitLists(ListNode(true, p.value, parts.right), parts.left)
+    } else {
+        SplitLists(p, p)
+    }
+}
+
+\end{lstlisting}
+\clearpage
+\focus{Merge, sort and sample entry point}
+\begin{lstlisting}[language=Cangjie,basicstyle=\ttfamily\fontsize{9.5}{11.1}\selectfont,numbers=left,numberstyle=\ttfamily\scriptsize\color{commentc},numbersep=7pt,xleftmargin=20pt,firstnumber=93]
+func mergeLists(p: ListNode, q: ListNode): ListNode {
+    if (p.nonempty) {
+        if (q.nonempty) {
+            if (p.value <= q.value) {
+                ListNode(true, p.value, mergeLists(p.next, q))
+            } else {
+                ListNode(true, q.value, mergeLists(p, q.next))
+            }
+        } else {
+            p
+        }
+    } else {
+        q
+    }
+}
+
+func mergeSort(p: ListNode): ListNode {
+    if (p.nonempty) {
+        let t = p.next
+        if (t.nonempty) {
+            let halves = splitList(p)
+            let left = mergeSort(halves.left)
+            let right = mergeSort(halves.right)
+            mergeLists(left, right)
+        } else {
+            p
+        }
+    } else {
+        p
+    }
+}
+
+main(): Unit {
+    mergeSort({ =>
+        let xs = { =>
+            let xs = { =>
+                let xs = { =>
+                    let xs = { =>
+                        let xs = { =>
+                            let xs = empty()
+                            ListNode(true, 2, xs)
+                        }()
+                        ListNode(true, 0, xs)
+                    }()
+                    ListNode(true, 3, xs)
+                }()
+                ListNode(true, 3, xs)
+            }()
+            ListNode(true, -1, xs)
+        }()
+        ListNode(true, 5, xs)
+    }())
+}
+\end{lstlisting}
+\end{document}

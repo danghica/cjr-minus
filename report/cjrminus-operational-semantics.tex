@@ -1,0 +1,3609 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\DisableLigatures{encoding=T1,family=lmtt}
+\usepackage[hmargin=24mm,vmargin=21mm,includeheadfoot]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183044}
+\definecolor{link}{HTML}{145884}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,bookmarksnumbered=true,bookmarksdepth=2,
+  pdftitle={An Elementary Approach to Concurrent Programming via Deep Embedding}, pdfauthor={Dan R. Ghica}]{hyperref}
+\setlength{\parskip}{0.48em}
+\setlength{\parindent}{0pt}
+\setlength{\skip\footins}{11pt plus 4pt minus 2pt}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{ink} CJR-minus}
+\rhead{\small\color{ink} Operational semantics}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\allowdisplaybreaks[1]
+\newcommand{\rev}{0896767bdb3bf2b3731e20dfb0295cb06140d460}
+\newcommand{\src}[4]{%
+  \ifnum#2=#3\relax
+    \href{https://github.com/danghica/cjr-minus/blob/\rev/Cjr/#1.lean\#L#2}{\texttt{#4}}%
+  \else
+    \href{https://github.com/danghica/cjr-minus/blob/\rev/Cjr/#1.lean\#L#2-L#3}{\texttt{#4}}%
+  \fi}
+
+\newcommand{\sy}[3]{\src{Syntax}{#1}{#2}{#3}}
+\newcommand{\st}[3]{\src{State}{#1}{#2}{#3}}
+\newcommand{\hd}[3]{\src{HeadStep}{#1}{#2}{#3}}
+\newcommand{\sq}[3]{\src{Semantics}{#1}{#2}{#3}}
+\newcommand{\ex}[3]{\src{Exceptions/Semantics}{#1}{#2}{#3}}
+\newcommand{\ty}[3]{\src{Exceptions/Types}{#1}{#2}{#3}}
+\newcommand{\co}[3]{\src{Concurrent/Semantics}{#1}{#2}{#3}}
+\newcommand{\ca}[3]{\src{Concurrent/Captures}{#1}{#2}{#3}}
+\newcommand{\rc}[3]{\src{Concurrent/Race}{#1}{#2}{#3}}
+\newcommand{\mem}[3]{\src{Concurrent/Memory}{#1}{#2}{#3}}
+\newcommand{\muSource}[3]{\src{Concurrent/Mutex}{#1}{#2}{#3}}
+\newcommand{\kw}[1]{\mathsf{#1}}
+\newcommand{\vv}[1]{\ulcorner #1\urcorner}
+\newcommand{\lit}[1]{\vv{\kw{#1}}}
+\newcommand{\absent}{\bot}
+\newcommand{\hole}{\square}
+\newcommand{\nil}{[\,]}
+\newcommand{\upd}[3]{#1[#2\mapsto #3]}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\revlist}{\operatorname{rev}}
+\newcommand{\app}{\mathbin{+\!+}}
+\newcommand{\push}{\mathbin{::}}
+\newcommand{\headred}{\longrightarrow_{\!h}}
+\newcommand{\corered}{\longrightarrow_{\!c}}
+\newcommand{\exred}{\longrightarrow_{\!e}}
+\newcommand{\wred}{\longrightarrow_{\!w}}
+\newcommand{\Eval}{\kw{eval}}
+\newcommand{\Done}{\kw{complete}}
+\newcommand{\Ret}{\kw{return}}
+\newcommand{\Raise}{\kw{raise}}
+\newcommand{\Ord}{\kw{ord}}
+\newcommand{\TryF}{\kw{handler}}
+\newcommand{\EndF}{\kw{ensure}}
+\newcommand{\FinF}{\kw{finally}}
+\newcommand{\conf}[3]{\langle #1,#2,#3\rangle}
+\newcommand{\mach}[2]{\langle #1,#2\rangle}
+\newcommand{\Clean}{\operatorname{clean}}
+\newcommand{\sfcheck}{\operatorname{stackFree}}
+\newcommand{\mres}{\operatorname{mainResult}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% The body and the appendix print the same inference rules.
+\newcommand{\Rule}[4][]{%
+  \begingroup
+  \if\relax\detokenize{#1}\relax\else\postdisplaypenalty=10000\relax\fi
+  \[\frac{\begin{gathered}#2\end{gathered}}{#3}
+     \quad\text{\scriptsize(#4)}%
+     \if\relax\detokenize{#1}\relax\else
+       \rlap{\mbox{\scriptsize\footnotemark}}\fi\]%
+  \if\relax\detokenize{#1}\relax\else\footnotetext{\raggedright #1}\fi
+  \endgroup}
+\newcommand{\NoPremise}{\vphantom{\mathstrut}}
+\newcommand{\Thr}[4]{\operatorname{TS}(#1,#2,#3,#4)}
+\newcommand{\Put}[3]{\operatorname{put}_{#2}(#1,#3)}
+\newcommand{\Raw}{\operatorname{raw}}
+\newcommand{\Bad}{\operatorname{invalid}}
+\newcommand{\Ev}{\operatorname{event}}
+\newcommand{\Verd}{\operatorname{verdict}}
+\newcommand{\InvV}{\operatorname{invalidVerdict}}
+\newcommand{\Chk}{\operatorname{Check}}
+\newcommand{\checked}[1]{\xRightarrow{#1}}
+\newcommand{\ExEnterRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \ex{87}{87}{value},
+  \ex{88}{93}{newException},
+  \ex{94}{94}{throwOperand},
+  \ex{95}{97}{enterTry}.]{\NoPremise}
+ {\conf{\Eval(\vv{v})}{F}{s}\exred\conf{\Done(\Ret(v))}{F}{s}}
+ {\texttt{value}}
+\Rule{\operatorname{Known}_D(A)\qquad X(j)=\absent
+       \qquad s'=s[X\leftarrow\upd{X}{j}{A},\,j\leftarrow j+1]}
+ {\conf{\Eval(\kw{newExn}(A))}{F}{s}
+    \exred\conf{\Done(\Ret(\kw{exn}(j)))}{F}{s'}}
+ {\texttt{newException}}
+\Rule{\NoPremise}
+ {\conf{\Eval(\kw{throw}(e))}{F}{s}
+    \exred\conf{\Eval(e)}{\kw{throwing}\push F}{s}}
+ {\texttt{throwOperand}}
+\Rule{(H\ne\nil\ \lor\ d\ne\absent)\qquad \operatorname{ValidCatch}_D(H)}
+ {\conf{\Eval(\kw{try}(e,H,d))}{F}{s}
+    \exred\conf{\Eval(e)}{\TryF(H,d)\push F}{s}}
+ {\texttt{enterTry}}
+}
+\newcommand{\ExContextRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \ex{98}{98}{core},
+  \ex{99}{100}{decompose},
+  \ex{101}{101}{resume},
+  \ex{102}{103}{unwind}.]{\langle e,s\rangle\headred\langle e',s'\rangle}
+ {\conf{\Eval(e)}{F}{s}\exred\conf{\Eval(e')}{F}{s'}}
+ {\texttt{core}}
+\Rule{\operatorname{dec}(e)=(K,a)\qquad K\ne\nil
+       \qquad F'=\operatorname{ordrev}(K)\app F}
+ {\conf{\Eval(e)}{F}{s}\exred\conf{\Eval(a)}{F'}{s}}
+ {\texttt{decompose}}
+\Rule{\NoPremise}
+ {\conf{\Done(\Ret(v))}{\Ord(k)\push F}{s}
+    \exred\conf{\Eval(k[\vv{v}])}{F}{s}}
+ {\texttt{resume}}
+\Rule{s'=\operatorname{unwind}(k,s)}
+ {\conf{\Done(\Raise(\xi))}{\Ord(k)\push F}{s}
+    \exred\conf{\Done(\Raise(\xi))}{F}{s'}}
+ {\texttt{unwind}}
+}
+\newcommand{\ExThrowRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \ex{104}{106}{raise},
+  \ex{107}{107}{throwRaised}.]{\xi\in\dom X}
+ {\conf{\Done(\Ret(\kw{exn}(\xi)))}{\kw{throwing}\push F}{s}
+    \exred\conf{\Done(\Raise(\xi))}{F}{s}}
+ {\texttt{raise}}
+\Rule{\NoPremise}
+ {\conf{\Done(\Raise(\xi))}{\kw{throwing}\push F}{s}
+    \exred\conf{\Done(\Raise(\xi))}{F}{s}}
+ {\texttt{throwRaised}}
+}
+\newcommand{\ExCatchRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \ex{108}{108}{tryReturn},
+  \ex{109}{111}{caught},
+  \ex{112}{114}{uncaught}.]{\NoPremise}
+ {\conf{\Done(\Ret(v))}{\TryF(H,d)\push F}{s}
+    \exred\Clean(\Ret(v),d,F,s)}
+ {\texttt{tryReturn}}
+\Rule{X(\xi)=A\qquad\operatorname{select}(D,A,\xi,H)=e_h}
+ {\conf{\Done(\Raise(\xi))}{\TryF(H,d)\push F}{s}
+    \exred\conf{\Eval(e_h)}{\EndF(d)\push F}{s}}
+ {\texttt{caught}}
+\Rule{X(\xi)=A\qquad \operatorname{select}(D,A,\xi,H)=\absent}
+ {\conf{\Done(\Raise(\xi))}{\TryF(H,d)\push F}{s}
+    \exred\Clean(\Raise(\xi),d,F,s)}
+ {\texttt{uncaught}}
+}
+\newcommand{\ExFinallyRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \ex{115}{115}{ensure},
+  \ex{116}{116}{finallyReturn},
+  \ex{117}{117}{finallyRaise}.]{\NoPremise}
+ {\conf{\Done(r)}{\EndF(d)\push F}{s}\exred\Clean(r,d,F,s)}
+ {\texttt{ensure}}
+\Rule{\NoPremise}
+ {\conf{\Done(\Ret(v))}{\FinF(r)\push F}{s}\exred\conf{\Done(r)}{F}{s}}
+ {\texttt{finallyReturn}}
+\Rule{\NoPremise}
+ {\conf{\Done(\Raise(\xi))}{\FinF(r)\push F}{s}
+    \exred\conf{\Done(\Raise(\xi))}{F}{s}}
+ {\texttt{finallyRaise}}
+}
+\newcommand{\ExClosureRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \ex{119}{120}{Steps.refl},
+  \ex{121}{121}{Steps.cons}.]{\NoPremise}{C\exred^{*} C}{\texttt{Steps.refl}}
+\Rule{C\exred C_1\qquad C_1\exred^{*} C_2}
+ {C\exred^{*} C_2}{\texttt{Steps.cons}}
+}
+
+\newcommand{\WorldRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \co{192}{194}{Step.thread},
+  \co{196}{197}{Steps.refl},
+  \co{198}{198}{Steps.cons}.]{\mres(W)=\absent\qquad T(\tau)=t\qquad \Thr{W}{\tau}{t}{W'}}
+ {W\wred W'}{\texttt{Step.thread}}
+\Rule{\NoPremise}{W\wred^{*} W}{\texttt{Steps.refl}}
+\Rule{W\wred W_1\qquad W_1\wred^{*} W_2}
+ {W\wred^{*} W_2}{\texttt{Steps.cons}}
+}
+\newcommand{\LocalRule}{%
+\Rule[The Lean clauses for this group of rules are
+  \co{156}{158}{ThreadStep.local}.]{q=\kw{run}\qquad
+       \operatorname{load}(W,t)\exred C'\qquad
+       W'=\operatorname{local}(W,\tau,t,C')}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{ThreadStep.local}}
+}
+\newcommand{\FutureRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \co{175}{177}{spawn},
+  \co{178}{180}{block},
+  \co{181}{183}{get},
+  \co{184}{186}{wake},
+  \co{187}{190}{publish}.]{q=\kw{run}\qquad c=\Eval(\kw{spawn}(e))\qquad
+       \sfcheck(e)\qquad \operatorname{fresh}(W)\\[-1pt]
+       W'=\operatorname{spawnW}(W,\tau,t,e)}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{spawn}}
+\Rule{q=\kw{run}\qquad c=\Eval(\kw{get}(\vv{\kw{fut}(f_i)}))
+       \qquad P(f_i)=(u,\absent)\\[-1pt]
+       W'=\Put{W}{\tau}{t[q\leftarrow\kw{waitF}(f_i)]}}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{block}}
+\Rule{q=\kw{run}\qquad c=\Eval(\kw{get}(\vv{\kw{fut}(f_i)}))
+       \qquad P(f_i)=(u,r) \quad (r\text{ a completion})\\[-1pt]
+       W'=\operatorname{observeW}(W,\tau,t,r)}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{get}}
+\Rule{q=\kw{waitF}(f_i)\qquad P(f_i)=(u,r)\quad (r\text{ a completion})\\[-1pt]
+       W'=\operatorname{observeW}(W,\tau,t,r)}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{wake}}
+\Rule{q=\kw{run}\qquad c=\Done(r)\qquad F=\nil\qquad \tau\ne0\\[-1pt]
+       P(\tau)=(\tau,\absent)\qquad
+       W'=\operatorname{publishW}(W,\tau,t,r)}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{publish}}
+}
+\newcommand{\MutexRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \co{159}{160}{newMutex},
+  \co{161}{163}{lock},
+  \co{164}{166}{waitLock},
+  \co{167}{168}{retryLock},
+  \co{169}{171}{unlock},
+  \co{172}{174}{illegalUnlock}.]{q=\kw{run}\qquad c=\Eval(\kw{newMutex})\qquad M(n_m)=\absent\\[-1pt]
+       W'=\operatorname{newMutexW}(W,\tau,t)}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{newMutex}}
+\Rule{q=\kw{run}\qquad c=\Eval(\kw{lock}(\vv{\kw{mtx}(m)},d))\\[-1pt]
+       M(m)=\mu\qquad \operatorname{acq}_\tau(\mu)=h\qquad
+       W'=\operatorname{acquireW}(W,\tau,t,m,d,h)}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{lock}}
+\Rule{q=\kw{run}\qquad c=\Eval(\kw{lock}(\vv{\kw{mtx}(m)},d))\\[-1pt]
+       M(m)=\mu\qquad \operatorname{acq}_\tau(\mu)=\absent\qquad
+       W'=\Put{W}{\tau}{t[q\leftarrow\kw{waitM}(m)]}}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{waitLock}}
+\Rule{q=\kw{waitM}(m)\qquad M(m)=\kw{free}\qquad
+       W'=\Put{W}{\tau}{t[q\leftarrow\kw{run}]}}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{retryLock}}
+\Rule{q=\kw{run}\qquad c=\Eval(\kw{unlock}(\vv{\kw{mtx}(m)}))\\[-1pt]
+       M(m)=\mu\qquad \operatorname{rel}_\tau(\mu)=\kw{ok}(h)
+       \qquad W'=\operatorname{releaseW}(W,\tau,t,m,h)}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{unlock}}
+\Rule{q=\kw{run}\qquad c=\Eval(\kw{unlock}(\vv{\kw{mtx}(m)}))\\[-1pt]
+       M(m)=\mu\qquad \operatorname{rel}_\tau(\mu)=\kw{error}(\eta)\\[-1pt]
+       W'=\Put{W}{\tau}{t[c\leftarrow\Eval(\kw{throw}(\kw{newExn}(I)))]}}
+ {\Thr{W}{\tau}{t}{W'}}
+ {\texttt{illegalUnlock}}
+}
+\newcommand{\HBRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \rc{53}{54}{HB.edge},
+  \rc{55}{55}{HB.skip},
+  \rc{56}{56}{HB.via}.]{a\prec_\beta b}{HB_\beta(\nil,a,b)}{\texttt{HB.edge}}
+\Rule{HB_\beta(H,a,b)}{HB_\beta(h\push H,a,b)}{\texttt{HB.skip}}
+\Rule{HB_\beta(H,a,h)\qquad h\prec_\beta b}
+ {HB_\beta(h\push H,a,b)}{\texttt{HB.via}}
+}
+\newcommand{\CheckedRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \co{295}{297}{invalid access},
+  \co{298}{302}{no event},
+  \co{299}{305}{accepted event},
+  \co{299}{305}{rejected event}.]{\mres(W)=\absent\qquad\Bad(W,\tau)=(p,\kappa)\qquad
+       \delta=\InvV(H,\tau,p,\kappa)}
+ {\Chk_\tau(W,H)\Downarrow\kw{error}(\delta)}
+ {\texttt{invalid access}}
+\Rule{\mres(W)=\absent\qquad\Bad(W,\tau)=\absent\qquad
+       \Raw(W,\tau)=W'\\[-1pt]
+       \Ev(W,\tau,\len(H))=\absent}
+ {\Chk_\tau(W,H)\Downarrow\kw{ok}(W',H)}
+ {\texttt{no event}}
+\Rule{\mres(W)=\absent\qquad \Bad(W,\tau)=\absent\qquad \Raw(W,\tau)=W'\\[-1pt]
+       \Ev(W,\tau,\len(H))=b\qquad \Verd(H,b)=\absent}
+ {\Chk_\tau(W,H)\Downarrow\kw{ok}(W',b\push H)}
+ {\texttt{accepted event}}
+\Rule{\mres(W)=\absent\qquad \Bad(W,\tau)=\absent\qquad \Raw(W,\tau)=W'\\[-1pt]
+       \Ev(W,\tau,\len(H))=b\qquad \Verd(H,b)=\delta}
+ {\Chk_\tau(W,H)\Downarrow\kw{error}(\delta)}
+ {\texttt{rejected event}}
+}
+\newcommand{\PrefixRules}{%
+\Rule[The Lean clauses for this group of rules are
+  \co{293}{305}{successful checkedStep},
+  \src{Concurrent/Properties}{157}{158}{PrefixSteps.refl},
+  \src{Concurrent/Properties}{159}{160}{PrefixSteps.cons}.]{\Chk_\tau(W,H)\Downarrow\kw{ok}(W',H')}
+ {(W,H)\checked{\tau}(W',H')}
+ {\texttt{successful checkedStep}}
+\Rule{\NoPremise}
+ {(W,H)\Rightarrow^{*}(W,H)}
+ {\texttt{PrefixSteps.refl}}
+\Rule{(W,H)\checked{\tau}(W_1,H_1)\qquad
+       (W_1,H_1)\Rightarrow^{*}(W_2,H_2)}
+ {(W,H)\Rightarrow^{*}(W_2,H_2)}
+ {\texttt{PrefixSteps.cons}}
+}
+
+\begin{document}
+\thispagestyle{empty}
+{\color{ink}\rule{\linewidth}{1.2pt}\par}
+\vspace{0.8em}
+{\LARGE\bfseries\color{ink}
+An Elementary Approach to Concurrent Programming\\
+via Deep Embedding\par}
+\vspace{0.35em}
+{\large\itshape A Language-Model-Assisted Development in Lean\par}
+\vspace{0.55em}
+{\large Dan R. Ghica\par}
+University of Birmingham\\
+Huawei Fundamental Software Institute\par
+\vspace{0.9em}
+\begin{abstract}
+We propose an elementary approach to concurrent programming in
+which a deep embedding in Lean serves as the setting for writing
+executable programs and proving their properties. The approach is
+elementary in the sense that proofs work directly with the operational
+rules. Using language models, we develop CJR-minus, an untyped
+core of Cangjie, and write programs and proofs in it. The small-step semantics accounts for stores, exceptions,
+threads, futures, and mutexes. A checked judgment uses the event
+history and memory accesses to accept the proposed successor or
+report a diagnostic at the last accepted prefix. We use layout and
+signature metadata to emit Cangjie and compare selected executions
+with native runs.
+
+For evaluation purposes we implement and verify a browser UI framework and, based on it, a music player.
+They both use executable CJR
+components with stated host interfaces. A game of Sprouts combines proofs about
+the mathematical game with proofs about exported predicates, while
+a simple linked-list mergesort illustrates quantitative reasoning about execution bounds within the same operational framework. 
+We also compare CJR against direct Cangjie submissions using
+Terminal-Bench 2.0, with passing results for 77 versus 63 of the 89 tasks.
+\end{abstract}
+
+
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
+\setlength{\baselineskip}{9.5pt}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\endgroup
+
+
+\section{Introduction}\label{sec:intro}
+
+Cangjie is a general-purpose programming language developed by Huawei
+for application software. It is statically typed and compiled to native
+code, with automatic memory management based on a tracing garbage
+collector. It supports functional and object-oriented programming as
+well as lightweight threads. Of particular interest here are its
+exception handlers and cleanup, futures started with \texttt{spawn},
+and mutex operations. Feng et al.\ describe the design and
+implementation of the language, and the development guide documents
+the constructs available to programmers~\cite{feng2026cangjie,cangjieguide}.
+CJR-minus is an untyped core calculus with its own operational rules.
+The connection to Cangjie is made by an emitter that uses the core
+expressions together with layout and signature metadata. The core uses
+Lean's unbounded integers. The emitted integer examples use Cangjie's
+signed 64-bit type \texttt{Int64}, so relating the arithmetic of the two
+requires bounds on the values used during execution.
+
+We develop the semantics in Lean as a sequence of four judgments.
+Each judgment records the information required by the next extension.
+The first reduces an expression in a store. The second makes
+continuations explicit so that returning and raising can affect them
+differently. The third chooses a thread in a world that contains both
+private stacks and shared state. The fourth checks a proposed step
+against the history of earlier events. The table names the four judgments. Their notation is introduced with
+the corresponding rules.
+
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+Judgment & Input to one step & Result\\
+\midrule
+Core reduction
+  & Expression and store & Core expression and store (\S\ref{sec:core})\\
+Exception reduction
+  & Control, frames, and store & Exception-machine configuration (\S\ref{sec:exceptions})\\
+Concurrent reduction
+  & Thread selection and world & Concurrent world (\S\ref{sec:conc})\\
+Checked reduction
+  & Thread, world, and history & Accepted successor or diagnostic (\S\ref{sec:trace})\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Operational semantics}
+
+\paragraph{Core expressions and store.}
+The use of transitions on program configurations goes back to Plotkin's
+structural operational semantics~\cite{plotkin2004}. Felleisen and
+Hieb's syntactic theories of control and state provide a closer
+precedent for separating a local reduction from the evaluation context
+in which it takes place~\cite{felleisenhieb1992}. In our core, the local
+rule determines what changes in the expression and store, while
+canonical decomposition determines where the rule is applied.
+
+\paragraph{Exception machine.}
+Wright and Felleisen use reduction semantics to account for references,
+exceptions, and continuations in a core of Standard ML~\cite{wrightfelleisen1994}.
+Danvy and Nielsen explain how an explicit representation of evaluation
+contexts relates a reduction semantics to an abstract
+machine~\cite{danvynielsen2004}. Hutton and Wright give a direct account
+of exceptions implemented by stack unwinding~\cite{huttonwright2004}.
+Here the frame stack records what remains to be done. It lets us state
+how a normal result resumes evaluation, how an exception searches for a
+handler, and how cleanup preserves or replaces a pending result.
+
+\paragraph{Concurrent world.}
+A precedent for a global transition that selects a thread and updates
+shared state is the operational semantics of ClightTSO in work by
+\v{S}ev\v{c}\'{\i}k et al.~\cite{sevcik2011}. The CJR-minus world instead
+uses interleaving reductions with private thread stacks and explicit
+tables for futures and mutexes. One exception-machine reduction can
+therefore participate in an interleaving, as can the publication of a
+future or the acquisition or release of a mutex.
+
+\paragraph{Accepted successor or diagnostic.}
+The event order has its origin in Lamport's happened-before
+relation~\cite{lamport1978}. FastTrack applies this principle to dynamic
+race detection~\cite{flanaganfreund2009}, and Goldilocks is a precedent
+for intervening before a racy access takes place~\cite{elmas2010}.
+In CJR-minus the checked judgment returns a diagnostic without taking
+the proposed step if the access is invalid or the event fails the
+race check. It distinguishes definite races from conflicts whose
+classification depends on ordering through a failed future read.
+
+\subsection{Organisation of the paper}
+
+Sections~\ref{sec:syntax} and~\ref{sec:core} introduce the syntax,
+store, and core reductions. Sections~\ref{sec:exceptions},
+\ref{sec:conc}, and~\ref{sec:trace} develop the exception, concurrent,
+and checked machines in turn. The worked reductions in
+Section~\ref{sec:examples} show how the rules interact before we turn to
+extraction in Section~\ref{sec:extraction}. Section~\ref{sec:validation}
+then discusses the benchmark comparison, the browser applications and
+the game of Sprouts, quantitative reasoning about mergesort, and native
+checks of selected emitted programs. Section~\ref{sec:related} places the
+approach in the context of work on embeddings and model-assisted proof.
+We return to the role of language models in Section~\ref{sec:conclusion}.
+Appendix~\ref{app:rules} collects the inference
+rules, and Appendix~\ref{app:bench} gives the per-task benchmark results.
+The Lean links in the footnotes refer to revision \texttt{0896767}.
+The present Lean sources correct one application rule from that
+revision, as described in Section~\ref{sec:core}.\footnote{\raggedright The repository link opens the baseline for the formal account.
+\href{https://github.com/danghica/cjr-minus/tree/\rev}{Lean repository}.}
+
+
+\section{Terms, stores, and substitution}\label{sec:syntax}
+
+\subsection{Terms and values}
+We write $x$ for a variable, represented by a string, and $b$ for a
+binder, which is either a name or the anonymous binder $\_$ (Lean
+\texttt{none}). Although stack, raw, and object locations
+$\ell,p,o$ are all integers, the syntax gives each kind its own tag.
+Similarly, exception, future, mutex, and thread identifiers use
+separate copies of $\mathbb N$. We count field and list indices from zero.\footnote{\raggedright Lean defines the location tags, binder type and runtime identities in these declarations.
+  \sy{5}{16}{Loc, Binder, location tags},
+  \sy{23}{33}{ExceptionId, FutureId, MutexId},
+  \muSource{5}{7}{ThreadId}.}
+
+We write $e$ for an expression, $v$ for a value, and $a$ for a literal.
+A vector arrow denotes a list, so $\vec v$ lists values and $\vec e$ lists
+expressions. In a grammar, $::=$ introduces the forms and $\mid$
+separates alternatives. An expression can contain a value $v$ through
+the embedding $\vv{v}$.
+In the syntax tables we leave this embedding implicit in operands,
+and in the rules we write it where the distinction matters. The two
+constructors written $\kw{rec}(f,b,e)$ illustrate the distinction.
+Here $f$ is the optional name for recursive calls, $b$ is the parameter
+binder, and $e$ is the body. The expression reduces to the corresponding
+function value with its body unevaluated. In particular,
+$\kw{rec}(\_,x,e)$ represents the ordinary abstraction $\lambda x.\,e$.
+Its body runs on application. We omit the tags on integer and Boolean
+literals when their payloads identify them.
+
+The grammars are as follows.
+\[
+\begin{aligned}
+v &::= a \mid \kw{rec}(f,b,e) \mid \kw{record}(\vec v),\\
+a &::= \kw{int}(n) \mid \kw{float}(n) \mid \kw{bool}(q) \mid \kw{unit} \\
+  &\quad\mid \kw{ptr}(p) \mid \kw{null} \mid \kw{obj}(o) \mid \kw{slot}(\ell)\\
+  &\quad\mid \kw{exn}(\xi) \mid \kw{fut}(f_i) \mid \kw{mtx}(m).
+\end{aligned}
+\]
+Here $n\in\mathbb Z$ and $q\in\{\mathsf{true},\mathsf{false}\}$.
+Integer literals and arithmetic use Lean's unbounded \texttt{Int}.
+The core also represents integer-valued floating-point literals such as
+$\kw{float}(3)$, written \texttt{3.0} in emitted Cangjie. They can be
+stored and passed around. Fractional literals and floating-point
+arithmetic are outside the core. The same primitive operator table
+also leaves $\kw{null}$ outside its domain, and the distinct null tag
+falls outside the pointer patterns. We write $\lit{unit}$ for the unit
+expression.\footnote{\raggedright The evaluator implements the operator cases, and the raw-memory rules match the pointer patterns.
+  \sy{204}{219}{binOpEval},
+  \hd{61}{74}{pointer patterns}.} The partial projection
+$\operatorname{toVal}$ returns $v$ precisely on expressions
+of the form~$\vv{v}$.\footnote{\raggedright These declarations define values, operators, binder matching and the unit expression.
+  \sy{43}{59}{Lit, Val, BinOp},
+  \sy{100}{104}{toVal, binds},
+  \hd{4}{4}{unitExpr}.}
+
+In the expression grammar below, $\kw{struct}$ and $\kw{new}$ list
+an evaluated prefix $\vec v$ followed by the operands $\vec e$ still to
+be evaluated. In the exception forms, $A$ is a type name and $H$ is a
+list of catch clauses. Each clause contains a list of exception type
+names, a binder, and a handler body. The optional expression $d$ gives
+the cleanup for $\kw{try}$ or the guarded body for $\kw{lock}$.
+We write $\absent$ for an absent option and $\nil$ for an empty list or
+map. For a list $L$, $a\push L$ puts $a$ first and $L\app L'$ appends
+$L'$ to $L$. We write $\len(L)$ for the length of $L$. The semantic
+rules below explain what each expression does.\footnote{\raggedright The expression and catch constructors are defined together here.
+  \sy{78}{98}{Expr, Catch}.}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Expressions & Mathematical constructors & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \sy{60}{67}{Functions and binding},
+  \sy{68}{71}{Runtime stack},
+  \sy{72}{75}{Control and operators},
+  \sy{76}{77}{Raw memory},
+  \sy{78}{83}{Records and objects},
+  \sy{84}{86}{Exceptions},
+  \sy{87}{93}{Concurrency}.}\\
+\midrule
+Functions and binding
+& $\vv{v},\ x,\ \kw{rec}(f,b,e),\ e_1\,e_2,\ \kw{let}(b,e_1,e_2),$
+  $\kw{var}(x,e_1,e_2),\ \kw{assign}(x,e)$
+& \texttt{Expr}\\[2pt]
+Runtime stack
+& $\kw{pop}_{\ell}(e),\ \kw{sload}(e),\ \kw{sstore}(e_1,e_2),\ \kw{sfstore}_i(e_1,e_2)$
+& \texttt{Expr}\\[2pt]
+Control and operators
+& $\kw{if}(e_0,e_1,e_2),\ \kw{while}(e_0,e_1),\ e_1\mathbin{;}e_2,\ e_1\mathbin{\odot}e_2$
+& \texttt{Expr}\\[2pt]
+Raw memory
+& $\kw{alloc}(e),\ \kw{free}(e),\ \kw{load}(e),\ \kw{store}(e_1,e_2),\ \kw{offset}(e_1,e_2)$
+& \texttt{Expr}\\[2pt]
+Records and objects
+& $\kw{struct}(\vec v;\vec e),\ \kw{proj}_i(e),\ \kw{update}_{x,i}(e),$
+  $\kw{new}(\vec v;\vec e),\ \kw{fload}_i(e),\ \kw{fstore}_i(e_1,e_2)$
+& \texttt{Expr}\\[2pt]
+Exceptions
+& $\kw{newExn}(A),\ \kw{throw}(e),\ \kw{try}(e,H,d)$
+& \texttt{Expr}\\[2pt]
+Concurrency
+& $\kw{spawn}(e),\ \kw{newMutex},\ \kw{lock}(e,d),\ \kw{unlock}(e),\ \kw{get}(e)$
+& \texttt{Expr}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{State and store operations}\label{sec:state}
+We take the store to be the Lean record $s=(S,R,B,O,n,D,X,j)$
+shown below. In the initial store $s_0$ the maps and the declaration
+list are empty, and both counters start at zero.\footnote{\raggedright The state declaration and initial state are defined here.
+  \st{22}{33}{State, stateInit}.}
+
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+Component & Type & Meaning\\
+\midrule
+$S$ & $\kw{StackId}\rightharpoonup\kw{Val}$ & Stack slots\\
+$R$ & $\kw{RawId}\rightharpoonup\kw{Val}$ & Raw cells by effective address\\
+$B$ & $\kw{RawId}\rightharpoonup\mathbb N$ & Allocated blocks by base and length\\
+$O$ & $(\kw{ObjId}\times\mathbb N)\rightharpoonup\kw{Val}$ & Object fields\\
+$n$ & $\mathbb Z$ & Next location for stack, raw, or object allocation\\
+$D$ & List of exception declarations & Nominal exception types\\
+$X$ & $\kw{ExceptionId}\rightharpoonup\kw{String}$ & Exception identities and their types\\
+$j$ & $\mathbb N$ & Next exception identity\\
+\bottomrule
+\end{tabularx}
+
+The finite maps are association lists. We write $k\mapsto v$ for an
+entry and $\dom M$ for the set of keys of $M$. The lookup $M(k)$ returns
+the first binding for $k$, or $\absent$ when there is none. Insertion
+$\upd{M}{k}{v}$ puts $(k,v)$ first and removes any older bindings for
+$k$, whereas $M\setminus K$ removes every entry whose key belongs to $K$.
+Left-biased union $A\uplus_L B$ inserts the entries of $A$ into $B$
+from right to left. When we write $s[S\leftarrow S',\,n\leftarrow n']$,
+only the displayed fields of the state are updated.\footnote{\raggedright Lean represents finite maps as association lists. The linked definitions implement lookup, erasure, insertion and left-biased union.
+  \st{4}{19}{FMap, lookup, erase, insert, union}.}
+
+For $k\in\mathbb N$, let $I(p,k)=\{p+i\mid0\le i<k\}$ be the interval
+of addresses in a block at $p$. With $v_i$ denoting the $i$th element
+of $\vec v$, the allocation, field construction, and deallocation
+helpers have the following lookup behaviour.
+\[
+\begin{aligned}
+ \operatorname{cells}(p,k) &= [\,a\mapsto\kw{int}(0)\mid a\in I(p,k)\,],\\
+ \operatorname{freeCells}(p,k,R) &= R\setminus I(p,k),\\
+ \operatorname{fields}(o,\vec v,i) &=
+  [\,(o,i+h)\mapsto v_h\mid 0\le h<\len(\vec v)\,].
+\end{aligned}
+\]
+The order of the entries is descending by address for raw cells
+and ascending by index for fields. The related list operation
+$\vec v[i\leftarrow w]$ replaces the $i$th element of $\vec v$
+when the index exists, and otherwise returns the original list.\footnote{\raggedright The state helpers implement list updates and initialize or remove memory entries.
+  \st{34}{37}{setNth},
+  \st{39}{47}{initCells, freeCells, initFields}.}
+
+The role of $\kw{StateWF}(s)$ is to justify the use of $n$ as the next
+location in the head rules. It requires the keys of $S,R,B$ and
+the object bases of $O$ to be below $n$, so $n$ is fresh in the four
+maps. A block entry $B(p)=k$ also satisfies $p+k\le n$ and
+$I(p,k)\subseteq\dom(R)$, and any two distinct bases $p,p'$ with
+lengths $k,k'$ satisfy $p+k\le p'$ or $p'+k'\le p$. These six
+conditions concern the ordinary stores. The corresponding condition
+for $X$ and $j$ is given in Section~\ref{sec:exception-freshness}.\footnote{\raggedright Lean defines well-formed stores and proves initialization and freshness properties.
+  \st{49}{59}{StateWF},
+  \st{61}{78}{stateInit\_wf and freshness}.}
+
+\subsection{Substitution}\label{sec:subst}
+Immutable substitution is written $e[b\gets v]$ and leaves $e$
+as it is when $b=\_$. For a mutable local allocated at $\ell$ we use
+$e[x\rightsquigarrow\ell]$. If $\sigma$ stands for either substitution
+with named target $x$, its action on $e$ is written $\sigma(e)$.
+At an occurrence of $x$ it inserts $\vv{v}$ in the immutable case
+and $\kw{sload}(\vv{\kw{slot}(\ell)})$ in the mutable case.
+An occurrence of $y\ne x$ is left alone.\footnote{\raggedright The substitution definitions distinguish value replacement from references to mutable locals.
+  \sy{104}{127}{Replacement, substitute},
+  \sy{184}{189}{subst, substVar, substBinder}.}
+
+In the mutable case, the target of an assignment or an update can
+itself be rewritten. The two affected clauses are as follows.
+\[
+\begin{aligned}
+\sigma(\kw{assign}(x,e))
+  &=\kw{sstore}(\vv{\kw{slot}(\ell)},\sigma(e)),\\
+\sigma(\kw{update}_{x,i}(e))
+  &=\kw{sfstore}_i(\vv{\kw{slot}(\ell)},\sigma(e)).
+\end{aligned}
+\]
+For example, $x:=v$ replaces the whole value at the slot for $x$ using
+$\kw{sstore}$. A field update $x.i:=v$ uses $\kw{sfstore}_i$ to replace
+field $i$ of the record in that same slot. For other targets the name
+stays as it is, and substitution traverses
+the right-hand expression. It always traverses initializers. In a
+recursive function it skips the body if either binder binds $x$,
+and in a let, mutable local, or catch it skips the body if that
+construct's binder binds $x$. The remaining constructors recurse
+through their expression and value children, including aggregate
+prefixes and suffixes, handlers, cleanup, and synchronized bodies.
+Literal leaves need no traversal.
+
+A variable is free in a term when it occurs outside the scope of a
+binder for that name. A term with no free variables is closed. Our
+substitution stops under a binder for its target and keeps other binder
+names. For example, substituting the open value
+$v=\kw{rec}(\_,\_,y)$ for $x$ in $\kw{let}(y,\vv{0},x)$ gives
+$\kw{let}(y,\vv{0},\vv{v})$. The inner let captures the free $y$, and
+calling the resulting function after the let returns $0$. Renaming the
+let binder to a fresh name before substitution would leave $y$ free.
+
+A closed replacement has no free name for a surrounding binder to
+capture. This suffices for well-scoped closed runs of the core from a
+store of closed values. Here well-scoped means that each named
+assignment or record update has a mutable binding in scope. To see
+why the substitutions preserve closure, maintain closure of the
+current expression and of all stored values. A core evaluation context never
+enters the scope of a name binder, so a selected operand is closed.
+At a call or let, the head rule supplies closed values for the names
+bound by that constructor. A mutable binder supplies a concrete slot,
+which contains no variable name. Allocations and writes only store
+closed values under this invariant, and reads, projections and field
+updates obtain their values from closed store entries or closed operands.
+The remaining head rules discard, rearrange, or combine closed operands
+or produce literals. Filling the original context therefore preserves
+closure, and induction gives the claim for subsequent steps. This
+argument concerns the core. Host extensions can deliberately use open
+values. For example, the browser host represents its operation tokens
+as functions with free marker names and intercepts their calls. The
+core offers no general guarantee of capture avoidance on open terms.\footnote{\raggedright The traversal and head rules determine how substitution proceeds under binders.
+  \sy{117}{158}{substitute},
+  \sy{160}{181}{value, list and catch traversal},
+  \hd{14}{15}{let},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/webview/Proof/Host.lean\#L19-L20}{browser host tokens}.}
+
+\section{Core reductions}\label{sec:core}
+\subsection{Operators on values}
+A primitive operation $\delta_{\odot}(v,w)$ can depend on the tags
+of both operands. The table gives its domain and result in full,
+with $a,b$ denoting the payloads of the indicated tags.\footnote{\raggedright Lean declares the binary operators and defines their evaluation on values.
+  \sy{50}{52}{BinOp},
+  \sy{204}{219}{binOpEval}.}
+
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Operands & Operations and result & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \sy{205}{209}{arithmetic},
+  \sy{191}{211}{intXor, intAnd},
+  \sy{212}{213}{comparisons},
+  \sy{214}{214}{and},
+  \sy{215}{219}{refEq and default}.}\\
+\midrule
+Integers & $+, -, \times$ return the corresponding integer. Division returns
+$q=\operatorname{trunc}(a/b)$ for $b\ne0$. Remainder returns $a-bq$ on the same domain.
+& \texttt{arithmetic}\\[2pt]
+Integers & Bitwise XOR and AND return unbounded two's-complement results.
+& \texttt{intXor, intAnd}\\[2pt]
+Integers & $\le$ and $=$ return Booleans.
+& \texttt{comparisons}\\[2pt]
+Booleans & Logical conjunction returns $a\land b$.
+& \texttt{and}\\[2pt]
+Matching reference tags
+& Reference equality compares the identities of two exception, two object,
+two mutex, or two future references.
+& \texttt{refEq and default}\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Head rules}
+We write $\langle e,s\rangle\headred\langle e',s'\rangle$ when
+\texttt{baseStep} returns $(e',s')$ on input $(e,s)$. The tables give
+all 25 clauses of this partial function. Each row shows what the
+source term becomes and records any additional condition or store
+update. Where the final condition is blank, the source pattern
+suffices and the store stays the same. We use payload notation for
+literals, as in $\vv{\kw{ptr}(p)}$.\footnote{\raggedright The executable head-step function and the head-step relation are defined here.
+  \hd{7}{21}{baseStep},
+  \hd{88}{93}{BaseStep}.}
+
+\subsubsection*{Function calls, bindings, and control}
+For a call with function value $c=\kw{rec}(f,b,e)$ and argument $v$,
+write $\operatorname{callBody}(c,v)$ for the body after substitution.
+The parameter is the innermost binder. If it shares the recursive
+name, it shadows that name and only the argument is substituted.
+\[
+ \operatorname{callBody}(c,v)=
+ \begin{cases}
+  e[b\gets v] & f=b,\\
+  (e[f\gets c])[b\gets v] & f\ne b.
+ \end{cases}
+\]
+The same definition covers anonymous binders, whose substitutions
+leave the body as it is.
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l l Y l@{}}
+\toprule
+Source term & Result term & Condition or state change & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \hd{9}{10}{RecS},
+  \texttt{AppS} (revised \texttt{Cjr/HeadStep.lean}),
+  \hd{14}{15}{LetS},
+  \hd{16}{19}{VarBindS},
+  \hd{20}{21}{PopS},
+  \hd{35}{36}{IfTrueS},
+  \hd{37}{38}{IfFalseS},
+  \hd{39}{40}{WhileS},
+  \hd{41}{42}{SeqS},
+  \hd{43}{46}{BinOpS}.}\\
+\midrule
+$\kw{rec}(f,b,e)$ & $\vv{\kw{rec}(f,b,e)}$ & & \texttt{RecS}\\[2pt]
+$\vv{c}\,\vv{v}$ & $\operatorname{callBody}(c,v)$
+ & $c=\kw{rec}(f,b,e)$ & \texttt{AppS}\\[2pt]
+$\kw{let}(b,\vv{v},e)$ & $e[b\gets v]$ & & \texttt{LetS}\\[2pt]
+$\kw{var}(x,\vv{v},e)$ & $\kw{pop}_n(e[x\rightsquigarrow n])$
+ & $S\leftarrow\upd{S}{n}{v}$, $n\leftarrow n+1$ & \texttt{VarBindS}\\[2pt]
+$\kw{pop}_\ell(\vv{v})$ & $\vv{v}$
+ & $S\leftarrow S\setminus\{\ell\}$ & \texttt{PopS}\\[2pt]
+$\kw{if}(\lit{true},a,b)$ & $a$ & & \texttt{IfTrueS}\\[2pt]
+$\kw{if}(\lit{false},a,b)$ & $b$ & & \texttt{IfFalseS}\\[2pt]
+$\kw{while}(a,b)$ & $\kw{if}(a,b\mathbin{;}\kw{while}(a,b),\lit{unit})$
+ & & \texttt{WhileS}\\[2pt]
+$\vv{v}\mathbin{;}b$ & $b$ & & \texttt{SeqS}\\[2pt]
+$\vv{v}\mathbin{\odot}\vv{w}$ & $\vv{u}$
+ & $\delta_{\odot}(v,w)=u$ & \texttt{BinOpS}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+For example $c=\kw{rec}(x,x,x)$, applying $c$ to $7$ substitutes $7$
+for the body $x$ in one head step.
+\[
+ \langle\vv{c}\,\vv{7},s\rangle\headred\langle\vv{7},s\rangle .
+\]
+The earlier Lean rule substituted the recursive function for $x$
+first and therefore returned $c$. The corrected rule agrees with the
+parameter scope of the corresponding Cangjie function
+\texttt{func x(x: Int64): Int64 \{ return x \}}. The Lean regression
+checks the core result, and the native test checks the result of the
+emitted function. With distinct names, as in factorial and mergesort,
+both substitutions remain applicable.\footnote{\raggedright The revised application rule uses \texttt{applyRecBody} in \texttt{Cjr/Syntax.lean}. The regression appears in \texttt{Cjr/Examples.lean} and the native test in \texttt{tests/native\_printer.py}. The pinned examples include
+  \src{Examples}{17}{21}{factorial} and
+  \src{LinkedList/MergeSort/Code}{45}{45}{mergesort}.}
+
+\subsubsection*{Stack slots and by-value records}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l l Y l@{}}
+\toprule
+Source term & Result term & Condition or state change & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \hd{22}{25}{StackLoadS},
+  \hd{26}{29}{StackAssignS},
+  \hd{30}{34}{StackFieldS},
+  \hd{47}{48}{StructStepS},
+  \hd{49}{50}{StructDoneS},
+  \hd{51}{54}{StructLoadS}.}\\
+\midrule
+$\kw{sload}(\vv{\kw{slot}(\ell)})$ & $\vv{v}$
+ & $S(\ell)=v$ & \texttt{StackLoadS}\\[2pt]
+$\kw{sstore}(\vv{\kw{slot}(\ell)},\vv{v})$ & $\lit{unit}$
+ & $\ell\in\dom S$ and $S\leftarrow\upd{S}{\ell}{v}$ & \texttt{StackAssignS}\\[2pt]
+$\kw{sfstore}_i(\vv{\kw{slot}(\ell)},\vv{v})$ & $\lit{unit}$
+ & $S(\ell)=\kw{record}(\vec w)$, $i<\len(\vec w)$, and update $S(\ell)$ to $\kw{record}(\vec w[i\leftarrow v])$.
+ & \texttt{StackFieldS}\\[2pt]
+$\kw{struct}(\vec v;\vv{w}\push\vec e)$ & $\kw{struct}(\vec v\app[w];\vec e)$
+ & & \texttt{StructStepS}\\[2pt]
+$\kw{struct}(\vec v;\nil)$ & $\vv{\kw{record}(\vec v)}$ & & \texttt{StructDoneS}\\[2pt]
+$\kw{proj}_i(\vv{\kw{record}(\vec v)})$ & $\vv{v_i}$
+ & $i<\len(\vec v)$ & \texttt{StructLoadS}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsubsection*{Raw memory and heap objects}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l l Y l@{}}
+\toprule
+Source term & Result term & Condition or state change & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \hd{55}{60}{AllocS},
+  \hd{61}{64}{FreeS},
+  \hd{65}{68}{LoadS},
+  \hd{69}{72}{StoreS},
+  \hd{73}{74}{OffsetS},
+  \hd{75}{76}{NewStepS},
+  \hd{77}{79}{NewDoneS},
+  \hd{80}{83}{FieldLoadS},
+  \hd{84}{87}{FieldStoreS}.}\\
+\midrule
+$\kw{alloc}(\vv{\kw{int}(k)})$ & $\vv{\kw{ptr}(n)}$
+ & $k>0$ and $R\leftarrow\operatorname{cells}(n,k)\uplus_L R$,
+ $B\leftarrow\upd{B}{n}{k}$, $n\leftarrow n+k$ & \texttt{AllocS}\\[2pt]
+$\kw{free}(\vv{\kw{ptr}(p)})$ & $\lit{unit}$
+ & $B(p)=k$ and $R\leftarrow R\setminus I(p,k)$, $B\leftarrow B\setminus\{p\}$
+ & \texttt{FreeS}\\[2pt]
+$\kw{load}(\vv{\kw{ptr}(p)})$ & $\vv{v}$
+ & $R(p)=v$ & \texttt{LoadS}\\[2pt]
+$\kw{store}(\vv{\kw{ptr}(p)},\vv{v})$ & $\lit{unit}$
+ & $p\in\dom R$ and $R\leftarrow\upd{R}{p}{v}$ & \texttt{StoreS}\\[2pt]
+$\kw{offset}(\vv{\kw{ptr}(p)},\vv{\kw{int}(i)})$ & $\vv{\kw{ptr}(p+i)}$
+ & $i\in\mathbb Z$ & \texttt{OffsetS}\\[2pt]
+$\kw{new}(\vec v;\vv{w}\push\vec e)$ & $\kw{new}(\vec v\app[w];\vec e)$
+ & & \texttt{NewStepS}\\[2pt]
+$\kw{new}(\vec v;\nil)$ & $\vv{\kw{obj}(n)}$
+ & $O\leftarrow\operatorname{fields}(n,\vec v,0)\uplus_L O$,
+ $n\leftarrow n+1$ & \texttt{NewDoneS}\\[2pt]
+$\kw{fload}_i(\vv{\kw{obj}(o)})$ & $\vv{v}$
+ & $O(o,i)=v$ & \texttt{FieldLoadS}\\[2pt]
+$\kw{fstore}_i(\vv{\kw{obj}(o)},\vv{v})$ & $\lit{unit}$
+ & $(o,i)\in\dom O$ and $O\leftarrow\upd{O}{(o,i)}{v}$ & \texttt{FieldStoreS}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Allocate two one-cell blocks in the empty store. The first allocation
+returns $\kw{ptr}(0)$, and the second returns $\kw{ptr}(1)$. Offsetting
+the first pointer by one also gives $\kw{ptr}(1)$.
+These pointers have the same effective address, even though they were
+obtained from different allocations. A load or store checks for a live
+cell in $R$, so either pointer can access the second block. A free
+instead checks whether the address is a live block base in $B$. The core
+pointer contains only an address. A proof that a program stays within
+the allocation from which a pointer was derived must also track its
+provenance, meaning the identity or base of that allocation, and bound
+its offsets within that block.\footnote{\raggedright The pointer representation and its raw-memory operations are defined here.
+  \sy{43}{49}{pointer literal},
+  \hd{55}{74}{raw memory rules}.}
+
+Raw blocks are removed by explicit calls to $\kw{free}$, and stack slots
+are removed on normal scope exit or during exception unwinding
+(Section~\ref{sec:exceptions}). Each allocation advances $n$, and
+removing a slot or block leaves $n$ unchanged. So the model never reuses
+an allocation address. Objects stay in $O$ even when they become
+unreachable. The core has no garbage-collection rule, and the native
+Cangjie runtime's memory management is outside this model.
+
+Allocation requires a positive length, so $\kw{alloc}(\vv{0})$ is a
+nonvalue with no successor. Object construction consumes one location
+even for an object with no fields. A failed premise or unmatched
+pattern leaves the head step undefined.\footnote{\raggedright These rules allocate and remove slots and raw blocks, and allocate objects at fresh locations.
+  \hd{16}{21}{stack allocation and removal},
+  \hd{55}{64}{raw allocation and free},
+  \hd{77}{88}{object and default clauses}.}
+
+\subsection{Canonical evaluation contexts}\label{sec:context}
+A context item $k$ represents a single constructor with a hole
+$\hole$. We specify each such item by showing the result of filling
+it. Strict binary forms have separate items for their two operand
+positions.\footnote{\raggedright Lean declares the context items and defines how an expression fills each item.
+  \sq{4}{37}{CtxItem},
+  \sq{39}{72}{fillItem}.}
+
+\begingroup
+\small
+\begin{tabularx}{\linewidth}{@{}Yl@{}}
+\toprule
+Context items $k$ & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \sq{40}{45}{binding and stack},
+  \sq{46}{49}{stack writes},
+  \sq{50}{55}{application and control},
+  \sq{56}{62}{raw memory},
+  \sq{63}{69}{records and objects},
+  \sq{70}{72}{concurrency operands}.}\\
+\midrule
+$\kw{let}(b,\hole,e),\allowbreak\ \kw{var}(x,\hole,e),\allowbreak\ \kw{pop}_\ell(\hole),\allowbreak\ 
+ \kw{assign}(x,\hole),\allowbreak\ \kw{sload}(\hole)$
+& \texttt{binding and stack}\\[2pt]
+$\kw{sstore}(\hole,e),\allowbreak\ \kw{sstore}(\vv{v},\hole),\allowbreak\ 
+ \kw{sfstore}_i(\hole,e),\allowbreak\ \kw{sfstore}_i(\vv{v},\hole)$
+& \texttt{stack writes}\\[2pt]
+$\hole\,e,\allowbreak\ \vv{v}\,\hole,\allowbreak\ \kw{if}(\hole,e_1,e_2),\allowbreak\ \hole\mathbin{;}e,\allowbreak\ 
+ \hole\mathbin{\odot}e,\allowbreak\ \vv{v}\mathbin{\odot}\hole$
+& \texttt{application and control}\\[2pt]
+$\kw{alloc}(\hole),\allowbreak\ \kw{free}(\hole),\allowbreak\ \kw{load}(\hole),\allowbreak\ 
+ \kw{store}(\hole,e),\allowbreak\ \kw{store}(\vv{v},\hole),\allowbreak\ 
+ \kw{offset}(\hole,e),\allowbreak\ \kw{offset}(\vv{v},\hole)$
+& \texttt{raw memory}\\[2pt]
+$\kw{struct}(\vec v;\hole\push\vec e),\allowbreak\ \kw{proj}_i(\hole),\allowbreak\ 
+ \kw{update}_{x,i}(\hole),\allowbreak\ \kw{new}(\vec v;\hole\push\vec e),\allowbreak\ 
+ \kw{fload}_i(\hole),\allowbreak\ \kw{fstore}_i(\hole,e),\allowbreak\ \kw{fstore}_i(\vv{v},\hole)$
+& \texttt{records and objects}\\[2pt]
+$\kw{lock}(\hole,d),\allowbreak\ \kw{unlock}(\hole),\allowbreak\ \kw{get}(\hole)$
+& \texttt{concurrency operands}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+For a list $K$ ordered from outermost to innermost, filling is defined by
+\[
+ \nil[e]=e,\qquad (k\push K)[e]=k[K[e]].
+\]
+Thus, when decomposition of the expression inside $k$ returns $(K,r)$,
+the whole expression decomposes to $(k\push K,r)$.\footnote{\raggedright These helpers fill a sequence of frames or extend a decomposition.
+  \sq{74}{80}{fill, descend}.}
+
+The canonical decomposition $\operatorname{dec}(e)=(K,r)$ selects a
+subexpression $r$ at which to try a head rule. The list $K$ represents
+what surrounds that subexpression, with a hole at its position, so
+$e=K[r]$. Each context item records one step into the expression. In a
+unary form decomposition enters the
+indicated operand only if the operand is still an expression to be
+evaluated. In a binary form it first enters the left operand if that
+operand is not a value, and then the right operand when the left is
+a value and the right still needs evaluation. In $\kw{struct}$ and
+$\kw{new}$ only the first remaining operand can be selected, and
+again it must not be a value. When none of these cases applies the
+decomposition returns $(\nil,e)$. In particular, moving a value
+from the remaining operands into the aggregate prefix is a head step.
+
+For $e=((2+3)\times 4)+(6+7)$, decomposition follows the left operand
+of the outer addition and then the left operand of multiplication. It
+returns $r=2+3$ and the two items $\hole+(6+7)$ and $\hole\times4$, in
+that order. Together they give $K[\hole]=(\hole\times4)+(6+7)$.
+The addition rule turns $r$ into $5$, and plugging $5$ into $K$ gives
+$(5\times4)+(6+7)$. A selected subexpression can also be a value or a
+stuck term. If the head rule has no result there, there is no core step.
+
+This order also applies to logical conjunction, so both operands
+are evaluated. A loop, by contrast, unfolds at its head before its
+guard is evaluated. Named $\kw{assign}$ and $\kw{update}$ have
+evaluation contexts on their right-hand sides, even though mutable
+substitution normally replaces their targets with stack operations.
+If a named form survives substitution, as it can for a free or
+immutable target, its right-hand side may finish evaluation before
+the term becomes stuck at the named head form.\footnote{\raggedright These clauses specify the selected context and the head-reduction cases when no further descent applies.
+  \sq{84}{133}{decompose, single positions},
+  \sq{134}{175}{decompose, ordered positions},
+  \hd{39}{48}{while and operator rules},
+  \hd{7}{88}{head rule domain},
+  \sy{124}{127}{assignment substitution},
+  \sy{143}{146}{field-target substitution}.}
+
+There are two ways of stating reduction under a context. The
+canonical relation $\corered$ uses decomposition, while the
+independent contextual closure $\longrightarrow_{\!K}$ uses filling.
+Their rules are as follows.
+\[
+\frac{\operatorname{dec}(e)=(K,r)\qquad
+      \langle r,s\rangle\headred\langle r',s'\rangle}
+     {\langle e,s\rangle\corered\langle K[r'],s'\rangle},
+\qquad
+\frac{\langle e,s\rangle\headred\langle e',s'\rangle}
+     {\langle e,s\rangle\longrightarrow_{\!K}\langle e',s'\rangle},
+\]
+\[
+\frac{\langle e,s\rangle\longrightarrow_{\!K}\langle e',s'\rangle}
+     {\langle k[e],s\rangle\longrightarrow_{\!K}\langle k[e'],s'\rangle}.
+\]
+A \emph{core successor} of a configuration is the expression and store
+reached in one step of the canonical relation. Canonical decomposition
+reconstructs the source expression, which relates a canonical step to
+a contextual one. Lean
+proves that every canonical step is contextual, that core reduction
+is deterministic, and that a terminal value has no core successor.\footnote{\raggedright Lean relates executable, canonical and contextual reduction.
+  \sq{177}{190}{step, Step, ContextualStep},
+  \sq{192}{198}{determinism and value irreducibility},
+  \src{Properties}{4}{5}{decompose\_fill},
+  \src{Properties}{26}{39}{step\_contextual}.}
+
+The usual reflexive and transitive rules
+$\frac{}{a\to^*a}$ and $\frac{a\to b\quad b\to^*c}{a\to^*c}$
+give the closure $\corered^{*}$. Evaluation to a value is a
+derivation $\langle e,s\rangle\corered^{*}\langle\vv{v},s'\rangle$.\footnote{\raggedright These relations define finite reduction and successful evaluation.
+  \sq{200}{203}{Steps},
+  \src{Execution}{36}{39}{Evaluates}.}
+
+\section{Exception reductions}\label{sec:exceptions}
+The exception machine follows the result of an expression through its
+surrounding computation. Programs can throw exceptions explicitly. The
+model also raises an exception when a thread tries to unlock a mutex it
+does not hold. It uses the built-in Cangjie subtype
+\texttt{IllegalSynchronizationStateException} of \texttt{Exception}.
+The specific type matters because a program can catch an invalid unlock
+and allow other exceptions to propagate. We write $E$ for the root type
+\texttt{Exception} and $I$ for this synchronization exception. The
+release rule is given in Section~\ref{sec:mutex}.\footnote{\raggedright The Cangjie synchronization guide gives the invalid-unlock example.
+  \href{https://docs.cangjie-lang.cn/en/docs/1.0.0/user_manual/source_en/concurrency/sync.html}{Cangjie synchronization guide},
+  \ty{5}{21}{built-in exception types}.}
+
+\subsection{Judgment and auxiliary functions}
+A completion $r$ is the outcome of evaluating an expression. It either
+returns a value $v$, which can itself be an exception reference, or
+raises an exception with identity $\xi$. The control $c$ records what to
+do next. It can evaluate an expression $e$ or process a completion $r$.
+A frame $g$ records one pending operation. The stack $F$ holds the
+frames still to be processed, with the innermost one first.
+\[
+\begin{aligned}
+ r &::= \Ret(v)\mid\Raise(\xi),&
+ c &::= \Eval(e)\mid\Done(r),\\
+ g &::= \Ord(k)\mid\kw{throwing}\mid\TryF(H,d)\mid\EndF(d)\mid\FinF(r),&
+ F &::= \nil\mid g\push F .
+\end{aligned}
+\]
+An ordinary frame $\Ord(k)$ holds a core context item $k$. A throwing
+frame waits for the operand of a throw. A handler frame holds an ordered
+list $H$ of catch clauses and an optional cleanup $d$. An ensure frame
+holds the cleanup scheduled after a handler body. A finally frame holds
+the pending completion while that cleanup runs.
+
+The set $\mathsf{Config}$ consists of triples $\conf{c}{F}{s}$, with
+control $c$, frame stack $F$, and store $s$ from Section~\ref{sec:state}.
+Primes mark the corresponding components after one step. The exception
+step $\exred$ is a binary relation between these configurations.
+\[
+  \conf{c}{F}{s}\exred\conf{c'}{F'}{s'},
+  \qquad
+  \exred\ \subseteq\ \mathsf{Config}\times\mathsf{Config}.
+\]
+It is the least relation generated by the rules in
+Section~\ref{sec:exsteps} and the following subsections. An expression
+$e$ starts in $\conf{\Eval(e)}{\nil}{s}$ with an empty frame stack.
+Metavariables range over their indicated sets. A lookup displays its
+value when defined and $\absent$ otherwise.\footnote{\raggedright The declarations define completion, control, frames and configurations, and the rules define their transitions.
+  \ex{6}{32}{Config and its components},
+  \ex{84}{117}{Step}.}
+
+The rules use three auxiliary functions. The list $\revlist K$ reverses
+$K$, and $\operatorname{map}$ applies a constructor to each entry.
+Reversing the context items puts the innermost ordinary frame first.
+The function $\Clean$ runs a cleanup if present, keeping the result $r$
+pending in a finally frame. The function $\operatorname{unwind}$ removes
+a slot when an exception exits its scope. Recall that $S$ maps live
+stack slots to values and $s[S\leftarrow S']$ replaces that field of the
+store with $S'$. Here $S'=S\setminus\{\ell\}$ deletes the entry for
+slot $\ell$.\footnote{\raggedright These functions start a computation, process a pending completion and convert between core contexts and machine frames.
+  \ex{34}{42}{start, clean, unwindState},
+  \ex{59}{69}{ordinary context conversion}.}
+\[
+\begin{aligned}
+ \operatorname{ordrev}(K)&=\operatorname{map}(\Ord,\revlist K),\\
+ \Clean(r,\absent,F,s)&=\conf{\Done(r)}{F}{s},\\
+ \Clean(r,d,F,s)&=\conf{\Eval(d)}{\FinF(r)\push F}{s}
+                       &&(d\ne\absent),\\
+ \operatorname{unwind}(k,s)&=
+ \begin{cases}
+ s[S\leftarrow S\setminus\{\ell\}]&k=\kw{pop}_\ell(\hole),\\
+ s&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+\]
+
+\subsection{Nominal types and handler selection}
+The exception declaration list $D$ gives each declared type name its
+immediate parent, which defaults to $E$. The parent function $p_D(A)$
+uses the first declaration for $A$, or returns $\absent$ if there is
+none. We write $\operatorname{Known}_D(A)$ when $A$ is $E$ or $I$, or
+when $A$ has a declaration.
+
+To decide whether $A$ is a subtype of $B$, written $A\preceq_D B$, the
+Boolean test $Q_k(A,B)$ starts at $A$ with $k$ checks available. Each
+parent lookup reduces the budget by one. The budget $\len(D)+1$ covers
+a chain through every declaration and its built-in endpoint, and
+ensures termination even on a cyclic declaration list.
+\[
+\begin{aligned}
+ Q_0(A,B)&=\mathsf{false},\\
+ Q_{k+1}(A,B)&=
+ \begin{cases}
+ \operatorname{Known}_D(A) & A=B,\\
+ (B=E) & A=I,\ A\ne B,\\
+ Q_k(p_D(A),B) & A\notin\{E,I\},\ A\ne B,\ p_D(A)\ne\absent,\\
+ \mathsf{false} & \text{otherwise},
+ \end{cases}\\
+ A\preceq_D B &\iff Q_{\len(D)+1}(A,B)=\mathsf{true}.
+\end{aligned}
+\]
+In particular, the built-in relationship $I\preceq_D E$ holds even
+when the declaration list $D$ is empty.\footnote{\raggedright Exception declarations and nominal subtype lookup are implemented here.
+  \sy{17}{21}{ExceptionDecl},
+  \ty{5}{21}{knownType, subtypeFuel, subtype}.}
+
+Validity of the declarations, written $\operatorname{ValidDecl}(D)$,
+requires distinct declared names. For each $(A,B)\in D$, it also
+requires a nonempty $A$ with $A\notin\{E,I,\kw{Error}\}$, together
+with $B\ne I$, $\operatorname{Known}_D(B)$, and $A\preceq_D E$.
+The catch check $\operatorname{ValidCatch}_D(H)$ requires every
+type named in $H$ to be known, so an empty type list passes this
+check.\footnote{\raggedright The validation functions check declarations and catch types.
+  \ty{23}{34}{validDeclarations, validCatchTypes}.}
+
+A catch clause $h=(\vec B,b,e)$ lists the exception types it accepts in
+$\vec B$, binds the caught reference to the optional name $b$, and runs
+the handler body $e$ if selected. The Boolean predicate
+$\operatorname{matches}_D$ tests the thrown type against that list.
+\[
+ \operatorname{matches}_D(A,\vec B)\iff
+ \begin{cases}
+ A\preceq_D E & \vec B=\nil,\\
+ \exists B\in\vec B.\ A\preceq_D B & \vec B\ne\nil .
+ \end{cases}
+\]
+The function $\operatorname{select}$ searches the clauses in source
+order. The first matching clause receives the same exception reference,
+with identity $\xi$, by substitution for its binder.\footnote{\raggedright The matching and selection functions implement the handler search.
+  \ty{29}{41}{matchesType, select}.}
+\[
+\begin{aligned}
+ \operatorname{select}(D,A,\xi,\nil)&=\absent,\\
+ \operatorname{select}(D,A,\xi,h\push H)&=
+  \begin{cases}
+  e[b\gets\kw{exn}(\xi)] & \operatorname{matches}_D(A,\vec B),\\
+  \operatorname{select}(D,A,\xi,H)&\text{otherwise}.
+  \end{cases}
+\end{aligned}
+\]
+
+\subsection{Expression entry, evaluation, and ordinary frames}\label{sec:exsteps}
+Recall that $X$ maps exception identities to type names and $j$ is the
+next fresh exception identity. Constructing an exception of type $A$
+adds $j\mapsto A$ to $X$, advances $j$, and returns the reference
+$\kw{exn}(j)$ for the original identity. Entering a try puts the handlers
+and cleanup in one frame. Entering a throw places a throwing frame
+around the evaluation of its operand.
+\ExEnterRules
+\ExContextRules
+Returning fills exactly one ordinary frame. Raising discards that
+frame and applies its unwind update, which is how an exited mutable
+binding loses its private slot. A head step and a nonempty
+decomposition each count as a machine transition. The executable
+function first tries a core head step on an ordinary expression
+and decomposes it if the head step is unavailable.\footnote{\raggedright The executable step and soundness proof connect decompositions and unwind updates to the exception-machine rules.
+  \ex{46}{69}{executable step},
+  \src{Exceptions/Properties}{11}{42}{step\_sound},
+  \src{Exceptions/Properties}{102}{117}{unwind and slot removal}.}
+
+\subsubsection*{Exception identity freshness}\label{sec:exception-freshness}
+The constructor tests $X(j)=\absent$ at the point of allocation.
+Starting from $X=\nil$ and $j=0$, induction on steps gives the
+stronger invariant $\forall \xi\in\dom(X).\ \xi<j$. Allocation
+inserts the old $j$ and increments it, the other exception steps
+preserve both fields, and the concurrent local rule writes the
+updated exception data back to the shared store.
+
+The separate exception invariant matters for an arbitrary initial
+store. For example, with the ordinary maps empty, $X(0)=\kw{Exception}$,
+and $j=0$, the six core clauses of $\kw{StateWF}$ hold, yet exception
+construction at identity $0$ is blocked.\footnote{\raggedright These definitions specify initialization and the core, exception and concurrent updates covered by the freshness condition.
+  \st{22}{33}{stateInit},
+  \st{50}{59}{StateWF},
+  \ex{86}{117}{exception rules},
+  \hd{7}{88}{core updates},
+  \co{46}{55}{localWorld},
+  \co{60}{107}{concurrency updates}.}
+
+\subsection{Throw, catch, and finally}
+\ExThrowRules
+Once evaluation of the operand returns a reference, throwing it
+requires the identity to occur in $X$. If evaluation already raised
+an exception, the frame propagates its identity directly. The frame
+has no successor for a returned value of another kind or for a
+reference missing from $X$.\footnote{\raggedright The throwing clauses distinguish returned references from exceptions already raised by the operand.
+  \ex{70}{73}{throwing cases}.}
+\ExCatchRules
+Both rules for an abrupt completion at a handler require a recorded
+dynamic type. When a clause matches, the machine evaluates its body
+after replacing $\TryF(H,d)$ with $\EndF(d)$. If the body itself
+raises, the new completion passes through $\EndF(d)$ and then any
+outer handler, so the sibling clauses of $H$ are no longer in scope.\footnote{\raggedright The handler rules and accompanying lemma explain why a selected handler skips its siblings.
+  \ex{74}{80}{handler dispatch},
+  \src{Exceptions/Properties}{129}{134}{selected\_handler\_skips\_siblings}.}
+\ExFinallyRules
+The \texttt{ensure} rule runs the optional cleanup on either kind
+of completion, holding the pending result in $\FinF(r)$. When
+cleanup returns, its value is discarded. If it raises, the new
+exception replaces the pending result. Both rules keep the store
+produced by cleanup. For example, suppose a handler has returned
+$v$ and its cleanup returns $w$. The relevant part of the
+execution is
+\[
+\begin{aligned}
+ \conf{\Done(\Ret(v))}{\EndF(d)\push F}{s}
+ &\exred \conf{\Eval(d)}{\FinF(\Ret(v))\push F}{s}\\
+ &\exred^{*}\conf{\Done(\Ret(w))}{\FinF(\Ret(v))\push F}{s_1}\\
+ &\exred \conf{\Done(\Ret(v))}{F}{s_1}.
+\end{aligned}
+\]
+This trace assumes $d$ is present. If $\Eval(d)$ completes
+with $\Raise(\xi)$, the corresponding abrupt branch is taken.\footnote{\raggedright These definitions and lemmas specify cleanup and its pending completion.
+  \ex{34}{37}{clean},
+  \ex{115}{121}{cleanup rules and closure},
+  \src{Exceptions/Properties}{119}{128}{pending completion lemmas}.}
+
+\subsection{Closure and terminal configurations}
+\ExClosureRules
+When the frame stack is empty, both
+$\conf{\Done(\Ret(v))}{\nil}{s}$ and $\conf{\Done(\Raise(\xi))}{\nil}{s}$
+are terminal. A configuration that is nonterminal and has no
+applicable rule is irreducible. The runner reports such a state
+as stuck when it attempts a step. Its entry point first checks
+$\operatorname{ValidDecl}(D)$, while the transition relation uses
+the local premises of the rules.\footnote{\raggedright The step dispatcher and runner distinguish completion from a configuration without a successor.
+  \ex{65}{82}{completion dispatch},
+  \ex{123}{141}{runner outcomes}.} Lean connects a successful
+executable \texttt{step} to the exception-step relation. It also
+simulates a core step from an empty frame stack, projecting back
+to a residual expression by filling the ordinary frames.\footnote{\raggedright The proofs relate the executable machine to its relation and to core execution.
+  \src{Exceptions/Properties}{11}{42}{step\_sound},
+  \src{Exceptions/Properties}{56}{100}{projection and core simulation}.}
+
+\section{Concurrent reductions}\label{sec:conc}
+\subsection{World, thread judgment, and global judgment}
+To interleave executions of the exception machine, we place them in a
+world $W$. It holds the shared store $s$, the thread, future, and mutex
+tables $T,P,M$, the next mutex and thread numbers $n_m,n_t$, and the list
+$L$ of uncaught child failures. A thread record $t$ contains its control
+$c$, frames $F$, private stack $S_t$, and status $q$. The status records
+whether the thread is running, waiting for a future $f_i$, waiting to
+retry a mutex $m$, or finished. A future record gives the identifier
+$u$ of its producer and its optional result $r?$, absent while pending.
+\[
+\begin{aligned}
+ W&=(s,T,P,M,n_m,n_t,L),& t&=(c,F,S_t,q),\\
+ q&::=\kw{run}\mid\kw{waitF}(f_i)\mid\kw{waitM}(m)\mid\kw{finished},&
+ P(f_i)&=(u,r?)\quad\text{when present}.
+\end{aligned}
+\]
+The raw and object heaps, allocation metadata, and exception data
+belong to the shared store $s$. The number $n_t$ supplies both a thread
+identifier and the identifier of its future. Each entry $(\tau,\xi)$
+in $L$ pairs a child thread with the identity of its uncaught exception.
+The types of thread, future, and mutex identifiers are distinct, so
+$P(\tau)$ abbreviates
+lookup at the future key with the same underlying number as $\tau$.\footnote{\raggedright These declarations define the thread records, futures and shared world.
+  \co{8}{35}{Status, Thread, Future, World}.}
+
+We start an expression in the main thread. For an input store
+$s$ with stack $S$, the starting world is
+\[
+ \operatorname{start}(e,s)=
+ \bigl(s[S\leftarrow\nil],\ 
+       [\,0\mapsto(\Eval(e),\nil,S,\kw{run})\,],\
+       \nil,\nil,0,1,\nil\bigr).
+\]
+To tell whether main has finished, we use the following test.
+\[
+ \mres(W)=
+ \begin{cases}
+ r & T(0)=(\Done(r),\nil,S_0,q)\text{ for some }S_0,q,\\
+ \absent & \text{otherwise}.
+ \end{cases}
+\]
+Main's control and frames suffice to determine the terminal result.
+The test therefore does not inspect its status.\footnote{\raggedright These two definitions initialize the world and determine the main thread's result.
+  \co{37}{44}{start, mainResult}.}
+
+Lean's \texttt{ThreadStep}, written $\Thr{W}{\tau}{t}{W'}$,
+takes a world, a selected identifier, and a supplied thread record.
+The global judgment $W\wred W'$ is Lean's \texttt{Step}. Its sole
+one-step constructor checks that main is still active and that
+the supplied record belongs to the world at the selected key.
+We write $\wred^{*}$ for its reflexive transitive closure.\footnote{\raggedright The relations define selected thread steps, global steps and their finite closure.
+  \co{154}{198}{ThreadStep, Step, Steps}.}
+\WorldRules
+We label the arrow $W\xrightarrow{\tau}W'$ when we wish to name
+the thread witnessing the global step. Any enabled thread can
+supply this witness, and finite derivations impose no fairness
+condition. Once $\mres(W)$ is defined, the world is terminal even
+if a future is pending or a mutex is held.\footnote{\raggedright The global rules and main-exit lemma specify when execution stops.
+  \co{192}{198}{global rules},
+  \src{Concurrent/Properties}{35}{42}{main exit}.}
+
+The following invariant accounts for the identities used by reachable worlds.
+\[
+\begin{aligned}
+ S=\nil,\qquad &0\in\dom T,\\
+ &\forall a\in\dom T.\ a<n_t,\qquad
+   \forall m\in\dom M.\ m<n_m,\\
+ &\forall f_i,u,r?.\ P(f_i)=(u,r?)\ \Longrightarrow\
+                         f_i<n_t\ \land\ u=f_i\ \land\ u\in\dom T .
+\end{aligned}
+\]
+The equality $u=f_i$ compares the underlying numbers. Lean proves
+the invariant at the starting world and shows that each global step
+preserves it. In particular, the next thread/future and mutex keys
+are fresh whenever they are used in a reachable world.\footnote{\raggedright The invariant and its preservation proof account for identity freshness along reachable runs.
+  \src{Concurrent/Invariants}{31}{69}{IdentityWF and reachable freshness}.}
+
+\subsection{Lifting a local reduction}
+Write $c,F,S_t,q$ for the fields of the selected record $t$, and
+$s,T,P,M,n_m,n_t,L$ for the fields of $W$. As for stores, an update
+preserves any field it does not name. In particular, the following
+operations load the local configuration and write back the result.
+\[
+\begin{aligned}
+ \Put{W}{\tau}{t'} &= W[T\leftarrow\upd{T}{\tau}{t'}],\\
+ \operatorname{load}(W,t) &= \conf{c}{F}{s[S\leftarrow S_t]},\\
+ \operatorname{local}(W,\tau,t,\conf{c'}{F'}{s'})
+   &=\Put{W[s\leftarrow s'[S\leftarrow\nil]]}{\tau}
+         {t[c\leftarrow c',\,F\leftarrow F',\,S_t\leftarrow s'.S]} .
+\end{aligned}
+\]
+The loaded store has the selected thread's private stack.
+After the sequential step we put its shared changes in the shared
+store and write the private changes back to that thread alone.\footnote{\raggedright The world helpers separate a thread's private slots from the shared state and write its result back.
+  \co{46}{55}{loadThread, putThread, localWorld}.}
+\LocalRule
+The premise of the local rule is one exception-machine step. Even
+a change of a continuation frame can therefore be an interleaving
+point. The executable \texttt{advance} dispatches by status. For
+a running thread it tries the special concurrent forms described
+below before falling back to the exception step; the enclosing
+\texttt{step} also checks main and looks up the selected thread.\footnote{\raggedright The executable update functions are connected to the concurrent step relation by these proofs.
+  \co{111}{152}{advance, step},
+  \src{Concurrent/Properties}{3}{33}{advance\_sound, step\_sound}.}
+
+\subsection{Spawn and futures}\label{sec:futures}
+Take $a=n_t$ and let $r$ range over completions. In the spawn update,
+$t_p=t[c\leftarrow\Done(\Ret(\kw{fut}(a)))]$ is the parent record and
+$t_a=(\Eval(e),\nil,\nil,\kw{run})$ the new child record. Using these
+abbreviations, the world operations are
+\[
+\begin{aligned}
+ \operatorname{fresh}(W)
+    &\iff T(a)=\absent\ \land\ P(a)=\absent,\\
+ \operatorname{spawnW}(W,\tau,t,e)
+    &=W[T\leftarrow\upd{(\upd{T}{\tau}{t_p})}{a}{t_a},\\[-2pt]
+    &\hspace{2.8em}P\leftarrow\upd{P}{a}{(a,\absent)},\ n_t\leftarrow a+1],\\
+ \operatorname{observeW}(W,\tau,t,r)
+    &=\Put{W}{\tau}{t[c\leftarrow\Done(r),\,q\leftarrow\kw{run}]},\\
+ \operatorname{publishW}(W,\tau,t,r)
+    &=W[T\leftarrow\upd{T}{\tau}{t[q\leftarrow\kw{finished}]},\\[-2pt]
+    &\hspace{2.8em}P\leftarrow\upd{P}{\tau}{(\tau,r)},\ L\leftarrow L'],\\
+ L'&=\begin{cases} L & r=\Ret(v),\\ L\app[(\tau,\xi)] & r=\Raise(\xi).\end{cases}
+\end{aligned}
+\]
+Here $\sfcheck(e)$ is the structural stack-free test of
+Section~\ref{sec:captures}. A get on a pending future performs the
+update $\Put{W}{\tau}{t[q\leftarrow\kw{waitF}(f_i)]}$.\footnote{\raggedright The world constructors implement identity generation, spawning, blocking, observation and publication.
+  \co{57}{81}{fresh, spawnWorld, blockWorld, observeWorld, publishWorld}.}
+\FutureRules
+Blocking changes the status while retaining the evaluated operand
+and its continuation. Once the future is ready, waking uses its
+completion in the caller's control, just as get does for a running
+thread. Neither operation removes the completion from the table,
+so several callers can observe it. A child whose control is
+complete and whose frames are empty still has to publish. On
+publishing an exception the world adds it to $L$, and every
+observer can raise the same identity. For main, the termination
+test takes the place of publication.\footnote{\raggedright The linked clauses and lemmas specify waiting, publication and the stability of completed futures.
+  \src{Concurrent/Properties}{52}{61}{blocking and observation},
+  \src{Concurrent/Properties}{178}{182}{completed future stability},
+  \co{139}{142}{executable publish test}.}
+
+\subsection{Mutex state and lock transitions}\label{sec:mutex}
+A mutex is either $\kw{free}$ or $\kw{held}(u,b)$. In the latter
+case $u$ is the holder and $b\in\mathbb N$ counts entries beyond
+the first acquisition. For a selected thread $\tau$, $\operatorname{acq}_\tau$ attempts to
+acquire a mutex and $\operatorname{rel}_\tau$ attempts to release it.
+The input $\mu$ is the current mutex state. A successful release
+returns $\kw{ok}$ with an updated state, and a release by a thread that
+does not hold the mutex returns $\kw{error}$ with the code
+$\eta_{\mathrm{sync}}=\kw{illegalSynchronizationState}$.
+\[
+\begin{aligned}
+ \operatorname{acq}_\tau(\kw{free})&=\kw{held}(\tau,0),\\
+ \operatorname{acq}_\tau(\kw{held}(u,b))
+ &=\begin{cases}\kw{held}(u,b+1)&u=\tau,\\\absent&u\ne\tau,\end{cases}\\
+ \operatorname{rel}_\tau(\mu)
+ &=\begin{cases}
+    \kw{ok}(\kw{free}) & \mu=\kw{held}(\tau,0),\\
+    \kw{ok}(\kw{held}(\tau,b)) & \mu=\kw{held}(\tau,b+1),\\
+    \kw{error}(\eta_{\mathrm{sync}})&\text{otherwise}.
+   \end{cases}
+\end{aligned}
+\]
+When this error becomes a language exception, it has the type $I$ from
+Section~\ref{sec:exceptions}.\footnote{\raggedright The mutex module defines acquire and release, and the type module declares the synchronization exception.
+  \muSource{9}{34}{Mutex, acquire, UnlockError, release},
+  \ty{5}{5}{illegalSynchronization}.}
+
+Writing $u_m=\kw{unlock}(\vv{\kw{mtx}(m)})$ for the deferred unlock,
+we define the world successors as follows.
+\[
+\begin{aligned}
+ \operatorname{acquired}(t,m,\absent)
+    &=t[c\leftarrow\Done(\Ret(\kw{unit}))],\\
+ \operatorname{acquired}(t,m,d)
+    &=t[c\leftarrow\Eval(d),\,F\leftarrow\EndF(u_m)\push F]\qquad(d\ne\absent),\\
+ \operatorname{newMutexW}(W,\tau,t)
+    &=\operatorname{observeW}(W,\tau,t,\Ret(\kw{mtx}(n_m)))\\[-2pt]
+    &\qquad{}[M\leftarrow\upd{M}{n_m}{\kw{free}},\,n_m\leftarrow n_m+1],\\
+ \operatorname{acquireW}(W,\tau,t,m,d,h)
+    &=\Put{W}{\tau}{\operatorname{acquired}(t,m,d)}
+           [M\leftarrow\upd{M}{m}{h}],\\
+ \operatorname{releaseW}(W,\tau,t,m,h)
+    &=\operatorname{observeW}(W,\tau,t,\Ret(\kw{unit}))
+           [M\leftarrow\upd{M}{m}{h}].
+\end{aligned}
+\]
+An illegal release leaves the store and mutex table alone at
+that step and instead schedules $\kw{throw}(\kw{newExn}(I))$ in
+the same thread. Waiting and retrying are likewise limited
+updates, each affecting just the thread's status.\footnote{\raggedright The world constructors and selected-thread rules describe mutex retries and illegal releases.
+  \co{83}{107}{mutex successor constructors},
+  \co{167}{174}{retry and illegal release}.}
+\MutexRules
+A retry is possible only while the mutex is free. It does not
+acquire the mutex, since the retained lock expression still has
+to reduce. A different thread may acquire in between, sending
+the retried thread back to waiting. The global rules thus admit
+starvation if an interleaving repeatedly gives the mutex to a
+competitor. There is no queue discipline in either status rule.\footnote{\raggedright These rules distinguish blocking, retrying and selecting a runnable thread.
+  \co{159}{174}{lock, waitLock and retryLock},
+  \co{192}{198}{thread selection}.}
+
+A synchronized acquisition installs an unlock frame once it has
+acquired the mutex. When the body completes, that frame uses the
+exception rules to run cleanup and restore or replace the
+completion. A ready receiver whose mutex is absent from the
+table has no mutex transition. A waiting thread can proceed only
+by its corresponding ready wake or retry rule, and a finished
+thread cannot take a thread step.\footnote{\raggedright These clauses and the cleanup lemma specify when the mutex is released on exit.
+  \co{111}{138}{advance, status and receiver cases},
+  \src{Concurrent/Properties}{244}{254}{synchronized cleanup},
+  \ex{115}{117}{ensure and finally}.}
+
+\subsection{Capture admissibility}\label{sec:captures}
+To state the runtime guard, let $\operatorname{children}(a)$
+denote the immediate recursive constituents of a syntax node.
+These include expressions, values, list elements, catch bodies,
+and optional bodies when present. The stack-free component is
+defined by structural recursion.
+\[
+ \operatorname{SF}(a)=
+ \begin{cases}
+ \mathsf{false} & a\text{ is a stack-slot literal or a }\kw{pop}\text{ node},\\
+ \displaystyle\bigwedge_{a'\in\operatorname{children}(a)}\operatorname{SF}(a')
+   & \text{otherwise}.
+ \end{cases}
+ \qquad
+ \sfcheck(e)=\operatorname{SF}(e).
+\]
+The empty conjunction is true, and the recursion visits a
+function body whether it occurs in an expression or a value.
+Lean obtains this test by taking the \texttt{stackFree} field of
+the analysis in the empty environment.\footnote{\raggedright The analysis traverses expressions and values and supplies the guard for spawning.
+  \ca{38}{93}{analyze and analyzeVal},
+  \ca{95}{117}{list traversal and stackFree},
+  \co{175}{177}{spawn guard}.}
+
+The executable entry point uses another component of the same
+analysis for lexical admissibility. Its environment $\Gamma$ is
+an association list from names to pairs $(m,u)$ of mutability
+and taint bits, with first-match lookup and default $(0,0)$.
+The notation $\Gamma[b:(m,u)]$ prepends a named binding and leaves
+$\Gamma$ as it is for an anonymous binder. We write
+$\operatorname{rm}(N,B)$ for deletion from $N$ of the names bound
+by the binders in $B$, and define the unsafe-name filter as follows.
+\[
+ \operatorname{unsafe}_{\Gamma}(N)
+    =[\,x\in N \mid \Gamma(x).m=1\ \lor\ \Gamma(x).u=1\,].
+\]
+Filtering leaves the order and multiplicity of the surviving names intact.\footnote{\raggedright The environment operations determine what names a spawn is allowed to capture.
+  \ca{5}{19}{Binding, Env, lookup, bind, removeBound, unsafeNames}.}
+
+The result of analysis is a record $a=(N,u,E,b)$, containing
+the list of free names, the result taint, capture errors, and
+the stack-free bit. With default $z=(\nil,0,\nil,1)$, its combination
+and binding operations are
+\[
+ (N,u,E,b)\oplus(N',u',E',b')
+   =(N\app N',\,u\lor u',\,E\app E',\,b\land b').
+\]
+We use $a.f$ for the field of an analysis record and
+$a[f\leftarrow f']$ for an update. Expression and value analysis
+are written $A_\Gamma(e)$ and $V_\Gamma(v)$, and we use
+$J_\Gamma(d)$ and $C_\Gamma(H)$ for an optional expression
+and a list of catches. Empty lists and an absent expression give
+$z$. Lists of expressions or values fold $\oplus$ from left to
+right, and if $d$ is present then $J_\Gamma(d)=A_\Gamma(d)$.
+A catch binds its name with the default bits and deletes that
+name from the free list of its body, as follows.
+\[
+ C_\Gamma((\vec B,b,e)\push H)
+  =a[N\leftarrow\operatorname{rm}(a.N,[b])]\oplus C_\Gamma(H),
+ \qquad a=A_{\Gamma[b:(0,0)]}(e).
+\]
+At the entry point we take the error component $A_\nil(e).E$.\footnote{\raggedright These definitions combine analysis results and handle bodies, catches and cleanup.
+  \ca{21}{33}{Analysis, combine, bindBody},
+  \ca{95}{117}{list, catch, cleanup and entry analysis}.}
+
+The analysis of a closure is the same for an expression and a
+value. For binders $f,x$ and body $e$, let
+\[
+\begin{aligned}
+ a_0 &= A_{\Gamma[f:(0,0)][x:(0,0)]}(e),\\
+ N_f &= \operatorname{rm}(a_0.N,[f,x]),\qquad
+ u_f=(\operatorname{unsafe}_\Gamma(N_f)\ne\nil),\\
+ a_f &= \begin{cases}
+   A_{\Gamma[f:(0,1)][x:(0,0)]}(e)& f\text{ named and }u_f=1,\\
+   a_0&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+\]
+The resulting closure record is $a_f[N\leftarrow N_f,\,u\leftarrow u_f]$.
+Among non-function values, a stack-slot literal gives
+$z[b\leftarrow0]$, while other literals give $z$ and a record
+is analysed through its list of fields.\footnote{\raggedright The traversal examines both function expressions and already formed function values.
+  \ca{40}{47}{function expressions},
+  \ca{82}{97}{value and function-value analysis}.}
+
+For either binding form we first compute $a=A_\Gamma(e_1)$ and then
+analyse the body as $v=A_{\Gamma[x:(m,a.u)]}(e_2)$, taking $m=0$
+for let and $m=1$ for a mutable binding. This gives
+\[
+ v[N\leftarrow a.N\app\operatorname{rm}(v.N,[x]),\
+   E\leftarrow a.E\app v.E,\ b\leftarrow a.b\land v.b].
+\]
+In particular, the taint of the binding expression is that of its
+body. For a spawn with $a=A_\Gamma(e)$, the result is
+\[
+ A_\Gamma(\kw{spawn}(e))=
+ a[u\leftarrow0,\ 
+   E\leftarrow\operatorname{map}(\operatorname{msg},
+                     \operatorname{unsafe}_\Gamma(a.N))\app a.E],
+\]
+Here $\operatorname{msg}(x)$ reports an unsafe capture of a mutable
+local or capturing closure at name $x$.\footnote{\raggedright These clauses update the analysis environment at bindings and apply the spawn test.
+  \ca{31}{33}{bindBody},
+  \ca{48}{59}{bindings and spawn}.}
+
+For the remaining constructors, write $a_i=A_\Gamma(e_i)$. Each
+unary, binary, or aggregate row applies only to the cases named
+in the table.\footnote{\raggedright The analysis dispatches on values and variables before traversing compound expressions.
+  \ca{38}{41}{value and variable cases},
+  \ca{60}{79}{compound cases}.}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}YYl@{}}
+\toprule
+Expression & Analysis & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \ca{40}{41}{val, var},
+  \ca{60}{60}{try},
+  \ca{61}{61}{constructors},
+  \ca{62}{62}{unlock},
+  \ca{63}{65}{lock},
+  \ca{66}{68}{assign, structStore},
+  \ca{69}{69}{pop},
+  \ca{70}{71}{unary cases},
+  \ca{72}{73}{binary cases},
+  \ca{74}{77}{sequence},
+  \ca{78}{78}{conditional},
+  \ca{79}{79}{aggregates}.}\\
+\midrule
+$\vv{v}$ or $x$ &
+$V_\Gamma(v)$ or $z[N\leftarrow[x],\,u\leftarrow\Gamma(x).u]$
+& \texttt{val, var}\\[2pt]
+$\kw{try}(e_1,H,d)$ &
+$(a_1\oplus C_\Gamma(H))\oplus J_\Gamma(d)$
+& \texttt{try}\\[2pt]
+$\kw{newMutex}$, $\kw{newExn}(A)$ & $z$
+& \texttt{constructors}\\
+$\kw{unlock}(e_1)$ & $a_1[u\leftarrow0]$ & \texttt{unlock}\\
+$\kw{lock}(e_1,d)$ & $(a_1\oplus J_\Gamma(d))[u\leftarrow J_\Gamma(d).u]$
+& \texttt{lock}\\
+$\kw{assign}(x,e_1)$, $\kw{update}_{x,i}(e_1)$ &
+$a_1[N\leftarrow x\push a_1.N,\,u\leftarrow0]$
+& \texttt{assign, structStore}\\
+$\kw{pop}_\ell(e_1)$ & $a_1[b\leftarrow0]$ & \texttt{pop}\\
+$\kw{sload}$, $\kw{alloc}$, $\kw{free}$, $\kw{load}$,
+$\kw{proj}_i$, $\kw{fload}_i$, $\kw{throw}$, $\kw{get}$
+applied to $e_1$ & $a_1$ & \texttt{unary cases}\\
+Application, $\kw{sstore}$, $\kw{sfstore}_i$, $\kw{while}$,
+binary operation, $\kw{store}$, $\kw{offset}$, $\kw{fstore}_i$
+on $e_1,e_2$ & $a_1\oplus a_2$ & \texttt{binary cases}\\
+$e_1\mathbin{;}e_2$ & $(a_1\oplus a_2)[u\leftarrow a_2.u]$
+& \texttt{sequence}\\
+$\kw{if}(e_1,e_2,e_3)$ & $a_1\oplus(a_2\oplus a_3)$
+& \texttt{conditional}\\
+$\kw{struct}(\vec v;\vec e)$, $\kw{new}(\vec v;\vec e)$
+& Value-list analysis $\oplus$ expression-list analysis
+& \texttt{aggregates}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The difference between a conditional and a sequence is visible
+in their taint. A conditional joins the taint of the condition
+with that of both branches, so even two untainted branch results
+yield a tainted result if the condition is tainted. Sequence takes
+the taint of its right operand. The conditional approximation
+can consequently reject a spawn that captures a parent
+conditional's result even when the value returned by either
+branch would be safe to capture.\footnote{\raggedright These analysis clauses explain the effects of sequencing, branching and the spawn guard.
+  \ca{28}{29}{combine},
+  \ca{54}{59}{spawn check},
+  \ca{74}{78}{sequence and conditional}.}
+
+The term $\kw{var}(x,\vv{7},\kw{spawn}(x))$ captures $x$ unsafely. In $\kw{var}(x,\vv{7},\kw{let}(y,x,\kw{spawn}(y)))$,
+the immutable $y$ holds the value obtained by reading $x$ and
+can be captured. Raw pointers and object references can still
+refer to shared heap cells. The trace rules govern accesses
+through those references.\footnote{\raggedright The examples exercise private stack slots, snapshots and the capture rules.
+  \src{Concurrent/Examples/Threads}{27}{36}{privateStacks and snapshot},
+  \src{Concurrent/Examples/Threads}{132}{148}{capture examples}.}
+
+The two checks operate on syntax, while a closure containing a
+stack-slot reference can be stored behind a heap reference.
+This is already possible in a closed term of the following form.
+\[
+\begin{aligned}
+ e_{\rm child} &= \kw{fload}_0(o)\,\lit{unit},\\
+ e_{\rm send} &= \kw{fstore}_0(o,\kw{rec}(\_,\_,x))
+                   \mathbin{;}\kw{get}(\kw{spawn}(e_{\rm child})),\\
+ e_{\rm whole} &= \kw{var}(x,\vv{7},
+                   \kw{let}(o,\kw{new}(\nil;[\lit{unit}]),e_{\rm send})).
+\end{aligned}
+\]
+The only free name in the child's body is the immutable, untainted
+$o$. When the parent allocates $x$, substitution rewrites the
+closure's body to load the parent's slot $\ell$. The parent stores
+the closure in the heap before spawning. The child contains the
+object reference and passes the stack-free guard, but loading
+and calling the closure eventually evaluates
+$\kw{sload}(\vv{\kw{slot}(\ell)})$ in the child's empty private stack
+and gets stuck. The parent waits on the child's future. Raw storage
+admits the same kind of escape. Thus the guard checks the child
+syntax, and the local rule separately enforces stack isolation
+when the hidden slot is used.\footnote{\raggedright These definitions connect capture decisions to mutable substitution, heap accesses and thread execution.
+  \ca{48}{59}{binding and spawn checks},
+  \ca{70}{92}{loads and values},
+  \sy{122}{123}{mutable substitution},
+  \hd{11}{25}{call and stack load},
+  \hd{80}{87}{heap field rules},
+  \co{46}{67}{stack isolation and spawn},
+  \co{175}{186}{spawn and future waiting}.}
+
+\section{Checked interleavings}\label{sec:trace}
+\subsection{Judgment and event data}
+The checked machine takes a world $W$ with a history $H$ of accepted
+events and a selected thread identifier $\tau$. An accepted attempt
+produces a successor world $W'$ and an updated history $H'$. A rejected
+attempt produces a diagnostic $\delta$. The judgment for one attempt
+has the two forms below.
+\[
+\begin{aligned}
+ \Chk_\tau(W,H)&\Downarrow\kw{ok}(W',H'),\\
+ \Chk_\tau(W,H)&\Downarrow\kw{error}(\delta).
+\end{aligned}
+\]
+These results correspond to \texttt{checkedStep} returning either
+a successful pair or a diagnostic. The absent option corresponds
+to there being no derivation. Section~\ref{sec:checked-rules}
+gives the rules, in which a diagnostic carries no successor pair.\footnote{\raggedright The checked step returns the diagnostics defined in the concurrent semantics.
+  \co{263}{267}{Diagnostic},
+  \co{291}{305}{checkedStep}.}
+
+The history starts at $\nil$ and records the most recent accepted
+event first. An event records its index $i$, thread $\tau$, action
+$\alpha$, and ordered list of accesses $\mathcal A$. We write it as
+$a=(i,\tau,\alpha,\mathcal A)$.
+In the action and cell definitions below, $\kappa$ is an access
+kind and $k?$ an optional field index.
+\[
+\begin{aligned}
+ \alpha &::= \kw{memory}\mid\kw{freeRaw}(p)\mid\kw{spawn}(\tau')
+       \mid\kw{publish}(f_i)\\
+        &\qquad{}\mid\kw{observe}(f_i)\mid\kw{observeFailed}(f_i)
+       \mid\kw{release}(m)\mid\kw{acquire}(m),\\
+ C &::= \kw{raw}(p)\mid\kw{object}(o,k)\mid\kw{stack}(\tau,\ell,k?),\\
+ \kappa &::=\kw{read}\mid\kw{write}\mid\kw{initialize}\mid\kw{deallocate}.
+\end{aligned}
+\]
+An access pairs a cell $C$ with a kind $\kappa$. For a stack
+cell, $k?=\absent$ refers to the whole slot. The raw accesses for
+base $p$ are $\operatorname{rawCells}(p,k,\kappa)=
+[(\kw{raw}(p+i),\kappa)]_{i=0}^{k-1}$ in increasing $i$. We use
+$B_0(p)$ for the block length $B(p)$ if present, and $0$ otherwise.\footnote{\raggedright These declarations and constructors specify event contents, memory regions and history updates.
+  \rc{5}{41}{Cell, Kind, Access, Action, Event},
+  \mem{8}{9}{rawCells},
+  \mem{15}{15}{default block length},
+  \co{301}{305}{history insertion},
+  \co{338}{339}{initial history}.}
+
+\subsection{Footprint and event selection}
+The footprint $\mathcal A_\tau(s,e)$ is determined by the redex
+pattern in the table, including the indicated value wrappers.
+Here $n=s.n$, and all other patterns have footprint $\nil$.\footnote{\raggedright The footprint function maps each applicable expression to its memory accesses.
+  \mem{11}{26}{accesses}.}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+$e$ & $\mathcal A_\tau(s,e)$ & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \mem{14}{14}{alloc},
+  \mem{15}{15}{free},
+  \mem{16}{16}{load},
+  \mem{17}{17}{store},
+  \mem{18}{18}{new},
+  \mem{19}{19}{fieldLoad},
+  \mem{20}{20}{fieldStore},
+  \mem{21}{21}{varBind},
+  \mem{22}{22}{pop},
+  \mem{23}{23}{stackLoad},
+  \mem{24}{24}{stackAssign},
+  \mem{25}{25}{stackFieldStore}.}\\
+\midrule
+$\kw{alloc}(\vv{\kw{int}(k)})$
+& $\operatorname{rawCells}(n,\max(0,k),\kw{initialize})$
+& \texttt{alloc}\\
+$\kw{free}(\vv{\kw{ptr}(p)})$
+& $\operatorname{rawCells}(p,B_0(p),\kw{deallocate})$
+& \texttt{free}\\
+$\kw{load}(\vv{\kw{ptr}(p)})$
+& $[(\kw{raw}(p),\kw{read})]$ & \texttt{load}\\
+$\kw{store}(\vv{\kw{ptr}(p)},\vv{v})$
+& $[(\kw{raw}(p),\kw{write})]$ & \texttt{store}\\
+$\kw{new}(\vec v;\nil)$
+& $[(\kw{object}(n,i),\kw{initialize})]_{i=0}^{\len(\vec v)-1}$
+& \texttt{new}\\
+$\kw{fload}_{i}(\vv{\kw{obj}(o)})$
+& $[(\kw{object}(o,i),\kw{read})]$ & \texttt{fieldLoad}\\
+$\kw{fstore}_{i}(\vv{\kw{obj}(o)},\vv{v})$
+& $[(\kw{object}(o,i),\kw{write})]$ & \texttt{fieldStore}\\
+$\kw{var}(x,\vv{v},e)$
+& $[(\kw{stack}(\tau,n,\absent),\kw{initialize})]$
+& \texttt{varBind}\\
+$\kw{pop}_\ell(\vv{v})$
+& $[(\kw{stack}(\tau,\ell,\absent),\kw{deallocate})]$
+& \texttt{pop}\\
+$\kw{sload}(\vv{\kw{slot}(\ell)})$
+& $[(\kw{stack}(\tau,\ell,\absent),\kw{read})]$
+& \texttt{stackLoad}\\
+$\kw{sstore}(\vv{\kw{slot}(\ell)},\vv{v})$
+& $[(\kw{stack}(\tau,\ell,\absent),\kw{write})]$
+& \texttt{stackAssign}\\
+$\kw{sfstore}_{i}(\vv{\kw{slot}(\ell)},\vv{v})$
+& $[(\kw{stack}(\tau,\ell,i),\kw{write})]$
+& \texttt{stackFieldStore}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+When a raw successor exists, we write $\Ev(W,\tau,i)$ for
+\texttt{eventFor} applied to the source world and its source
+record $t=T(\tau)$. In the ordered cases below,
+$A(\alpha)=(i,\tau,\alpha,\nil)$ and
+$\operatorname{mem}(\mathcal A)=(i,\tau,\kw{memory},\mathcal A)$
+for nonempty $\mathcal A$, with $\operatorname{mem}(\nil)=\absent$.
+An observation is $\operatorname{obs}(f_i,\Ret(v))=\kw{observe}(f_i)$
+on a return and $\operatorname{obs}(f_i,\Raise(\xi))=\kw{observeFailed}(f_i)$
+on a raise.\footnote{\raggedright The event constructors distinguish observation and lifecycle events from ordinary accesses.
+  \co{225}{250}{observedAction and event constructors}.}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Y Y l@{}}
+\toprule
+Source record pattern & $\Ev(W,\tau,i)$ & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \co{235}{239}{observe},
+  \co{240}{240}{spawn},
+  \co{241}{241}{publish},
+  \co{242}{243}{first acquisition},
+  \co{244}{245}{outermost release},
+  \co{246}{247}{unwind},
+  \co{248}{249}{freeRaw},
+  \co{250}{250}{ordinary access},
+  \co{251}{251}{default}.}\\
+\midrule
+$q=\kw{waitF}(f_i)$, or $q=\kw{run}$ and
+$c=\Eval(\kw{get}(\vv{\kw{fut}(f_i)}))$
+& $A(\operatorname{obs}(f_i,r))$ if $P(f_i)=(u,r)$ with completion $r$,
+else $\absent$
+& \texttt{observe}\\[3pt]
+$q=\kw{run}$ and $c=\Eval(\kw{spawn}(e))$
+& $A(\kw{spawn}(n_t))$ & \texttt{spawn}\\
+$q=\kw{run}$, $c=\Done(r)$ and $F=\nil$
+& $A(\kw{publish}(\tau))$ & \texttt{publish}\\
+$q=\kw{run}$ and $c=\Eval(\kw{lock}(\vv{\kw{mtx}(m)},d))$
+& $A(\kw{acquire}(m))$ if $M(m)=\kw{free}$, else $\absent$
+& \texttt{first acquisition}\\[3pt]
+$q=\kw{run}$ and $c=\Eval(\kw{unlock}(\vv{\kw{mtx}(m)}))$
+& $A(\kw{release}(m))$ if $M(m)=\kw{held}(\tau,0)$, else $\absent$
+& \texttt{outermost release}\\[3pt]
+$q=\kw{run}$, $c=\Done(\Raise(\xi))$,
+$F=\Ord(\kw{pop}_\ell(\hole))\push F_0$
+& $\operatorname{mem}([(\kw{stack}(\tau,\ell,\absent),\kw{deallocate})])$
+& \texttt{unwind}\\[3pt]
+$q=\kw{run}$ and $c=\Eval(\kw{free}(\vv{\kw{ptr}(p)}))$
+& $(i,\tau,\kw{freeRaw}(p),\mathcal A_\tau(s,\kw{free}(\vv{\kw{ptr}(p)})))$
+& \texttt{freeRaw}\\[3pt]
+Other $q=\kw{run}$ with $c=\Eval(e)$
+& $\operatorname{mem}(\mathcal A_\tau(s,e))$ & \texttt{ordinary access}\\
+Remaining cases & $\absent$ & \texttt{default}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+Because the event comes from the source world, the release test
+looks for a count of zero before the update. A retry and a
+reentrant acquisition both leave the mutex ordering unchanged.\footnote{\raggedright The event-selection function determines which event a proposed step records.
+  \co{231}{251}{eventFor}.}
+
+\subsection{Happens-before, conflict, and witness selection}\label{sec:hb}
+We write $a.i$, $a.\tau$, and $a.\alpha$ for the index, thread, and
+action of an event $a$. The direct ordering $a\prec_\beta b$ requires
+that $a$ is older than $b$ and that the pair satisfies a condition
+$G_\beta(a,b)$ below. The switch $\beta\in\{0,1\}$ enables ordering
+through a failed future observation only when it is $1$.
+\[
+\begin{aligned}
+ a\prec_\beta b
+  &\iff a.i<b.i\ \land\ G_\beta(a,b),\\
+ G_\beta(a,b)
+  &\iff a.\tau=b.\tau\\
+  &\quad{}\lor\ a.\alpha=\kw{spawn}(b.\tau)\\
+  &\quad{}\lor\ \exists f_i.\bigl(a.\alpha=\kw{publish}(f_i)\land
+                                       b.\alpha=\kw{observe}(f_i)\bigr)\\
+  &\quad{}\lor\ \exists f_i.\bigl(a.\alpha=\kw{publish}(f_i)\land
+                           b.\alpha=\kw{observeFailed}(f_i)\land\beta=1\bigr)\\
+  &\quad{}\lor\ \exists m.\bigl(a.\alpha=\kw{release}(m)\land
+                                       b.\alpha=\kw{acquire}(m)\bigr).
+\end{aligned}
+\]
+The following rules generate $HB_\beta(H,a,b)$. A direct edge
+gives a path with no intermediate event, and the \texttt{via}
+rule reaches its intermediate event using only the older
+suffix of the history.\footnote{\raggedright These definitions give the direct edges and inductive happens-before relation.
+  \rc{43}{56}{direct and HB}.}
+\HBRules
+
+For stack cells, overlap is
+\[
+\begin{split}
+ &\operatorname{overlap}
+   \bigl(\kw{stack}(\tau,\ell,k?),\kw{stack}(u,p,i?)\bigr)\\
+ &\quad{}\iff \tau=u\ \land\ \ell=p\
+       \land\ (k?=\absent\ \lor\ i?=\absent\ \lor\ k?=i?).
+\end{split}
+\]
+For every other pair of cells, overlap is equality of the tagged cells.
+For accesses $x=(C_x,\kappa_x)$ and $y=(C_y,\kappa_y)$,\footnote{\raggedright Lean defines cell overlap, conflicting accesses and the race relation here.
+  \rc{11}{14}{overlaps},
+  \rc{92}{105}{conflicts, Error, Races}.}
+\[
+\begin{aligned}
+ \operatorname{conflict}(x,y)
+   &\iff\operatorname{overlap}(C_x,C_y)
+          \land \neg(\kappa_x=\kw{read}\land\kappa_y=\kw{read}),\\
+ \operatorname{Race}_\beta(H,b)
+   &\iff \exists a\in H.\ 
+         a.\tau\ne b.\tau\ \land\ \neg HB_\beta(H,a,b)\\
+   &\qquad{}\land\ \exists x\in a.\mathcal A.\ \exists y\in b.\mathcal A.\
+                                      \operatorname{conflict}(x,y).
+\end{aligned}
+\]
+
+Although the memory trace includes stack accesses, they cannot
+form the conflicting pair of a race witness. Two stack cells
+overlap only if their thread tags are identical. Each recorded
+tag identifies the thread of its event, whereas a race witness
+requires events from distinct threads.\footnote{\raggedright The footprint and event definitions distinguish private stack accesses when checking overlap and races.
+  \mem{21}{25}{stack footprints},
+  \co{246}{250}{memory event tags},
+  \rc{11}{14}{overlaps},
+  \rc{102}{105}{Races}.}
+
+Let $D_\beta(H,b)$ be the first witness $(a,b,x,y)$ of the
+race predicate, or $\absent$ if there is none. The search orders
+candidates by $a$ in $H$, then by $x$ in $a.\mathcal A$, and
+finally by $y$ in $b.\mathcal A$. The executable path test starts
+with target list $[b]$. When it visits a history head $h$ with
+an edge to a current target, it adds $h$ to the list before
+continuing down the history. At the empty history it asks
+whether $a$ has an edge to any target. Lean proves that this
+test agrees with the inductive path relation and that
+$D_\beta(H,b)\ne\absent\iff\operatorname{Race}_\beta(H,b)$.\footnote{\raggedright These implementations and correctness lemmas connect path search and race detection to their relations.
+  \rc{58}{66}{reaches and reaches\_correct},
+  \rc{95}{117}{Error, candidates, detect, detect\_correct}.}
+
+Writing $d_\beta=D_\beta(H,b)$, define
+\[
+ \Verd(H,b)=
+ \begin{cases}
+ \absent & d_0=\absent,\\
+ \kw{raceError}(d_1) & d_0\ne\absent,\ d_1\ne\absent,\\
+ \kw{unresolvedOrdering}(d_0) & d_0\ne\absent,\ d_1=\absent .
+ \end{cases}
+\]
+The graph for $\beta=1$ extends the graph for $\beta=0$ by the
+publication edges associated with failed observations. A race
+that survives this extension is definite. An unresolved verdict
+records that the classification changes when the extra edges
+are present.\footnote{\raggedright The verdict characterizations explain how adding failed edges changes the diagnostic.
+  \co{263}{277}{Diagnostic, verdict},
+  \rc{139}{149}{failed-edge inclusion},
+  \src{Concurrent/Properties}{139}{153}{verdict characterizations}.}
+
+\subsection{Invalid raw accesses and the checked rules}\label{sec:checked-rules}
+Write $\Raw(W,\tau)$ for the result of the partial executable
+\texttt{Concurrent.step} on $(\tau,W)$, taking $\absent$ when
+it has no successor world. The invalid-access test $\Bad(W,\tau)$
+also returns $\absent$ unless $T(\tau)$ exists, $q=\kw{run}$,
+and $c=\Eval(e)$. Under those premises it is defined as follows.\footnote{\raggedright The executable step and memory checks supply the raw attempt and its invalid-access outcome.
+  \co{148}{152}{step},
+  \mem{28}{34}{invalidRaw},
+  \co{253}{257}{invalidAccess}.}
+\[
+ \Bad(W,\tau)=
+ \begin{cases}
+ (p,\kw{read})& e=\kw{load}(\vv{\kw{ptr}(p)}),\ R(p)=\absent,\\
+ (p,\kw{write})& e=\kw{store}(\vv{\kw{ptr}(p)},\vv{v}),\ R(p)=\absent,\\
+ (p,\kw{deallocate})& e=\kw{free}(\vv{\kw{ptr}(p)}),\ B(p)=\absent,\\
+ \absent&\text{otherwise}.
+ \end{cases}
+\]
+
+For example, immediately after allocating two cells at $p$,
+the address $p+1$ belongs to $R$ but is not a base in $B$.
+It is therefore available for a load while the cell is live,
+yet invalid as the argument to free. In the absence of a
+previous free at that base, the latter attempt gives
+$\kw{invalidMemory}(\tau,p+1,\kw{deallocate})$.\footnote{\raggedright These clauses specify the raw-memory operations and the priority of the invalid-access diagnostic.
+  \hd{55}{68}{allocation, free and load},
+  \mem{30}{34}{invalidRaw},
+  \co{279}{297}{invalid verdict and priority}.}
+
+Define $\operatorname{retired}(H,p,\kappa)$ to mean that some
+$a\in H$ has action $\kw{freeRaw}(b)$ and either
+$\kappa=\kw{deallocate}$ with $b=p$, or $\kappa\ne\kw{deallocate}$ with
+a cell $\kw{raw}(p)$ in $a.\mathcal A$. For
+$e_p=(\len(H),\tau,\kw{memory},[(\kw{raw}(p),\kappa)])$ and $d=\Verd(H,e_p)$, put
+\[
+ \InvV(H,\tau,p,\kappa)=
+ \begin{cases}
+ d & \operatorname{retired}(H,p,\kappa),\ d\ne\absent,\\
+ \kw{invalidMemory}(\tau,p,\kappa) & \text{otherwise}.
+ \end{cases}
+\]
+The synthetic event selects the diagnostic. Since the attempt
+has no accepted successor, the event never enters the history.\footnote{\raggedright The invalid-access verdict selects the diagnostic for the synthetic event.
+  \co{279}{289}{invalidVerdict}.}
+\CheckedRules
+The invalid-access check has priority over rules requiring a
+raw successor. A valid raw attempt numbers its event
+$i=\len(H)$, and acceptance adds the event at the front of $H$.
+On rejection the proposed successor is discarded.\footnote{\raggedright The checked step decides whether a proposed successor is retained.
+  \co{291}{305}{checkedStep}.}
+
+\subsection{Accepted prefixes and terminal outcomes}
+The arrow $(W,H)\checked{\tau}(W',H')$ records a single accepted
+step of thread $\tau$. By closing it over finite sequences we
+obtain $(W,H)\Rightarrow^{*}(W',H')$. This latter judgment leaves
+off the thread label because successive steps can use different
+threads.\footnote{\raggedright The checked step and prefix relation identify the accepted transitions.
+  \co{293}{305}{checkedStep},
+  \src{Concurrent/Properties}{155}{160}{PrefixSteps}.}
+\PrefixRules
+Every accepted step in such a derivation gives a global step
+$W\wred W'$. When a run stops with a diagnostic, its stored world
+is the one reached by the accepted prefix, and the diagnostic
+comes from an attempt in that world.\footnote{\raggedright These lemmas prove soundness and describe the retained execution prefix.
+  \src{Concurrent/Properties}{111}{119}{checkedStep\_sound},
+  \src{Concurrent/Properties}{162}{170}{runTrace\_stops\_before\_error}.}
+
+Write $\operatorname{keys}(T)$ for the thread-list keys in association-list
+order. The executable eligibility list is
+\[
+ \operatorname{enabled}(W)=
+ \begin{cases}
+ \nil&\mres(W)\ne\absent,\\
+ [\,\tau\in\operatorname{keys}(T)\mid
+        \Bad(W,\tau)\ne\absent\ \lor\ \Raw(W,\tau)\ne\absent\,]
+      &\mres(W)=\absent .
+ \end{cases}
+\]
+For purposes of distinguishing deadlock from a stuck run, let
+$\operatorname{waitOK}_W(t)$ hold for a finished thread, a thread
+$t.q=\kw{waitF}(f_i)$ with $P(f_i)=(u,\absent)$, or a thread
+$t.q=\kw{waitM}(m)$ with $M(m)=\kw{held}(u,b)$.
+Then $\operatorname{blockedOnly}(W)$ requires this predicate
+for every entry in $T$, with at least one future or mutex waiter.\footnote{\raggedright These tests determine which threads are enabled and whether only blocked threads remain.
+  \co{200}{210}{blockedOnly},
+  \co{259}{261}{enabled}.}
+
+Once main is terminal, the runner returns $\kw{done}(v,W)$ for
+$\Ret(v)$ and $\kw{raised}(\xi,W)$ for $\Raise(\xi)$. If main is
+active but no thread is enabled, it reports $\kw{deadlock}(W)$
+when $\operatorname{blockedOnly}(W)$ and $\kw{stuck}(W)$ otherwise.
+With enabled threads the scheduler chooses an identifier from
+$\operatorname{enabled}(W)$ and the runner attempts that checked
+step. It reports a diagnostic with the pre-step world. A choice
+outside the list, or an absent result for the chosen identifier,
+is reported as an invalid schedule.\footnote{\raggedright The runner dispatches on these result constructors.
+  \co{307}{336}{RunResult and runTrace dispatch}.}
+
+A scheduler receives the previous identifier and the list of
+current choices. When the list is nonempty, round robin selects
+the least identifier above the previous one, wrapping to the
+least available identifier when necessary. Main-first always
+selects the least. The checked entry point validates the
+exception declarations and lexical captures before execution.\footnote{\raggedright The scheduler definitions and runner parameters determine how the executable run selects a thread.
+  \co{212}{223}{Scheduler, roundRobin, mainFirst},
+  \co{338}{348}{runWorld and runWith}.}
+
+\section{Worked reductions}\label{sec:examples}
+\subsection{A mutable variable's lifetime}
+We can see the lifetime of a mutable slot by evaluating
+$\kw{var}(x,\vv{2},\kw{assign}(x,x+\vv{3})\mathbin{;}x)$ from $s_0$.
+The first step allocates slot $0$, sets $n=1$, and substitutes
+its stack operations. With $a=\vv{\kw{slot}(0)}$ and
+$L=\kw{sload}(a)$, the table shows each residual expression
+and the binding of the slot after that step. Canonical contexts
+locate the indicated reductions inside the surrounding pop.\footnote{\raggedright These rules and contexts account for binding, assignment, arithmetic and cleanup in the trace.
+  \hd{16}{29}{binding and stack rules},
+  \sq{95}{108}{binder and pop contexts},
+  \sq{139}{153}{assignment and operator contexts}.}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}Yll@{}}
+\toprule
+Expression after one core step & $S(0)$ & Lean head rule\footnote{\raggedright These head rules implement the steps in the table.
+  \hd{16}{19}{VarBindS},
+  \hd{22}{25}{StackLoadS},
+  \hd{43}{46}{BinOpS},
+  \hd{26}{29}{StackAssignS},
+  \hd{41}{42}{SeqS},
+  \hd{20}{21}{PopS}.}\\
+\midrule
+$\kw{pop}_0(\kw{sstore}(a,L+\vv{3})\mathbin{;}L)$ & $2$ & \texttt{VarBindS}\\
+$\kw{pop}_0(\kw{sstore}(a,\vv{2}+\vv{3})\mathbin{;}L)$ & $2$ & \texttt{StackLoadS}\\
+$\kw{pop}_0(\kw{sstore}(a,\vv{5})\mathbin{;}L)$ & $2$ & \texttt{BinOpS}\\
+$\kw{pop}_0(\lit{unit}\mathbin{;}L)$ & $5$ & \texttt{StackAssignS}\\
+$\kw{pop}_0(L)$ & $5$ & \texttt{SeqS}\\
+$\kw{pop}_0(\vv{5})$ & $5$ & \texttt{StackLoadS}\\
+$\vv{5}$ & $\absent$ & \texttt{PopS}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection{Spawn followed by a waiting get}
+Now start $\kw{get}(\kw{spawn}(\vv{42}))$ in the empty state.
+The table follows one legal world execution, in which main
+waits before the child publishes. We write
+$g=\Ord(\kw{get}(\hole))$ for the single pending frame when it
+is shown. Both the child and its future receive number $1$,
+and $42$ abbreviates the integer literal with that payload.\footnote{\raggedright The example program and its spawn and future rules determine the illustrated schedule.
+  \src{Concurrent/Examples/Threads}{6}{8}{basic},
+  \co{60}{81}{world updates},
+  \co{175}{194}{selected rules}.}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}lYYl@{}}
+\toprule
+Rule & Main after the step & Child after the step & Future result\\
+\midrule
+Decompose & $\Eval(\kw{spawn}(\vv{42})),[g]$ & Absent & Absent\\
+Spawn & $\Done(\Ret(\kw{fut}(1))),[g]$ & $\Eval(\vv{42})$ & Pending\\
+Resume & $\Eval(\kw{get}(\vv{\kw{fut}(1)})),\nil$ & $\Eval(\vv{42})$ & Pending\\
+Block & Same control, $\kw{waitF}(1)$ & $\Eval(\vv{42})$ & Pending\\
+Value (child) & $\kw{waitF}(1)$ & $\Done(\Ret(42))$ & Pending\\
+Publish & $\kw{waitF}(1)$ & $\kw{finished}$ & $\Ret(42)$\\
+Wake & $\Done(\Ret(42)),\nil$ & $\kw{finished}$ & $\Ret(42)$\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+An interleaving in which the child publishes earlier reaches
+the same result by Get, without waiting. Taking the child's
+value transition alone leaves the future pending until the
+separate publication step.\footnote{\raggedright These clauses implement publication, observation and wake-up.
+  \co{139}{146}{publication dispatch},
+  \co{178}{190}{get, wake, publish}.}
+
+\subsection{A synchronized body that raises}
+Suppose thread $\tau$ acquires a free mutex $m$ for a body that
+then raises $\xi$. Write $u=\kw{unlock}(\vv{\kw{mtx}(m)})$.
+Projecting the selected thread's control and frames from the
+world gives the following suffix.
+\[
+\begin{aligned}
+ \mach{\Done(\Raise(\xi))}{\EndF(u)\push F}
+ &\xrightarrow{\tau}\mach{\Eval(u)}{\FinF(\Raise(\xi))\push F}\\
+ &\xrightarrow{\tau}\mach{\Done(\Ret(\kw{unit}))}{\FinF(\Raise(\xi))\push F}\\
+ &\xrightarrow{\tau}\mach{\Done(\Raise(\xi))}{F}.
+\end{aligned}
+\]
+Provided the body has left the original acquisition in place,
+the middle step changes $M(m)$ from $\kw{held}(\tau,0)$ to
+$\kw{free}$, and an outer catch sees the same $\xi$. If the
+body has already released $m$ and the mutex is still free
+at the deferred unlock, the unlock raises a fresh
+$\kw{IllegalSynchronizationStateException}$ that replaces $\xi$.\footnote{\raggedright The release and cleanup clauses account for both normal and exceptional completion in these examples.
+  \co{92}{107}{cleanup installation and release},
+  \muSource{27}{34}{release},
+  \ex{115}{117}{ensure, finallyReturn, finallyRaise},
+  \src{Concurrent/Examples/Threads}{82}{89}{failedGuard, failedCleanup}.}
+
+\subsection{Publication and an unordered read}
+Suppose a child writes an object field and then raises and
+publishes the resulting completion. Main catches the exception
+raised by get and subsequently reads the field. In this prefix
+assume that spawn and the failed observation are the only
+cross-thread synchronization involving the field. For $\beta=1$,
+the child's program order relates the write to publication,
+the future edge relates publication to the failed observation,
+and main's program order relates the observation to the read.
+For $\beta=0$ there is no path from the write to the read.
+
+The read attempt therefore reports $\kw{unresolvedOrdering}$.
+The exception from get is caught before that attempt, and it
+is the diagnostic at the read that terminates the checked run.\footnote{\raggedright The memory example and checked-step rules show how the ordering path affects the verdict.
+  \src{Concurrent/Examples/Memory}{18}{24}{failedGetRead},
+  \rc{43}{56}{ordering paths},
+  \co{271}{277}{verdict},
+  \co{293}{305}{checkedStep}.}
+
+\section{Extraction to Cangjie}\label{sec:extraction}
+\newcommand{\cjenv}[3]{\src{Cangjie/Environment}{#1}{#2}{#3}}
+\newcommand{\cjprt}[3]{\src{Cangjie/Printer}{#1}{#2}{#3}}
+\newcommand{\cjchk}[3]{\src{Cangjie/Emit}{#1}{#2}{#3}}
+\newcommand{\cj}[1]{\texttt{#1}}
+
+\subsection{Input and checked emission}
+To emit Cangjie, we give the printer a program description
+$\mathcal P=(D,C,S_f,F,e_m,N)$ in addition to the core bodies it
+will render. The component $D$ declares exception types,
+$C$ and $S_f$ give class and struct layouts, $F$ describes functions
+and methods, $e_m$ is main, and $N$ associates selected structs
+with native option payload types. A layout supplies its name
+and an ordered list of field names with Cangjie type strings.
+A function descriptor gives its name, optional owner class and
+argument binder, core body, and parameter and result type strings.
+It is this information that supplies native layouts and signatures
+for the untyped expressions of Section~\ref{sec:syntax}.\footnote{\raggedright These declarations define the program, function and layout metadata accepted by the emitter.
+  \cjenv{7}{26}{Decl, Fn, Prog}.}
+
+Write $\mathcal R$ for optional \cj{CopyRules}, whose default
+list of method bodies is empty and which by default has no
+loop pattern. Checked printing is \cj{printProgUsing true},
+written $G=\operatorname{print}_{\mathcal R}^{+}(\mathcal P)$.
+The printer starts with the declared layouts and options and
+enables both receiver checks and strict conjunction. The separate
+pass $E=\operatorname{checkProg}(\mathcal P)$ gives metadata and
+source-fragment errors. To obtain $\operatorname{markers}(G)$
+we collect, in order, the messages between each
+\cj{/* unsupported: } and its closing delimiter. The emitter
+combines these results as follows.
+\[
+ \operatorname{emit}(\mathcal P,\mathcal R)=
+ \begin{cases}
+ \kw{ok}(G), & E\app\operatorname{markers}(G)=\nil,\\
+ \kw{error}(E\app\operatorname{markers}(G)), & \text{otherwise}.
+ \end{cases}
+\]
+On success the result is the Cangjie source string. The
+compatibility entry point \cj{printProgWith} uses the same
+renderer with the receiver and strict-conjunction flags
+disabled and returns its text directly.\footnote{\raggedright These definitions connect the print environment and the renderer to the checked emission entry point.
+  \cjenv{28}{48}{CopyRules, Env},
+  \cjprt{312}{333}{prelude, printProgUsing, printProgWith},
+  \cjchk{108}{168}{checkProg, emit}.}
+
+The source file begins with foreign declarations for \cj{calloc}
+and \cj{free}, with \cj{memmove} included when selected by the
+copy rule. These are followed by the nominal exception
+subclasses, struct and class declarations, top-level functions,
+and \cj{main(): Unit}. A generated \cj{Mutex} or
+\cj{IllegalSynchronizationStateException} token, even in a type
+annotation, adds \cj{import std.sync.*}. Each method appears
+inside its owner declaration. Layouts declare their fields and
+supply a public constructor to initialise them.\footnote{\raggedright The renderer emits the program declarations and their layouts.
+  \cjprt{288}{331}{layout and program rendering}.}
+
+\subsection{Names, signatures, and layout recovery}
+Let $\mathcal E_\Gamma(e)$ be expression rendering (\cj{ex})
+in environment $\Gamma$, leaving indentation implicit, and
+$\mathcal V_\Gamma(v)$ be value rendering (\cj{exv}). When a
+binder is entered, it shadows any type, argument pack, alias,
+receiver, future payload, and current-function information for
+its name. The renderer writes a receiver as \cj{this}, follows
+function aliases, and sanitizes the remaining names by replacing
+\cj{this} with \cj{self} or suffixing an underscore to a reserved
+keyword on its list. To render a recursive closure by name, it
+looks for an equal core body in the function table. Without
+such an entry it emits an unsupported marker.\footnote{\raggedright The lookup and rendering definitions account for names, shadowing and closures.
+  \cjenv{59}{97}{lookups, shadow, sanitize},
+  \cjprt{79}{90}{ex, name and closure cases},
+  \cjprt{210}{225}{exv}.}
+
+The printer recovers native parameters from a packed source
+argument. For a binder $b$, the peeling rules are
+\[
+ \operatorname{peel}_{b}(\kw{let}(x,\kw{proj}_i(b),e))
+   =(x\push\vec x,r)\quad
+   \text{when }\operatorname{peel}_{b}(e)=(\vec x,r).
+\]
+Any other form yields $(\nil,e)$ for the original $e$.
+The order of the peeled prefix is the parameter order.
+For a method, \cj{fnParts} uses the first name for the receiver
+and the remainder as parameters. If a binder is left unpeeled,
+it becomes the sole parameter of a free function or the method
+receiver. The printer pairs the parameter names with their
+declared types and adds them to $\Gamma$ before rendering the body.
+
+On the calling side, a syntactic struct argument expands to
+its components, literal unit supplies no arguments, and a variable
+can expand according to the argument-pack metadata. If the call
+is a recognised method call, its first argument is rendered as
+the receiver.\footnote{\raggedright These helpers recover the function and arguments for emitted calls and function declarations.
+  \cjenv{182}{187}{immediatePack},
+  \cjenv{208}{213}{peel},
+  \cjprt{63}{66}{callTarget},
+  \cjprt{91}{119}{call and pack emission},
+  \cjprt{269}{286}{fnParts, printFn}.}
+
+The printer recovers a source type where its partial function
+$T_\Gamma(e)$ gives a type string. The following equations
+illustrate the cases that matter here.
+\[
+\begin{aligned}
+ T_\Gamma(\kw{spawn}(e)) &= \kw{Future}\langle T_\Gamma(e)\rangle
+      && \text{when }T_\Gamma(e)\text{ is known},\\
+ T_\Gamma(\kw{get}(e)) &= \operatorname{payload}(T_\Gamma(e))
+      && \text{when a payload can be recovered},\\
+ T_\Gamma(\kw{newMutex}) &= \kw{Mutex},\qquad
+ T_\Gamma(\kw{throw}(e)) = \kw{Nothing}.
+\end{aligned}
+\]
+The $\operatorname{payload}$ operation trims the string and
+extracts the nonempty interior of a recognised \cj{Future<...>}
+wrapper. This allows successive gets to recover successive
+levels of a nested future. A binding uses the type available for
+its initializer, a field read can use the declaration in the
+receiver's layout, and a synchronized expression takes the type
+of its body. For \cj{if} and \cj{try}, the common-result operation
+keeps equal types, treats \cj{Nothing} as neutral, and returns
+unknown for other combinations.\footnote{\raggedright These type-recovery functions recognize futures and reconcile branch and catch result types.
+  \cjenv{114}{173}{futurePayload, commonResult, sourceType, catchResult}.}
+
+Within a known layout, the printer finds field names by their
+zero-based positions. For object fields it falls back to
+\cj{f} followed by the index. Construction uses the first layout
+of the required arity in the relevant class or struct list.
+The metadata check validates names but allows equal arities.
+Thus if two one-field classes $A,B$ are declared in that order,
+$\kw{new}(\nil;[\vv{1}])$ renders as \cj{A(1)} even if the intended
+class was $B$. Since the source constructor carries no layout
+name, choosing the intended layout in this case is a matter of
+declaration order.\footnote{\raggedright The layout lookup and metadata checks constrain emitted object construction.
+  \cjenv{59}{61}{declByArity},
+  \cjprt{185}{189}{object construction},
+  \cjchk{108}{126}{layout checks}.}
+
+Without a matching layout a struct can render as a tuple,
+whereas an object produces an unsupported marker. If a class
+field has the class itself as its type, the renderer uses an
+optional backing field and a property that returns \cj{this}
+when the backing field is empty. A unit initializer for such a
+field is rendered as \cj{None}.\footnote{\raggedright These helpers resolve layouts and fields and render aggregates and receiver fields.
+  \cjenv{59}{61}{layout lookup},
+  \cjenv{98}{109}{field resolution},
+  \cjenv{200}{206}{ctorArgs},
+  \cjprt{163}{195}{aggregate and field forms},
+  \cjprt{288}{309}{self-field representation}.}
+
+\subsection{Translation clauses}
+The table presents representative translations, using italic
+metavariables and typewriter text for target syntax. Write
+$A_\Gamma(e)$ for rendering in a target operand position. When
+an argument is a rendered let, mutable binding, sequence, or
+while, the argument helper places it in an immediately applied
+nullary lambda \cj{\{ => ... \}()}. The binary operand helper
+parenthesizes a nested binary expression and uses the argument
+helper in other cases. We omit indentation and analogous
+wrappers in the table.\footnote{\raggedright These classifier and rendering helpers determine the expression forms used in the translation table.
+  \cjenv{189}{198}{isStmt, isBinOp, simple},
+  \cjprt{25}{36}{lam, asArg, asOperand, checkedReceiver}.}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+CJR-minus form & Cangjie source & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \cjprt{108}{127}{bindings},
+  \cjprt{120}{128}{sequence, assign},
+  \cjprt{129}{136}{control},
+  \cjprt{137}{143}{strict and},
+  \cjprt{144}{147}{comparison},
+  \cjprt{148}{149}{alloc, free},
+  \cjprt{150}{162}{pointer operations},
+  \cjprt{196}{196}{exceptionNew},
+  \cjprt{204}{204}{throwE},
+  \cjprt{205}{206}{tryE},
+  \cjprt{251}{266}{catch, finally},
+  \cjprt{197}{197}{spawn},
+  \cjprt{203}{203}{get},
+  \cjprt{198}{202}{mutex forms}.}\\
+\midrule
+$\kw{let}(x,a,b)$, $\kw{var}(x,a,b)$
+& Ordinary binding emits \cj{let} or \cj{var} $x$ \cj{=} $A_\Gamma(a)$
+followed by rendering $b$ with the new binding in scope.
+& \texttt{bindings}\\[3pt]
+$\kw{assign}(x,a)$, $a\mathbin{;}b$
+& Assignment emits \cj{$x$ =} $A_\Gamma(a)$. A sequence renders
+the first term before the second as adjacent statements.
+& \texttt{sequence, assign}\\[3pt]
+$\kw{if}(c,a,b)$, $\kw{while}(c,a)$
+& Native conditionals and loops. The multiline conditional omits
+its else block when that branch is literal unit.
+& \texttt{control}\\[3pt]
+$a\mathbin{\land}b$
+& Apply a two-argument Boolean lambda whose body is
+\cj{cjrLeft \&\& cjrRight} to $A_\Gamma(a)$ and $A_\Gamma(b)$.
+& \texttt{strict and}\\[3pt]
+Reference comparison
+& \cj{refEq(}$A_\Gamma(a)$\cj{, }$A_\Gamma(b)$\cj{)}.
+& \texttt{comparison}\\[3pt]
+$\kw{alloc}(n)$, $\kw{free}(p)$
+& Unsafe \cj{calloc} with count converted to \cj{UIntNative} and
+element size \cj{8}, wrapped as \cj{CPointer<Int64>}, or unsafe
+\cj{free} through \cj{CPointer<Unit>}.
+& \texttt{alloc, free}\\[3pt]
+$\kw{load}(p)$, $\kw{store}(p,v)$, $\kw{offset}(p,i)$
+& Unsafe pointer \cj{.read()}, \cj{.write(}$A_\Gamma(v)$\cj{)},
+or pointer addition. Offset loads and stores combine the addition
+and access in one unsafe expression.
+& \texttt{pointer operations}\\[3pt]
+$\kw{newExn}(A)$, $\kw{throw}(e)$
+& \cj{$A$()} and \cj{throw} $A_\Gamma(e)$.
+& \texttt{exceptionNew}, \texttt{throwE}\\[3pt]
+$\kw{try}(e,H,d)$
+& Native \cj{try}, followed by catches in source order and optional
+\cj{finally}. A nameless untyped catch prints as \cj{catch (\_)}.
+Type alternatives print separated by \cj{|}.
+& \texttt{tryE}, \texttt{catch, finally}\\[3pt]
+$\kw{spawn}(e)$, $\kw{get}(f_i)$
+& \cj{spawn \{ =>} $\mathcal E_\Gamma(e)$ \cj{\}} and
+\cj{(}$A_\Gamma(f_i)$\cj{).get()}.
+& \texttt{spawn}, \texttt{get}\\[3pt]
+$\kw{newMutex}$, $\kw{lock}(m,d)$, $\kw{unlock}(m)$
+& \cj{Mutex()}, \cj{(}$A_\Gamma(m)$\cj{).lock()} for an absent body,
+\cj{synchronized(}$A_\Gamma(m)$\cj{) \{ ... \}} for a present body,
+and \cj{(}$A_\Gamma(m)$\cj{).unlock()}.
+& \texttt{mutex forms}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The evaluation order of conjunction illustrates why the checked
+printer sometimes introduces a lambda. CJR-minus evaluates both
+operands, but Cangjie's \cj{\&\&} short circuits. Checked emission
+therefore passes both operands as lambda arguments, evaluating
+them before the internal \cj{\&\&} inspects their values. For
+example, if $x$ starts at zero,
+$\kw{false}\land(\kw{assign}(x,\vv{1})\mathbin{;}\vv{\kw{true}})$
+sets $x$ to $1$ even though the result of the conjunction is
+false, in keeping with Section~\ref{sec:context}.\footnote{\raggedright The printer clause preserves strict conjunction, and the example exercises that rendering.
+  \cjprt{137}{143}{strict conjunction},
+  \src{Cangjie/Examples}{88}{91}{strictAndBody}.}
+
+The core performs integer arithmetic in $\mathbb Z$, including signed
+bitwise operations. The emitter writes native operators. For example,
+$x+1>x$ holds in the core for every integer $x$. At $x=2^{63}-1$, the
+sum is $2^{63}$, which lies outside the range of \cj{Int64}. Division
+of $-2^{63}$ by $-1$ produces the same out-of-range result. A proof of
+agreement for an \cj{Int64} program must show that its operands and
+intermediate results fit in that type and that the emitted operators
+agree with the core operations on those inputs. The core theorems
+establish the stated model properties, and the native runs check
+selected emitted cases. A general proof of the range and operator
+obligations for emission remains open.\footnote{\raggedright These definitions specify integer operations, source type recovery and native rendering.
+  \sy{191}{213}{integer operations},
+  \cjenv{135}{140}{source type Int64},
+  \cjprt{10}{16}{native literals and operators},
+  \cjprt{144}{147}{binary operator rendering}.}
+
+\subsection{Source preparation and checks}
+When a concrete pointer stands for a source parameter or
+binding in an example, we apply the restoration transform
+$R_{\ell,x}$ explicitly to the core term. Its equations
+at values are
+\[
+ R_{\ell,x}(\vv{\kw{ptr}(p)})=
+ \begin{cases}
+ x,&p=\ell,\\
+ \vv{\kw{ptr}(p)},&p\ne\ell,
+ \end{cases}
+ \qquad
+ R_{\ell,x}(\vv{v})=\vv{v}\quad
+ \text{for all other values }v.
+\]
+The transform traverses expression children, including catch and
+finally bodies, spawn, and synchronized bodies. It leaves the
+value prefix of an aggregate and the bodies of already formed
+function values intact. Since it introduces a variable at each
+matching literal and retains the intervening binders, the caller
+must ensure that each new occurrence resolves to the intended
+binding. In \cj{transformed\_cleanup}, for example, the transform
+restores address $100$ to \cj{p} through a spawn, a synchronized
+block, a catch, and a finally. The resulting source binds
+\cj{p} to an allocated cell.\footnote{\raggedright The pointer transform and emission example show where the parameter name is restored.
+  \src{Cangjie/Transform}{7}{56}{renamePtr and traversals},
+  \src{Concurrent/Examples/Emission}{31}{38}{restoredPointer}.}
+
+Two further choices depend on supplied metadata. For a struct
+registered in $N$, $\operatorname{nativeTy}$ renders its type as
+\cj{?}$T$ for payload type $T$. A two-field constructor with a
+literal tag becomes \cj{Some(v)} for true or \cj{None} for
+false with a unit payload. The projections use \cj{.isSome()}
+and \cj{.getOrThrow()}, while unsupported shapes and field
+mutation produce markers.
+
+With supplied $\mathcal R$, the bulk-copy rewrite requires
+matching the method and loop bodies exactly, including a mutable
+binder \cj{i} initialised to $0$. For a positive length it
+emits \cj{memmove} with the supplied source and destination
+pointers and offsets. With the empty rules record, the loop is
+rendered structurally.\footnote{\raggedright These metadata and printer clauses specify the optional representation and bulk-copy rewrites.
+  \cjenv{28}{32}{CopyRules},
+  \cjenv{55}{57}{nativeTy},
+  \cjenv{85}{87}{bulk copy guards},
+  \cjprt{38}{61}{option constructors and projection},
+  \cjprt{68}{74}{copySource},
+  \cjprt{123}{127}{copy trigger},
+  \cjprt{163}{184}{option cases},
+  \cjprt{278}{283}{method-body match}.}
+
+\begin{tabularx}{\linewidth}{@{}lY>{\raggedright\arraybackslash}p{.27\linewidth}@{}}
+\toprule
+Check & What it examines & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \cjchk{79}{156}{checkProg},
+  \cjchk{23}{76}{source walk},
+  \cjchk{108}{141}{body checks},
+  \cjprt{14}{24}{lit},
+  \cjprt{34}{36}{receiver check},
+  \cjprt{196}{207}{operations and stack forms}.}\\
+\midrule
+Program metadata & Declaration names and collisions, nominal exception hierarchy,
+layout fields, native option layout and payload registration, and
+function signatures and method owners or receivers. Type strings
+are screened for \cj{Error} and each \cj{Future} occurrence must
+have one payload.
+& \texttt{checkProg}\\[3pt]
+Source terms & Known exception and catch names, valid catch binders,
+and at least one handler or cleanup on try. It also rejects runtime
+handle literals and bare literal operands at get, lock, unlock, and
+throw. It checks lexical spawn captures in each body and main.
+& \texttt{source walk}, \texttt{body checks}\\[3pt]
+Rendering & A receiver with a known incompatible type makes a marker
+at get, lock, unlock, or throw. A receiver with unknown type or type
+\cj{Nothing} passes this particular test. Runtime stack forms,
+concrete pointer or object literals, and other unsupported
+renderer cases also produce markers.
+& \texttt{lit}, \texttt{receiver check},
+\texttt{operations and stack forms}\\
+\bottomrule
+\end{tabularx}
+
+The emitter theorem states
+$\operatorname{emit}(\mathcal P,\mathcal R)=\kw{ok}(G)
+\Rightarrow\operatorname{checkProg}(\mathcal P)=\nil$.
+Successful emission establishes the metadata checks and that
+the rendered text has no unsupported markers. An example
+shows why typing and preservation require additional evidence.
+The source expression $\kw{get}(\vv{1}+\vv{2})$ passes the receiver
+check because arithmetic has unknown type in $T_\Gamma$,
+but the resulting \cj{(1 + 2).get()} is rejected by Cangjie
+1.0.5. Native futures and mutexes also leave scheduling and
+synchronization to the Cangjie implementation. We compare
+selected source outcomes with native observations in
+Section~\ref{sec:validation}.\footnote{\raggedright These checks define what successful emission establishes about metadata and rendering.
+  \cjenv{135}{166}{sourceType domain},
+  \cjchk{23}{42}{operand walk},
+  \cjchk{161}{178}{emit and emit\_metadata\_checked},
+  \cjprt{34}{36}{checkedReceiver},
+  \cjprt{197}{203}{native concurrency translation}.}
+
+\clearpage
+\section{Validation}\label{sec:validation}
+\subsection{Terminal-Bench 2.0}\label{sec:bench-validation}
+We compared the two workflows across all 89 tasks at archive
+revision \texttt{2fd12b8}. The CJR column reports archived
+verifier runs on prepared submissions, whose Lean proofs
+concern specified models, artefacts, or fragments of programs.
+For direct Cangjie, Harbor's Oracle runs the prepared submissions
+with the upstream graders and provides one recorded result per
+attempted task. Both workflows used GPT-6.2 Sol High to prepare
+their submissions, including the direct Cangjie baseline and
+rerun. The direct Cangjie record combines 11 baseline trials
+with 69 trials from the run of 12 December 2026, which recorded
+zero retries.
+\href{https://github.com/danghica/tr2cj/blob/48786374f601b2c172044e726b9142c96ce7fe59/benchmark-results.html}{Combined benchmark record}.
+
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Task outcome & CJR & Direct Cangjie\\
+\midrule
+Passing verifier suite & 77 & 63\\
+Nonpassing verifier suite & 1 & 8\\
+Submission error & -- & 9\\
+No recorded verifier run or skipped & 11 & 9\\
+\midrule
+Full-set pass rate & $86.5\%$ & $70.8\%$\\
+\bottomrule
+\end{tabularx}
+
+The 77 passing CJR suites contain 324 individual test cases,
+and the one recorded suite that did not pass succeeded in one
+of its two cases. Direct Cangjie passed 63 of its 80 attempted
+tasks ($78.8\%$). Looking at the task-level agreement, 61 tasks
+passed in both workflows, 16 in CJR alone, and two in direct
+Cangjie alone. Across the full set, the difference is 14 tasks
+or 15.7 percentage points. Appendix~\ref{app:bench} gives the
+proof status, verifier outcomes and timings for every task.
+
+The leaderboard snapshot of 12 December 2026 gives a numerical
+point of comparison. The CJR rate is 1.8 percentage points above
+the leading published score, $84.7\%$ for GPT-5.5 with NexAU-AHE.
+The direct Cangjie rate lies between the published scores of
+$71.0\%$ and $69.9\%$, in places 22 and 23. The leaderboard measures
+agents solving tasks from scratch and requires at least five
+trials per task. The prepared-submission comparison records
+broader verifier coverage for the CJR workflow. The comparison
+combines differences in proof, language, and preparation effort.
+\href{https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench-2?leaderboard=2-0&tab=leaderboard}{Terminal-Bench 2.0 leaderboard},
+\href{https://huggingface.co/datasets/harborframework/terminal-bench-2-leaderboard/blob/c850ce696b22be4650dc65460a66f6630218be60/README.md}{Submission rules}.
+
+\clearpage
+\subsection{Webview framework and SALT music player}
+
+\subsubsection*{Webview framework}
+The webview application makes its controls available to a local
+browser over HTTP. A click or slider submission enters a queue
+owned by the Cangjie host, which also holds the widget state.
+The CJR worker takes events through \cj{nextEvent} and updates
+labels, values and enabled states through the view interface.
+The host in turn streams the updated HTML to the browser.
+Closing the view wakes the worker, and previously accepted
+events remain available in FIFO order.\footnote{\raggedright The source and concurrency model describe the browser transport and the view operations.
+  \href{https://github.com/danghica/cjr-minus/tree/\rev/Applications/webview}{Webview source},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/webview/CONCURRENCY.md}{Concurrency model}.}
+
+In the controls example the main task spawns the worker, which
+makes it possible to reason about the same view from two
+threads. Lean proves that the race check reports no race on
+any finite execution prefix admitted by the host contract.
+The assumptions concern synchronized operations on valid
+view handles and ownership and ordering for caller buffers.
+Separate results describe event ordering and shutdown under
+fairness assumptions, and native tests exercise the handwritten
+HTTP and view code. The guarantees still allow a later startup
+write to overwrite a worker status message. A checked schedule
+shows this even when both writes are synchronized.\footnote{\raggedright The two Lean files give the controls guarantees and the status-ordering example. The native tests exercise the handwritten adapter.
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/webview/Proof/RaceFreedom.lean\#L86-L90}{Controls race-freedom theorem},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/webview/Proof/ControlsConcurrency.lean\#L29-L43}{Status ordering and concurrent edits},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/webview/TestBrowser.cj}{Native tests}.}
+
+\subsubsection*{SALT music player}
+SaltPlayer reuses the browser transport and adds a controller
+emitted from CJR to Cangjie. The controller manages queue edits,
+the current position, shuffle, repeat and playback status.
+In the local edition, a Swift service handles file import,
+persistent library records and macOS audio playback. The hosted
+edition retains the emitted controller and plays audio in the
+browser.\footnote{\raggedright The repository contains both the local player and its hosted edition.
+  \href{https://github.com/danghica/cjr-minus/tree/\rev/Applications/saltplayer}{SaltPlayer source},
+  \href{https://github.com/danghica/cjr-minus/tree/\rev/Applications/saltplayer/hosted}{Hosted edition}.}
+
+To reason about queues, the Lean proofs relate the exported
+insertion and shuffle operations to lists represented in the
+CJR heap. Play Next preserves the selected occurrence and the
+order of other tracks. A complete shuffle gives a permutation
+of the input queue, counting repeated tracks as separate
+occurrences. The status proofs specify the exported transition
+functions and how they compose across events. Native controller
+tests compare 266 position cases, 24 status transitions, and
+120 insertion and removal traces against an independent model.
+Integration tests exercise audio, browser transport, and
+persistence.\footnote{\raggedright The controller file states the Lean guarantees, and the test files exercise the controller and local integration.
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/saltplayer/Proof/PlayerProof.lean}{Controller proofs},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/saltplayer/test_controller.py}{Controller tests},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/saltplayer/test_player.py}{Local integration tests}.}
+
+\clearpage
+\subsection{The game of Sprouts}\label{sec:sprouts}
+
+In Sprouts, a game devised by John H. Conway and Michael S. Paterson,
+players take turns drawing a curve between two existing spots, or
+from a spot back to itself, and put a new spot on the curve. The
+curve can meet the existing drawing only at its chosen endpoints,
+and no spot can carry more than three incident ends. The last player
+able to move wins~\cite{gardner1967sprouts,applegate1991sprouts}.
+The browser implementation uses CJR expressions for the rules,
+region operations, move enumeration, integer layout, and drawing
+checks. Lean emits these expressions as Cangjie, and a native host
+handles HTTP and persistence while the browser renders the resulting
+board.\footnote{\raggedright The project includes the browser game,
+the emitter, and a guide to the formalisation.
+\href{https://github.com/danghica/sprouts}{Repository},
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/PROOFS.md}{Proof guide}.}
+
+The independent rules describe a curve as a polygonal line whose
+segments contain all their rational affine points. This is important
+because two segments can intersect between their stored vertices.
+Much of the proof is therefore mathematical, involving exact affine
+geometry and combinatorial arguments about degrees and the length of
+play. These developments use Mathlib~\cite{mathlib2020}, including its
+rational arithmetic and tactics. The main results are as follows.
+
+\begin{enumerate}
+\setlength{\itemsep}{0.25em}
+\item \emph{Geometry.} The determinant and bounding-box test for
+point membership agrees with the affine definition, even for a
+degenerate or reversed segment. The separating-axis and shared-ray
+certificates establish when segments are disjoint or meet only at a
+permitted endpoint.\footnote{\raggedright The segment and ray results
+include \texttt{onSegment\_iff}, \texttt{onSegment\_correct}, and
+\texttt{separated\_sound}.
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/Sprouts/Geometry.lean}{Geometry proofs}.}
+\item \emph{Preservation.} Inserting a legal move adds one spot and
+two edges. The degree update counts both ends of a loop, and the
+geometric invariant \texttt{BoardWF} is preserved, including
+simplicity of the split curves and the restrictions on contacts
+with the rest of the drawing.\footnote{\raggedright See the move
+rules and \texttt{legal\_insert\_preserves\_board}.
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/Sprouts/Rules.lean}{Rules},
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/Sprouts/Preservation.lean}{Preservation proof}.}
+\item \emph{Termination and bounds.} With $V$ spots and $E$ edges,
+the number of remaining lives is $3V-2E$. A legal move consumes
+one life and leaves at least one, so a well-formed board of $n>0$
+isolated spots admits at most $3n-1$ moves and no infinite legal
+play. The supported boards of at most six initial spots therefore
+give bounds of 17 moves, 23 spots, and 34 edges. A separate
+arithmetic result bounds the scalar geometry operations in signed
+64-bit arithmetic for coordinates in $[0,256]$.\footnote{\raggedright
+See \texttt{play\_bound}, \texttt{no\_infinite\_legal\_play},
+\texttt{supported\_play\_bounds}, and \texttt{geometry\_arithmetic}.
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/Sprouts/Termination.lean}{Termination proofs},
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/Sprouts/Bounds.lean}{Board and arithmetic bounds}.}
+\item \emph{Exported predicates.} The CJR small-step proofs cover
+the actual exported functions, including their argument unpacking,
+for capacity, permission to play, point membership, strict
+separation, and shared-endpoint ray checks. These functions
+terminate and leave the caller's store unchanged.\footnote{\raggedright
+For example, \texttt{exported\_capacity\_board\_rule} relates the
+capacity function to the independent rule on a well-formed board
+with existing endpoints.
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/Sprouts/Cjr/ExportProof.lean}{Operational contracts}.}
+\end{enumerate}
+
+The remaining question is how much of the independent model the
+whole executable engine implements. General correctness of the
+topological validator, completeness of move enumeration, and
+correctness of the layout and full drawing traversal are still
+open.\footnote{\raggedright The repository records the outstanding
+refinement obligations and the tests of the working implementation.
+\href{https://github.com/danghica/sprouts/blob/02bfa963fffc8244f1ee25fd116a15a292b9f292/PROOFS.md\#required-proofs-still-open}{Open proof obligations}.}
+
+\clearpage
+\subsection{Quantitative reasoning with mergesort}
+The small-step relation of Section~\ref{sec:core} can also be
+used to count computation. We count one step for each head
+reduction, including a head reduction under an evaluation
+context, and start with the input list already in the heap.
+Heap lookup, substitution, and integer arithmetic are treated
+at the granularity of the rules that perform them, without
+charging for their implementations separately. The resulting
+bound specifies interpreter fuel in CJR transitions. Measuring
+elapsed time for native Cangjie is a separate exercise.\footnote{\raggedright The counted relation specifies one transition per step. The budget theorem connects that count to interpreter fuel.
+  \src{CountedExecution}{6}{24}{StepsN and contextual steps},
+  \src{LinkedList/MergeSort/Bounds}{145}{153}{budget\_suffices}.}
+
+Persistent mergesort splits a represented list into alternating
+halves of lengths $\lceil n/2\rceil$ and $\lfloor n/2\rfloor$,
+sorts each half recursively, and merges them. Let $T(xs)$ be
+the exact sort cost and $M(u,v)$ the merge cost. A split costs
+$15n+6$ steps. Merge uses 7 steps when the left list is empty
+and 9 when only the right is empty. With two nonempty lists,
+the selected branch adds 22 steps to the recursive merge.
+For halves $a,b$ with sorted forms $a',b'$, we obtain
+\[
+\begin{aligned}
+ T([])&=3,\qquad T([x])=7,\\
+ T(xs)&=T(a)+T(b)+M(a',b')+15n+21 &&(n=|xs|\ge 2).
+\end{aligned}
+\]
+For a represented input in a bounded heap, Lean constructs
+a derivation of exactly this length for the CJR expression
+itself. The resulting state preserves the original heap entries
+and contains the sorted list. Determinism extends the count
+to every completed execution.\footnote{\raggedright These definitions and theorems relate the exact recurrence to CJR execution and its result.
+  \src{LinkedList/MergeSort/CostModel}{31}{59}{Exact recurrences},
+  \src{LinkedList/MergeSort/Counted}{119}{126}{sort\_counted},
+  \src{LinkedList/MergeSort/Bounds}{109}{124}{Operational bounds and uniqueness}.}
+
+A merge costs at most $22n+9$ steps. Balanced splitting bounds
+the height of the recursion from above, and counting the
+splits alone supplies a lower bound using the floor of the
+logarithm. The resulting inequalities proved in Lean, for
+$n\ge1$, are
+\[
+ 15n\lfloor\log_2 n\rfloor \le T(xs)
+ \le 37n\bigl(\lceil\log_2 n\rceil+1\bigr)-30.
+\]
+The two bounds give $\Theta(n\log n)$ abstract steps. They leave
+room for different inputs of the same length to cost different
+amounts. In the two-element examples below, the difference
+comes from the empty-list branch that ends the final merge.
+The cost regressions check the counts independently by
+counting interpreter transitions.\footnote{\raggedright The bounds are formalized in Lean. The regression checks count the interpreter's steps independently.
+  \src{LinkedList/MergeSort/Bounds}{93}{113}{Size-only bounds},
+  \src{LinkedList/MergeSort/Bounds}{155}{160}{execution\_theta},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/TestMergeSortCost.lean}{Cost regressions}.}
+
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Input & Lower bound & Exact steps & Safe fuel\\
+\midrule
+$[1,2]$ & 30 & 94 & 118\\
+$[2,1]$ & 30 & 96 & 118\\
+A represented list of 1,000 elements & 135,000 & Depends on values & 406,970\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{Native checks of extracted concurrency examples}
+The nested-future example shows how the emitter uses a type
+annotation through two get operations. The parameter has type
+\cj{Future<Future<ThreadBox>>}, so the receiver in
+$\kw{fload}_0(\kw{get}(\kw{get}(\mathit{pending})))$ has recovered
+type $\kw{ThreadBox}$. Its field at index $0$ is declared as
+\cj{value: Int64}. The resulting helper and caller are as
+follows.\footnote{\raggedright The example declarations and printer clauses determine the nested-future program.
+  \src{Concurrent/Examples/Emission}{14}{21}{nestedParameter},
+  \src{Concurrent/Examples/Threads}{126}{130}{ThreadBox and sourceProgram},
+  \cjprt{190}{203}{field and future rendering}.}
+
+\begingroup\small
+\begin{verbatim}
+func readNested(pending: Future<Future<ThreadBox>>): Int64 {
+    (((pending).get()).get()).value
+}
+
+func runCase(): Int64 {
+    readNested(spawn { =>
+        spawn { =>
+            ThreadBox(42)
+        }
+    })
+}
+\end{verbatim}
+\endgroup
+
+The Lean theorems characterise the results that the source
+expressions allow under legal scheduling. To obtain the
+native observations in the table, we compiled and ran each
+freshly emitted Cangjie 1.0.5 entry point, then compiled and ran
+a second entry point that prints the same \cj{runCase} result.\footnote{\raggedright The outcome definitions specify legal executions, and the harness compiles and runs their emitted examples.
+  \src{Concurrent/Verification/Outcomes}{18}{46}{observable outcomes and legal schedules},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/tests/native_threads.py\#L31-L52}{\cj{native thread harness}}.}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}Yccl@{}}
+\toprule
+Example & Allowed by Lean & Native observation & Lean theorem\footnote{\raggedright The corresponding Lean theorems specify the allowed outcomes.
+  \src{Concurrent/Examples/Determinism/EmittedResults}{9}{10}{nestedParameter\_outcomes},
+  \src{Concurrent/Examples/Determinism/EmittedResults}{15}{16}{restoredPointer\_outcomes},
+  \src{Concurrent/Examples/Determinism/EmittedResults}{21}{22}{lastWriter\_outcomes}.}\\
+\midrule
+Nested future parameter & $\{42\}$ & $42$ &
+  \texttt{nestedParameter\_outcomes}\\[3pt]
+Restored pointer in cleanup & $\{42\}$ & $42$ &
+  \texttt{restoredPointer\_outcomes}\\[3pt]
+Mutex-protected writers & $\{1,2\}$ & $1$ &
+  \texttt{lastWriter\_outcomes}\\
+\bottomrule
+\end{tabularx}
+
+The command-line entry point can write the result of checked
+emission to a file. Pass
+\cj{--emit thread\_nested\_future\_parameter} to select the
+nested-future example.\footnote{\raggedright The CLI source selects and emits the example. The recorded run gives its native result.
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Main.lean\#L15-L25}{\cj{named emission cases}},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/Main.lean\#L45-L56}{\cj{command-line emission}},
+  \href{https://github.com/danghica/cjr-minus/blob/\rev/tests/conformance/cangjie-1.0.5/checked-emission.json\#L247-L290}{\cj{recorded Cangjie results}}.}
+
+\clearpage
+\section{Related Work}\label{sec:related}
+
+\subsection{Programming through an embedding}
+
+The use of a proof assistant to represent an imperative language and
+reason about its programs goes back at least to Gordon's work in
+HOL~\cite{gordon1989}. Bedrock makes the proof assistant a programming
+environment for low-level code. Its certified macros give C-like
+constructs a semantics and supply rules for generating proof
+obligations in Coq~\cite{chlipala2013bedrock}. Low* takes a sequential
+subset of C and embeds it shallowly in F*. Programmers develop code and
+proofs together in F*, with a semantics-preserving translation to
+C~\cite{protzenko2017lowstar}. In our development, programs are syntax
+trees in Lean. Their execution and the properties we prove about it are
+defined by the operational judgments for those trees.
+
+Loom is a close comparison within Lean~\cite{gladshtein2026loom}.
+Its Velvet verifier embeds Dafny-style stateful programming, and its
+Veil verifier supports reasoning about distributed protocols. The
+framework derives sound verification-condition generators from its
+account of effects, and integrates testing with automated and interactive
+proof. The CJR-minus case studies use the transition relation directly.
+For example, the webview race result quantifies over finite prefixes of
+the checked interleaving semantics under the host contract, and the
+mergesort bound counts steps of the core semantics
+(Section~\ref{sec:validation}).
+
+Perennial offers a closer comparison for application development in a
+conventional concurrent language. Using Goose, programmers write in a
+subset of Go and translate the source into a Coq model, where they
+reason about concurrency and crashes with
+Iris~\cite{chajed2019perennial}. The CJR-minus workflow begins inside
+the embedding. Proofs concern the CJR components written there, and
+the emitter turns those same definitions into Cangjie for native runs.
+Choice Trees offer a different way to account for nondeterminism and
+effects in Rocq, with a general equational theory and a case study in
+cooperative multithreading~\cite{chappe2025choicetrees}. Our concurrency
+model gives explicit rules for a particular language's threads,
+futures, and mutexes. It separates a proposed world transition from
+its acceptance into the event history, so that a diagnostic can explain
+why a step was rejected.
+
+\subsection{Language models in program development and proof}
+
+LeanDojo studies language-model assistance for Lean proof
+search~\cite{yang2023leandojo}. The $P^3$ workflow is closer to our use
+of language models because it plans an implementation and its proof
+together, and evaluates that approach on Lean programming tasks
+drawn in part from software libraries~\cite{li2026p3}. Our study
+asks how far one can develop applications this way when their
+programs are terms of a single embedded concurrent language. The
+model works with the operational rules and the auxiliary lemmas
+about execution, including invariants on the store or the event
+history.
+
+Kaashoek and Zeldovich use AI agents to verify the concurrent xv6
+kernel against RISC-V machine semantics. Their approach extends
+Iris with a concurrent separation logic for reasoning at hardware
+level. The paper describes the Rocq development and reports a
+subsequent port to Lean~\cite{kaashoek2026xv6}. AlphaProof Code
+likewise starts with an existing implementation, establishing
+properties of compiled Signal code against AArch64 semantics in
+Lean~\cite{chaudhuri2026alphaproofcode}. These studies show how
+language models can support verification close to machine
+execution. Our starting point is the embedded source language
+itself, in which programs, specifications, and proofs can evolve
+together before the code is emitted.
+
+\subsection{Contribution}
+
+The contribution is to make a deep embedding the primary place where
+a concurrent application is programmed, executed, and proved, with
+language models assisting throughout. CJR-minus retains familiar
+imperative, functional, and object-oriented constructs alongside
+concurrency. Its operational rules serve both as an executable model
+and as the basis for proofs about the application code. For the results
+presented here, auxiliary definitions and invariants suffice to reason
+about termination, transition counts, and checked interleavings
+without introducing a separate program logic for the embedded language.
+The case studies show this for properties as different as the webview
+race guarantee and the linked-list mergesort fuel bound.
+
+This account establishes properties of the embedded programs under
+the stated hypotheses. A result such as Low*'s verified translation
+would additionally connect those properties to all executions of the
+emitted programs covered by a compiler theorem. Our current emitter
+theorem establishes the metadata checks, and the native runs compare
+selected behaviours with the model. General semantic preservation
+for Cangjie emission remains open (Section~\ref{sec:extraction}).
+
+\clearpage
+\section{Conclusion}\label{sec:conclusion}
+
+Language models were used extensively to write this paper and develop
+the applications it describes. Our aim in doing so was broader than
+giving a formal semantics to a core of Cangjie. We propose to make
+a deep embedding of the language the primary setting in which a
+program is written, executed, and developed together with its proofs.
+In our case a CJR-minus program is a Lean data structure, and its
+execution is described by the operational judgments of this paper.
+We run the embedded program or emit it as Cangjie when we need
+native execution. Deep embeddings of this kind have a long history
+in mechanised semantics, from Gordon's treatment of imperative
+programming in HOL to the use of mechanised operational semantics in
+CompCert~\cite{gordon1989,leroy2009}. What is distinctive in this
+development is the use of language models to make working directly
+with the embedding practical across a range of examples.
+
+A property expressible over the embedded program and its semantics
+can be formulated as a Lean theorem. Once proved, it holds for
+every execution admitted by its hypotheses. In terms of coverage,
+this can play the role of exhaustive testing over an infinite
+space of inputs, with the coverage established by deduction.
+For a concurrent program the quantification can include the
+schedule as well as the input. In the webview controls example,
+for instance, the race result applies to every finite execution
+prefix allowed by the host contract, including every schedule
+admitted by that contract. Native tests still give evidence at
+the interface with the host and the Cangjie toolchain. The same
+way of working can answer a quantitative question. By counting
+core transitions in mergesort, we obtain exact counts for
+represented inputs and prove an asymptotic bound for the actual
+implementation in the model. This use of proof for complexity
+has precedents in mechanised cost analysis, including work by
+Danielsson on functional data structures~\cite{danielsson2008}.
+
+The most consequential observation for us was that language
+models were able to develop proofs of these properties directly
+from the operational semantics. There is substantial prior work
+on language-model assistance for Lean proof search, including
+LeanDojo~\cite{yang2023leandojo}. In this development the models
+worked with the reduction rules, representation invariants,
+and auxiliary lemmas, with Lean checking the resulting
+proofs~\cite{lean4}. For the results here, these semantic tools
+sufficed in place of a separate type system, program logic,
+or abstract interpreter for CJR-minus.
+Such intermediate abstractions have traditionally enabled
+human programmers and verifiers to reason at a manageable
+level~\cite{wrightfelleisen1994,hoare1969,cousot1977}.
+These examples support using a mechanised operational semantics
+as the ordinary setting for
+writing programs and proving their properties, with assistance
+from language models and proof checking by Lean.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\begin{thebibliography}{29}
+\setlength{\itemsep}{0.8pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{feng2026cangjie}
+Xin-Yu Feng, Rong-Xiao Fu, Lei Shi, Le Tu, and Yong-Yong Yang.
+An overview of Cangjie programming language.
+\emph{Journal of Computer Science and Technology}, 41(1), 217--244, 2026.
+\href{https://doi.org/10.1007/s11390-025-5978-7}{doi:10.1007/s11390-025-5978-7}.
+
+\bibitem{cangjieguide}
+The Cangjie Programming Language Project.
+\emph{Cangjie Programming Language Development Guide}, 1.0 series.
+\href{https://github.com/cangjielanguage/cangjie_docs/tree/release/1.0}{Official documentation},
+\href{https://docs.cangjie-lang.cn/en/docs/1.0.0/user_manual/source_en/concurrency/use_thread.html}{Accessing a thread}.
+
+\bibitem{plotkin2004}
+Gordon D. Plotkin.
+A structural approach to operational semantics.
+\emph{Journal of Logic and Algebraic Programming}, 60--61, 17--139, 2004.
+Originally circulated as DAIMI FN-19, Aarhus University, 1981.
+\href{https://doi.org/10.1016/j.jlap.2004.05.001}{doi:10.1016/j.jlap.2004.05.001}.
+
+\bibitem{felleisenhieb1992}
+Matthias Felleisen and Robert Hieb.
+The revised report on the syntactic theories of sequential control and state.
+\emph{Theoretical Computer Science}, 103(2), 235--271, 1992.
+\href{https://doi.org/10.1016/0304-3975(92)90014-7}{doi:10.1016/0304-3975(92)90014-7}.
+
+\bibitem{wrightfelleisen1994}
+Andrew K. Wright and Matthias Felleisen.
+A syntactic approach to type soundness.
+\emph{Information and Computation}, 115(1), 38--94, 1994.
+\href{https://doi.org/10.1006/inco.1994.1093}{doi:10.1006/inco.1994.1093}.
+
+\bibitem{danvynielsen2004}
+Olivier Danvy and Lasse R. Nielsen.
+\emph{Refocusing in Reduction Semantics}.
+BRICS Report Series RS-04-26, Aarhus University, 2004.
+\href{https://doi.org/10.7146/brics.v11i26.21851}{doi:10.7146/brics.v11i26.21851}.
+
+\bibitem{huttonwright2004}
+Graham Hutton and Joel Wright.
+Compiling exceptions correctly.
+In \emph{Mathematics of Program Construction}, LNCS 3125, 211--227, 2004.
+\href{https://doi.org/10.1007/978-3-540-27764-4_12}{doi:10.1007/978-3-540-27764-4\_12}.
+
+\bibitem{sevcik2011}
+Jaroslav \v{S}ev\v{c}\'{\i}k, Viktor Vafeiadis, Francesco Zappa Nardelli,
+Suresh Jagannathan, and Peter Sewell.
+Relaxed-memory concurrency and verified compilation.
+In \emph{Proceedings of POPL 2011}, 43--54.
+\href{https://doi.org/10.1145/1925844.1926393}{doi:10.1145/1925844.1926393}.
+
+\bibitem{lamport1978}
+Leslie Lamport.
+Time, clocks, and the ordering of events in a distributed system.
+\emph{Communications of the ACM}, 21(7), 558--565, 1978.
+\href{https://doi.org/10.1145/359545.359563}{doi:10.1145/359545.359563}.
+
+\bibitem{flanaganfreund2009}
+Cormac Flanagan and Stephen N. Freund.
+FastTrack: Efficient and precise dynamic race detection.
+In \emph{Proceedings of PLDI 2009}, 121--133.
+\href{https://doi.org/10.1145/1542476.1542490}{doi:10.1145/1542476.1542490}.
+
+\bibitem{elmas2010}
+Tayfun Elmas, Shaz Qadeer, and Serdar Tasiran.
+Goldilocks: A race-aware Java runtime.
+\emph{Communications of the ACM}, November 2010.
+\href{https://www.microsoft.com/en-us/research/publication/goldilocks-a-race-aware-java-runtime/}{Publication and author copy}.
+
+\bibitem{gardner1967sprouts}
+Martin Gardner.
+Of sprouts and Brussels sprouts, games with a topological flavor.
+\emph{Scientific American}, 217(1), July 1967.
+\href{https://www.jstor.org/stable/24926062}{Mathematical Games column}.
+
+\bibitem{applegate1991sprouts}
+David Applegate, Guy Jacobson, and Daniel Sleator.
+\emph{Computer Analysis of Sprouts}.
+Technical report CMU-CS-91-144, Carnegie Mellon University, 1991.
+\href{https://www.cs.cmu.edu/afs/cs.cmu.edu/user/sleator/www/papers/Sprouts.htm}{Author copy}.
+
+\bibitem{mathlib2020}
+The mathlib Community.
+The Lean mathematical library.
+In \emph{Proceedings of CPP 2020}, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{gordon1989}
+Michael J. C. Gordon.
+Mechanizing programming logics in higher order logic.
+In \emph{Current Trends in Hardware Verification and Automated
+Theorem Proving}, 387--439. Springer, 1989.
+\href{https://www.cl.cam.ac.uk/archive/mjcg/Banffpaper.pdf}{Author copy}.
+
+\bibitem{chlipala2013bedrock}
+Adam Chlipala.
+The Bedrock structured programming system: combining generative
+metaprogramming and Hoare logic in an extensible program verifier.
+In \emph{Proceedings of ICFP 2013}, 391--402.
+\href{https://doi.org/10.1145/2500365.2500592}{doi:10.1145/2500365.2500592}.
+
+\bibitem{protzenko2017lowstar}
+Jonathan Protzenko et al.
+Verified low-level programming embedded in F$^*$.
+\emph{Proceedings of the ACM on Programming Languages}, 1(ICFP),
+Article 17, 2017.
+\href{https://doi.org/10.1145/3110261}{doi:10.1145/3110261}.
+
+\bibitem{gladshtein2026loom}
+Vladimir Gladshtein, George P\^{i}rlea, Qiyuan Zhao, Vitaly Kurin,
+and Ilya Sergey.
+Foundational multi-modal program verifiers.
+\emph{Proceedings of the ACM on Programming Languages}, 10(POPL),
+Article 77, 2026.
+\href{https://doi.org/10.1145/3776719}{doi:10.1145/3776719}.
+
+\bibitem{chajed2019perennial}
+Tej Chajed, Joseph Tassarotti, M. Frans Kaashoek, and Nickolai Zeldovich.
+Verifying concurrent, crash-safe systems with Perennial.
+In \emph{Proceedings of SOSP 2019}, 243--258.
+\href{https://doi.org/10.1145/3341301.3359632}{doi:10.1145/3341301.3359632}.
+
+\bibitem{chappe2025choicetrees}
+Nicolas Chappe, Paul He, Ludovic Henrio, Eleftherios Ioannidis,
+Yannick Zakowski, and Steve Zdancewic.
+Choice trees: representing and reasoning about nondeterministic,
+recursive, and impure programs in Rocq.
+\emph{Journal of Functional Programming}, 35, e21, 2025.
+\href{https://doi.org/10.1017/S0956796825100105}{doi:10.1017/S0956796825100105}.
+
+\bibitem{yang2023leandojo}
+Kaiyu Yang et al.
+LeanDojo: theorem proving with retrieval-augmented language models.
+In \emph{Advances in Neural Information Processing Systems 36}, 2023.
+\href{https://arxiv.org/abs/2306.15626}{arXiv:2306.15626}.
+
+\bibitem{li2026p3}
+Zenan Li, Ziran Yang, Peiyang Song, Zhaoyu Li, and Kaiyu Yang.
+$P^3$: joint program-and-proof planning for verified code generation.
+\emph{arXiv preprint}, 2026.
+\href{https://arxiv.org/abs/2608.09277}{arXiv:2608.09277}.
+
+\bibitem{kaashoek2026xv6}
+M. Frans Kaashoek and Nickolai Zeldovich.
+Extending concurrent separation logic to the hardware level to verify
+the xv6 OS kernel on RISC-V with AI agents.
+\emph{arXiv preprint}, 2026.
+\href{https://arxiv.org/abs/2609.04043v3}{arXiv:2609.04043v3}.
+
+\bibitem{chaudhuri2026alphaproofcode}
+Swarat Chaudhuri et al.
+AlphaProof Code: verifying Signal's security at the machine-code level.
+Technical report, Google DeepMind, November 2026.
+\href{https://google-deepmind.github.io/code-verification/}{Technical report}.
+
+\bibitem{leroy2009}
+Xavier Leroy.
+Formal verification of a realistic compiler.
+\emph{Communications of the ACM}, 52(7), 107--115, 2009.
+\href{https://doi.org/10.1145/1538788.1538814}{doi:10.1145/1538788.1538814}.
+
+\bibitem{danielsson2008}
+Nils Anders Danielsson.
+Lightweight semiformal time complexity analysis for purely functional
+data structures.
+In \emph{Proceedings of POPL 2008}, 133--144.
+\href{https://www.cse.chalmers.se/~nad/publications/danielsson-popl2008.pdf}{Author copy}.
+
+\bibitem{lean4}
+Leonardo de Moura and Sebastian Ullrich.
+The Lean 4 theorem prover and programming language.
+In \emph{Automated Deduction -- CADE 28}, 625--635, 2021.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{hoare1969}
+C. A. R. Hoare.
+An axiomatic basis for computer programming.
+\emph{Communications of the ACM}, 12(10), 576--580, 583, 1969.
+\href{https://doi.org/10.1145/363235.363259}{doi:10.1145/363235.363259}.
+
+\bibitem{cousot1977}
+Patrick Cousot and Radhia Cousot.
+Abstract interpretation: a unified lattice model for static analysis of
+programs by construction or approximation of fixpoints.
+In \emph{Proceedings of POPL 1977}, 238--252.
+\href{https://www.di.ens.fr/~cousot/COUSOTpapers/POPL77.shtml}{Publication and author copy}.
+
+\end{thebibliography}
+\endgroup
+
+\clearpage
+\appendix
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{6pt plus 1pt minus 1pt}
+\section{Complete inference rules}\label{app:rules}
+The rules are grouped as in the main text, with footnotes
+linking the groups to the corresponding Lean clauses.
+An empty numerator requires only the indicated sorts of the
+metavariables and the pattern in the conclusion. Equalities
+in a numerator bind or constrain the metavariables, and any
+field omitted from an update in the conclusion retains its
+input value. We use the finite-map and substitution notation
+of Section~\ref{sec:syntax}, and name the rules after the Lean
+constructors or the comments on the corresponding executable
+clauses.\footnote{\raggedright These four declarations define the core, exception, concurrent and checked judgments used in the appendix.
+  \hd{7}{93}{BaseStep},
+  \ex{86}{121}{Exceptions.Step and Steps},
+  \co{156}{198}{Concurrent.ThreadStep, Step, Steps},
+  \co{293}{305}{checkedStep}.}
+
+\subsection{Core head reduction}\label{app:head}
+For the judgment $\langle e,s\rangle\headred\langle e',s'\rangle$,
+take $s=(S,R,B,O,n,D,X,j)$ and, in AppS, write
+$c=\kw{rec}(f,b,e)$ for the recursive \emph{value}. The function
+$\operatorname{callBody}(c,v)$ gives the body after substitution,
+with parameter shadowing as in Section~\ref{sec:core}. A block of
+length $k$ at $p$ uses addresses $I(p,k)=\{p+i\mid 0\le i<k\}$.
+The rules use $\delta_\odot$, $\operatorname{cells}$, and
+$\operatorname{fields}$ as defined in
+Sections~\ref{sec:state} and~\ref{sec:core}.\footnote{\raggedright These definitions specify the executable head rules, their memory updates and binary operators.
+  \hd{7}{93}{baseStep and BaseStep},
+  \st{34}{47}{memory and field helpers},
+  \sy{204}{219}{binOpEval}.}
+
+\subsubsection*{Functions, bindings, and control}
+\Rule[The Lean clauses for this group of rules are
+  \hd{9}{10}{RecS},
+  \texttt{AppS} (revised \texttt{Cjr/HeadStep.lean}),
+  \hd{14}{15}{LetS},
+  \hd{16}{19}{VarBindS},
+  \hd{20}{21}{PopS},
+  \hd{35}{36}{IfTrueS},
+  \hd{37}{38}{IfFalseS},
+  \hd{39}{40}{WhileS},
+  \hd{41}{42}{SeqS},
+  \hd{43}{46}{BinOpS}.]{\NoPremise}
+ {\langle\kw{rec}(f,b,e),s\rangle\headred\langle\vv{\kw{rec}(f,b,e)},s\rangle}
+ {\texttt{RecS}}
+\Rule{c=\kw{rec}(f,b,e)}
+ {\langle\vv{c}\,\vv{v},s\rangle\headred
+       \langle\operatorname{callBody}(c,v),s\rangle}
+ {\texttt{AppS}}
+\Rule{\NoPremise}
+ {\langle\kw{let}(b,\vv{v},e),s\rangle\headred\langle e[b\gets v],s\rangle}
+ {\texttt{LetS}}
+\Rule{s'=s[S\leftarrow\upd{S}{n}{v},\,n\leftarrow n+1]}
+ {\langle\kw{var}(x,\vv{v},e),s\rangle\headred
+       \langle\kw{pop}_n(e[x\rightsquigarrow n]),s'\rangle}
+ {\texttt{VarBindS}}
+\Rule{s'=s[S\leftarrow S\setminus\{\ell\}]}
+ {\langle\kw{pop}_\ell(\vv{v}),s\rangle\headred\langle\vv{v},s'\rangle}
+ {\texttt{PopS}}
+\Rule{\NoPremise}
+ {\langle\kw{if}(\lit{true},a,b),s\rangle\headred\langle a,s\rangle}
+ {\texttt{IfTrueS}}
+\Rule{\NoPremise}
+ {\langle\kw{if}(\lit{false},a,b),s\rangle\headred\langle b,s\rangle}
+ {\texttt{IfFalseS}}
+\Rule{\NoPremise}
+ {\langle\kw{while}(a,b),s\rangle\headred
+       \langle\kw{if}(a,b\mathbin{;}\kw{while}(a,b),\lit{unit}),s\rangle}
+ {\texttt{WhileS}}
+\Rule{\NoPremise}
+ {\langle\vv{v}\mathbin{;}b,s\rangle\headred\langle b,s\rangle}
+ {\texttt{SeqS}}
+\Rule{\delta_\odot(v,w)=u}
+ {\langle\vv{v}\mathbin{\odot}\vv{w},s\rangle\headred\langle\vv{u},s\rangle}
+ {\texttt{BinOpS}}
+
+\subsubsection*{Stack and records}
+\Rule[The Lean clauses for this group of rules are
+  \hd{22}{25}{StackLoadS},
+  \hd{26}{29}{StackAssignS},
+  \hd{30}{34}{StackFieldS},
+  \hd{47}{48}{StructStepS},
+  \hd{49}{50}{StructDoneS},
+  \hd{51}{54}{StructLoadS}.]{S(\ell)=v}
+ {\langle\kw{sload}(\vv{\kw{slot}(\ell)}),s\rangle
+        \headred\langle\vv{v},s\rangle}
+ {\texttt{StackLoadS}}
+\Rule{\ell\in\dom S\qquad s'=s[S\leftarrow\upd{S}{\ell}{v}]}
+ {\langle\kw{sstore}(\vv{\kw{slot}(\ell)},\vv{v}),s\rangle
+        \headred\langle\lit{unit},s'\rangle}
+ {\texttt{StackAssignS}}
+\Rule{S(\ell)=\kw{record}(\vec w)\qquad i<\len(\vec w)\\[-1pt]
+      s'=s[S\leftarrow\upd{S}{\ell}{\kw{record}(\vec w[i\leftarrow v])}]}
+ {\langle\kw{sfstore}_i(\vv{\kw{slot}(\ell)},\vv{v}),s\rangle
+        \headred\langle\lit{unit},s'\rangle}
+ {\texttt{StackFieldS}}
+\Rule{\NoPremise}
+ {\langle\kw{struct}(\vec v;\vv{w}\push\vec e),s\rangle
+        \headred\langle\kw{struct}(\vec v\app[w];\vec e),s\rangle}
+ {\texttt{StructStepS}}
+\Rule{\NoPremise}
+ {\langle\kw{struct}(\vec v;\nil),s\rangle
+        \headred\langle\vv{\kw{record}(\vec v)},s\rangle}
+ {\texttt{StructDoneS}}
+\Rule{i<\len(\vec v)}
+ {\langle\kw{proj}_i(\vv{\kw{record}(\vec v)}),s\rangle
+        \headred\langle\vv{v_i},s\rangle}
+ {\texttt{StructLoadS}}
+
+\subsubsection*{Raw storage and heap objects}
+\Rule[The Lean clauses for this group of rules are
+  \hd{55}{60}{AllocS},
+  \hd{61}{64}{FreeS},
+  \hd{65}{68}{LoadS},
+  \hd{69}{72}{StoreS},
+  \hd{73}{74}{OffsetS},
+  \hd{75}{76}{NewStepS},
+  \hd{77}{79}{NewDoneS},
+  \hd{80}{83}{FieldLoadS},
+  \hd{84}{87}{FieldStoreS}.]{k>0\qquad s'=s[R\leftarrow\operatorname{cells}(n,k)\uplus_L R,\,
+                       B\leftarrow\upd{B}{n}{k},\,n\leftarrow n+k]}
+ {\langle\kw{alloc}(\vv{\kw{int}(k)}),s\rangle
+          \headred\langle\vv{\kw{ptr}(n)},s'\rangle}
+ {\texttt{AllocS}}
+\Rule{B(p)=k\qquad s'=s[R\leftarrow R\setminus I(p,k),\,B\leftarrow B\setminus\{p\}]}
+ {\langle\kw{free}(\vv{\kw{ptr}(p)}),s\rangle\headred\langle\lit{unit},s'\rangle}
+ {\texttt{FreeS}}
+\Rule{R(p)=v}
+ {\langle\kw{load}(\vv{\kw{ptr}(p)}),s\rangle\headred\langle\vv{v},s\rangle}
+ {\texttt{LoadS}}
+\Rule{p\in\dom R\qquad s'=s[R\leftarrow\upd{R}{p}{v}]}
+ {\langle\kw{store}(\vv{\kw{ptr}(p)},\vv{v}),s\rangle
+         \headred\langle\lit{unit},s'\rangle}
+ {\texttt{StoreS}}
+\Rule{\NoPremise}
+ {\langle\kw{offset}(\vv{\kw{ptr}(p)},\vv{\kw{int}(i)}),s\rangle
+         \headred\langle\vv{\kw{ptr}(p+i)},s\rangle}
+ {\texttt{OffsetS}}
+\Rule{\NoPremise}
+ {\langle\kw{new}(\vec v;\vv{w}\push\vec e),s\rangle
+     \headred\langle\kw{new}(\vec v\app[w];\vec e),s\rangle}
+ {\texttt{NewStepS}}
+\Rule{s'=s[O\leftarrow\operatorname{fields}(n,\vec v,0)\uplus_L O,\,n\leftarrow n+1]}
+ {\langle\kw{new}(\vec v;\nil),s\rangle\headred\langle\vv{\kw{obj}(n)},s'\rangle}
+ {\texttt{NewDoneS}}
+\Rule{O(o,i)=v}
+ {\langle\kw{fload}_i(\vv{\kw{obj}(o)}),s\rangle\headred\langle\vv{v},s\rangle}
+ {\texttt{FieldLoadS}}
+\Rule{(o,i)\in\dom O\qquad s'=s[O\leftarrow\upd{O}{(o,i)}{v}]}
+ {\langle\kw{fstore}_i(\vv{\kw{obj}(o)},\vv{v}),s\rangle
+     \headred\langle\lit{unit},s'\rangle}
+ {\texttt{FieldStoreS}}
+
+\subsection{Canonical and contextual core reductions}\label{app:context}
+In the contextual rules let $A=\langle e,s\rangle$ be a core
+configuration and let $K$ list the context items from outermost
+to innermost. The decomposition $\operatorname{dec}$ selects
+the first nonvalue operand in a strict form, as specified in
+Section~\ref{sec:context}. In particular, we have
+\[
+\begin{aligned}
+ \operatorname{dec}(k[a])&=(k\push K,r)
+     &&\text{if } a\text{ is the selected operand and }
+                      \operatorname{dec}(a)=(K,r),\\
+ \operatorname{dec}(e)&=(\nil,e)
+     &&\text{if no operand is selected},\\
+ \nil[e]&=e,& (k\push K)[e]&=k[K[e]] .
+\end{aligned}
+\]
+In the first equation $k$ is the item at the position that
+\texttt{decompose} actually selects. Section~\ref{sec:context}
+gives the applicable items and value conditions.\footnote{\raggedright These declarations define context items, filling and the executable decomposition.
+  \sq{4}{72}{CtxItem, fillItem},
+  \sq{74}{175}{fill, descend, decompose}.}
+
+\Rule[The Lean clauses for this group of rules are
+  \sq{177}{184}{step, Step},
+  \sq{187}{188}{ContextualStep.head},
+  \sq{189}{190}{ContextualStep.under},
+  \sq{201}{202}{Steps.refl},
+  \sq{203}{203}{Steps.cons},
+  \src{Properties}{73}{74}{ContextualSteps.refl},
+  \src{Properties}{75}{75}{ContextualSteps.cons}.]{\operatorname{dec}(e)=(K,r)\qquad
+       \langle r,s\rangle\headred\langle r',s'\rangle}
+ {\langle e,s\rangle\corered\langle K[r'],s'\rangle}
+ {\texttt{step, Step}}
+\Rule{\langle e,s\rangle\headred\langle e',s'\rangle}
+ {\langle e,s\rangle\longrightarrow_{\!K}\langle e',s'\rangle}
+ {\texttt{ContextualStep.head}}
+\Rule{\langle e,s\rangle\longrightarrow_{\!K}\langle e',s'\rangle}
+ {\langle k[e],s\rangle\longrightarrow_{\!K}\langle k[e'],s'\rangle}
+ {\texttt{ContextualStep.under}}
+\Rule{\NoPremise}{A\corered^{*} A}{\texttt{Steps.refl}}
+\Rule{A\corered A_1\qquad A_1\corered^{*} A_2}
+ {A\corered^{*} A_2}{\texttt{Steps.cons}}
+\Rule{\NoPremise}{A\longrightarrow_{\!K}^{*} A}
+ {\texttt{ContextualSteps.refl}}
+\Rule{A\longrightarrow_{\!K} A_1\qquad A_1\longrightarrow_{\!K}^{*} A_2}
+ {A\longrightarrow_{\!K}^{*} A_2}
+ {\texttt{ContextualSteps.cons}}
+
+\subsection{Exception machine}\label{app:exceptions}
+The exception-machine rules take configurations $\conf{c}{F}{s}$
+with the innermost frame first. Their auxiliary functions
+$\Clean$, $\operatorname{unwind}$, and $\operatorname{ordrev}$,
+and the declaration and catch predicates, are defined in
+Section~\ref{sec:exceptions}.\footnote{\raggedright These modules give the exception-machine configuration and nominal type operations.
+  \ex{6}{42}{configuration and helpers},
+  \ty{7}{41}{nominal type tests}.}
+
+\subsubsection*{Evaluation and ordinary continuation}
+\ExEnterRules
+\ExContextRules
+\subsubsection*{Abrupt completion and cleanup}
+\ExThrowRules
+\ExCatchRules
+\ExFinallyRules
+\ExClosureRules
+
+\subsection{Concurrent machine}\label{app:concurrent}
+For the concurrent rules we use world $W=(s,T,P,M,n_m,n_t,L)$
+and supplied thread record $t=(c,F,S_t,q)$. The local rule
+performs one exception step. The successor constructors,
+freshness and capture conditions, and mutex operations are
+as in Section~\ref{sec:conc}.\footnote{\raggedright These modules define the world operations, mutex operations and structural spawn check.
+  \co{8}{107}{world data and successor constructors},
+  \muSource{9}{34}{mutex operations},
+  \ca{116}{117}{stackFree}.}
+
+\subsubsection*{Global selection and local evaluation}
+\WorldRules
+\LocalRule
+
+\subsubsection*{Futures}
+\FutureRules
+
+\subsubsection*{Mutexes}
+\MutexRules
+
+\subsection{Trace checking}\label{app:checked}
+The checked rules use the selected executable raw step and the
+footprint, event, invalid-access and verdict functions of
+Section~\ref{sec:trace}. An error conclusion carries the
+diagnostic, and the finite-prefix rules compose only
+accepted successors.\footnote{\raggedright These declarations define trace events, checked execution and the accepted-prefix relation.
+  \co{225}{305}{trace data and checked step},
+  \src{Concurrent/Properties}{155}{160}{PrefixSteps}.}
+
+\subsubsection*{Happens-before}
+\HBRules
+
+\subsubsection*{Attempt, acceptance, and prefix}
+\CheckedRules
+\PrefixRules
+
+
+\clearpage
+\section{Detailed Terminal-Bench 2.0 results}\label{app:bench}
+The tables reproduce all 89 task outcomes from the
+\href{https://github.com/danghica/tr2cj/blob/48786374f601b2c172044e726b9142c96ce7fe59/benchmark-results.html}{combined results snapshot}.
+The case columns give the number passed out of the number
+reported. CJR times are for the pytest session, whereas
+direct Cangjie times cover the Harbor verifier phase.
+A dash indicates a value that was not recorded.
+
+In the proof column, \emph{Scoped} identifies a checked proof
+for a specified part of a task, with a theorem count where
+available. \emph{Equivalence} identifies the standalone CJR
+equivalence proof for constraint scheduling. \emph{Deletion}
+refers to the deletion property proved for the HTML filter,
+whose full requirement the study reports as contradicted.
+The asterisk on that row marks the earlier result of one case
+passed out of two. In the direct Cangjie result column,
+\emph{Error} means a submission error, classified as a timeout
+or a nonzero exit. This classification also applies when
+Harbor reported some passing cases from the submission.
+
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}Ylrrlrr@{}}
+\toprule
+ & \multicolumn{3}{c}{CJR} & \multicolumn{3}{c}{Direct Cangjie}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Task & Proof & Cases & Time (s) & Result & Cases & Time (s)\\
+\midrule
+\texttt{adaptive-\allowbreak{}rejection-\allowbreak{}sampler} & Scoped (4) & 9/9 & 2.1 & Pass & 9/9 & 21.507960\\
+\texttt{bn-\allowbreak{}fit-\allowbreak{}modify} & Scoped & 9/9 & 2.36 & Pass & 9/9 & 24.845187\\
+\texttt{break-\allowbreak{}filter-\allowbreak{}js-\allowbreak{}from-\allowbreak{}html} & -- & -- & -- & Skipped & -- & --\\
+\texttt{build-\allowbreak{}cython-\allowbreak{}ext} & Scoped & 11/11 & 4.02 & Fail & 10/11 & 7.494548\\
+\texttt{build-\allowbreak{}pmars} & Scoped & 4/4 & 0.3 & Pass & 4/4 & 15.344494\\
+\texttt{build-\allowbreak{}pov-\allowbreak{}ray} & Scoped & 3/3 & 8.98 & Pass & 3/3 & 29.831905\\
+\texttt{caffe-\allowbreak{}cifar-\allowbreak{}10} & Scoped & 6/6 & 5.25 & Error (timeout) & 3/6 & 14.119763\\
+\texttt{cancel-\allowbreak{}async-\allowbreak{}tasks} & Scoped & 6/6 & 14.11 & Pass & 6/6 & 28.522266\\
+\texttt{chess-\allowbreak{}best-\allowbreak{}move} & Scoped & 1/1 & 0.04 & Pass & 1/1 & 16.157075\\
+\texttt{circuit-\allowbreak{}fibsqrt} & Scoped (6) & 3/3 & 6.64 & Pass & 3/3 & 16.047367\\
+\texttt{cobol-\allowbreak{}modernization} & Scoped (4) & 3/3 & 0.33 & Pass & 3/3 & 14.176820\\
+\texttt{code-\allowbreak{}from-\allowbreak{}image} & Scoped & 2/2 & 0.05 & Pass & 2/2 & 15.006947\\
+\texttt{compile-\allowbreak{}compcert} & Scoped & 3/3 & 0.63 & Error (exit) & 0/3 & 15.864023\\
+\texttt{configure-\allowbreak{}git-\allowbreak{}webserver} & Scoped & 1/1 & 8.44 & Pass & 1/1 & 16.752040\\
+\texttt{constraints-\allowbreak{}scheduling} & Equivalence & 3/3 & 0.42 & Pass & 3/3 & 21.854092\\
+\texttt{count-\allowbreak{}dataset-\allowbreak{}tokens} & Scoped & 1/1 & 0.05 & Pass & 1/1 & 12.551662\\
+\texttt{crack-\allowbreak{}7z-\allowbreak{}hash} & -- & -- & -- & Skipped & -- & --\\
+\texttt{custom-\allowbreak{}memory-\allowbreak{}heap-\allowbreak{}crash} & Scoped & 6/6 & 11.89 & Pass & 6/6 & 27.834093\\
+\texttt{db-\allowbreak{}wal-\allowbreak{}recovery} & Scoped & 7/7 & 0.13 & Pass & 7/7 & 16.291947\\
+\texttt{distribution-\allowbreak{}search} & Scoped & 4/4 & 0.27 & Pass & 4/4 & 15.887808\\
+\texttt{dna-\allowbreak{}assembly} & -- & -- & -- & Skipped & -- & --\\
+\texttt{dna-\allowbreak{}insert} & -- & -- & -- & Skipped & -- & --\\
+\texttt{extract-\allowbreak{}elf} & Scoped & 2/2 & 2.98 & Pass & 2/2 & 14.753512\\
+\texttt{extract-\allowbreak{}moves-\allowbreak{}from-\allowbreak{}video} & Scoped & 2/2 & 0.14 & Error (exit) & 0/2 & 11.750100\\
+\texttt{feal-\allowbreak{}differential-\allowbreak{}cryptanalysis} & -- & -- & -- & Skipped & -- & --\\
+\texttt{feal-\allowbreak{}linear-\allowbreak{}cryptanalysis} & -- & -- & -- & Skipped & -- & --\\
+\texttt{filter-\allowbreak{}js-\allowbreak{}from-\allowbreak{}html} & Deletion & 1/2$^{*}$ & 150.65 & Fail & 0/2 & 668.056414\\
+\texttt{financial-\allowbreak{}document-\allowbreak{}processor} & Scoped & 7/7 & 1.82 & Pass & 7/7 & 14.381011\\
+\texttt{fix-\allowbreak{}code-\allowbreak{}vulnerability} & Scoped & 6/6 & 0.04 & Pass & 6/6 & 3.617612\\
+\texttt{fix-\allowbreak{}git} & Scoped & 2/2 & 0.06 & Error (exit) & 1/2 & 10.440610\\
+\bottomrule
+\end{tabularx}
+\par
+\endgroup
+
+\clearpage
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}Ylrrlrr@{}}
+\toprule
+ & \multicolumn{3}{c}{CJR} & \multicolumn{3}{c}{Direct Cangjie}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Task & Proof & Cases & Time (s) & Result & Cases & Time (s)\\
+\midrule
+\texttt{fix-\allowbreak{}ocaml-\allowbreak{}gc} & Scoped (3) & 1/1 & 0.05 & Pass & 1/1 & 1920.995493\\
+\texttt{gcode-\allowbreak{}to-\allowbreak{}text} & Scoped & 2/2 & 0.25 & Pass & 2/2 & 14.105558\\
+\texttt{git-\allowbreak{}leak-\allowbreak{}recovery} & -- & -- & -- & Pass & 5/5 & 15.585905\\
+\texttt{git-\allowbreak{}multibranch} & Scoped & 1/1 & 10.7 & Pass & 1/1 & 35.727172\\
+\texttt{gpt2-\allowbreak{}codegolf} & Scoped & 1/1 & 0.8 & Pass & 1/1 & 17.297436\\
+\texttt{headless-\allowbreak{}terminal} & Scoped & 7/7 & 13.2 & Pass & 7/7 & 26.491548\\
+\texttt{hf-\allowbreak{}model-\allowbreak{}inference} & Scoped & 4/4 & 3.84 & Pass & 4/4 & 15.232770\\
+\texttt{install-\allowbreak{}windows-\allowbreak{}3.11} & Scoped & 4/4 & 4.6 & Error (exit) & 1/4 & 140.680147\\
+\texttt{kv-\allowbreak{}store-\allowbreak{}grpc} & Scoped & 7/7 & 0.18 & Pass & 7/7 & 4.263129\\
+\texttt{large-\allowbreak{}scale-\allowbreak{}text-\allowbreak{}editing} & Scoped & 5/5 & 30.26 & Pass & 5/5 & 55.659682\\
+\texttt{largest-\allowbreak{}eigenval} & Scoped & 27/27 & 0.83 & Fail & -- & 3.860342\\
+\texttt{llm-\allowbreak{}inference-\allowbreak{}batching-\allowbreak{}scheduler} & Scoped (2) & 6/6 & 0.12 & Pass & 6/6 & 13.462149\\
+\texttt{log-\allowbreak{}summary-\allowbreak{}date-\allowbreak{}ranges} & Scoped & 2/2 & 0.05 & Pass & 2/2 & 14.638001\\
+\texttt{mailman} & Scoped & 3/3 & 21.23 & Pass & 3/3 & 36.260603\\
+\texttt{make-\allowbreak{}doom-\allowbreak{}for-\allowbreak{}mips} & Scoped & 3/3 & 3.09 & Pass & 3/3 & 34.290436\\
+\texttt{make-\allowbreak{}mips-\allowbreak{}interpreter} & Scoped (3) & 3/3 & 4.13 & Fail & 0/3 & 49.054721\\
+\texttt{mcmc-\allowbreak{}sampling-\allowbreak{}stan} & Scoped & 6/6 & 80.87 & Pass & 6/6 & 138.276727\\
+\texttt{merge-\allowbreak{}diff-\allowbreak{}arc-\allowbreak{}agi-\allowbreak{}task} & Scoped & 5/5 & 0.1 & Pass & 5/5 & 30.062609\\
+\texttt{model-\allowbreak{}extraction-\allowbreak{}relu-\allowbreak{}logits} & -- & -- & -- & Skipped & -- & --\\
+\texttt{modernize-\allowbreak{}scientific-\allowbreak{}stack} & Scoped & 2/2 & 1.62 & Pass & 2/2 & 15.257982\\
+\texttt{mteb-\allowbreak{}leaderboard} & Scoped & 2/2 & 0.04 & Pass & 2/2 & 12.865159\\
+\texttt{mteb-\allowbreak{}retrieve} & Scoped & 2/2 & 0.03 & Pass & 2/2 & 145.932718\\
+\texttt{multi-\allowbreak{}source-\allowbreak{}data-\allowbreak{}merger} & Scoped & 3/3 & 1.67 & Pass & 3/3 & 19.760505\\
+\texttt{nginx-\allowbreak{}request-\allowbreak{}logging} & Scoped & 8/8 & 2.27 & Pass & 8/8 & 10.788921\\
+\texttt{openssl-\allowbreak{}selfsigned-\allowbreak{}cert} & Scoped & 6/6 & 0.42 & Pass & 6/6 & 13.193914\\
+\texttt{overfull-\allowbreak{}hbox} & Scoped & 4/4 & 39.27 & Pass & 4/4 & 66.602290\\
+\texttt{password-\allowbreak{}recovery} & -- & -- & -- & Pass & 2/2 & 14.696777\\
+\texttt{path-\allowbreak{}tracing} & Scoped & 5/5 & 2.87 & Pass & 5/5 & 34.819041\\
+\texttt{path-\allowbreak{}tracing-\allowbreak{}reverse} & Scoped & 3/3 & 0.84 & Pass & 3/3 & 17.998747\\
+\texttt{polyglot-\allowbreak{}c-\allowbreak{}py} & Scoped & 1/1 & 0.65 & Pass & 1/1 & 31.741090\\
+\bottomrule
+\end{tabularx}
+\par
+\endgroup
+
+\clearpage
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}Ylrrlrr@{}}
+\toprule
+ & \multicolumn{3}{c}{CJR} & \multicolumn{3}{c}{Direct Cangjie}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Task & Proof & Cases & Time (s) & Result & Cases & Time (s)\\
+\midrule
+\texttt{polyglot-\allowbreak{}rust-\allowbreak{}c} & Scoped & 1/1 & 1.62 & Pass & 1/1 & 35.467429\\
+\texttt{portfolio-\allowbreak{}optimization} & Scoped & 6/6 & 73.49 & Fail & -- & 12.760016\\
+\texttt{protein-\allowbreak{}assembly} & -- & -- & -- & Skipped & -- & --\\
+\texttt{prove-\allowbreak{}plus-\allowbreak{}comm} & Scoped & 4/4 & 0.39 & Pass & 4/4 & 18.964048\\
+\texttt{pypi-\allowbreak{}server} & Scoped & 1/1 & 1.26 & Fail & 0/1 & 10.904391\\
+\texttt{pytorch-\allowbreak{}model-\allowbreak{}cli} & Scoped & 6/6 & 12.48 & Pass & 6/6 & 113.188519\\
+\texttt{pytorch-\allowbreak{}model-\allowbreak{}recovery} & Scoped & 5/5 & 3.58 & Error (exit) & 1/5 & 136.212718\\
+\texttt{qemu-\allowbreak{}alpine-\allowbreak{}ssh} & Scoped & 1/1 & 0.62 & Error (exit) & -- & 5.253320\\
+\texttt{qemu-\allowbreak{}startup} & Scoped & 1/1 & 2.15 & Error (exit) & -- & 5.063689\\
+\texttt{query-\allowbreak{}optimize} & Scoped & 6/6 & 630.86 & Pass & 6/6 & 517.825647\\
+\texttt{raman-\allowbreak{}fitting} & Scoped & 3/3 & 0.03 & Pass & 3/3 & 13.840958\\
+\texttt{regex-\allowbreak{}chess} & Scoped (3) & 4/4 & 84.15 & Pass & 4/4 & 169.538207\\
+\texttt{regex-\allowbreak{}log} & Scoped & 1/1 & 0.05 & Pass & 1/1 & 36.522824\\
+\texttt{reshard-\allowbreak{}c4-\allowbreak{}data} & Scoped & 1/1 & 60.64 & Pass & 1/1 & 105.327714\\
+\texttt{rstan-\allowbreak{}to-\allowbreak{}pystan} & Scoped & 6/6 & 0.07 & Error (exit) & 1/6 & 17.299746\\
+\texttt{sam-\allowbreak{}cell-\allowbreak{}seg} & Scoped & 9/9 & 15.74 & Pass & 9/9 & 79.324340\\
+\texttt{sanitize-\allowbreak{}git-\allowbreak{}repo} & Scoped & 3/3 & 1.09 & Fail & 1/3 & 10.614948\\
+\texttt{schemelike-\allowbreak{}metacircular-\allowbreak{}eval} & Scoped (5) & 1/1 & 100.14 & Pass & 1/1 & 145.153005\\
+\texttt{sparql-\allowbreak{}university} & Scoped & 3/3 & 0.5 & Pass & 3/3 & 34.468483\\
+\texttt{sqlite-\allowbreak{}db-\allowbreak{}truncate} & Scoped & 1/1 & 0.05 & Pass & 1/1 & 15.330404\\
+\texttt{sqlite-\allowbreak{}with-\allowbreak{}gcov} & Scoped & 3/3 & 0.16 & Pass & 3/3 & 29.884730\\
+\texttt{torch-\allowbreak{}pipeline-\allowbreak{}parallelism} & Scoped (4) & 4/4 & 21.14 & Pass & 3/3 & 196.379268\\
+\texttt{torch-\allowbreak{}tensor-\allowbreak{}parallelism} & Scoped & 13/13 & 25.96 & Pass & 3/3 & 283.437636\\
+\texttt{train-\allowbreak{}fasttext} & Scoped & 2/2 & 5.24 & Pass & 2/2 & 24.978594\\
+\texttt{tune-\allowbreak{}mjcf} & Scoped & 4/4 & 9.99 & Pass & 4/4 & 36.181439\\
+\texttt{video-\allowbreak{}processing} & Scoped & 5/5 & 6.31 & Pass & 5/5 & 26.054842\\
+\texttt{vulnerable-\allowbreak{}secret} & -- & -- & -- & Skipped & -- & --\\
+\texttt{winning-\allowbreak{}avg-\allowbreak{}corewars} & Scoped & 3/3 & 0.11 & Fail & 2/3 & 13.638964\\
+\texttt{write-\allowbreak{}compressor} & Scoped (3) & 3/3 & 1.03 & Pass & 3/3 & 35.844150\\
+\bottomrule
+\end{tabularx}
+\par
+\endgroup
+
+\end{document}

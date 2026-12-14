@@ -116,4 +116,8 @@ example : isStuck (run 100 (.app (.varBind "x" (int 1)
 /-- A concrete semantic derivation obtained from the proved evaluator soundness theorem. -/
 theorem factorial_five : ∃ s, Steps (.app factorial (int 5)) stateInit (int 120) s := by
   exact ⟨stateInit, run_done_steps (fuel := 200) rfl⟩
+
+def parameterShadowing : Expr := .recE (some "x") (some "x") (.var "x")
+
+example : resultInt (run 10 (.app parameterShadowing (int 7)) stateInit) = some 7 := by rfl
 end Cjr.Examples

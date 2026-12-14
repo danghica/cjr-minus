@@ -168,7 +168,12 @@ theorem base_clean {e r : Expr} {s z : State} (h : baseStep e s = some (r,z)) (h
   case app f a =>
     head_operand f at h; rename_i v; head_operand v at h
     rename_i f x body; head_operand a at h; head_result h
-    exact ⟨⟨binder (binder he.1 he.1) he.2,hs⟩,sameHeap _⟩
+    refine ⟨⟨?_,hs⟩,sameHeap _⟩
+    unfold applyRecBody
+    apply binder _ he.2
+    split
+    · exact he.1
+    · exact binder he.1 he.1
   case letE x a b =>
     head_operand a at h; head_result h; exact ⟨⟨binder he.2 he.1,hs⟩,sameHeap _⟩
   case varBind x a b =>

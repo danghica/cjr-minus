@@ -188,6 +188,11 @@ def substBinder (b : Binder) (v : Val) (e : Expr) : Expr :=
   | none => e
   | some x => subst x v e
 
+/-- The parameter is the innermost binder and shadows an identically named self binder. -/
+def applyRecBody (self param : Binder) (body : Expr) (arg : Val) : Expr :=
+  substBinder param arg
+    (if self == param then body else substBinder self (.recE self param body) body)
+
 /-- Unbounded two's-complement operations, using the complement encoding
 `Int.negSucc n = ~n`. Lean's natural-number bit operations supply the finite bits. -/
 def intXor : Int → Int → Int
