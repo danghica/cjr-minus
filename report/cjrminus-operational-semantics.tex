@@ -22,6 +22,9 @@
 \renewcommand{\headrulewidth}{0.35pt}
 \allowdisplaybreaks[1]
 \newcommand{\rev}{0896767bdb3bf2b3731e20dfb0295cb06140d460}
+\newcommand{\fprev}{aaae4fa10d42ca35d180ba67cbc54b72d343261b}
+\newcommand{\fpsrc}[3]{%
+  \href{https://github.com/danghica/cjr-minus/blob/\fprev/#1\#L#2}{\texttt{#3}}}
 \newcommand{\src}[4]{%
   \ifnum#2=#3\relax
     \href{https://github.com/danghica/cjr-minus/blob/\rev/Cjr/#1.lean\#L#2}{\texttt{#4}}%
@@ -338,8 +341,9 @@ which a deep embedding in Lean serves as the setting for writing
 executable programs and proving their properties. The approach is
 elementary in the sense that proofs work directly with the operational
 rules. Using language models, we develop CJR-minus, an untyped
-core of Cangjie, and write programs and proofs in it. The small-step semantics accounts for stores, exceptions,
-threads, futures, and mutexes. A checked judgment uses the event
+core of Cangjie, and write programs and proofs in it. The small-step
+semantics accounts for stores, IEEE binary floating-point operations,
+exceptions, threads, futures, and mutexes. A checked judgment uses the event
 history and memory accesses to accept the proposed successor or
 report a diagnostic at the last accepted prefix. We use layout and
 signature metadata to emit Cangjie and compare selected executions
@@ -350,7 +354,8 @@ They both use executable CJR
 components with stated host interfaces. A game of Sprouts combines proofs about
 the mathematical game with proofs about exported predicates, while
 a simple linked-list mergesort illustrates quantitative reasoning about execution bounds within the same operational framework. 
-We also compare CJR against direct Cangjie submissions using
+We check sampled executions in Lean and Cangjie for 153 FPBench cases
+and 21 published alternatives. We also compare CJR against direct Cangjie submissions using
 Terminal-Bench 2.0, with passing results for 77 versus 63 of the 89 tasks.
 \end{abstract}
 
@@ -381,6 +386,11 @@ expressions together with layout and signature metadata. The core uses
 Lean's unbounded integers. The emitted integer examples use Cangjie's
 signed 64-bit type \texttt{Int64}, so relating the arithmetic of the two
 requires bounds on the values used during execution.
+For binary floating point, the model represents each value by an IEEE
+754 encoding and uses FloatLib to evaluate the operation at the
+specified precision~\cite{ieee754,floatlib}. The emitter can preserve
+these encodings directly in Cangjie literals. Agreement of native
+operations with the model is checked on selected executions.
 
 We develop the semantics in Lean as a sequence of four judgments.
 Each judgment records the information required by the next extension.
@@ -457,14 +467,17 @@ Section~\ref{sec:examples} show how the rules interact before we turn to
 extraction in Section~\ref{sec:extraction}. Section~\ref{sec:validation}
 then discusses the benchmark comparison, the browser applications and
 the game of Sprouts, quantitative reasoning about mergesort, and native
-checks of selected emitted programs. Section~\ref{sec:related} places the
+checks of selected emitted programs. It also reports the numerical
+accuracy observed on FPBench samples. Section~\ref{sec:related} places the
 approach in the context of work on embeddings and model-assisted proof.
 We return to the role of language models in Section~\ref{sec:conclusion}.
 Appendix~\ref{app:rules} collects the inference
 rules, and Appendix~\ref{app:bench} gives the per-task benchmark results.
-The Lean links in the footnotes refer to revision \texttt{0896767}.
+The Lean links in the footnotes refer to the baseline revision
+\texttt{0896767} or to revision \texttt{aaae4fa} for the floating-point
+implementation and its validation.
 The present Lean sources correct one application rule from that
-revision, as described in Section~\ref{sec:core}.\footnote{\raggedright The repository link opens the baseline for the formal account.
+baseline, as described in Section~\ref{sec:core}.\footnote{\raggedright The repository link opens the baseline for the formal account.
 \href{https://github.com/danghica/cjr-minus/tree/\rev}{Lean repository}.}
 
 
@@ -500,21 +513,29 @@ The grammars are as follows.
 \[
 \begin{aligned}
 v &::= a \mid \kw{rec}(f,b,e) \mid \kw{record}(\vec v),\\
-a &::= \kw{int}(n) \mid \kw{float}(n) \mid \kw{bool}(q) \mid \kw{unit} \\
+a &::= \kw{int}(n) \mid \kw{float}(n) \mid \kw{float}_{w}(u)
+       \mid \kw{bool}(q) \mid \kw{unit} \\
   &\quad\mid \kw{ptr}(p) \mid \kw{null} \mid \kw{obj}(o) \mid \kw{slot}(\ell)\\
   &\quad\mid \kw{exn}(\xi) \mid \kw{fut}(f_i) \mid \kw{mtx}(m).
 \end{aligned}
 \]
-Here $n\in\mathbb Z$ and $q\in\{\mathsf{true},\mathsf{false}\}$.
+Here $n\in\mathbb Z$, $q\in\{\mathsf{true},\mathsf{false}\}$,
+and $u\in\{0,1\}^{w}$ for $w\in\{16,32,64\}$.
 Integer literals and arithmetic use Lean's unbounded \texttt{Int}.
-The core also represents integer-valued floating-point literals such as
-$\kw{float}(3)$, written \texttt{3.0} in emitted Cangjie. They can be
-stored and passed around. Fractional literals and floating-point
-arithmetic are outside the core. The same primitive operator table
-also leaves $\kw{null}$ outside its domain, and the distinct null tag
+The tags $\kw{float}_w$ are Lean constructors \texttt{Lit.float16},
+\texttt{Lit.float32}, and \texttt{Lit.float64} with \texttt{BitVec}
+payloads. The words encode fractional values, signed zeros, infinities,
+and NaNs, including their payloads. For example, the binary16 word
+\texttt{0x3e00} encodes $1.5$. Literal identity distinguishes the words
+for the two signed zeros. Numeric comparison is defined separately in
+Section~\ref{sec:core}. The legacy tag $\kw{float}(n)$ carries an
+integer and renders as a decimal literal such as \texttt{3.0}.
+The primitive operator table leaves $\kw{null}$ outside its domain,
+and the distinct null tag
 falls outside the pointer patterns. We write $\lit{unit}$ for the unit
-expression.\footnote{\raggedright The evaluator implements the operator cases, and the raw-memory rules match the pointer patterns.
-  \sy{204}{219}{binOpEval},
+expression.\footnote{\raggedright The updated syntax defines the floating-point constructors and evaluator. The raw-memory rules match the pointer patterns.
+  \fpsrc{Cjr/Syntax.lean}{L48-L63}{Lit and BinOp},
+  \fpsrc{Cjr/Syntax.lean}{L251-L276}{binOpEval},
   \hd{61}{74}{pointer patterns}.} The partial projection
 $\operatorname{toVal}$ returns $v$ precisely on expressions
 of the form~$\vv{v}$.\footnote{\raggedright These declarations define values, operators, binder matching and the unit expression.
@@ -702,10 +723,11 @@ core offers no general guarantee of capture avoidance on open terms.\footnote{\r
 \section{Core reductions}\label{sec:core}
 \subsection{Operators on values}
 A primitive operation $\delta_{\odot}(v,w)$ can depend on the tags
-of both operands. The table gives its domain and result in full,
-with $a,b$ denoting the payloads of the indicated tags.\footnote{\raggedright Lean declares the binary operators and defines their evaluation on values.
-  \sy{50}{52}{BinOp},
-  \sy{204}{219}{binOpEval}.}
+of both operands. The table gives the ordinary operators, with $a,b$
+denoting the payloads of the indicated tags. Explicit
+floating-point primitives are described below.\footnote{\raggedright The operator constructors and evaluator include the IEEE arithmetic and explicit primitive cases.
+  \fpsrc{Cjr/Syntax.lean}{L59-L62}{BinOp},
+  \fpsrc{Cjr/Syntax.lean}{L219-L276}{binOpEval}.}
 
 \begin{tabularx}{\linewidth}{@{}lYl@{}}
 \toprule
@@ -714,7 +736,8 @@ Operands & Operations and result & Lean snippet\footnote{\raggedright The Lean c
   \sy{191}{211}{intXor, intAnd},
   \sy{212}{213}{comparisons},
   \sy{214}{214}{and},
-  \sy{215}{219}{refEq and default}.}\\
+  \sy{215}{219}{refEq and default},
+  \fpsrc{Cjr/Syntax.lean}{L219-L234}{floatBinOp}.}\\
 \midrule
 Integers & $+, -, \times$ return the corresponding integer. Division returns
 $q=\operatorname{trunc}(a/b)$ for $b\ne0$. Remainder returns $a-bq$ on the same domain.
@@ -728,9 +751,36 @@ Booleans & Logical conjunction returns $a\land b$.
 Matching reference tags
 & Reference equality compares the identities of two exception, two object,
 two mutex, or two future references.
-& \texttt{refEq and default}\\
+& \texttt{refEq and default}\\[2pt]
+Matching IEEE float tags
+& $+, -, \times, /$ round each result to the operand format,
+to nearest with ties to even. Comparisons $\le$ and $=$
+return Booleans.
+& \texttt{floatBinOp}\\
 \bottomrule
 \end{tabularx}
+
+For a same-width operation, the evaluator decodes both words into
+FloatLib's model for that format. It encodes the rounded arithmetic
+result back into a word of the same width. For comparison, positive
+and negative zero are numerically equal, and both $\le$ and $=$
+return false when either operand is a NaN. The ordinary operators
+have no mixed-width, mixed integer--float, or floating-point remainder
+case. The evaluator uses a fixed rounding mode and leaves IEEE status
+flags outside the program state.
+
+The FPCore benchmark translation also uses the explicit operator
+\texttt{BinOp.fp}. It specifies a working and a destination format.
+It converts operands to the working format, evaluates the primitive
+there, and converts a numeric result to the destination format when
+the two formats differ. The primitives include casts, comparisons,
+square root, and elementary functions such as exponential and sine.
+For the binary80 accumulator in two benchmarks, this operator uses
+an integer carrier for a canonical encoding with the explicit leading
+bit omitted. These primitives use the same head rule as the ordinary
+operators.\footnote{\raggedright The implementation gives the formats, operand conversions, and primitive evaluation.
+  \fpsrc{Cjr/FloatPrimitives.lean}{L12-L39}{formats and operands},
+  \fpsrc{Cjr/FloatPrimitives.lean}{L49-L91}{rounded operations and evaluation}.}
 
 \subsection{Head rules}
 We write $\langle e,s\rangle\headred\langle e',s'\rangle$ when
@@ -1044,6 +1094,9 @@ and allow other exceptions to propagate. We write $E$ for the root type
 release rule is given in Section~\ref{sec:mutex}.\footnote{\raggedright The Cangjie synchronization guide gives the invalid-unlock example.
   \href{https://docs.cangjie-lang.cn/en/docs/1.0.0/user_manual/source_en/concurrency/sync.html}{Cangjie synchronization guide},
   \ty{5}{21}{built-in exception types}.}
+IEEE results such as infinity from a finite nonzero value divided
+by zero, or NaN from zero divided by zero, are ordinary return values
+of the arithmetic rules. They do not enter the handler search.
 
 \subsection{Judgment and auxiliary functions}
 A completion $r$ is the outcome of evaluating an expression. It either
@@ -1362,6 +1415,9 @@ The loaded store has the selected thread's private stack.
 After the sequential step we put its shared changes in the shared
 store and write the private changes back to that thread alone.\footnote{\raggedright The world helpers separate a thread's private slots from the shared state and write its result back.
   \co{46}{55}{loadThread, putThread, localWorld}.}
+A floating-point reduction on two values lifts through this same
+rule. Its rounding depends on the operands and operator, with no
+rounding state shared among threads.
 \LocalRule
 The premise of the local rule is one exception-machine step. Even
 a change of a continuation frame can therefore be an interleaving
@@ -1744,7 +1800,10 @@ $B_0(p)$ for the block length $B(p)$ if present, and $0$ otherwise.\footnote{\ra
 \subsection{Footprint and event selection}
 The footprint $\mathcal A_\tau(s,e)$ is determined by the redex
 pattern in the table, including the indicated value wrappers.
-Here $n=s.n$, and all other patterns have footprint $\nil$.\footnote{\raggedright The footprint function maps each applicable expression to its memory accesses.
+Here $n=s.n$, and all other patterns have footprint $\nil$.
+In particular, arithmetic on values has an empty footprint. Any
+loads needed to produce floating-point operands have their own
+footprints in earlier steps.\footnote{\raggedright The footprint function maps each applicable expression to its memory accesses.
   \mem{11}{26}{accesses}.}
 
 \begingroup\small
@@ -2096,6 +2155,18 @@ $\vv{5}$ & $\absent$ & \texttt{PopS}\\
 \end{tabularx}
 \endgroup
 
+With floating-point values in the slot, the same load, store, and
+pop rules apply. The operator step accounts for the different numeric
+result. For example, in binary16 let $h=2^{-11}$, half the spacing
+above $1$. With nearest-even rounding after each addition,
+$((1+h)+h)+h$ evaluates to $1$. The pairwise expression
+$(1+h)+(h+h)$ evaluates to $1+2^{-10}$. Both expressions have exact
+sum $1+3h$, which rounds to $1+2^{-9}$. The rounded results are
+therefore two and one representable steps from the rounded reference,
+respectively. Lean checks this example at all three widths using the
+corresponding half-ULP addends.\footnote{\raggedright The CJR-minus benchmark theorem checks both distances from the rounded exact sum.
+  \fpsrc{Cjr/Benchmarks/FPBench.lean}{L224-L226}{half\_ulp\_summation}.}
+
 \subsection{Spawn followed by a waiting get}
 Now start $\kw{get}(\kw{spawn}(\vv{42}))$ in the empty state.
 The table follows one legal world execution, in which main
@@ -2295,6 +2366,12 @@ of its body. For \cj{if} and \cj{try}, the common-result operation
 keeps equal types, treats \cj{Nothing} as neutral, and returns
 unknown for other combinations.\footnote{\raggedright These type-recovery functions recognize futures and reconcile branch and catch result types.
   \cjenv{114}{173}{futurePayload, commonResult, sourceType, catchResult}.}
+Signatures and layouts can supply \cj{Float16}, \cj{Float32}, or
+\cj{Float64}. Source-type recovery also recognises the corresponding
+literal tags. When the common operand type is one of these formats,
+it assigns that type to arithmetic results and \cj{Bool} to
+comparison results.\footnote{\raggedright These cases extend source-type recovery for literals and operators.
+  \fpsrc{Cjr/Cangjie/Environment.lean}{L138-L151}{sourceType}.}
 
 Within a known layout, the printer finds field names by their
 zero-based positions. For object fields it falls back to
@@ -2432,6 +2509,26 @@ obligations for emission remains open.\footnote{\raggedright These definitions s
   \cjprt{10}{16}{native literals and operators},
   \cjprt{144}{147}{binary operator rendering}.}
 
+For IEEE floating point, \cj{fromBits} preserves the literal word,
+including the sign of zero and the payload of a NaN~\cite{cangjieguide}.
+For instance, \cj{Float16.fromBits(15872u16)} constructs $1.5$
+from its unsigned binary16 encoding.
+The ordinary arithmetic and comparison operators render as native
+Cangjie operators. For operands whose types it can recover, checked
+emission rejects incompatible types and operators outside the
+same-width fragment. Arithmetic NaN signs and payloads can depend
+on the native target. The benchmark translation uses the general
+emitter for its two focused FPBench pairs. For the full corpus, a
+dedicated FPCore translator generates both CJR-minus terms and
+Cangjie kernels. The kernels execute arithmetic and control flow
+in Cangjie and call MPFR for elementary functions and binary80
+accumulation.\footnote{\raggedright The checked printer supports the ordinary operators and rejects the explicit primitive form. The FPBench translator and its Cangjie binding support the wider benchmark fragment.
+  \fpsrc{Cjr/Cangjie/Printer.lean}{L10-L20}{operator and literal rendering},
+  \fpsrc{Cjr/Cangjie/Printer.lean}{L42-L49}{floatBinOpError},
+  \fpsrc{Cjr/Benchmarks/FPBench.lean}{L252-L273}{focused benchmark emitter},
+  \fpsrc{benchmarks/fpbench/cangjie.py}{L1}{FPCore to Cangjie},
+  \fpsrc{benchmarks/fpbench/native.c}{L1}{MPFR primitives}.}
+
 \subsection{Source preparation and checks}
 When a concrete pointer stands for a source parameter or
 binding in an example, we apply the restoration transform
@@ -2535,6 +2632,50 @@ Section~\ref{sec:validation}.\footnote{\raggedright These checks define what suc
 
 \clearpage
 \section{Validation}\label{sec:validation}
+We used FPBench's FPCore corpus to compare the model and native
+execution, and to measure the numerical error of the sampled
+results~\cite{fpbench}. The corpus at revision \texttt{408c85c}
+contains 153 benchmark bodies and 21 published alternatives. We chose
+one deterministic input satisfying each published precondition, where
+present, and used it for the original and its alternatives. Computation
+uses each benchmark's declared precision, with binary64 as the default.
+Lean kernel-checks the 174 sampled CJR-minus executions with an
+eight-iteration budget per loop, including the flags that identify
+checkpoints. Cangjie 1.0.5 checks the same samples against the shared
+expected results. Values agree by representation, allowing two NaNs
+to agree without matching their payloads. A second native run with a
+two-million-iteration budget per loop returned for 171 variants and
+recorded 32-iteration checkpoints for the three literal-true loops.
+Together the runs produced 358 result components.\footnote{\raggedright The suite pins the corpus and generates the sampled Lean executions and native checks.
+  \href{https://github.com/FPBench/FPBench/tree/408c85c030990e6bf08b7b9f5abeb6b23ac452e7/benchmarks}{Pinned FPBench corpus},
+  \fpsrc{Cjr/Benchmarks/FPBenchSuite.lean}{L1-L13}{Lean suite},
+  \fpsrc{Cjr/Benchmarks/FPBenchExecution.lean}{L15-L65}{loop checkpoints and execution theorem},
+  \fpsrc{benchmarks/fpbench/run.py}{L148}{native runner}.}
+
+The report gives absolute error for finite results and distance in
+representable steps (ULPs) from the rounded reference when defined.
+The reference uses the published
+\texttt{:spec} when present and the original formula otherwise.
+It compares the rounding of MPFR evaluations at 256 and 512 bits.
+Exact rational evaluation resolved two disagreements in loop-bound
+cases. The execution theorems and numerical measurements concern
+the selected inputs and loop budgets.
+
+For the focused pairs \texttt{test05\_nonlin1} and
+\texttt{test06\_sums4}, we also use binary16,
+binary32, and binary64 with four inputs per pair at each width.
+All 48 emitted results agree bit for bit with the Lean model, and the
+reference is evaluated over the exact input rationals before rounding.
+For the quotient, the maximum sampled distances from the rounded
+reference are $16$, $84$, and $3726$ representable steps in increasing
+width order. For the simplified quotient they are $1$, $0$, and $1$.
+For the sum, the maximum is two steps with left association and one
+with pairwise association at each width.\footnote{\raggedright Lean proves rational equivalence of each pair and checks the sampled maxima.
+  \fpsrc{Cjr/Benchmarks/FPBench.lean}{L101-L115}{exact rational references},
+  \fpsrc{Cjr/Benchmarks/FPBench.lean}{L224-L236}{sampled maxima},
+  \fpsrc{tests/native_fpbench.py}{L11-L22}{native harness}.}
+
+\clearpage
 \subsection{Terminal-Bench 2.0}\label{sec:bench-validation}
 We compared the two workflows across all 89 tasks at archive
 revision \texttt{2fd12b8}. The CJR column reports archived
@@ -2858,6 +2999,9 @@ proofs together in F*, with a semantics-preserving translation to
 C~\cite{protzenko2017lowstar}. In our development, programs are syntax
 trees in Lean. Their execution and the properties we prove about it are
 defined by the operational judgments for those trees.
+FloatLib supplies the numerical primitives within those judgments.
+FPBench supplies programs, input domains, and reference formulas for
+sampled accuracy comparisons~\cite{floatlib,fpbench}.
 
 Loom is a close comparison within Lean~\cite{gladshtein2026loom}.
 Its Velvet verifier embeds Dafny-style stateful programming, and its
@@ -2932,6 +3076,9 @@ emitted programs covered by a compiler theorem. Our current emitter
 theorem establishes the metadata checks, and the native runs compare
 selected behaviours with the model. General semantic preservation
 for Cangjie emission remains open (Section~\ref{sec:extraction}).
+For numerical programs, the sampled Lean executions and native
+comparisons establish agreement at the tested inputs. An error bound
+over an entire input domain would require a separate theorem.
 
 \clearpage
 \section{Conclusion}\label{sec:conclusion}
@@ -2961,7 +3108,10 @@ schedule as well as the input. In the webview controls example,
 for instance, the race result applies to every finite execution
 prefix allowed by the host contract, including every schedule
 admitted by that contract. Native tests still give evidence at
-the interface with the host and the Cangjie toolchain. The same
+the interface with the host and the Cangjie toolchain. The
+floating-point experiments use the same distinction between evidence
+about execution in the embedded model and measurements of native
+results and rounding error. The same
 way of working can answer a quantitative question. By counting
 core transitions in mergesort, we obtain exact counts for
 represented inputs and prove an asymptotic bound for the actual
@@ -2992,7 +3142,7 @@ from language models and proof checking by Lean.
 \addcontentsline{toc}{section}{References}
 \begingroup
 \small
-\begin{thebibliography}{29}
+\begin{thebibliography}{32}
 \setlength{\itemsep}{0.8pt}
 \setlength{\parsep}{0pt}
 
@@ -3006,7 +3156,25 @@ An overview of Cangjie programming language.
 The Cangjie Programming Language Project.
 \emph{Cangjie Programming Language Development Guide}, 1.0 series.
 \href{https://github.com/cangjielanguage/cangjie_docs/tree/release/1.0}{Official documentation},
-\href{https://docs.cangjie-lang.cn/en/docs/1.0.0/user_manual/source_en/concurrency/use_thread.html}{Accessing a thread}.
+\href{https://docs.cangjie-lang.cn/en/docs/1.0.0/user_manual/source_en/concurrency/use_thread.html}{Accessing a thread},
+\href{https://docs.cangjie-lang.cn/en/docs/1.0.0/libs/std/core/core_package_api/core_package_intrinsics.html}{Built-in types}.
+
+\bibitem{ieee754}
+IEEE.
+\emph{IEEE Standard for Floating-Point Arithmetic}.
+\href{https://doi.org/10.1109/IEEESTD.2019.8766229}{IEEE Std 754-2019}, 2019.
+
+\bibitem{floatlib}
+LeanDojo.
+\emph{FloatLib}.
+\href{https://github.com/lean-dojo/FloatLib}{Lean library for floating-point arithmetic}.
+
+\bibitem{fpbench}
+Nasrine Damouche, Matthieu Martel, Pavel Panchekha, Chen Qiu,
+Alexander Sanchez-Stern, and Zachary Tatlock.
+Toward a standard benchmark format and suite for floating-point analysis.
+In \emph{Numerical Software Verification}, LNCS 10152, 63--77, 2017.
+\href{https://fptalks.org/nsv16-paper.pdf}{Paper}.
 
 \bibitem{plotkin2004}
 Gordon D. Plotkin.
@@ -3219,7 +3387,7 @@ $\operatorname{fields}$ as defined in
 Sections~\ref{sec:state} and~\ref{sec:core}.\footnote{\raggedright These definitions specify the executable head rules, their memory updates and binary operators.
   \hd{7}{93}{baseStep and BaseStep},
   \st{34}{47}{memory and field helpers},
-  \sy{204}{219}{binOpEval}.}
+  \fpsrc{Cjr/Syntax.lean}{L219-L276}{binOpEval}.}
 
 \subsubsection*{Functions, bindings, and control}
 \Rule[The Lean clauses for this group of rules are
