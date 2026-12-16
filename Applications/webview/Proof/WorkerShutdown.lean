@@ -94,7 +94,7 @@ theorem fair_shutdown (cost : Entry → Nat) (s : Nat → Loop) (a : Nat → Act
     dsimp [r]; rw [law]
     by_cases w : a u = .work
     · rw [w,(countdown cost (stays _ h)).2]; omega
-    · rw [(other_turn cost (stays _ h) w).2]; exact Nat.le_refl _
+    · rw [(other_turn cost (stays _ h) w).2]
   have mono {u v : Nat} (hu : i ≤ u) (uv : u ≤ v) : r v ≤ r u := by
     induction uv with
     | refl => exact Nat.le_refl _

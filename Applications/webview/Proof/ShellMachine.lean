@@ -44,7 +44,7 @@ theorem local_ok (step : Exceptions.Step a b) (good : ConfigOK a) : ConfigOK b :
     obtain ⟨hr,hk⟩ := split_clean hc parts
     refine ⟨hr,?_,hs⟩
     simpa [List.all_append,List.all_cons,List.all_reverse,List.all_map,
-      Function.comp_def,frame,List.all_eq_true] using
+      Function.comp_def,frame,List.all_eq_true] using!
         And.intro (fun k mem => hk k (.tail _ mem)) (And.intro (hk _ (.head _)) (List.all_eq_true.mp hf))
   | resume =>
     obtain ⟨hk,rest⟩ := Bool.and_eq_true_iff.mp hf

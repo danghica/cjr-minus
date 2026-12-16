@@ -38,8 +38,10 @@ private def storeFact (args : Array Lean.Expr) (type value : Lean.Expr) : MetaM 
   let type ← mkForallFVars args type
   let value ← mkLambdaFVars args value
   let decl := Declaration.thmDecl { name, levelParams := [], type, value }
+  let opts ← getOptions
   let env ← ofExceptKernelException ((← getEnv).addDeclCore
-    (Core.getMaxHeartbeats (← getOptions)).toUSize decl (← readThe Core.Context).cancelTk? true)
+    (Core.getMaxHeartbeats opts).toUSize (maxRecDepth.get opts).toUSize
+    decl (← readThe Core.Context).cancelTk? true)
   setEnv env
   return mkAppN (mkConst name) args
 

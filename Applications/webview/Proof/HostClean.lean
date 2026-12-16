@@ -9,7 +9,7 @@ private theorem request_resolve (h : Host.request t = .resolve name) (good : Thr
   unfold Host.request at h
   split at h <;> cases h
   obtain ⟨hc,_,_⟩ := good
-  simpa [*] using hc
+  simpa [*] using! hc
 
 private theorem request_invoke (h : Host.request t = .invoke tag args) (good : ThreadOK t) :
     nameOK tag = true := by
@@ -53,7 +53,7 @@ theorem host_ok (h : Host.transition m tid i = some (n,a)) (good : WorldOK m.wor
       omega
     · intro eq
       apply ok.1
-      cases name with | mk cs => exact congrArg String.mk (congrArg (fun (s : String) => s.toList.drop 9) eq)
+      exact (String.append_right_inj "$webview:").mp eq
   · rename_i tag args req
     split at h
     · rename_i name op found
@@ -106,7 +106,7 @@ theorem event_own (good : WorldOK m.world) (h : Host.event m tid index = some ev
   case h_9 =>
     dsimp only at h
     split at h <;> cases h
-    exact accesses_own (by simpa [*] using hc)
+    exact accesses_own (by simpa [*] using! hc)
   case h_10 => cases h
 
 end Cjr.Webview.Shell

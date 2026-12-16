@@ -4,7 +4,7 @@ namespace Cjr.Concurrent.Verification
 
 local instance : LawfulBEq ThreadId where
   eq_of_beq := by rintro ⟨a⟩ ⟨b⟩ h; exact congrArg ThreadId.mk (of_decide_eq_true h)
-  rfl := by rintro ⟨a⟩; exact decide_eq_true rfl
+  rfl := by rintro ⟨a⟩; exact decide_eq_true (rfl : a = a)
 
 
 /-- Discharge disjoint accesses before asking for a happens-before path. -/

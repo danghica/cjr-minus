@@ -53,9 +53,13 @@ private theorem edit_preserves (found : captionAt k ws = some c)
     obtain ⟨_,_,rest⟩ := Option.bind_eq_some_iff.mp done
     cases kind : w.kind <;> simp only [kind] at rest
     all_goals
-      obtain ⟨_,_,eq⟩ := Option.bind_eq_some_iff.mp rest
-      cases eq
-      exact caption_append found
+      first
+      | change some (ws ++ [w]) = some ws' at rest
+        cases rest
+        exact caption_append found
+      | obtain ⟨_,_,eq⟩ := Option.bind_eq_some_iff.mp rest
+        cases eq
+        exact caption_append found
   | text target cap =>
     rw [caption_modify (f := fun w => some {w with caption := cap}) _ done]
     · exact found

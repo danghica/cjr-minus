@@ -92,7 +92,7 @@ theorem rawCell_mem {p q : Loc} (inside : p ≤ q ∧ q < p+(n:Nat)) :
   apply List.mem_map.mpr
   refine ⟨(q-p).toNat,List.mem_range.mpr ?_,?_⟩
   · simp only [Loc] at *; omega
-  · simp [Int.toNat_of_nonneg difference]; simp only [Loc] at *; omega
+  · simp [Int.toNat_of_nonneg difference]
 
 theorem head_frame (h : baseStep e s = some (r,z)) : FootprintFrame s z (Race.accesses tid s e) := by
   cases head_change h with
@@ -125,7 +125,7 @@ theorem head_frame (h : baseStep e s = some (r,z)) : FootprintFrame s z (Race.ac
       have sizes := hv.symm.trans live.size
       injection sizes with sizes
       apply out _ self
-      simpa only [sizes] using self
+      simpa only [Separation.Block.contains, sizes] using self
     refine ⟨?_,?_⟩
     · rw [FMap.lookup_erase_ne _ _ _ (by simpa using diff)]; exact live.size
     · intro q inside
@@ -187,7 +187,7 @@ theorem host_footprint (h : Host.transition m tid i = some (n,a)) :
     · cases step
     · obtain ⟨t,ht,ha⟩ := Option.bind_eq_some_iff.mp step
       have one := advance_sound ha
-      simpa only [Host.event,ht,Option.bind_some] using frame_event (ix := ix) one
+      simpa only [Host.event,ht,Option.bind_some] using! frame_event (ix := ix) one
   simp only [Host.transition,bind,Option.bind_eq_some_iff] at h
   obtain ⟨_,_,t,_,h⟩ := h
   split at h
@@ -221,7 +221,7 @@ theorem frames_of_separation {source : Linked.Source program}
   have out := separate next later (Separation.event m.memory t ev.action ev.accesses) (.head _) c.block issued
   change Avoids c.block ev.accesses at out
   unfold ev fallback at out
-  cases h : Host.event m.core t m.memory.history.length <;> simpa [h] using out
+  cases h : Host.event m.core t m.memory.history.length <;> simpa [h, Separation.event] using out
 
 /-- A caller that respects private addresses automatically gets the full
 readability guarantee for literal captions, with no byte-lifetime premise. -/

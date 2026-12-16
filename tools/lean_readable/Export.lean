@@ -10,7 +10,7 @@ namespace LeanReadable
 
 def excerpt (src : String) (s : Syntax) : String :=
   match s.getRange? with
-  | some r => src.extract r.start r.stop
+  | some r => String.Pos.Raw.extract src r.start r.stop
   | none => ""
 
 def indent (s : String) := "  " ++ s.replace "\n" "\n  "
@@ -43,9 +43,9 @@ partial def term (src : String) (s : Syntax) : String := Id.run do
   if k == `«term¬_» then return "not (" ++ sub s[1] ++ ")"
   if k == ``Parser.Term.forall || k == `«term∃_,_» || k == `Lean.«term∀__,_» || k == `Lean.«term∃__,_» then
     let last := s.getNumArgs - 1
-    let bound := src.extract (s[0].getTailPos?.getD 0) (s[last-1].getPos?.getD 0)
+    let bound := String.Pos.Raw.extract src (s[0].getTailPos?.getD 0) (s[last-1].getPos?.getD 0)
     let prefixText := if s[0].getAtomVal == "∀" then "for every " else "there exists "
-    return "(" ++ prefixText ++ bound.trim ++ ", " ++ sub s[last] ++ ")"
+    return "(" ++ prefixText ++ bound.trimAscii.toString ++ ", " ++ sub s[last] ++ ")"
   -- Keep delimiters, field names, literals and whitespace in source notation.
   -- Recurse only through ordinary term containers, never through quoted syntax.
   if k == nullKind || k == ``Parser.Term.tuple || k == `«term[_]» ||
@@ -60,9 +60,9 @@ partial def term (src : String) (s : Syntax) : String := Id.run do
     let mut out := ""
     for child in s.getArgs do
       if let some cr := child.getRange? then
-        out := out ++ src.extract pos cr.start ++ sub child
+        out := out ++ String.Pos.Raw.extract src pos cr.start ++ sub child
         pos := cr.stop
-    return out ++ src.extract pos r.stop
+    return out ++ String.Pos.Raw.extract src pos r.stop
   return excerpt src s
 
 /-- Pretty printing first recovers Lean's notation and hygienic binder names.
@@ -173,7 +173,7 @@ def renderDecl (ctx : Parser.InputContext) (ns : Name) (s : Syntax) : MetaM (Opt
   let sourceEnd := if kw == "theorem" then sigEnd else d.getTailPos?.getD sigEnd
   let modifiers := s[0].getArgs.extract 1 s[0].getNumArgs
   let start := (modifiers.findSome? (·.getPos?)) <|> d.getPos?
-  let source := src.extract (start.getD 0) sourceEnd
+  let source := String.Pos.Raw.extract src (start.getD 0) sourceEnd
   let kind := if kw == "def" then "definition" else if kw == "abbrev" then "abbreviation" else kw
   let mut lines := #[kind ++ " " ++ name.toString]
   if kw == "theorem" then

@@ -33,7 +33,7 @@ permitted set and verifies the expected number of native exception diagnostics.
 The [recorded Cangjie 1.0.5 results](../../tests/conformance/cangjie-1.0.5/checked-emission.json)
 include source hashes and the observed thread outcomes.
 
-Run from the repository root with Lean 4.24.0 and Cangjie 1.0.5 available.
+Run from the repository root with the Lean version in `lean-toolchain` and Cangjie 1.0.5 available.
 Set `CJC` to the compiler executable if it is outside the search path.
 
 ```sh

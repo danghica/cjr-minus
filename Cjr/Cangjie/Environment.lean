@@ -113,10 +113,10 @@ def withFutureClass (env : Env) (x : String) (payload : Option String) : Env :=
 
 /-- Recover the component type from a native Future signature. -/
 def futurePayload (name : String) : Option String := do
-  let outer := name.trim
+  let outer := name.trimAscii.toString
   let start ← (outer.splitOn "<").head?
-  guard (start.trim == "Future" && outer.endsWith ">")
-  let payload := ((outer.drop (start.length + 1)).dropRight 1).trim
+  guard (start.trimAscii.toString == "Future" && outer.endsWith ">")
+  let payload := ((outer.drop (start.length + 1)).dropEnd 1).trimAscii.toString
   guard (!payload.isEmpty)
   return payload
 
@@ -124,6 +124,9 @@ private def commonResult (left right : Option String) : Option String :=
   if left == some "Nothing" then right
   else if right == some "Nothing" || left == right then left
   else none
+
+def isFloatType (name : String) : Bool :=
+  ["Float16", "Float32", "Float64"].contains name
 
 def catchEnv (env : Env) (types : List String) : Binder → Env
   | none => env
@@ -136,7 +139,16 @@ def sourceType (env : Env) : Expr → Option String
   | .var x => (assoc x env.ty).filter (!·.isEmpty) <|>
       (assoc x env.futureClasses).map (fun t => "Future<" ++ t ++ ">")
   | .val (.lit (.int _)) => some "Int64"
+  | .val (.lit (.float16 _)) => some "Float16"
+  | .val (.lit (.float32 _)) => some "Float32"
+  | .val (.lit (.float64 _)) => some "Float64"
   | .val (.lit (.bool _)) => some "Bool"
+  | .binOp op a b => do
+    let ty ← (commonResult (sourceType env a) (sourceType env b)).filter isFloatType
+    match op with
+    | .plus | .minus | .mul | .div => some ty
+    | .eq | .le => some "Bool"
+    | _ => none
   | .val (.lit .unit) | .unlockE _ | .lockE _ none => some "Unit"
   | .exceptionNew name => some name
   | .mutexNew => some "Mutex"

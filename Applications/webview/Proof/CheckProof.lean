@@ -47,7 +47,8 @@ run_cmd do
         | .axiomInfo _ => throwError "Unexpected axiom {name}"
         | .thmInfo _ => roots := roots.push name
         | _ => pure ()
-  let (_, result) := ((roots.forM CollectAxioms.collect).run env).run {}
-  let extra := result.axioms.filter (fun a => !#[``propext, ``Quot.sound, ``Classical.choice].contains a)
-  unless extra.isEmpty do throwError "Unexpected proof dependencies {extra}"
+  for name in roots do
+    let axioms ← collectAxioms name
+    let extra := axioms.filter (fun a => !#[``propext, ``Quot.sound, ``Classical.choice].contains a)
+    unless extra.isEmpty do throwError "{name} uses unexpected assumptions {extra}"
   logInfo m!"Audited {roots.size} webview theorems"

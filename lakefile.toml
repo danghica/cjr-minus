@@ -2,6 +2,11 @@ name = "cjrminus"
 version = "0.1.0"
 defaultTargets = ["Cjr"]
 
+[[require]]
+name = "floatlib"
+git = "https://github.com/lean-dojo/FloatLib.git"
+rev = "b8cb1416a39d903b42bdef15e0e85a195c1129d9"
+
 [[lean_lib]]
 name = "Cjr"
 

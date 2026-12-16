@@ -100,7 +100,7 @@ private def validFutureArguments : List String → Bool
 private def checkSourceType (name : String) : List String :=
   let spaced := ["<", ">", ",", "(", ")", "[", "]", "?", ":"].foldl
     (fun (s : String) token => s.replace token (" " ++ token ++ " ")) (name.replace "->" " → ")
-  let tokens := (spaced.split Char.isWhitespace).filter (!·.isEmpty)
+  let tokens := ((spaced.split Char.isWhitespace).filter (!·.isEmpty)).toList.map String.Slice.toString
   if tokens.contains "Error" then ["runtime Error is outside the exception fragment"]
   else if !validFutureArguments tokens then ["Future requires one payload type: " ++ name]
   else []

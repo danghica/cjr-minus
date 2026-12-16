@@ -142,8 +142,8 @@ theorem values_get {i : Nat} (hs : values vs) (found : vs[i]? = some v) : value 
     | succ i => exact ih (Bool.and_eq_true_iff.mp hs).2 (by simpa using found)
 
 theorem bin_val (h : binOpEval op v u = some r) : value r := by
-  unfold binOpEval at h
-  split at h <;> (try split at h) <;> cases h <;> rfl
+  cases op <;> unfold binOpEval at h <;> split at h <;>
+    (try split at h) <;> cases h <;> rfl
 
 structure HeapFrame (s z : State) : Prop where
   raw : z.raw = s.raw

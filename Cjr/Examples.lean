@@ -84,6 +84,33 @@ example : intAnd (-1) 5 = 5 := by rfl
 example : intAnd (-3) (-6) = -8 := by rfl
 example : intAnd 5 (-3) = 5 := by rfl
 
+-- IEEE arithmetic shares the existing evaluation steps and preserves the operand width.
+example : binOpEval .plus (.lit (.float16 0x3c00)) (.lit (.float16 0x1000)) =
+    some (.lit (.float16 0x3c00)) := by rfl
+example : binOpEval .minus (.lit (.float32 0x3f800001)) (.lit (.float32 0x3f800000)) =
+    some (.lit (.float32 0x34000000)) := by rfl
+example : binOpEval .mul (.lit (.float16 0x7bff)) (.lit (.float16 0x4000)) =
+    some (.lit (.float16 0x7c00)) := by rfl
+example : binOpEval .div (.lit (.float64 0x3ff0000000000000)) (.lit (.float64 0x8000000000000000)) =
+    some (.lit (.float64 0xfff0000000000000)) := by rfl
+example : binOpEval .div (.lit (.float32 0)) (.lit (.float32 0)) =
+    some (.lit (.float32 0x7fc00000)) := by rfl
+example : binOpEval .eq (.lit (.float16 0x8000)) (.lit (.float16 0)) =
+    some (.lit (.bool true)) := by rfl
+example : binOpEval .le (.lit (.float32 0x7fc00001)) (.lit (.float32 0x7fc00001)) =
+    some (.lit (.bool false)) := by rfl
+example : binOpEval .eq (.lit (.float64 0x7ff8000000000001)) (.lit (.float64 0x7ff8000000000001)) =
+    some (.lit (.bool false)) := by rfl
+example : binOpEval .plus (.lit (.float32 1)) (.lit (.float32 1)) =
+    some (.lit (.float32 2)) := by rfl
+example : binOpEval .plus (.lit (.float16 0)) (.lit (.float32 0)) = none := by rfl
+example : binOpEval .rem (.lit (.float64 0)) (.lit (.float64 0)) = none := by rfl
+example : (match run 20
+    (.letE (some "half") (.val (.lit (.float16 0x3c00)))
+      (.binOp .plus (.var "half") (.var "half"))) stateInit with
+    | .done (.lit (.float16 bits)) _ => some bits
+    | _ => none) = some 0x4000 := by rfl
+
 -- Invalid operations stay stuck. Pointer offset itself is intentionally unchecked.
 example : isStuck (run 10 (.alloc (int 0)) stateInit) = true := by rfl
 example : isStuck (run 10 (.alloc (int (-1))) stateInit) = true := by rfl

@@ -74,7 +74,8 @@ From the repository root with the pinned Lean toolchain on your path, run:
 ```sh
 lake build Cjr.Cangjie.Emit
 mkdir -p .lake/webview
-export LEAN_PATH="$PWD/.lake/webview:$PWD/.lake/build/lib/lean"
+project_lean_path=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$PWD/.lake/webview:$project_lean_path"
 cd Applications/webview
 lean -o ../../.lake/webview/Webview.olean Webview.lean
 lean --run Controls.lean controls.cj

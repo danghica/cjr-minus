@@ -42,7 +42,7 @@ theorem realizes_thread_choices (wanted : Nat → ThreadId) :
   refine ⟨fun i => legalize (fun _ _ => wanted i),fun _ => legalize_legal _,?_⟩
   intro i prev first rest mem
   have hit : (first :: rest).any (fun t => decide (t = wanted i)) = true :=
-    List.any_eq_true.mpr ⟨wanted i,mem,decide_eq_true rfl⟩
+    List.any_eq_true.mpr ⟨wanted i, mem, decide_eq_true (rfl : wanted i = wanted i)⟩
   simp only [legalize,hit,↓reduceIte]
 
 def workerFirst (worker : Nat) : Scheduler := fun _ cs =>

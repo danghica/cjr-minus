@@ -61,7 +61,9 @@ theorem lift_check (found : w.threads.lookup tid = some t)
     Accepts P (checkedStep h tid w) := by
   obtain ⟨valid, ok⟩ := ok
   have noInvalid : invalidAccess w tid = none := by
-    simpa [invalidAccess, found, invalidLocal, shared] using valid
+    change (w.threads.lookup tid).bind (invalidLocal w) = none
+    rw [found]
+    exact valid
   have sameEvent : eventFor (shared w) tid t h.length = eventFor w tid t h.length := rfl
   unfold checkedStep step
   split

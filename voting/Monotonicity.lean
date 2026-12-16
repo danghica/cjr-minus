@@ -40,13 +40,15 @@ def raisedSorted : List (List Nat) :=
   [[0,1,2],[0,1,2],[0,2,1],[1,0,2],[1,0,2],[2,1,0],[2,1,0]]
 
 theorem original_canonical : canonicalBallots original = original := by
-  apply List.mergeSort_of_sorted
+  unfold canonicalBallots
+  apply List.mergeSort_of_pairwise
   decide
 
 theorem raised_canonical : canonicalBallots raised = raisedSorted := by
   have hp : raised.Perm raisedSorted := by decide
   rw [canonicalBallots_eq_of_perm hp]
-  apply List.mergeSort_of_sorted
+  unfold canonicalBallots
+  apply List.mergeSort_of_pairwise
   decide
 
 def observed (bs : List (List Nat)) : Option Int :=

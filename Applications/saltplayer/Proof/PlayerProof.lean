@@ -71,11 +71,14 @@ theorem insert_correct (hp : Represents s p xs) (hb : Bounded s) (i : Nat) (x : 
       exact new_cons (value _ _) (new_cons (value _ _) (new_cons (value _ _) (new_nil _ _)))
     · simpa [insertModel] using cons_rep hp hb
   | succ i ih =>
+    have notNonpositive : ¬ (i : Int) + 1 ≤ 0 := by omega
+    have test : Evaluates (le (n (i+1)) (n 0)) s (.lit (.bool false)) s := by
+      simpa only [notNonpositive, decide_false] using le_eval (i+1) 0 s
     cases hp with
     | nil hf =>
       refine ⟨s.next, nodeState s true x (reference p), ?_, ?_, Preserves.node hb⟩
       · apply steps_trans (insert_unfold _ _ _ _)
-        apply Evaluates.if_false (by simpa using le_eval (i+1) 0 s)
+        apply Evaluates.if_false test
         apply Evaluates.if_false (field (value _ _) hf)
         exact new_cons (value _ _) (new_cons (value _ _) (new_cons (value _ _) (new_nil _ _)))
       · simpa [insertModel] using cons_rep (Represents.nil hf) hb
@@ -83,7 +86,7 @@ theorem insert_correct (hp : Represents s p xs) (hb : Bounded s) (i : Nat) (x : 
       obtain ⟨r,t,he,hr,hpres⟩ := ih ht hb
       refine ⟨t.next, nodeState t true a (reference r), ?_, ?_, hpres.trans (Preserves.node hpres.bounded)⟩
       · apply steps_trans (insert_unfold _ _ _ _)
-        apply Evaluates.if_false (by simpa using le_eval (i+1) 0 s)
+        apply Evaluates.if_false test
         apply Evaluates.if_true (field (value _ _) hf)
         apply new_cons (value _ _)
         apply new_cons (field (value _ _) hv)
@@ -197,15 +200,15 @@ theorem position_exec (size index : Int) (s : State) :
   apply Evaluates.letE (struct_field _ (i := 1) (by rfl) s)
   change Evaluates (positionBranch size index) s _ s
   by_cases hs : size ≤ 0
-  · simpa [positionModel,hs] using Evaluates.if_true (by simpa [hs] using le_eval size 0 s) (value (.lit (.int (-1))) s)
+  · simpa [positionModel,hs] using! Evaluates.if_true (by simpa [hs] using le_eval size 0 s) (value (.lit (.int (-1))) s)
   · apply Evaluates.if_false (by simpa [hs] using le_eval size 0 s)
     by_cases hi : index ≤ 0
-    · simpa [positionModel,hs,hi] using Evaluates.if_true (by simpa [hi] using le_eval index 0 s) (value (.lit (.int 0)) s)
+    · simpa [positionModel,hs,hi] using! Evaluates.if_true (by simpa [hi] using le_eval index 0 s) (value (.lit (.int 0)) s)
     · apply Evaluates.if_false (by simpa [hi] using le_eval index 0 s)
       by_cases he : size ≤ index
       · apply Evaluates.if_true (by simpa [he] using le_eval size index s)
-        simpa [positionModel,hs,hi,he] using binop (value (.lit (.int size)) s) (value (.lit (.int 1)) s) (op := .minus) (by rfl)
-      · simpa [positionModel,hs,hi,he] using Evaluates.if_false (by simpa [he] using le_eval size index s) (value (.lit (.int index)) s)
+        simpa [positionModel,hs,hi,he] using! binop (value (.lit (.int size)) s) (value (.lit (.int 1)) s) (op := .minus) (by rfl)
+      · simpa [positionModel,hs,hi,he] using! Evaluates.if_false (by simpa [he] using le_eval size index s) (value (.lit (.int index)) s)
 
 def statusModel (old event : Int) : Int :=
   if event = 0 then 0 else if event = 1 then 1 else if event = 2 then (if old = 1 then 2 else old) else old
@@ -250,22 +253,22 @@ theorem status_exec (old event : Int) (s : State) :
   apply Evaluates.letE (struct_field _ (i := 0) (by rfl) s)
   apply Evaluates.letE (struct_field _ (i := 1) (by rfl) s)
   by_cases h0 : event = 0
-  · apply Evaluates.if_true (by simpa [h0] using eq_eval event 0 s)
-    simpa [statusModel,h0] using value (.lit (.int 0)) s
-  · apply Evaluates.if_false (by simpa [h0] using eq_eval event 0 s)
+  · apply Evaluates.if_true (by simpa [h0] using! eq_eval event 0 s)
+    simpa [statusModel,h0] using! value (.lit (.int 0)) s
+  · apply Evaluates.if_false (by simpa [h0] using! eq_eval event 0 s)
     by_cases h1 : event = 1
-    · apply Evaluates.if_true (by simpa [h1] using eq_eval event 1 s)
-      simpa [statusModel,h0,h1] using value (.lit (.int 1)) s
-    · apply Evaluates.if_false (by simpa [h1] using eq_eval event 1 s)
+    · apply Evaluates.if_true (by simpa [h1] using! eq_eval event 1 s)
+      simpa [statusModel,h0,h1] using! value (.lit (.int 1)) s
+    · apply Evaluates.if_false (by simpa [h1] using! eq_eval event 1 s)
       by_cases h2 : event = 2
-      · apply Evaluates.if_true (by simpa [h2] using eq_eval event 2 s)
+      · apply Evaluates.if_true (by simpa [h2] using! eq_eval event 2 s)
         by_cases ho : old = 1
-        · apply Evaluates.if_true (by simpa [ho] using eq_eval old 1 s)
-          simpa [statusModel,h0,h1,h2,ho] using value (.lit (.int 2)) s
-        · apply Evaluates.if_false (by simpa [ho] using eq_eval old 1 s)
-          simpa [statusModel,h0,h1,h2,ho] using value (.lit (.int old)) s
-      · apply Evaluates.if_false (by simpa [h2] using eq_eval event 2 s)
-        simpa [statusModel,h0,h1,h2] using value (.lit (.int old)) s
+        · apply Evaluates.if_true (by simpa [ho] using! eq_eval old 1 s)
+          simpa [statusModel,h0,h1,h2,ho] using! value (.lit (.int 2)) s
+        · apply Evaluates.if_false (by simpa [ho] using! eq_eval old 1 s)
+          simpa [statusModel,h0,h1,h2,ho] using! value (.lit (.int old)) s
+      · apply Evaluates.if_false (by simpa [h2] using! eq_eval event 2 s)
+        simpa [statusModel,h0,h1,h2] using! value (.lit (.int old)) s
 
 -- The native export uses exactly the proof subjects, not an alternative body.
 example : (SaltPlayer.program.fns[9]).body = insertBody := by rfl

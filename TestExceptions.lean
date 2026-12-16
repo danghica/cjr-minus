@@ -1,7 +1,7 @@
 import Cjr.Exceptions.Examples
 import Cjr.Examples
 import Lean.Data.Json
-open Lean
+open Lean (toJson)
 open Cjr
 open Cjr.Exceptions.Examples
 

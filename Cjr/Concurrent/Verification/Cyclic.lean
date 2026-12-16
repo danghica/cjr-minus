@@ -69,7 +69,9 @@ theorem finite_invariant (graph : List Position) (policy : Option Scheduler) (P 
           | none => exact mem
           | some s => have eq := sched 0 s rfl; simp [picks,eq,who]
         have legalTest : (k :: ks).contains who = true :=
-          List.contains_iff_exists_mem_beq.mpr ⟨who,mem,by cases who with | mk i => exact decide_eq_true rfl⟩
+          List.contains_iff_exists_mem_beq.mpr ⟨who, mem, by
+            cases who with
+            | mk i => exact decide_eq_true (rfl : i = i)⟩
         have options : Every (EdgeIn graph p) (picks policy p (k :: ks)) := by simpa [Row,h,cs] using row
         obtain ⟨q,inGraph,previous,edge⟩ := options.get picked
         have next := ih inGraph (sc := fun i => sc (i+1)) (fun i => legal (i+1)) (fun i => sched (i+1))

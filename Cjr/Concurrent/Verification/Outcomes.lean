@@ -119,7 +119,9 @@ theorem allChoices (P) (rank) (w : World) (mode) (first : ThreadId) (rest)
     have mem := legal 0 prev first rest
     have test : (first :: rest).contains (sc 0 prev (first :: rest)) = true := by
       apply List.contains_iff_exists_mem_beq.mpr
-      exact ⟨_,mem,by cases sc 0 prev (first :: rest) with | mk i => exact decide_eq_true rfl⟩
+      exact ⟨_, mem, by
+        cases sc 0 prev (first :: rest) with
+        | mk i => exact decide_eq_true (rfl : i = i)⟩
     simp only [runSeries,active,enabled',test,↓reduceIte]
     have ok := chosen checks mem h compatible
     cases result : checkedStep h (sc 0 prev (first :: rest)) w with

@@ -74,6 +74,30 @@ HARNESSES = {
     "class_upd": "if (classBump() == 0) { 0 } else { 1 }",
     "vtable": "if (run() == 1) { 0 } else { 1 }",
     "factorial": "if (fact(5) == 120) { 0 } else { 1 }",
+    "floats": """
+let halfOne = Float16.fromBits(0x3c00u16)
+let midpointIncrement = Float16.fromBits(0x1000u16)
+let halfMax = Float16.fromBits(0x7bffu16)
+let halfTwo = Float16.fromBits(0x4000u16)
+let singleOne = Float32.fromBits(0x3f800000u32)
+let singleNext = Float32.fromBits(0x3f800001u32)
+let doubleOne = Float64.fromBits(0x3ff0000000000000u64)
+let doubleZero = Float64.fromBits(0u64)
+let doubleNegativeZero = Float64.fromBits(0x8000000000000000u64)
+let nan = nanDouble()
+let invalid = divideDouble(doubleZero, doubleZero)
+let ok = addHalf(halfOne, midpointIncrement).toBits() == 0x3c00u16 &&
+    multiplyHalf(halfMax, halfTwo).toBits() == 0x7c00u16 &&
+    subtractSingle(singleNext, singleOne).toBits() == 0x34000000u32 &&
+    divideDouble(doubleOne, doubleNegativeZero).toBits() == 0xfff0000000000000u64 &&
+    negativeZeroHalf().toBits() == 0x8000u16 &&
+    equalHalf(negativeZeroHalf(), Float16.fromBits(0u16)) &&
+    minSubnormalSingle().toBits() == 1u32 &&
+    nan.toBits() == 0x7ff8000000000042u64 &&
+    !lessEqualDouble(nan, doubleOne) && !lessEqualDouble(invalid, invalid) &&
+    lessEqualDouble(doubleNegativeZero, doubleOne)
+if (ok) { 0 } else { 1 }
+""",
     "parameter_shadowing": "if (x(7) == 7) { 0 } else { 1 }",
     "strict_and": "if (strictAnd() == 1) { 0 } else { 1 }",
     "counter": "if (runCounter() == 5) { 0 } else { 1 }",

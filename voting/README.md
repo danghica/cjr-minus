@@ -53,7 +53,7 @@ See [the multi-choice API, behavior and proof scope](TOP_CHOICES.md).
 - `monotonicity_checks.cj`: generated native checks of the two counterexample
   elections, verifying that raising winner 0 produces winner 1.
 
-After building the parent project with Lean 4.24.0 (`lake build`), run here:
+After building the parent project with its pinned Lean toolchain (`lake build`), run here:
 
 ```sh
 sh check.sh

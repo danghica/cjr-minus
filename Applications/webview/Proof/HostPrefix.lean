@@ -40,7 +40,7 @@ theorem stepsUntil_prefix (stop tid i n s) : Prefix s (stepsUntil stop tid i n s
   induction n generalizing s with
   | zero => exact .refl
   | succ n ih =>
-    simp only [stepsUntil]
+    rw [stepsUntil.eq_2]
     split
     · exact .refl
     · split

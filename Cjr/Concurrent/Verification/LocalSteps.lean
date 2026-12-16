@@ -6,7 +6,9 @@ def frameWorld (base : World) (ts : FMap ThreadId Thread) : World := {base with 
 
 theorem invalidAt (w : World) (k : ThreadId) (t : Thread) (found : w.threads.lookup k = some t)
     (valid : invalidLocal w t = none) : invalidAccess w k = none := by
-  simpa [invalidAccess,found,invalidLocal] using valid
+  change (w.threads.lookup k).bind (invalidLocal w) = none
+  rw [found]
+  exact valid
 
 theorem stepAt (w : World) (k : ThreadId) (t : Thread) (n : Option World)
     (active : mainResult w = none) (found : w.threads.lookup k = some t)
@@ -29,6 +31,10 @@ theorem skipThread (w : World) (k : ThreadId) (ks yes : List ThreadId)
 /-- Reconstruct the scheduler's enabled list from the checked per-thread flags. -/
 theorem enabledAt (w : World) (ks yes : List ThreadId) (active : mainResult w = none)
     (keys : w.threads.map Prod.fst = ks) (good : ks.filter (testThread w) = yes) : enabled w = yes := by
-  simpa [enabled,active,keys,testThread] using good
+  unfold enabled
+  rw [active]
+  change (w.threads.map Prod.fst).filter (testThread w) = yes
+  rw [keys]
+  exact good
 
 end Cjr.Concurrent.Verification

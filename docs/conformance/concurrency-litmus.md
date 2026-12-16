@@ -21,7 +21,7 @@ The full repository check passed with Lean 4.24.0. The existing native suite als
 
 ## Reproduce
 
-Run from the repository root with Lean 4.24.0 and Cangjie 1.0.5. Set `CJC` to the compiler executable if it is outside the search path.
+Run from the repository root with the Lean version in `lean-toolchain` and Cangjie 1.0.5. Set `CJC` to the compiler executable if it is outside the search path.
 
 ```sh
 sh scripts/check.sh

@@ -37,7 +37,10 @@ def main():
     }))
     run(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", bundle.parent])
     run(["lake", "build", "Cjr.LinkedList.Export"])
-    env = dict(os.environ, LEAN_PATH=f"{OUT}:{ROOT / '.lake/build/lib/lean'}")
+    project_lean_path = subprocess.check_output(
+        ["lake", "env", "printenv", "LEAN_PATH"], cwd=ROOT, text=True
+    ).strip()
+    env = dict(os.environ, LEAN_PATH=f"{OUT}{os.pathsep}{project_lean_path}")
     run(["lean", "-o", OUT / "Webview.olean", ROOT / "Applications/webview/Webview.lean"], env=env)
     run(["lean", "-o", OUT / "Player.olean", APP / "Player.lean"], env=env)
     run(["lean", "--run", APP / "Player.lean", OUT / "player.cj"], env=env)

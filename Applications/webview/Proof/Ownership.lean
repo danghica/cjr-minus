@@ -109,9 +109,9 @@ theorem invert (h : Typed rs t (fillItem ctx e) k) :
     ∃ j, Typed rs t e j ∧ Post rs t ctx j k := by
   cases ctx <;> simp only [fillItem] at h <;> cases h
   case letCtx.letE a b =>
-    exact ⟨_,a,fun _ sub _ hv => .letE (.val hv) (fun _ ext => b _ (sub.trans ext))⟩
+    exact ⟨_,a,fun _ sub _ hv => .letE (.val hv) (fun _ ext => b _ (List.Subset.trans sub ext))⟩
   case varBindCtx.varBind a b =>
-    exact ⟨_,a,fun _ sub _ hv => .varBind (.val hv) (fun _ ext => b _ (sub.trans ext))⟩
+    exact ⟨_,a,fun _ sub _ hv => .varBind (.val hv) (fun _ ext => b _ (List.Subset.trans sub ext))⟩
   case popCtx.pop a => exact ⟨_,a,fun _ _ _ hv => .pop (.val hv)⟩
   case stackLoadCtx.stackLoad a => exact ⟨_,a,fun _ _ _ hv => .stackLoad (.val hv)⟩
   case stackAssignL.stackAssign a b => exact ⟨_,a,fun _ sub _ hv => .stackAssign (.val hv) (b.weaken sub)⟩
@@ -150,7 +150,7 @@ inductive Frames (rs : Palette) (t : ThreadId) : List Frame → Kind → Prop wh
 theorem Frames.weaken (sub : rs ⊆ ss) (f : Frames rs t fs k) : Frames ss t fs k := by
   induction f with
   | done => exact .done
-  | ctx p _ ih => exact .ctx (fun _ ext => p _ (sub.trans ext)) ih
+  | ctx p _ ih => exact .ctx (fun _ ext => p _ (List.Subset.trans sub ext)) ih
   | handler h _ ih => exact .handler (h.weaken sub) ih
   | finallyF _ ih => exact .finallyF ih
 

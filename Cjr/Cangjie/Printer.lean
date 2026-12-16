@@ -14,6 +14,9 @@ def sym : BinOp → String
 def lit : Lit → String
   | .int n => toString n
   | .float n => toString n ++ ".0"
+  | .float16 bits => s!"Float16.fromBits({bits.toNat}u16)"
+  | .float32 bits => s!"Float32.fromBits({bits.toNat}u32)"
+  | .float64 bits => s!"Float64.fromBits({bits.toNat}u64)"
   | .bool true => "true" | .bool false => "false" | .unit => "()"
   | .null => "CPointer<Int64>()"
   | .ptr _ => unsupported "raw address literal"
@@ -34,6 +37,15 @@ def asOperand (ind : String) (e : Expr) (text : String) : String :=
 def checkedReceiver (env : Env) (e : Expr) (valid : String → Bool) (expected text : String) : String :=
   if env.checked && (sourceType env e).any (fun t => t != "Nothing" && !valid t) then unsupported ("expected " ++ expected)
   else text
+
+private def floatBinOpError (op : BinOp) (left right : Option String) : Option String := do
+  let ty ← left.filter isFloatType <|> right.filter isFloatType
+  let incompatible (name : String) := name != ty && name != "Nothing"
+  if left.any incompatible || right.any incompatible then
+    return "floating-point operands must have the same type"
+  match op with
+  | .plus | .minus | .mul | .div | .eq | .le => none
+  | _ => some "floating-point operator"
 
 def optionTag (vs : List Val) (es : List Expr) : Option Bool :=
   match vs,es with
@@ -134,16 +146,18 @@ def ex (env : Env) (ind : String) (e : Expr) : String :=
       else "if (" ++ ex env ind c ++ ") {\n" ++ ind2 ++ ex env ind2 a ++ nl ++ ind ++
         "} else {\n" ++ ind2 ++ ex env ind2 b ++ nl ++ ind ++ "}"
     | .whileE c b => "while (" ++ ex env ind c ++ ") {\n" ++ ind2 ++ ex env ind2 b ++ nl ++ ind ++ "}"
-    | .binOp .and a b =>
-      if env.strictAnd then
+    | .binOp op a b =>
+      let problem := if env.checked then floatBinOpError op (sourceType env a) (sourceType env b) else none
+      if let some error := problem then
+        unsupported error
+      else if env.strictAnd && op == .and then
         "({ cjrLeft: Bool, cjrRight: Bool => cjrLeft && cjrRight })(" ++
         asArg ind a (ex env (argIndent ind a) a) ++ ", " ++
         asArg ind b (ex env (argIndent ind b) b) ++ ")"
-      else asOperand ind a (ex env (operandIndent ind a) a) ++ sym .and ++
-        asOperand ind b (ex env (operandIndent ind b) b)
-    | .binOp .refEq a b => "refEq(" ++ asArg ind a (ex env (argIndent ind a) a) ++ ", " ++
+      else if op == .refEq then
+        "refEq(" ++ asArg ind a (ex env (argIndent ind a) a) ++ ", " ++
         asArg ind b (ex env (argIndent ind b) b) ++ ")"
-    | .binOp op a b => asOperand ind a (ex env (operandIndent ind a) a) ++ sym op ++
+      else asOperand ind a (ex env (operandIndent ind a) a) ++ sym op ++
         asOperand ind b (ex env (operandIndent ind b) b)
     | .alloc n => "unsafe { CPointer<Int64>(calloc(UIntNative(" ++ ex env ind n ++ "), UIntNative(8))) }"
     | .free p => "unsafe { free(CPointer<Unit>(" ++ ex env ind p ++ ")) }"
@@ -325,8 +339,8 @@ def printProgUsing (strictAnd : Bool) (rules : CopyRules) (p : Prog) : String :=
   catAll ((p.fns.filter (·.owner.isNone)).map (fun k => nl ++ printFn env "" k)) ++
   "\nmain(): Unit {\n    " ++ ex env "    " p.main ++ "\n}\n"
   -- Scan type names in both generated expressions and caller-supplied signatures.
-  let names := source.split (fun c => !(c.isAlphanum || c == '_'))
-  if names.contains "Mutex" || names.contains Exceptions.illegalSynchronization then
+  let names := (source.split (fun c => !(c.isAlphanum || c == '_'))).toList
+  if names.contains "Mutex".toSlice || names.contains Exceptions.illegalSynchronization.toSlice then
     "import std.sync.*\n\n" ++ source
   else source
 def printProgWith (rules : CopyRules) (p : Prog) : String := printProgUsing false rules p

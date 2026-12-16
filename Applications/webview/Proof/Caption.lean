@@ -34,7 +34,6 @@ theorem text_expansion (s : String) :
         Expr.seq (fromUtf8 (.var "captionBytes") (.val (.lit (.int (byteCount s))))))
         [] (some (.free (.var "captionBytes")))) := by
   simp [text, capacity, byteCount, byteWrite]
-  omega
 
 theorem rawCells_within {a : Race.Access} (h : a ∈ Race.rawCells p n k) :
     ∃ i : Nat, i < n ∧ a = ⟨.raw (p+i), k⟩ := by
@@ -54,11 +53,9 @@ theorem byteOp_within {s : String} {p : Loc} {op : ByteOp}
     exact ⟨p + (i : Int),rfl,Int.le_add_of_nonneg_right (Int.natCast_nonneg _), Int.add_lt_add_left (Int.ofNat_lt.mpr (by omega)) _⟩
   | write i b =>
     have hi : i < byteCount s := by
-      simp [byteOps, List.mem_map] at h
-      obtain ⟨_,_,hm,rfl,rfl⟩ := h
-      have := List.mem_zipIdx_iff_getElem?.mp hm
-      obtain ⟨bound,_⟩ := List.getElem?_eq_some_iff.mp this
-      simpa [byteCount] using bound
+      have hm : (b, i) ∈ s.toUTF8.data.toList.zipIdx := by
+        simpa [byteOps, List.mem_map, Prod.exists] using h
+      simpa [byteCount] using List.snd_lt_of_mem_zipIdx hm
     simp [ByteOp.footprint] at ha; subst a
     exact ⟨p + (i : Int),rfl,Int.le_add_of_nonneg_right (Int.natCast_nonneg _), Int.add_lt_add_left (Int.ofNat_lt.mpr (by omega)) _⟩
 

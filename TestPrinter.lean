@@ -1,4 +1,4 @@
-import Cjr
+import Cjr.Cangjie
 open Cjr Cjr.Cangjie
 open Cjr.Examples (int)
 
@@ -26,6 +26,15 @@ def main (args : List String) : IO Unit := do
   eq "Int64 minimum" (lit (.int (-9223372036854775808))) "-9223372036854775808"
   eq "Int64 maximum" (lit (.int 9223372036854775807)) "9223372036854775807"
   eq "float" (lit (.float (-4))) "-4.0"
+  eq "Float16 negative zero" (lit (.float16 0x8000)) "Float16.fromBits(32768u16)"
+  eq "Float32 smallest subnormal" (lit (.float32 1)) "Float32.fromBits(1u32)"
+  eq "Float64 maximum bit pattern" (lit (.float64 0xffffffffffffffff)) "Float64.fromBits(18446744073709551615u64)"
+  check "structural equality distinguishes signed zeros" (Val.lit (.float16 0x8000) != .lit (.float16 0))
+  let single := Expr.val (.lit (.float32 0x3f800000))
+  let double := Expr.val (.lit (.float64 0x3ff0000000000000))
+  rejects "mixed float widths" {main := .binOp .plus single double}
+  rejects "mixed float and integer" {main := .binOp .eq single (int 1)}
+  rejects "float remainder" {main := .binOp .rem single single}
   eq "null" (lit .null) "CPointer<Int64>()"
   eq "keyword" (ex env "" (.var "this")) "self"
   eq "keyword let" (ex env "" (.var "let")) "let_"
@@ -71,4 +80,4 @@ def main (args : List String) : IO Unit := do
   check "copy disabled by default" (!((printProg copyProg).splitOn "memmove").length > 1)
   check "copy exact opt-in" (((printProgWith rules copyProg).splitOn "memmove").length == 3)
   check "copy body match required" (!((printProgWith {rules with methods := []} copyProg).splitOn "memmove").length > 1)
-  IO.println "Printer checks passed: 8 upstream goldens, 15 emitted programs, literals, layouts, calls, unsupported forms, metadata, and opt-in copy policy."
+  IO.println s!"Printer checks passed: 8 upstream goldens, {Cjr.Cangjie.Examples.programs.length} emitted programs, literals, layouts, calls, unsupported forms, metadata, and opt-in copy policy."

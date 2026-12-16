@@ -4,11 +4,11 @@
 
 # CJR operational semantics in Lean
 
-A self-contained Lean 4 reconstruction of the operational semantics in
+A Lean 4 reconstruction of the operational semantics in
 [`danghica/cjr-core`, `theories/lang.v`](https://github.com/danghica/cjr-core/blob/c663bd896f92d4646901786642af823c6a278bed/theories/lang.v),
 pinned to commit `c663bd896f92d4646901786642af823c6a278bed`.
-It imports only Lean's bundled `Std`; it uses no Iris, Rocq, stdpp, Mathlib,
-external proof framework, admitted proofs, or project-defined axioms.
+It uses Lean's bundled `Std` and FloatLib's IEEE binary arithmetic. FloatLib
+brings in Mathlib. [FloatLib](https://github.com/lean-dojo/FloatLib/tree/b8cb1416a39d903b42bdef15e0e85a195c1129d9)
 
 *An Executable Semantics for CJR− in Lean* presents the operational rules,
 proofs, and worked examples. [Read the paper (PDF)](paper/cjrminus.pdf) · [LaTeX source](paper/cjrminus.tex)
@@ -18,14 +18,15 @@ proofs, and worked examples. [Read the paper (PDF)](paper/cjrminus.pdf) · [LaTe
 Install Lean's `elan` toolchain manager, then run in this directory:
 
 ```sh
+lake exe cache get
 lake build
 lake exe cjr
 sh scripts/check.sh
 ```
 
-`lean-toolchain` pins Lean 4.24.0. Lake obtains that compiler when necessary;
-there are no third-party package dependencies. `lake build` checks the proofs
-and the example equalities as part of building the library. The executable
+`lean-toolchain` pins Lean 4.36.0 to match FloatLib 4.5.0. The cache command
+fetches prebuilt Mathlib modules. `lake build` checks the proofs and the example
+equalities as part of building the library. The executable
 prints five sample executions. `scripts/check.sh` also reports theorem axioms.
 
 ## Read a theorem or definition
@@ -108,7 +109,7 @@ to check the reader.
   deterministic stepping, soundness of executable steps for the independent
   contextual relation, and soundness of completed interpreter runs for both
   multi-step relations.
-- `Cjr/Examples.lean`: 47 kernel-checked execution and edge-case regressions, plus a
+- `Cjr/Examples.lean`: kernel-checked execution and edge-case regressions, plus a
   semantic derivation for factorial of five.
 - `Cjr/Cangjie/`: the Cangjie printer, layouts/signatures, placeholder-pointer
   restoration, checked emission, and example programs.
@@ -203,6 +204,7 @@ to parameter names using `renamePtr`, matching upstream behavior.
 lake exe cjr --list
 lake exe cjr --emit factorial generated.cj
 lake exe cjr --emit swap swap.cj
+lake exe cjr --emit floats floats.cj
 lake exe test-printer
 lake exe test-linked-list
 lake exe test-iterator
@@ -212,7 +214,7 @@ python3 tests/native_printer.py
 
 `--emit NAME` without an output path writes source to stdout. Running `cjr`
 without arguments still runs the operational-semantics demonstrations.
-The printer tests emit all 14 programs into `.lake/printer-output/` by default;
+The printer tests emit their programs into `.lake/printer-output/` by default;
 an optional directory argument changes that destination. Checked-in generated
 examples are under `generated/cangjie/`.
 
@@ -245,6 +247,23 @@ operational language and are not included. Native integer bounds, caller-supplie
 type strings, layout disambiguation by arity, and the legacy argument-pack
 conventions retain the original printer's limitations.
 
+### IEEE floating point
+
+`Lit.float16`, `Lit.float32`, and `Lit.float64` take raw `BitVec` words. For
+example, `Lit.float16 0x3e00` represents 1.5. Same-width operands support
+`+`, `-`, `*`, `/`, `<=`, and `==`. Arithmetic uses nearest-even rounding and
+returns the operand width. Comparisons return `Bool`, treat signed zeros as
+equal, and return false when either operand is NaN. IEEE flags, float remainder,
+implicit width conversions, and mixed integer/float arithmetic are outside
+this fragment.
+
+Use `Float16`, `Float32`, or `Float64` in Cangjie signature and layout metadata.
+The emitter writes literals with width-specific `fromBits` calls and uses
+native operators. Literal encodings preserve signed zeros and NaN payloads.
+The NaN sign and payload produced by arithmetic can depend on the native
+target. Raw allocation emits `CPointer<Int64>`.
+[Cangjie bit conversions](https://docs.cangjie-lang.cn/en/docs/1.0.0/libs/std/core/core_package_api/core_package_intrinsics.html)
+
 ### Printer validation
 
 `sh scripts/check.sh` builds the library and all executables, runs the proof
@@ -256,8 +275,9 @@ version replacing only `main` with native result assertions. It uses temporary
 files and, on newer macOS systems, a temporary compatible copy of SDK linker
 stubs; it does not edit the installed SDK.
 
-All 18 native cases passed with Cangjie 1.0.5. They cover arithmetic, mutable
-structures, raw cell operations, pointer swap, block summation, class fields,
+All 19 native cases passed with Cangjie 1.0.5. They cover integer and IEEE
+floating-point arithmetic, mutable structures, raw cell operations, pointer
+swap, block summation, class fields,
 framed calls, function tables, factorial, parameter shadowing, methods,
 self-referential fields, strict conjunction, a mutable counter, raw-memory
 cleanup, the verified linked-list implementation, its stateful iterator, and

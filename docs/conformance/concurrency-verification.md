@@ -44,7 +44,7 @@ captures or declarations, and terminal memory diagnostics have separate outcomes
 
 ## Reproducing acceptance
 
-With Lean 4.24.0 and Cangjie 1.0.5 installed, run these commands from the
+With the Lean version in `lean-toolchain` and Cangjie 1.0.5 installed, run these commands from the
 repository root. Set `CJC` to the compiler path if necessary.
 
 ```sh

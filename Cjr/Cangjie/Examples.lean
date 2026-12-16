@@ -93,8 +93,22 @@ def parameterShadowing : Prog :=
   { fns := [{name := "x", arg := some "x", body := .var "x", tys := ["Int64"], ret := "Int64"}]
     main := .app Cjr.Examples.parameterShadowing (int 7) }
 
+private def floatBinary (name ty : String) (op : BinOp) (ret : String) : Fn :=
+  {name, arg := some "args", body := binaryBody op, tys := [ty, ty], ret}
+
+def floats : Prog := {fns := [
+  floatBinary "addHalf" "Float16" .plus "Float16",
+  floatBinary "multiplyHalf" "Float16" .mul "Float16",
+  floatBinary "subtractSingle" "Float32" .minus "Float32",
+  floatBinary "divideDouble" "Float64" .div "Float64",
+  floatBinary "equalHalf" "Float16" .eq "Bool",
+  floatBinary "lessEqualDouble" "Float64" .le "Bool",
+  {name := "negativeZeroHalf", ret := "Float16", body := .val (.lit (.float16 0x8000))},
+  {name := "minSubnormalSingle", ret := "Float32", body := .val (.lit (.float32 1))},
+  {name := "nanDouble", ret := "Float64", body := .val (.lit (.float64 0x7ff8000000000042))}]}
+
 def programs : List (String × Prog) := upstream ++ [
   ("factorial", factorial), ("method", method), ("self_reference", selfReference), ("strict_and", strictAnd),
-  ("parameter_shadowing", parameterShadowing),
+  ("parameter_shadowing", parameterShadowing), ("floats", floats),
   ("counter", {fns := [{name := "runCounter", body := Cjr.Examples.counter, ret := "Int64"}], main := Cjr.Examples.counter}), ("raw", {fns := [{name := "runRaw", body := Cjr.Examples.rawRoundTrip, ret := "Int64"}], main := Cjr.Examples.rawRoundTrip})]
 end Cjr.Cangjie.Examples

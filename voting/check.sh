@@ -1,8 +1,10 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
+project_lean_path=$(lake env printenv LEAN_PATH)
+cd voting
 LEAN=${LEAN:-lean}
-export LEAN_PATH=".:../.lake/build/lib/lean${LEAN_PATH:+:$LEAN_PATH}"
+export LEAN_PATH=".:$project_lean_path"
 "$LEAN" Canonical.lean -o Canonical.olean
 "$LEAN" ReturnSafety.lean -o ReturnSafety.olean
 "$LEAN" ParetoGuard.lean -o ParetoGuard.olean

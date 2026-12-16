@@ -102,7 +102,8 @@ private theorem run_solo (schedule : ∀ prev, scheduler prev [⟨0⟩] = ⟨0�
           rw [active]
           rw [show (solo config).threads.map Prod.fst = [(⟨0⟩ : ThreadId)] from rfl]
           simp [List.filter, solo_exec hd]
-        simpa [runTrace, active, choices, schedule, accepted] using
+        have sameId : ((⟨0⟩ : ThreadId) == ⟨0⟩) = true := rfl
+        simpa [runTrace, active, choices, schedule, accepted, sameId] using
           (ih (previous := ⟨0⟩) stillOnly h)
 
 /-- Both interpreters use the same fuel on terminating, capture-admissible

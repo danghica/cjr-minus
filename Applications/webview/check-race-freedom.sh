@@ -4,7 +4,8 @@ cd "$(dirname "$0")/../.."
 lake build Cjr.Cangjie.Emit Cjr.LinkedList.Heap Cjr.Concurrent.Properties
 out="$PWD/.lake/webview-proof"
 mkdir -p "$out"
-export LEAN_PATH="$out:$PWD/.lake/build/lib/lean"
+project_lean_path=$(lake env printenv LEAN_PATH)
+export LEAN_PATH="$out:$project_lean_path"
 cd Applications/webview
 for module in Webview Controls; do
     lean -o "$out/$module.olean" "$module.lean"

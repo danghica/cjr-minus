@@ -12,7 +12,8 @@ open Cjr.Exceptions.Examples (int unit first initial declarations)
 open Lean in
 run_meta do
   let proof ← getConstInfo ``recovery_outcomes
-  unless proof.value?.any (fun body => (body.find? (·.isConstOf ``sharedRecovery_raceFree_forall)).isSome) do
+  unless (proof.value? (allowOpaque := true)).any
+      (fun body => (body.find? (·.isConstOf ``sharedRecovery_raceFree_forall)).isSome) do
     throwError "the outcome checker discarded the supplied race-freedom proof"
 
 private def check (name : String) (ok : Bool) : IO Unit :=

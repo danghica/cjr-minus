@@ -1,4 +1,7 @@
 import Std
+import FloatLib.Floats.Formats.BinaryInterchange.Arithmetic.Runtime
+import FloatLib.Floats.Formats.BinaryInterchange.Format.Catalog
+import FloatLib.Floats.Formats.BinaryInterchange.Operations.Compare.Runtime
 
 namespace Cjr
 
@@ -34,6 +37,7 @@ structure MutexId where
 
 inductive Ty where
   | int | float | bool | unit
+  | float16 | float32 | float64
   | struct (fields : List Ty)
   | ptr (target : Ty)
   | obj (nfields : Nat)
@@ -42,6 +46,10 @@ inductive Ty where
 
 inductive Lit where
   | int (n : Int) | float (n : Int) | bool (b : Bool) | unit
+  /-- IEEE storage words. Literal identity preserves signed zeros and NaN payloads. -/
+  | float16 (bits : BitVec 16)
+  | float32 (bits : BitVec 32)
+  | float64 (bits : BitVec 64)
   | ptr (l : Loc) | null | obj (o : Loc) | stack (l : Loc)
   | exception (id : ExceptionId)
   | mutex (id : MutexId)
@@ -206,6 +214,24 @@ def intAnd : Int → Int → Int
   | .ofNat a, .negSucc b => .ofNat (a - (a &&& b))
   | .negSucc a, .ofNat b => .ofNat (b - (a &&& b))
 
+open FloatLib.Floats.Formats.BinaryInterchange in
+/-- CJR floating-point arithmetic uses FloatLib's default round-to-nearest, ties-to-even
+mode. Comparisons use IEEE numerical order, independently of literal identity. -/
+private def floatBinOp (fmt : FloatFormat) (literal : BitVec fmt.bitWidth → Lit)
+    (op : BinOp) (left right : BitVec fmt.bitWidth) : Option Val :=
+  let a := Model.ofBits (fmt := fmt) left
+  let b := Model.ofBits (fmt := fmt) right
+  let result (v : Model fmt) := some (Val.lit (literal v.toBits))
+  match op with
+  | .plus => result (Model.add a b)
+  | .minus => result (Model.sub a b)
+  | .mul => result (Model.mul a b)
+  | .div => result (Model.div a b)
+  | .le => some (.lit (.bool ((Model.compare a b).any Ordering.isLE)))
+  | .eq => some (.lit (.bool (Model.compare a b == some .eq)))
+  | _ => none
+
+open FloatLib.Floats.Formats.BinaryInterchange in
 def binOpEval : BinOp → Val → Val → Option Val
   | .plus, .lit (.int a), .lit (.int b) => some (.lit (.int (a + b)))
   | .minus, .lit (.int a), .lit (.int b) => some (.lit (.int (a - b)))
@@ -216,6 +242,9 @@ def binOpEval : BinOp → Val → Val → Option Val
   | .bitAnd, .lit (.int a), .lit (.int b) => some (.lit (.int (intAnd a b)))
   | .le, .lit (.int a), .lit (.int b) => some (.lit (.bool (a ≤ b)))
   | .eq, .lit (.int a), .lit (.int b) => some (.lit (.bool (a == b)))
+  | op, .lit (.float16 a), .lit (.float16 b) => floatBinOp .binary16 .float16 op a b
+  | op, .lit (.float32 a), .lit (.float32 b) => floatBinOp .binary32 .float32 op a b
+  | op, .lit (.float64 a), .lit (.float64 b) => floatBinOp .binary64 .float64 op a b
   | .and, .lit (.bool a), .lit (.bool b) => some (.lit (.bool (a && b)))
   | .refEq, .lit (.exception a), .lit (.exception b) => some (.lit (.bool (a == b)))
   | .refEq, .lit (.obj a), .lit (.obj b) => some (.lit (.bool (a == b)))

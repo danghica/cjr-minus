@@ -10,9 +10,8 @@ theorem copy_typed {n : Nat} (cells : ∀ (i : Nat), i < n → Cell rs tid (p+i)
   obtain ⟨i,hi,rfl⟩ := List.mem_map.mp mem
   exact .bin (.load (.val ⟨_,rfl,cells i (List.mem_range.mp hi)⟩)) (.val trivial)
 
-private theorem token_name {n name : String} (eq : "$webview:" ++ n = "$webview:" ++ name) : n = name := by
-  cases n; cases name
-  exact congrArg String.mk (congrArg (fun (s : String) => s.toList.drop 9) eq)
+private theorem token_name {n name : String} (eq : "$webview:" ++ n = "$webview:" ++ name) : n = name :=
+  (String.append_right_inj "$webview:").mp eq
 
 private theorem copy_name (found : Host.Op.names.find? (fun (n,_) => tag == "$webview:" ++ n) = some (name,.utf8)) :
     tag = "$webview:" ++ "uiUtf8" := by

@@ -219,8 +219,12 @@ run_cmd do
     if let some idx := env.getModuleIdxFor? name then
       if (`Cjr).isPrefixOf modules[idx.toNat]! then
         roots := roots.push name
-  let (_, result) := ((roots.forM CollectAxioms.collect).run env).run {}
-  let unexpected := result.axioms.filter (fun a => !#[``propext, ``Quot.sound, ``Classical.choice].contains a)
+  let mut axioms : NameSet := {}
+  for name in roots do
+    for axiomName in ← collectAxioms name do
+      axioms := axioms.insert axiomName
+  let assumptions := axioms.toArray
+  let unexpected := assumptions.filter (fun a => !#[``propext, ``Quot.sound, ``Classical.choice].contains a)
   unless unexpected.isEmpty do
     throwError "Unexpected proof assumptions in Cjr: {unexpected}"
-  logInfo m!"Audited {roots.size} Cjr declarations. Assumptions: {result.axioms}"
+  logInfo m!"Audited {roots.size} Cjr declarations. Assumptions: {assumptions}"

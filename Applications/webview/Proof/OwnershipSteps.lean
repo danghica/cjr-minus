@@ -40,7 +40,7 @@ theorem Arena.allocate (inv : Arena rs s) (pos : 0 < n) :
     · dsimp; omega
     · exact inv.positive _ old
   · intro r hr; rcases List.mem_cons.mp hr with rfl | old
-    · dsimp; rw [Int.toNat_of_nonneg (Int.le_of_lt pos)]; exact Int.le_refl _
+    · dsimp; rw [Int.toNat_of_nonneg (Int.le_of_lt pos)]
     · exact Int.le_trans (inv.below _ old) (Int.le_add_of_nonneg_right (Int.le_of_lt pos))
   · intro r hr u hu ne p h
     rcases List.mem_cons.mp hr with rfl | hr <;> rcases List.mem_cons.mp hu with rfl | hu
@@ -162,10 +162,10 @@ theorem head_typed (ty : Typed rs t e k) (h : baseStep e s = some (r,z)) :
     | cons a as => operand a at h; result_of h; exact .tuple (fun e he => elts _ (.tail _ he))
   case copyTuple es vs vs' eq ready =>
     subst es; cases vs' with
-    | nil => result_of h; exact .val (by simpa using ready)
+    | nil => result_of h; exact .val (by simpa [book, allocSize] using ready)
     | cons v vals =>
       result_of h
-      exact .copyTuple rfl (by simpa [List.append_assoc] using ready)
+      exact .copyTuple rfl (by simpa [book, allocSize, List.append_assoc] using ready)
   case alloc n pos =>
     have gt : (n : Int) > 0 := Int.ofNat_lt.mpr pos
     change (if (n : Int) > 0 then some (_,_) else none) = _ at h
