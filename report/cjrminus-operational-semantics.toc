@@ -4,59 +4,59 @@
 \contentsline {paragraph}{Exception machine.}{3}{section*.3}%
 \contentsline {paragraph}{Concurrent world.}{3}{section*.4}%
 \contentsline {paragraph}{Accepted successor or diagnostic.}{3}{section*.5}%
-\contentsline {subsection}{\numberline {1.2}Organisation of the paper}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.2}Organisation of the paper}{4}{subsection.1.2}%
 \contentsline {section}{\numberline {2}Terms, stores, and substitution}{4}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Terms and values}{4}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}State and store operations}{5}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Substitution}{6}{subsection.2.3}%
 \contentsline {section}{\numberline {3}Core reductions}{7}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Operators on values}{7}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Head rules}{7}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Canonical evaluation contexts}{9}{subsection.3.3}%
-\contentsline {section}{\numberline {4}Exception reductions}{11}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Judgment and auxiliary functions}{11}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Nominal types and handler selection}{12}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Expression entry, evaluation, and ordinary frames}{13}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Throw, catch, and finally}{14}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Closure and terminal configurations}{15}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Concurrent reductions}{15}{section.5}%
-\contentsline {subsection}{\numberline {5.1}World, thread judgment, and global judgment}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {3.2}Head rules}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Canonical evaluation contexts}{10}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Exception reductions}{12}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Judgment and auxiliary functions}{12}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Nominal types and handler selection}{13}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Expression entry, evaluation, and ordinary frames}{14}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Throw, catch, and finally}{15}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Closure and terminal configurations}{16}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Concurrent reductions}{16}{section.5}%
+\contentsline {subsection}{\numberline {5.1}World, thread judgment, and global judgment}{16}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Lifting a local reduction}{17}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Spawn and futures}{17}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Mutex state and lock transitions}{18}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Capture admissibility}{20}{subsection.5.5}%
-\contentsline {section}{\numberline {6}Checked interleavings}{22}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Judgment and event data}{22}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Footprint and event selection}{23}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Happens-before, conflict, and witness selection}{24}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Invalid raw accesses and the checked rules}{25}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Accepted prefixes and terminal outcomes}{26}{subsection.6.5}%
-\contentsline {section}{\numberline {7}Worked reductions}{27}{section.7}%
-\contentsline {subsection}{\numberline {7.1}A mutable variable's lifetime}{27}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Spawn followed by a waiting get}{28}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}A synchronized body that raises}{28}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}Publication and an unordered read}{29}{subsection.7.4}%
-\contentsline {section}{\numberline {8}Extraction to Cangjie}{29}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Input and checked emission}{29}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Names, signatures, and layout recovery}{30}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Translation clauses}{31}{subsection.8.3}%
+\contentsline {subsection}{\numberline {5.3}Spawn and futures}{18}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Mutex state and lock transitions}{19}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Checked interleavings}{21}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Judgment and event data}{21}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Footprint and event selection}{21}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Happens-before, conflict, and witness selection}{23}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Invalid raw accesses and the checked rules}{24}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Accepted prefixes and terminal outcomes}{25}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Worked reductions}{26}{section.7}%
+\contentsline {subsection}{\numberline {7.1}A mutable variable's lifetime}{26}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Spawn followed by a waiting get}{27}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}A synchronized body that raises}{27}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Publication and an unordered read}{28}{subsection.7.4}%
+\contentsline {section}{\numberline {8}Extraction to Cangjie}{28}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Input and checked emission}{28}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Names, signatures, and layout recovery}{29}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Translation clauses}{30}{subsection.8.3}%
 \contentsline {subsection}{\numberline {8.4}Source preparation and checks}{32}{subsection.8.4}%
 \contentsline {section}{\numberline {9}Validation}{34}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Terminal-Bench 2.0}{34}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Webview framework and SALT music player}{35}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}The game of Sprouts}{36}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Quantitative reasoning with mergesort}{37}{subsection.9.4}%
-\contentsline {subsection}{\numberline {9.5}Native checks of extracted concurrency examples}{38}{subsection.9.5}%
-\contentsline {section}{\numberline {10}Related Work}{39}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Programming through an embedding}{39}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Language models in program development and proof}{39}{subsection.10.2}%
-\contentsline {subsection}{\numberline {10.3}Contribution}{40}{subsection.10.3}%
-\contentsline {section}{\numberline {11}Conclusion}{41}{section.11}%
-\contentsline {section}{References}{42}{section*.12}%
-\contentsline {section}{\numberline {A}Complete inference rules}{44}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Core head reduction}{44}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Canonical and contextual core reductions}{46}{subsection.A.2}%
-\contentsline {subsection}{\numberline {A.3}Exception machine}{47}{subsection.A.3}%
-\contentsline {subsection}{\numberline {A.4}Concurrent machine}{48}{subsection.A.4}%
-\contentsline {subsection}{\numberline {A.5}Trace checking}{50}{subsection.A.5}%
-\contentsline {section}{\numberline {B}Detailed Terminal-Bench 2.0 results}{52}{appendix.B}%
+\contentsline {subsection}{\numberline {9.1}Terminal-Bench 2.0}{35}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Webview framework and SALT music player}{36}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}The game of Sprouts}{37}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Quantitative reasoning with mergesort}{38}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Native checks of extracted concurrency examples}{39}{subsection.9.5}%
+\contentsline {section}{\numberline {10}Related Work}{40}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Programming through an embedding}{40}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Language models in program development and proof}{40}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Contribution}{41}{subsection.10.3}%
+\contentsline {section}{\numberline {11}Conclusion}{42}{section.11}%
+\contentsline {section}{References}{43}{section*.12}%
+\contentsline {section}{\numberline {A}Complete inference rules}{45}{section.A}%
+\contentsline {subsection}{\numberline {A.1}Core head reduction}{45}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Canonical and contextual core reductions}{47}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Exception machine}{48}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}Concurrent machine}{49}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}Trace checking}{51}{subsection.A.5}%
+\contentsline {section}{\numberline {B}Capture admissibility}{53}{section.B}%
+\contentsline {section}{\numberline {C}Detailed Terminal-Bench 2.0 results}{56}{section.C}%

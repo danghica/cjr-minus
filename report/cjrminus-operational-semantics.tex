@@ -213,28 +213,23 @@
   \co{181}{183}{get},
   \co{184}{186}{wake},
   \co{187}{190}{publish}.]{q=\kw{run}\qquad c=\Eval(\kw{spawn}(e))\qquad
-       \sfcheck(e)\qquad \operatorname{fresh}(W)\\[-1pt]
-       W'=\operatorname{spawnW}(W,\tau,t,e)}
- {\Thr{W}{\tau}{t}{W'}}
+       \sfcheck(e)\qquad \operatorname{fresh}(W)}
+ {\Thr{W}{\tau}{t}{\operatorname{spawnW}(W,\tau,t,e)}}
  {\texttt{spawn}}
 \Rule{q=\kw{run}\qquad c=\Eval(\kw{get}(\vv{\kw{fut}(f_i)}))
-       \qquad P(f_i)=(u,\absent)\\[-1pt]
-       W'=\Put{W}{\tau}{t[q\leftarrow\kw{waitF}(f_i)]}}
- {\Thr{W}{\tau}{t}{W'}}
+       \qquad P(f_i)=(u,\absent)}
+ {\Thr{W}{\tau}{t}{W[T\leftarrow\upd{T}{\tau}{t[q\leftarrow\kw{waitF}(f_i)]}]}}
  {\texttt{block}}
 \Rule{q=\kw{run}\qquad c=\Eval(\kw{get}(\vv{\kw{fut}(f_i)}))
-       \qquad P(f_i)=(u,r) \quad (r\text{ a completion})\\[-1pt]
-       W'=\operatorname{observeW}(W,\tau,t,r)}
- {\Thr{W}{\tau}{t}{W'}}
+       \qquad P(f_i)=(u,r) \quad (r\text{ a completion})}
+ {\Thr{W}{\tau}{t}{\operatorname{observeW}(W,\tau,t,r)}}
  {\texttt{get}}
-\Rule{q=\kw{waitF}(f_i)\qquad P(f_i)=(u,r)\quad (r\text{ a completion})\\[-1pt]
-       W'=\operatorname{observeW}(W,\tau,t,r)}
- {\Thr{W}{\tau}{t}{W'}}
+\Rule{q=\kw{waitF}(f_i)\qquad P(f_i)=(u,r)\quad (r\text{ a completion})}
+ {\Thr{W}{\tau}{t}{\operatorname{observeW}(W,\tau,t,r)}}
  {\texttt{wake}}
 \Rule{q=\kw{run}\qquad c=\Done(r)\qquad F=\nil\qquad \tau\ne0\\[-1pt]
-       P(\tau)=(\tau,\absent)\qquad
-       W'=\operatorname{publishW}(W,\tau,t,r)}
- {\Thr{W}{\tau}{t}{W'}}
+       P(\tau)=(\tau,\absent)}
+ {\Thr{W}{\tau}{t}{\operatorname{publishW}(W,\tau,t,r)}}
  {\texttt{publish}}
 }
 \newcommand{\MutexRules}{%
@@ -244,33 +239,27 @@
   \co{164}{166}{waitLock},
   \co{167}{168}{retryLock},
   \co{169}{171}{unlock},
-  \co{172}{174}{illegalUnlock}.]{q=\kw{run}\qquad c=\Eval(\kw{newMutex})\qquad M(n_m)=\absent\\[-1pt]
-       W'=\operatorname{newMutexW}(W,\tau,t)}
- {\Thr{W}{\tau}{t}{W'}}
+  \co{172}{174}{illegalUnlock}.]{q=\kw{run}\qquad c=\Eval(\kw{newMutex})\qquad M(n_m)=\absent}
+ {\Thr{W}{\tau}{t}{\operatorname{newMutexW}(W,\tau,t)}}
  {\texttt{newMutex}}
 \Rule{q=\kw{run}\qquad c=\Eval(\kw{lock}(\vv{\kw{mtx}(m)},d))\\[-1pt]
-       M(m)=\mu\qquad \operatorname{acq}_\tau(\mu)=h\qquad
-       W'=\operatorname{acquireW}(W,\tau,t,m,d,h)}
- {\Thr{W}{\tau}{t}{W'}}
+       M(m)=\mu\qquad \operatorname{acq}_\tau(\mu)=h}
+ {\Thr{W}{\tau}{t}{\operatorname{acquireW}(W,\tau,t,m,d,h)}}
  {\texttt{lock}}
 \Rule{q=\kw{run}\qquad c=\Eval(\kw{lock}(\vv{\kw{mtx}(m)},d))\\[-1pt]
-       M(m)=\mu\qquad \operatorname{acq}_\tau(\mu)=\absent\qquad
-       W'=\Put{W}{\tau}{t[q\leftarrow\kw{waitM}(m)]}}
- {\Thr{W}{\tau}{t}{W'}}
+       M(m)=\mu\qquad \operatorname{acq}_\tau(\mu)=\absent}
+ {\Thr{W}{\tau}{t}{W[T\leftarrow\upd{T}{\tau}{t[q\leftarrow\kw{waitM}(m)]}]}}
  {\texttt{waitLock}}
-\Rule{q=\kw{waitM}(m)\qquad M(m)=\kw{free}\qquad
-       W'=\Put{W}{\tau}{t[q\leftarrow\kw{run}]}}
- {\Thr{W}{\tau}{t}{W'}}
+\Rule{q=\kw{waitM}(m)\qquad M(m)=\kw{free}}
+ {\Thr{W}{\tau}{t}{W[T\leftarrow\upd{T}{\tau}{t[q\leftarrow\kw{run}]}]}}
  {\texttt{retryLock}}
 \Rule{q=\kw{run}\qquad c=\Eval(\kw{unlock}(\vv{\kw{mtx}(m)}))\\[-1pt]
-       M(m)=\mu\qquad \operatorname{rel}_\tau(\mu)=\kw{ok}(h)
-       \qquad W'=\operatorname{releaseW}(W,\tau,t,m,h)}
- {\Thr{W}{\tau}{t}{W'}}
+       M(m)=\mu\qquad \operatorname{rel}_\tau(\mu)=\kw{ok}(h)}
+ {\Thr{W}{\tau}{t}{\operatorname{releaseW}(W,\tau,t,m,h)}}
  {\texttt{unlock}}
 \Rule{q=\kw{run}\qquad c=\Eval(\kw{unlock}(\vv{\kw{mtx}(m)}))\\[-1pt]
-       M(m)=\mu\qquad \operatorname{rel}_\tau(\mu)=\kw{error}(\eta)\\[-1pt]
-       W'=\Put{W}{\tau}{t[c\leftarrow\Eval(\kw{throw}(\kw{newExn}(I)))]}}
- {\Thr{W}{\tau}{t}{W'}}
+       M(m)=\mu\qquad \operatorname{rel}_\tau(\mu)=\kw{error}(\eta)}
+ {\Thr{W}{\tau}{t}{\Put{W}{\tau}{t[c\leftarrow\Eval(\kw{throw}(\kw{newExn}(I)))]}}}
  {\texttt{illegalUnlock}}
 }
 \newcommand{\HBRules}{%
@@ -471,8 +460,9 @@ checks of selected emitted programs. It also reports the numerical
 accuracy observed on FPBench samples. Section~\ref{sec:related} places the
 approach in the context of work on embeddings and model-assisted proof.
 We return to the role of language models in Section~\ref{sec:conclusion}.
-Appendix~\ref{app:rules} collects the inference
-rules, and Appendix~\ref{app:bench} gives the per-task benchmark results.
+Appendix~\ref{app:rules} collects the inference rules,
+Appendix~\ref{sec:captures} defines the capture checks, and
+Appendix~\ref{app:bench} gives the per-task benchmark results.
 The Lean links in the footnotes refer to the baseline revision
 \texttt{0896767} or to revision \texttt{aaae4fa} for the floating-point
 implementation and its validation.
@@ -1323,7 +1313,7 @@ to a residual expression by filling the ordinary frames.\footnote{\raggedright T
 \subsection{World, thread judgment, and global judgment}
 To interleave executions of the exception machine, we place them in a
 world $W$. It holds the shared store $s$, the thread, future, and mutex
-tables $T,P,M$, the next mutex and thread numbers $n_m,n_t$, and the list
+tables $T,P,M$, the next available mutex and thread numbers $n_m,n_t$, and the list
 $L$ of uncaught child failures. A thread record $t$ contains its control
 $c$, frames $F$, private stack $S_t$, and status $q$. The status records
 whether the thread is running, waiting for a future $f_i$, waiting to
@@ -1381,20 +1371,7 @@ if a future is pending or a mutex is held.\footnote{\raggedright The global rule
   \co{192}{198}{global rules},
   \src{Concurrent/Properties}{35}{42}{main exit}.}
 
-The following invariant accounts for the identities used by reachable worlds.
-\[
-\begin{aligned}
- S=\nil,\qquad &0\in\dom T,\\
- &\forall a\in\dom T.\ a<n_t,\qquad
-   \forall m\in\dom M.\ m<n_m,\\
- &\forall f_i,u,r?.\ P(f_i)=(u,r?)\ \Longrightarrow\
-                         f_i<n_t\ \land\ u=f_i\ \land\ u\in\dom T .
-\end{aligned}
-\]
-The equality $u=f_i$ compares the underlying numbers. Lean proves
-the invariant at the starting world and shows that each global step
-preserves it. In particular, the next thread/future and mutex keys
-are fresh whenever they are used in a reachable world.\footnote{\raggedright The invariant and its preservation proof account for identity freshness along reachable runs.
+Creating a thread or mutex always gets an unused identifier, and futures remain correctly linked to their producers.\footnote{\raggedright The invariant and its preservation proof account for identity freshness along reachable runs.
   \src{Concurrent/Invariants}{31}{69}{IdentityWF and reachable freshness}.}
 
 \subsection{Lifting a local reduction}
@@ -1432,7 +1409,7 @@ below before falling back to the exception step; the enclosing
 Take $a=n_t$ and let $r$ range over completions. In the spawn update,
 $t_p=t[c\leftarrow\Done(\Ret(\kw{fut}(a)))]$ is the parent record and
 $t_a=(\Eval(e),\nil,\nil,\kw{run})$ the new child record. Using these
-abbreviations, the world operations are
+abbreviations, the world operations are 
 \[
 \begin{aligned}
  \operatorname{fresh}(W)
@@ -1448,8 +1425,17 @@ abbreviations, the world operations are
  L'&=\begin{cases} L & r=\Ret(v),\\ L\app[(\tau,\xi)] & r=\Raise(\xi).\end{cases}
 \end{aligned}
 \]
-Here $\sfcheck(e)$ is the structural stack-free test of
-Section~\ref{sec:captures}. A get on a pending future performs the
+To wit, fresh and spawn are the obvious operations, publish makes a producer’s result available and observe lets a consumer receive it.
+
+Two capture checks restrict what a child may inherit from its parent.
+Before execution, a lexical analysis rejects captures of mutable locals
+and closures that depend on them, while allowing immutable snapshots.
+At a spawn step, $\sfcheck(e)$ checks that the child body contains no
+private stack references or stack-pop operations. Appendix~\ref{sec:captures}
+defines both checks and explains their limitations, including closures
+stored in the shared heap.
+
+A get on a pending future performs the
 update $\Put{W}{\tau}{t[q\leftarrow\kw{waitF}(f_i)]}$.\footnote{\raggedright The world constructors implement identity generation, spawning, blocking, observation and publication.
   \co{57}{81}{fresh, spawnWorld, blockWorld, observeWorld, publishWorld}.}
 \FutureRules
@@ -1539,218 +1525,16 @@ thread cannot take a thread step.\footnote{\raggedright These clauses and the cl
   \src{Concurrent/Properties}{244}{254}{synchronized cleanup},
   \ex{115}{117}{ensure and finally}.}
 
-\subsection{Capture admissibility}\label{sec:captures}
-To state the runtime guard, let $\operatorname{children}(a)$
-denote the immediate recursive constituents of a syntax node.
-These include expressions, values, list elements, catch bodies,
-and optional bodies when present. The stack-free component is
-defined by structural recursion.
-\[
- \operatorname{SF}(a)=
- \begin{cases}
- \mathsf{false} & a\text{ is a stack-slot literal or a }\kw{pop}\text{ node},\\
- \displaystyle\bigwedge_{a'\in\operatorname{children}(a)}\operatorname{SF}(a')
-   & \text{otherwise}.
- \end{cases}
- \qquad
- \sfcheck(e)=\operatorname{SF}(e).
-\]
-The empty conjunction is true, and the recursion visits a
-function body whether it occurs in an expression or a value.
-Lean obtains this test by taking the \texttt{stackFree} field of
-the analysis in the empty environment.\footnote{\raggedright The analysis traverses expressions and values and supplies the guard for spawning.
-  \ca{38}{93}{analyze and analyzeVal},
-  \ca{95}{117}{list traversal and stackFree},
-  \co{175}{177}{spawn guard}.}
-
-The executable entry point uses another component of the same
-analysis for lexical admissibility. Its environment $\Gamma$ is
-an association list from names to pairs $(m,u)$ of mutability
-and taint bits, with first-match lookup and default $(0,0)$.
-The notation $\Gamma[b:(m,u)]$ prepends a named binding and leaves
-$\Gamma$ as it is for an anonymous binder. We write
-$\operatorname{rm}(N,B)$ for deletion from $N$ of the names bound
-by the binders in $B$, and define the unsafe-name filter as follows.
-\[
- \operatorname{unsafe}_{\Gamma}(N)
-    =[\,x\in N \mid \Gamma(x).m=1\ \lor\ \Gamma(x).u=1\,].
-\]
-Filtering leaves the order and multiplicity of the surviving names intact.\footnote{\raggedright The environment operations determine what names a spawn is allowed to capture.
-  \ca{5}{19}{Binding, Env, lookup, bind, removeBound, unsafeNames}.}
-
-The result of analysis is a record $a=(N,u,E,b)$, containing
-the list of free names, the result taint, capture errors, and
-the stack-free bit. With default $z=(\nil,0,\nil,1)$, its combination
-and binding operations are
-\[
- (N,u,E,b)\oplus(N',u',E',b')
-   =(N\app N',\,u\lor u',\,E\app E',\,b\land b').
-\]
-We use $a.f$ for the field of an analysis record and
-$a[f\leftarrow f']$ for an update. Expression and value analysis
-are written $A_\Gamma(e)$ and $V_\Gamma(v)$, and we use
-$J_\Gamma(d)$ and $C_\Gamma(H)$ for an optional expression
-and a list of catches. Empty lists and an absent expression give
-$z$. Lists of expressions or values fold $\oplus$ from left to
-right, and if $d$ is present then $J_\Gamma(d)=A_\Gamma(d)$.
-A catch binds its name with the default bits and deletes that
-name from the free list of its body, as follows.
-\[
- C_\Gamma((\vec B,b,e)\push H)
-  =a[N\leftarrow\operatorname{rm}(a.N,[b])]\oplus C_\Gamma(H),
- \qquad a=A_{\Gamma[b:(0,0)]}(e).
-\]
-At the entry point we take the error component $A_\nil(e).E$.\footnote{\raggedright These definitions combine analysis results and handle bodies, catches and cleanup.
-  \ca{21}{33}{Analysis, combine, bindBody},
-  \ca{95}{117}{list, catch, cleanup and entry analysis}.}
-
-The analysis of a closure is the same for an expression and a
-value. For binders $f,x$ and body $e$, let
-\[
-\begin{aligned}
- a_0 &= A_{\Gamma[f:(0,0)][x:(0,0)]}(e),\\
- N_f &= \operatorname{rm}(a_0.N,[f,x]),\qquad
- u_f=(\operatorname{unsafe}_\Gamma(N_f)\ne\nil),\\
- a_f &= \begin{cases}
-   A_{\Gamma[f:(0,1)][x:(0,0)]}(e)& f\text{ named and }u_f=1,\\
-   a_0&\text{otherwise}.
- \end{cases}
-\end{aligned}
-\]
-The resulting closure record is $a_f[N\leftarrow N_f,\,u\leftarrow u_f]$.
-Among non-function values, a stack-slot literal gives
-$z[b\leftarrow0]$, while other literals give $z$ and a record
-is analysed through its list of fields.\footnote{\raggedright The traversal examines both function expressions and already formed function values.
-  \ca{40}{47}{function expressions},
-  \ca{82}{97}{value and function-value analysis}.}
-
-For either binding form we first compute $a=A_\Gamma(e_1)$ and then
-analyse the body as $v=A_{\Gamma[x:(m,a.u)]}(e_2)$, taking $m=0$
-for let and $m=1$ for a mutable binding. This gives
-\[
- v[N\leftarrow a.N\app\operatorname{rm}(v.N,[x]),\
-   E\leftarrow a.E\app v.E,\ b\leftarrow a.b\land v.b].
-\]
-In particular, the taint of the binding expression is that of its
-body. For a spawn with $a=A_\Gamma(e)$, the result is
-\[
- A_\Gamma(\kw{spawn}(e))=
- a[u\leftarrow0,\ 
-   E\leftarrow\operatorname{map}(\operatorname{msg},
-                     \operatorname{unsafe}_\Gamma(a.N))\app a.E],
-\]
-Here $\operatorname{msg}(x)$ reports an unsafe capture of a mutable
-local or capturing closure at name $x$.\footnote{\raggedright These clauses update the analysis environment at bindings and apply the spawn test.
-  \ca{31}{33}{bindBody},
-  \ca{48}{59}{bindings and spawn}.}
-
-For the remaining constructors, write $a_i=A_\Gamma(e_i)$. Each
-unary, binary, or aggregate row applies only to the cases named
-in the table.\footnote{\raggedright The analysis dispatches on values and variables before traversing compound expressions.
-  \ca{38}{41}{value and variable cases},
-  \ca{60}{79}{compound cases}.}
-
-\begingroup\small
-\begin{tabularx}{\linewidth}{@{}YYl@{}}
-\toprule
-Expression & Analysis & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
-  \ca{40}{41}{val, var},
-  \ca{60}{60}{try},
-  \ca{61}{61}{constructors},
-  \ca{62}{62}{unlock},
-  \ca{63}{65}{lock},
-  \ca{66}{68}{assign, structStore},
-  \ca{69}{69}{pop},
-  \ca{70}{71}{unary cases},
-  \ca{72}{73}{binary cases},
-  \ca{74}{77}{sequence},
-  \ca{78}{78}{conditional},
-  \ca{79}{79}{aggregates}.}\\
-\midrule
-$\vv{v}$ or $x$ &
-$V_\Gamma(v)$ or $z[N\leftarrow[x],\,u\leftarrow\Gamma(x).u]$
-& \texttt{val, var}\\[2pt]
-$\kw{try}(e_1,H,d)$ &
-$(a_1\oplus C_\Gamma(H))\oplus J_\Gamma(d)$
-& \texttt{try}\\[2pt]
-$\kw{newMutex}$, $\kw{newExn}(A)$ & $z$
-& \texttt{constructors}\\
-$\kw{unlock}(e_1)$ & $a_1[u\leftarrow0]$ & \texttt{unlock}\\
-$\kw{lock}(e_1,d)$ & $(a_1\oplus J_\Gamma(d))[u\leftarrow J_\Gamma(d).u]$
-& \texttt{lock}\\
-$\kw{assign}(x,e_1)$, $\kw{update}_{x,i}(e_1)$ &
-$a_1[N\leftarrow x\push a_1.N,\,u\leftarrow0]$
-& \texttt{assign, structStore}\\
-$\kw{pop}_\ell(e_1)$ & $a_1[b\leftarrow0]$ & \texttt{pop}\\
-$\kw{sload}$, $\kw{alloc}$, $\kw{free}$, $\kw{load}$,
-$\kw{proj}_i$, $\kw{fload}_i$, $\kw{throw}$, $\kw{get}$
-applied to $e_1$ & $a_1$ & \texttt{unary cases}\\
-Application, $\kw{sstore}$, $\kw{sfstore}_i$, $\kw{while}$,
-binary operation, $\kw{store}$, $\kw{offset}$, $\kw{fstore}_i$
-on $e_1,e_2$ & $a_1\oplus a_2$ & \texttt{binary cases}\\
-$e_1\mathbin{;}e_2$ & $(a_1\oplus a_2)[u\leftarrow a_2.u]$
-& \texttt{sequence}\\
-$\kw{if}(e_1,e_2,e_3)$ & $a_1\oplus(a_2\oplus a_3)$
-& \texttt{conditional}\\
-$\kw{struct}(\vec v;\vec e)$, $\kw{new}(\vec v;\vec e)$
-& Value-list analysis $\oplus$ expression-list analysis
-& \texttt{aggregates}\\
-\bottomrule
-\end{tabularx}
-\endgroup
-
-The difference between a conditional and a sequence is visible
-in their taint. A conditional joins the taint of the condition
-with that of both branches, so even two untainted branch results
-yield a tainted result if the condition is tainted. Sequence takes
-the taint of its right operand. The conditional approximation
-can consequently reject a spawn that captures a parent
-conditional's result even when the value returned by either
-branch would be safe to capture.\footnote{\raggedright These analysis clauses explain the effects of sequencing, branching and the spawn guard.
-  \ca{28}{29}{combine},
-  \ca{54}{59}{spawn check},
-  \ca{74}{78}{sequence and conditional}.}
-
-The term $\kw{var}(x,\vv{7},\kw{spawn}(x))$ captures $x$ unsafely. In $\kw{var}(x,\vv{7},\kw{let}(y,x,\kw{spawn}(y)))$,
-the immutable $y$ holds the value obtained by reading $x$ and
-can be captured. Raw pointers and object references can still
-refer to shared heap cells. The trace rules govern accesses
-through those references.\footnote{\raggedright The examples exercise private stack slots, snapshots and the capture rules.
-  \src{Concurrent/Examples/Threads}{27}{36}{privateStacks and snapshot},
-  \src{Concurrent/Examples/Threads}{132}{148}{capture examples}.}
-
-The two checks operate on syntax, while a closure containing a
-stack-slot reference can be stored behind a heap reference.
-This is already possible in a closed term of the following form.
-\[
-\begin{aligned}
- e_{\rm child} &= \kw{fload}_0(o)\,\lit{unit},\\
- e_{\rm send} &= \kw{fstore}_0(o,\kw{rec}(\_,\_,x))
-                   \mathbin{;}\kw{get}(\kw{spawn}(e_{\rm child})),\\
- e_{\rm whole} &= \kw{var}(x,\vv{7},
-                   \kw{let}(o,\kw{new}(\nil;[\lit{unit}]),e_{\rm send})).
-\end{aligned}
-\]
-The only free name in the child's body is the immutable, untainted
-$o$. When the parent allocates $x$, substitution rewrites the
-closure's body to load the parent's slot $\ell$. The parent stores
-the closure in the heap before spawning. The child contains the
-object reference and passes the stack-free guard, but loading
-and calling the closure eventually evaluates
-$\kw{sload}(\vv{\kw{slot}(\ell)})$ in the child's empty private stack
-and gets stuck. The parent waits on the child's future. Raw storage
-admits the same kind of escape. Thus the guard checks the child
-syntax, and the local rule separately enforces stack isolation
-when the hidden slot is used.\footnote{\raggedright These definitions connect capture decisions to mutable substitution, heap accesses and thread execution.
-  \ca{48}{59}{binding and spawn checks},
-  \ca{70}{92}{loads and values},
-  \sy{122}{123}{mutable substitution},
-  \hd{11}{25}{call and stack load},
-  \hd{80}{87}{heap field rules},
-  \co{46}{67}{stack isolation and spawn},
-  \co{175}{186}{spawn and future waiting}.}
-
 \section{Checked interleavings}\label{sec:trace}
+The concurrent rules allow threads to interleave, including when they
+access shared memory. We now add a checker that records memory accesses
+and synchronization events along the chosen execution. It uses these
+events to determine which accesses are ordered by synchronization,
+rejecting invalid raw accesses and conflicting accesses that are not
+so ordered. The result describes an accepted execution prefix or the
+diagnostic at its first rejected step; it does not establish safety
+for every possible interleaving.
+
 \subsection{Judgment and event data}
 The checked machine takes a world $W$ with a history $H$ of accepted
 events and a selected thread identifier $\tau$. An accepted attempt
@@ -1770,10 +1554,16 @@ gives the rules, in which a diagnostic carries no successor pair.\footnote{\ragg
   \co{263}{267}{Diagnostic},
   \co{291}{305}{checkedStep}.}
 
+An \emph{event} records what one execution step does that matters to
+the concurrency checker. We write it as $a=(i,\tau,\alpha,\mathcal A)$:
+$i$ is its position in the recorded history, $\tau$ is the thread
+taking the step, $\alpha$ identifies the action, and $\mathcal A$
+lists its memory accesses. For example, a write produces an event
+identifying the thread and the cell written. A first acquisition of a mutex
+produces a synchronization event with an empty memory footprint.
 The history starts at $\nil$ and records the most recent accepted
-event first. An event records its index $i$, thread $\tau$, action
-$\alpha$, and ordered list of accesses $\mathcal A$. We write it as
-$a=(i,\tau,\alpha,\mathcal A)$.
+event first. The checker uses this history to detect conflicts and
+establish synchronization order.
 In the action and cell definitions below, $\kappa$ is an access
 kind and $k?$ an optional field index.
 \[
@@ -1786,7 +1576,13 @@ kind and $k?$ an optional field index.
  \kappa &::=\kw{read}\mid\kw{write}\mid\kw{initialize}\mid\kw{deallocate}.
 \end{aligned}
 \]
-An access pairs a cell $C$ with a kind $\kappa$. For a stack
+Each entry in $\mathcal A$ is an access pair $(C,\kappa)$: the cell
+$C$ identifies where memory is accessed, and the kind $\kappa$ records
+whether it is read, written, initialized, or deallocated. Each access
+has its own kind; there is no single kind for the whole list. For example,
+$\mathcal A=[(C_1,\kw{read}),(C_2,\kw{write})]$ records a read of
+$C_1$ followed by a write to $C_2$ in the event's ordered access list.
+For a stack
 cell, $k?=\absent$ refers to the whole slot. The raw accesses for
 base $p$ are $\operatorname{rawCells}(p,k,\kappa)=
 [(\kw{raw}(p+i),\kappa)]_{i=0}^{k-1}$ in increasing $i$. We use
@@ -1798,6 +1594,15 @@ $B_0(p)$ for the block length $B(p)$ if present, and $0$ otherwise.\footnote{\ra
   \co{338}{339}{initial history}.}
 
 \subsection{Footprint and event selection}
+The \emph{footprint} of a step is its ordered list of memory accesses:
+which cells it accesses and how it accesses each one. Reading a field
+contributes a read access to that cell, while writing a field contributes
+a write access. This describes the accesses of one step, rather than
+all the memory that the whole expression might eventually use. The
+checker compares accesses in different threads' footprints to detect
+conflicts, such as a read and a write to the same cell that are not
+ordered by synchronization.
+
 The footprint $\mathcal A_\tau(s,e)$ is determined by the redex
 pattern in the table, including the indicated value wrappers.
 Here $n=s.n$, and all other patterns have footprint $\nil$.
@@ -1859,9 +1664,12 @@ $\kw{sfstore}_{i}(\vv{\kw{slot}(\ell)},\vv{v})$
 \end{tabularx}
 \endgroup
 
-When a raw successor exists, we write $\Ev(W,\tau,i)$ for
-\texttt{eventFor} applied to the source world and its source
-record $t=T(\tau)$. In the ordered cases below,
+When a raw successor exists, $\Ev(W,\tau,i)$ constructs the event
+for the proposed step, using the source world and its source record
+$t=T(\tau)$. It denotes \texttt{eventFor} applied to these inputs.
+Some steps, such as arithmetic on values, produce no event; in that
+case the result is $\absent$. An event enters the history only if
+the checker accepts the step. In the ordered cases below,
 $A(\alpha)=(i,\tau,\alpha,\nil)$ and
 $\operatorname{mem}(\mathcal A)=(i,\tau,\kw{memory},\mathcal A)$
 for nonempty $\mathcal A$, with $\operatorname{mem}(\nil)=\absent$.
@@ -1920,9 +1728,14 @@ reentrant acquisition both leave the mutex ordering unchanged.\footnote{\raggedr
 
 \subsection{Happens-before, conflict, and witness selection}\label{sec:hb}
 We write $a.i$, $a.\tau$, and $a.\alpha$ for the index, thread, and
-action of an event $a$. The direct ordering $a\prec_\beta b$ requires
-that $a$ is older than $b$ and that the pair satisfies a condition
-$G_\beta(a,b)$ below. The switch $\beta\in\{0,1\}$ enables ordering
+action of an event $a$. The \emph{happens-before edge condition}
+$G_\beta(a,b)$ identifies pairs of events that can directly establish
+ordering: events in the same thread, a spawn and an event in its child,
+publication of a future and observation of its result, or release and
+acquisition of the same mutex. It includes ordering within a thread
+as well as synchronization between threads. The direct ordering
+$a\prec_\beta b$ additionally requires $a.i<b.i$, so that the edge
+points forward in time. The switch $\beta\in\{0,1\}$ enables ordering
 through a failed future observation only when it is $1$.
 \[
 \begin{aligned}
@@ -1939,7 +1752,8 @@ through a failed future observation only when it is $1$.
                                        b.\alpha=\kw{acquire}(m)\bigr).
 \end{aligned}
 \]
-The following rules generate $HB_\beta(H,a,b)$. A direct edge
+Chaining these direct edges gives the happens-before relation
+$HB_\beta(H,a,b)$, generated by the following rules. A direct edge
 gives a path with no intermediate event, and the \texttt{via}
 rule reaches its intermediate event using only the older
 suffix of the history.\footnote{\raggedright These definitions give the direct edges and inductive happens-before relation.
@@ -3613,6 +3427,251 @@ accepted successors.\footnote{\raggedright These declarations define trace event
 \CheckedRules
 \PrefixRules
 
+
+\clearpage
+\section{Capture admissibility}\label{sec:captures}
+The spawn rule requires $\sfcheck(e)$, ensuring that the child body
+contains no private stack references or stack-pop operations.
+To define this test, let $\operatorname{children}(a)$
+denote the immediate recursive constituents of a syntax node.
+These include expressions, values, list elements, catch bodies,
+and optional bodies when present. The stack-free component is
+defined by structural recursion.
+\[
+ \operatorname{SF}(a)=
+ \begin{cases}
+ \mathsf{false} & a\text{ is a stack-slot literal or a }\kw{pop}\text{ node},\\
+ \displaystyle\bigwedge_{a'\in\operatorname{children}(a)}\operatorname{SF}(a')
+   & \text{otherwise}.
+ \end{cases}
+ \qquad
+ \sfcheck(e)=\operatorname{SF}(e).
+\]
+The empty conjunction is true, and the recursion visits a
+function body whether it occurs in an expression or a value.
+Lean obtains this test by taking the \texttt{stackFree} field of
+the analysis in the empty environment.\footnote{\raggedright The analysis traverses expressions and values and supplies the guard for spawning.
+  \ca{38}{93}{analyze and analyzeVal},
+  \ca{95}{117}{list traversal and stackFree},
+  \co{175}{177}{spawn guard}.}
+
+The executable entry point uses another component of the same
+analysis for lexical admissibility. Its environment $\Gamma$ is
+an association list from names to pairs $(m,u)$ of mutability
+and taint bits, with first-match lookup and default $(0,0)$.
+The mutability bit $m$ records that a name denotes a mutable local.
+The taint bit $u$ tracks an indirect dependency on an unsafe capture,
+especially through a closure. For example, consider the pseudocode
+\begin{verbatim}
+var x = 0
+let f = () => x
+spawn(f())
+\end{verbatim}
+The child mentions $f$ rather than $x$ directly. Although $f$ is an
+immutable binding, its closure captures the mutable local $x$, so the
+CJR's lexical analysis marks $f$ as tainted and rejects its capture
+by the spawn.
+Taint propagates through bindings: giving $f$ another immutable name
+does not hide the dependency. This differs from taking an immutable
+snapshot of the value of $x$, which does not itself inherit the
+mutability of $x$.
+
+This example explains CJR's taint propagation; it does not reproduce
+the native compiler's rejection point. In a native Cangjie 1.0.5
+probe, the equivalent binding \texttt{let f = \{ => x \}} is already
+rejected with the diagnostic ``lambda capturing mutable variables
+needs to be called directly'', before the spawn is considered.
+A separate native conformance probe uses a local function that
+captures a mutable local and confirms rejection when that function
+is captured by a spawn. Thus both checks reject these unsafe uses,
+but CJR's analysis and the native compiler need not reject them
+at the same syntactic point.\footnote{\raggedright The local-function probe is
+  \texttt{tests/conformance/cangjie-1.0.5/reject\_transitive\_capture.cj},
+  checked by \texttt{tests/native\_conformance.py}.}
+
+The notation $\Gamma[b:(m,u)]$ prepends a named binding and leaves
+$\Gamma$ as it is for an anonymous binder. We write
+$\operatorname{rm}(N,B)$ for deletion from $N$ of the names bound
+by the binders in $B$, and define the unsafe-name filter as follows.
+\[
+ \operatorname{unsafe}_{\Gamma}(N)
+    =[\,x\in N \mid \Gamma(x).m=1\ \lor\ \Gamma(x).u=1\,].
+\]
+Filtering leaves the order and multiplicity of the surviving names intact.\footnote{\raggedright The environment operations determine what names a spawn is allowed to capture.
+  \ca{5}{19}{Binding, Env, lookup, bind, removeBound, unsafeNames}.}
+
+The result of analysis is a record $a=(N,u,E,b)$, containing
+the list of free names, the result taint, capture errors, and
+the stack-free bit. With default $z=(\nil,0,\nil,1)$, its combination
+and binding operations are
+\[
+ (N,u,E,b)\oplus(N',u',E',b')
+   =(N\app N',\,u\lor u',\,E\app E',\,b\land b').
+\]
+We use $a.f$ for the field of an analysis record and
+$a[f\leftarrow f']$ for an update. The capture analyses
+$A_\Gamma(e)$ and $V_\Gamma(v)$ compute these four components for
+expressions and values, respectively. We use $J_\Gamma(d)$ and
+$C_\Gamma(H)$ for the corresponding analyses of an optional expression
+and a list of catches. Empty lists and an absent expression give
+$z$. Lists of expressions or values fold $\oplus$ from left to
+right, and if $d$ is present then $J_\Gamma(d)=A_\Gamma(d)$.
+A catch binds its name with the default bits and deletes that
+name from the free list of its body, as follows.
+\[
+ C_\Gamma((\vec B,b,e)\push H)
+  =a[N\leftarrow\operatorname{rm}(a.N,[b])]\oplus C_\Gamma(H),
+ \qquad a=A_{\Gamma[b:(0,0)]}(e).
+\]
+At the entry point we take the error component $A_{\nil}(e).E$.\footnote{\raggedright These definitions combine analysis results and handle bodies, catches and cleanup.
+  \ca{21}{33}{Analysis, combine, bindBody},
+  \ca{95}{117}{list, catch, cleanup and entry analysis}.}
+
+The analysis of a closure is the same for an expression and a
+value. For binders $f,x$ and body $e$, let
+\[
+\begin{aligned}
+ a_0 &= A_{\Gamma[f:(0,0)][x:(0,0)]}(e),\\
+ N_f &= \operatorname{rm}(a_0.N,[f,x]),\qquad
+ u_f=(\operatorname{unsafe}_\Gamma(N_f)\ne\nil),\\
+ a_f &= \begin{cases}
+   A_{\Gamma[f:(0,1)][x:(0,0)]}(e)& f\text{ named and }u_f=1,\\
+   a_0&\text{otherwise}.
+ \end{cases}
+\end{aligned}
+\]
+The resulting closure record is $a_f[N\leftarrow N_f,\,u\leftarrow u_f]$.
+Among non-function values, a stack-slot literal gives
+$z[b\leftarrow0]$, while other literals give $z$ and a record
+is analysed through its list of fields.\footnote{\raggedright The traversal examines both function expressions and already formed function values.
+  \ca{40}{47}{function expressions},
+  \ca{82}{97}{value and function-value analysis}.}
+
+For either binding form we first compute $a=A_\Gamma(e_1)$ and then
+analyse the body as $v=A_{\Gamma[x:(m,a.u)]}(e_2)$, taking $m=0$
+for let and $m=1$ for a mutable binding. This gives
+\[
+ v[N\leftarrow a.N\app\operatorname{rm}(v.N,[x]),\
+   E\leftarrow a.E\app v.E,\ b\leftarrow a.b\land v.b].
+\]
+In particular, the taint of the binding expression is that of its
+body. For a spawn with $a=A_\Gamma(e)$, the result is
+\[
+ A_\Gamma(\kw{spawn}(e))=
+ a[u\leftarrow0,\ 
+   E\leftarrow\operatorname{map}(\operatorname{msg},
+                     \operatorname{unsafe}_\Gamma(a.N))\app a.E],
+\]
+Here $\operatorname{msg}(x)$ reports an unsafe capture of a mutable
+local or capturing closure at name $x$.\footnote{\raggedright These clauses update the analysis environment at bindings and apply the spawn test.
+  \ca{31}{33}{bindBody},
+  \ca{48}{59}{bindings and spawn}.}
+
+For the remaining constructors, write $a_i=A_\Gamma(e_i)$. Each
+unary, binary, or aggregate row applies only to the cases named
+in the table.\footnote{\raggedright The analysis dispatches on values and variables before traversing compound expressions.
+  \ca{38}{41}{value and variable cases},
+  \ca{60}{79}{compound cases}.}
+
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}YYl@{}}
+\toprule
+Expression & Analysis & Lean snippet\footnote{\raggedright The Lean clauses for the rows are listed in table order.
+  \ca{40}{41}{val, var},
+  \ca{60}{60}{try},
+  \ca{61}{61}{constructors},
+  \ca{62}{62}{unlock},
+  \ca{63}{65}{lock},
+  \ca{66}{68}{assign, structStore},
+  \ca{69}{69}{pop},
+  \ca{70}{71}{unary cases},
+  \ca{72}{73}{binary cases},
+  \ca{74}{77}{sequence},
+  \ca{78}{78}{conditional},
+  \ca{79}{79}{aggregates}.}\\
+\midrule
+$\vv{v}$ or $x$ &
+$V_\Gamma(v)$ or $z[N\leftarrow[x],\,u\leftarrow\Gamma(x).u]$
+& \texttt{val, var}\\[2pt]
+$\kw{try}(e_1,H,d)$ &
+$(a_1\oplus C_\Gamma(H))\oplus J_\Gamma(d)$
+& \texttt{try}\\[2pt]
+$\kw{newMutex}$, $\kw{newExn}(A)$ & $z$
+& \texttt{constructors}\\
+$\kw{unlock}(e_1)$ & $a_1[u\leftarrow0]$ & \texttt{unlock}\\
+$\kw{lock}(e_1,d)$ & $(a_1\oplus J_\Gamma(d))[u\leftarrow J_\Gamma(d).u]$
+& \texttt{lock}\\
+$\kw{assign}(x,e_1)$, $\kw{update}_{x,i}(e_1)$ &
+$a_1[N\leftarrow x\push a_1.N,\,u\leftarrow0]$
+& \texttt{assign, structStore}\\
+$\kw{pop}_\ell(e_1)$ & $a_1[b\leftarrow0]$ & \texttt{pop}\\
+$\kw{sload}$, $\kw{alloc}$, $\kw{free}$, $\kw{load}$,
+$\kw{proj}_i$, $\kw{fload}_i$, $\kw{throw}$, $\kw{get}$
+applied to $e_1$ & $a_1$ & \texttt{unary cases}\\
+Application, $\kw{sstore}$, $\kw{sfstore}_i$, $\kw{while}$,
+binary operation, $\kw{store}$, $\kw{offset}$, $\kw{fstore}_i$
+on $e_1,e_2$ & $a_1\oplus a_2$ & \texttt{binary cases}\\
+$e_1\mathbin{;}e_2$ & $(a_1\oplus a_2)[u\leftarrow a_2.u]$
+& \texttt{sequence}\\
+$\kw{if}(e_1,e_2,e_3)$ & $a_1\oplus(a_2\oplus a_3)$
+& \texttt{conditional}\\
+$\kw{struct}(\vec v;\vec e)$, $\kw{new}(\vec v;\vec e)$
+& Value-list analysis $\oplus$ expression-list analysis
+& \texttt{aggregates}\\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The difference between a conditional and a sequence is visible
+in their taint. A conditional joins the taint of the condition
+with that of both branches, so even two untainted branch results
+yield a tainted result if the condition is tainted. Sequence takes
+the taint of its right operand. The conditional approximation
+can consequently reject a spawn that captures a parent
+conditional's result even when the value returned by either
+branch would be safe to capture.\footnote{\raggedright These analysis clauses explain the effects of sequencing, branching and the spawn guard.
+  \ca{28}{29}{combine},
+  \ca{54}{59}{spawn check},
+  \ca{74}{78}{sequence and conditional}.}
+
+The term $\kw{var}(x,\vv{7},\kw{spawn}(x))$ captures $x$ unsafely. In $\kw{var}(x,\vv{7},\kw{let}(y,x,\kw{spawn}(y)))$,
+the immutable $y$ holds the value obtained by reading $x$ and
+can be captured. Raw pointers and object references can still
+refer to shared heap cells. The trace rules govern accesses
+through those references.\footnote{\raggedright The examples exercise private stack slots, snapshots and the capture rules.
+  \src{Concurrent/Examples/Threads}{27}{36}{privateStacks and snapshot},
+  \src{Concurrent/Examples/Threads}{132}{148}{capture examples}.}
+
+The two checks operate on syntax, while a closure containing a
+stack-slot reference can be stored behind a heap reference.
+This is already possible in a closed term of the following form.
+\[
+\begin{aligned}
+ e_{\rm child} &= \kw{fload}_0(o)\,\lit{unit},\\
+ e_{\rm send} &= \kw{fstore}_0(o,\kw{rec}(\_,\_,x))
+                   \mathbin{;}\kw{get}(\kw{spawn}(e_{\rm child})),\\
+ e_{\rm whole} &= \kw{var}(x,\vv{7},
+                   \kw{let}(o,\kw{new}(\nil;[\lit{unit}]),e_{\rm send})).
+\end{aligned}
+\]
+The only free name in the child's body is the immutable, untainted
+$o$. When the parent allocates $x$, substitution rewrites the
+closure's body to load the parent's slot $\ell$. The parent stores
+the closure in the heap before spawning. The child contains the
+object reference and passes the stack-free guard, but loading
+and calling the closure eventually evaluates
+$\kw{sload}(\vv{\kw{slot}(\ell)})$ in the child's empty private stack
+and gets stuck. The parent waits on the child's future. Raw storage
+admits the same kind of escape. Thus the guard checks the child
+syntax, and the local rule separately enforces stack isolation
+when the hidden slot is used.\footnote{\raggedright These definitions connect capture decisions to mutable substitution, heap accesses and thread execution.
+  \ca{48}{59}{binding and spawn checks},
+  \ca{70}{92}{loads and values},
+  \sy{122}{123}{mutable substitution},
+  \hd{11}{25}{call and stack load},
+  \hd{80}{87}{heap field rules},
+  \co{46}{67}{stack isolation and spawn},
+  \co{175}{186}{spawn and future waiting}.}
 
 \clearpage
 \section{Detailed Terminal-Bench 2.0 results}\label{app:bench}
