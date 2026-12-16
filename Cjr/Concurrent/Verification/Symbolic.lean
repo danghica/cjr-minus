@@ -11,6 +11,8 @@ deriving instance ToExpr for ExceptionId
 deriving instance ToExpr for FutureId
 deriving instance ToExpr for MutexId
 deriving instance ToExpr for ThreadId
+deriving instance ToExpr for FPOp
+deriving instance ToExpr for FPFormat
 deriving instance ToExpr for BinOp
 deriving instance ToExpr for Lit
 deriving instance ToExpr for Val, Cjr.Expr, Catch

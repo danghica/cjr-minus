@@ -21,6 +21,12 @@ def printablePrograms : List (String × Cjr.Cangjie.Prog) :=
   ++ Cjr.Concurrent.Emission.cases.map (fun c => ("thread_" ++ c.name, c.program))
   ++ Cjr.Concurrent.Examples.Native.programs.map (fun (name, p) => ("litmus_" ++ name, p))
 
+private def emitNamed (name : String) : Except (List String) String := do
+  if name == "fpbench" then return ← Cjr.Benchmarks.FPBench.emit
+  let some (_, p) := printablePrograms.find? (·.1 == name)
+    | throw [s!"Unknown program: {name}. Use --list."]
+  Cjr.Cangjie.emit p
+
 /-- Emit a complete named sample to stdout or a .cj file. -/
 def main (args : List String) : IO Unit := do
   match args with
@@ -44,10 +50,9 @@ def main (args : List String) : IO Unit := do
       | result => throw (IO.userError s!"{name}: {repr result}")
   | ["--list"] =>
     for (name, _) in printablePrograms do IO.println name
+    IO.println "fpbench"
   | "--emit" :: name :: rest =>
-    let some (_, p) := printablePrograms.find? (·.1 == name)
-      | throw (IO.userError s!"Unknown program: {name}. Use --list.")
-    let source ← match Cjr.Cangjie.emit p with
+    let source ← match emitNamed name with
       | .ok s => pure s
       | .error errors => throw (IO.userError (String.intercalate "\n" errors))
     match rest with

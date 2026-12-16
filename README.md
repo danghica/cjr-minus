@@ -264,6 +264,63 @@ The NaN sign and payload produced by arithmetic can depend on the native
 target. Raw allocation emits `CPointer<Int64>`.
 [Cangjie bit conversions](https://docs.cangjie-lang.cn/en/docs/1.0.0/libs/std/core/core_package_api/core_package_intrinsics.html)
 
+### FPBench accuracy benchmark
+
+The full suite covers 153 FPCore benchmarks and 21 published alternatives
+from FPBench commit `408c85c030990e6bf08b7b9f5abeb6b23ac452e7`. The
+generator preserves each benchmark's working precision, including the mixed
+binary32, binary64, and binary80 operations in the arclength cases. It selects
+one deterministic input inside each published domain and uses the same input
+for the original and its alternatives. It prefers a valid complete upstream
+example or an input in the published bug domain when available.
+[Pinned upstream corpus](https://github.com/FPBench/FPBench/tree/408c85c030990e6bf08b7b9f5abeb6b23ac452e7/benchmarks)
+
+```sh
+lake build Cjr.Benchmarks.FPBenchSuite
+python3 -m pip install -r benchmarks/fpbench/requirements.txt
+python3 benchmarks/fpbench/run.py native --output /tmp/fpbench.csv
+```
+
+The native runner requires Cangjie 1.0.5, a C compiler, and MPFR development
+headers and libraries discoverable by `pkg-config`. The Cangjie kernels
+evaluate arithmetic, branches, and loops natively. They use MPFR primitives
+for the elementary functions and the binary80 accumulation. Regenerate the
+Cangjie and Lean sources with `python3 benchmarks/fpbench/run.py generate`.
+
+The Lean suite proves sampled CJR− executions with an eight-iteration limit
+per loop. Cangjie checks the same executions and also runs with a
+two-million-iteration budget. The native report labels loops with literal
+`TRUE` conditions as unbounded checkpoints and samples them at 32 iterations
+in the longer run. The report gives ULP distance from the rounded reference
+and a high-precision estimate of absolute error. The reference uses the
+upstream `:spec` when supplied, or the original formula, and compares the
+rounding of its 256-bit and 512-bit evaluations. When the two precisions
+disagree on a rational loop, the runner tries an exact rational evaluation
+of the loop condition and result.
+
+The focused benchmark still runs two FPBench pairs at all three widths. `test05_nonlin1`
+compares a quotient that can lose precision through cancellation with its
+simplified form. `test06_sums4` compares left-to-right and pairwise summation.
+FPBench specifies binary64 and binary32, respectively, for these cases. Each
+width uses four inputs per pair, including a nonlinear input just above the
+published lower endpoint and a sum with three half-ULP addends.
+[FPBench source](https://github.com/FPBench/FPBench/blob/main/benchmarks/fptaylor-tests.fpcore)
+
+```sh
+lake build Cjr.Benchmarks.FPBench
+lake exe cjr --emit fpbench generated/cangjie/fpbench.cj
+python3 tests/native_fpbench.py
+```
+
+The runner compiles and executes the generated program with Cangjie 1.0.5. The
+executable prints 48 CSV rows and exits with an error if any native result
+differs from the corresponding CJR result. It measures ULP distance by counting
+representable steps to the once-rounded exact rational result. Absolute error
+is the magnitude of the difference from the unrounded rational reference.
+The Lean theorems establish exact equivalence of the formulas, validate the
+samples against the FPBench input domains, and check the observed errors and
+maxima on those samples.
+
 ### Printer validation
 
 `sh scripts/check.sh` builds the library and all executables, runs the proof

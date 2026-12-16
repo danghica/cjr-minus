@@ -11,6 +11,7 @@ def sym : BinOp → String
   | .plus => " + " | .minus => " - " | .mul => " * " | .div => " / " | .rem => " % "
   | .le => " <= " | .eq => " == " | .and => " && " | .bitXor => " ^ " | .bitAnd => " & "
   | .refEq => " refEq " -- emitted as a function call by ex
+  | .fp .. => unsupported "explicit floating-point primitive"
 def lit : Lit → String
   | .int n => toString n
   | .float n => toString n ++ ".0"
@@ -292,7 +293,7 @@ def fnParts (k : Fn) : Option String × List String × Expr :=
 def printFn (env : Env) (ind : String) (k : Fn) : String :=
   let (recv, ps, body) := fnParts k
   let typed := ps.zip k.tys
-  let env1 := typed.foldl (fun env (x,t) => withTy env x t) (withThis (without env k.name) recv k.owner)
+  let env1 := typed.foldl (fun env (x,t) => withTy env x t) (withThis («without» env k.name) recv k.owner)
   let env2 := {env1 with bulkCopy := bulkCopyMethod env1.copyRules k.body, currentFn := some (k.name,k.ret)}
   let ind2 := ind ++ "    "
   let kw := if k.owner.isSome then "public func " else "func "

@@ -1,4 +1,5 @@
 import Std
+import Cjr.FloatPrimitives
 import FloatLib.Floats.Formats.BinaryInterchange.Arithmetic.Runtime
 import FloatLib.Floats.Formats.BinaryInterchange.Format.Catalog
 import FloatLib.Floats.Formats.BinaryInterchange.Operations.Compare.Runtime
@@ -57,6 +58,7 @@ inductive Lit where
   deriving DecidableEq, Repr
 inductive BinOp where
   | plus | minus | mul | div | rem | le | eq | and | bitXor | bitAnd | refEq
+  | fp (op : FPOp) (work out : FPFormat) (wideLeft wideRight : Bool)
   deriving DecidableEq, Repr
 
 mutual
@@ -232,7 +234,28 @@ private def floatBinOp (fmt : FloatFormat) (literal : BitVec fmt.bitWidth → Li
   | _ => none
 
 open FloatLib.Floats.Formats.BinaryInterchange in
+private def fpOperand (wide : Bool) : Val → Option FPOperand
+  | .lit (.float16 b) => some (.word .binary16 b.toNat)
+  | .lit (.float32 b) => some (.word .binary32 b.toNat)
+  | .lit (.float64 b) => some (.word .binary64 b.toNat)
+  | .lit (.int n) => some (if wide then .word .wide n.toNat else .integer n)
+  | _ => none
+
+private def fpResult (out : FPFormat) (bits : Nat) : Lit :=
+  match out with
+  | .binary16 => .float16 (BitVec.ofNat 16 bits)
+  | .binary32 => .float32 (BitVec.ofNat 32 bits)
+  | .binary64 => .float64 (BitVec.ofNat 64 bits)
+  | .wide => .int bits
+
+open FloatLib.Floats.Formats.BinaryInterchange in
 def binOpEval : BinOp → Val → Val → Option Val
+  | .fp op work out wideLeft wideRight, a, b => do
+    let left ← fpOperand wideLeft a
+    let right ← fpOperand wideRight b
+    return .lit (match op.eval work out left right with
+      | .inl comparison => .bool comparison
+      | .inr word => fpResult out word)
   | .plus, .lit (.int a), .lit (.int b) => some (.lit (.int (a + b)))
   | .minus, .lit (.int a), .lit (.int b) => some (.lit (.int (a - b)))
   | .mul, .lit (.int a), .lit (.int b) => some (.lit (.int (a * b)))

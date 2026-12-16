@@ -5,3 +5,5 @@ import Cjr.Execution
 import Cjr.LinkedList
 import Cjr.Exceptions
 import Cjr.Concurrent
+import Cjr.Benchmarks.FPBench
+import Cjr.Benchmarks.FPBenchSuite

@@ -81,7 +81,7 @@ def withThis (env : Env) (r owner : Option String) : Env :=
   {env with this := r, ty := match r, owner with
     | some r, some c => (r,c) :: env.ty
     | _, _ => env.ty}
-def without (env : Env) (n : String) : Env := {env with fns := env.fns.filter (·.name != n)}
+def «without» (env : Env) (n : String) : Env := {env with fns := env.fns.filter (·.name != n)}
 def bulkCopyMethod (rules : CopyRules) (body : Expr) : Bool := rules.methods.any (· == body)
 def bulkCopyLoop (rules : CopyRules) (body : Expr) : Bool :=
   match rules.loop with | some e => e == body | none => false
