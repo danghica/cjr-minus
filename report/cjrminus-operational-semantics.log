@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.25)  16 DEC 2026 16:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.25)  17 DEC 2026 11:52
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -624,7 +624,7 @@ ftex.map}{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}
 \openout4 = `cjrminus-operational-semantics.toc'.
 
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
-68.
+69.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -635,7 +635,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
  [2] [3]
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
-494.
+495.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/lm/ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -647,12 +647,10 @@ Package microtype Info: Loading generic protrusion settings for font family
  [4{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/
 usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local
 /texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}] [5] [6] [7] [8
-] [9{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}]
+{/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] [9]
  [10] [11]
 [12] [13] [14] [15] [16] [17] [18] [19] [20] [21] [22] [23] [24] [25] [26]
-[27] [28] [29] [30] [31] [32] [33] [34
-
-] [35
+[27] [28] [29] [30] [31] [32] [33] [34] [35
 
 ] [36
 
@@ -664,14 +662,16 @@ usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local
 
 ] [40
 
-] [41]
-[42
+] [41
 
-] [43
+]
+[42] [43
 
-] [44] [45
+] [44
 
-] [46] [47] [48] [49] [50] [51] [52] [53
+] [45] [46
+
+] [47] [48] [49] [50] [51] [52] [53
 
 ] [54] [55] [56
 
@@ -687,14 +687,14 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `cjrminus-operational-semantics.out' has not 
 changed.
-(rerunfilecheck)             Checksum: 43088D0D5C0F2DD47AA35D26954DE578;12321.
+(rerunfilecheck)             Checksum: 1B35E0035215F63B7CD8F0E7CF8978BA;11325.
  ) 
 Here is how much of TeX's memory you used:
- 15238 strings out of 469006
- 237751 string characters out of 5454813
- 707783 words of memory out of 5000000
- 42956 multiletter control sequences out of 15000+600000
- 784702 words of font info for 328 fonts, out of 8000000 for 9000
+ 15220 strings out of 469006
+ 237530 string characters out of 5454813
+ 706810 words of memory out of 5000000
+ 42952 multiletter control sequences out of 15000+600000
+ 785128 words of font info for 333 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  75i,19n,79p,1027b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></u
@@ -721,10 +721,10 @@ ve/2026basic/texmf-dist/fonts/type1/public/lm/lmsy6.pfb></usr/local/texlive/202
 /type1/public/lm/lmtt9.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1
 /public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2026basic/texmf-dist/fo
 nts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on cjrminus-operational-semantics.pdf (58 pages, 747351 bytes).
+Output written on cjrminus-operational-semantics.pdf (58 pages, 753722 bytes).
 PDF statistics:
- 1830 PDF objects out of 2073 (max. 8388607)
- 1691 compressed objects within 17 object streams
- 328 named destinations out of 1000 (max. 500000)
- 82385 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 1784 PDF objects out of 2073 (max. 8388607)
+ 1645 compressed objects within 17 object streams
+ 304 named destinations out of 1000 (max. 500000)
+ 82353 words of extra memory for PDF output out of 89155 (max. 10000000)
 

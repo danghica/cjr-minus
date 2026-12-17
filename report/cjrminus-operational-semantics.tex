@@ -354,6 +354,7 @@ Terminal-Bench 2.0, with passing results for 77 versus 63 of the 89 tasks.
 \setlength{\parskip}{0pt}
 \setlength{\baselineskip}{9.5pt}
 \setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
 \tableofcontents
 \endgroup
 
@@ -407,7 +408,7 @@ Checked reduction
 
 \subsection{Operational semantics}
 
-\paragraph{Core expressions and store.}
+\par\noindent\textbf{Core expressions and store.}
 The use of transitions on program configurations goes back to Plotkin's
 structural operational semantics~\cite{plotkin2004}. Felleisen and
 Hieb's syntactic theories of control and state provide a closer
@@ -416,7 +417,7 @@ in which it takes place~\cite{felleisenhieb1992}. In our core, the local
 rule determines what changes in the expression and store, while
 canonical decomposition determines where the rule is applied.
 
-\paragraph{Exception machine.}
+\par\noindent\textbf{Exception machine.}
 Wright and Felleisen use reduction semantics to account for references,
 exceptions, and continuations in a core of Standard ML~\cite{wrightfelleisen1994}.
 Danvy and Nielsen explain how an explicit representation of evaluation
@@ -427,7 +428,7 @@ Here the frame stack records what remains to be done. It lets us state
 how a normal result resumes evaluation, how an exception searches for a
 handler, and how cleanup preserves or replaces a pending result.
 
-\paragraph{Concurrent world.}
+\par\noindent\textbf{Concurrent world.}
 A precedent for a global transition that selects a thread and updates
 shared state is the operational semantics of ClightTSO in work by
 \v{S}ev\v{c}\'{\i}k et al.~\cite{sevcik2011}. The CJR-minus world instead
@@ -436,7 +437,7 @@ tables for futures and mutexes. One exception-machine reduction can
 therefore participate in an interleaving, as can the publication of a
 future or the acquisition or release of a mutex.
 
-\paragraph{Accepted successor or diagnostic.}
+\par\noindent\textbf{Accepted successor or diagnostic.}
 The event order has its origin in Lamport's happened-before
 relation~\cite{lamport1978}. FastTrack applies this principle to dynamic
 race detection~\cite{flanaganfreund2009}, and Goldilocks is a precedent
@@ -451,8 +452,8 @@ classification depends on ordering through a failed future read.
 Sections~\ref{sec:syntax} and~\ref{sec:core} introduce the syntax,
 store, and core reductions. Sections~\ref{sec:exceptions},
 \ref{sec:conc}, and~\ref{sec:trace} develop the exception, concurrent,
-and checked machines in turn. The worked reductions in
-Section~\ref{sec:examples} show how the rules interact before we turn to
+and checked machines in turn. The worked executions in
+Section~\ref{sec:examples} show how the checked rules interact before we turn to
 extraction in Section~\ref{sec:extraction}. Section~\ref{sec:validation}
 then discusses the benchmark comparison, the browser applications and
 the game of Sprouts, quantitative reasoning about mergesort, and native
@@ -783,7 +784,7 @@ literals, as in $\vv{\kw{ptr}(p)}$.\footnote{\raggedright The executable head-st
   \hd{7}{21}{baseStep},
   \hd{88}{93}{BaseStep}.}
 
-\subsubsection*{Function calls, bindings, and control}
+\par\noindent\textbf{Function calls, bindings, and control.}
 For a call with function value $c=\kw{rec}(f,b,e)$ and argument $v$,
 write $\operatorname{callBody}(c,v)$ for the body after substitution.
 The parameter is the innermost binder. If it shares the recursive
@@ -848,7 +849,8 @@ both substitutions remain applicable.\footnote{\raggedright The revised applicat
   \src{Examples}{17}{21}{factorial} and
   \src{LinkedList/MergeSort/Code}{45}{45}{mergesort}.}
 
-\subsubsection*{Stack slots and by-value records}
+The following rules govern stack slots and by-value records.
+
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
@@ -878,7 +880,8 @@ $\kw{proj}_i(\vv{\kw{record}(\vec v)})$ & $\vv{v_i}$
 \end{tabularx}
 \endgroup
 
-\subsubsection*{Raw memory and heap objects}
+The following rules govern raw memory and heap objects.
+
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
@@ -1235,7 +1238,7 @@ and decomposes it if the head step is unavailable.\footnote{\raggedright The exe
   \src{Exceptions/Properties}{11}{42}{step\_sound},
   \src{Exceptions/Properties}{102}{117}{unwind and slot removal}.}
 
-\subsubsection*{Exception identity freshness}\label{sec:exception-freshness}
+\par\noindent\textbf{Exception identity freshness.}\label{sec:exception-freshness}
 The constructor tests $X(j)=\absent$ at the point of allocation.
 Starting from $X=\nil$ and $j=0$, induction on steps gives the
 stronger invariant $\forall \xi\in\dom(X).\ \xi<j$. Allocation
@@ -1934,15 +1937,26 @@ exception declarations and lexical captures before execution.\footnote{\raggedri
   \co{212}{223}{Scheduler, roundRobin, mainFirst},
   \co{338}{348}{runWorld and runWith}.}
 
-\section{Worked reductions}\label{sec:examples}
-\subsection{A mutable variable's lifetime}
+\subsection{Worked executions}\label{sec:examples}
+The examples below connect local reductions to concurrent execution.
+We first expose private-stack operations, future blocking, and mutex
+cleanup. We then follow a shared-field example through the checked
+rules, contrasting an accepted read with a diagnostic after a failed
+future observation. Histories list the newest event first; execution
+steps without events leave the history unchanged.
+\par\noindent\textbf{A mutable variable's lifetime.}
 We can see the lifetime of a mutable slot by evaluating
-$\kw{var}(x,\vv{2},\kw{assign}(x,x+\vv{3})\mathbin{;}x)$ from $s_0$.
+$\kw{var}(x,\vv{2},\kw{assign}(x,x+\vv{3})\mathbin{;}x)$ from the empty initial store $s_0$.
 The first step allocates slot $0$, sets $n=1$, and substitutes
 its stack operations. With $a=\vv{\kw{slot}(0)}$ and
 $L=\kw{sload}(a)$, the table shows each residual expression
 and the binding of the slot after that step. Canonical contexts
-locate the indicated reductions inside the surrounding pop.\footnote{\raggedright These rules and contexts account for binding, assignment, arithmetic and cleanup in the trace.
+locate the indicated reductions inside the surrounding pop.
+In a concurrent world these are private to the selected thread:
+allocation, loads, assignment, and pop contribute stack accesses tagged
+with that thread's identifier. Such accesses cannot conflict with
+another thread's private stack. Arithmetic and sequence administration
+have empty footprints.\footnote{\raggedright These rules and contexts account for binding, assignment, arithmetic and cleanup in the trace.
   \hd{16}{29}{binding and stack rules},
   \sq{95}{108}{binder and pop contexts},
   \sq{139}{153}{assignment and operator contexts}.}
@@ -1981,7 +1995,7 @@ respectively. Lean checks this example at all three widths using the
 corresponding half-ULP addends.\footnote{\raggedright The CJR-minus benchmark theorem checks both distances from the rounded exact sum.
   \fpsrc{Cjr/Benchmarks/FPBench.lean}{L224-L226}{half\_ulp\_summation}.}
 
-\subsection{Spawn followed by a waiting get}
+\par\noindent\textbf{Spawn followed by a waiting get.}
 Now start $\kw{get}(\kw{spawn}(\vv{42}))$ in the empty state.
 The table follows one legal world execution, in which main
 waits before the child publishes. We write
@@ -1997,6 +2011,7 @@ and $42$ abbreviates the integer literal with that payload.\footnote{\raggedrigh
 \toprule
 Rule & Main after the step & Child after the step & Future result\\
 \midrule
+Initial (empty store) & $\Eval(\kw{get}(\kw{spawn}(\vv{42}))),\nil$ & Absent & Absent\\
 Decompose & $\Eval(\kw{spawn}(\vv{42})),[g]$ & Absent & Absent\\
 Spawn & $\Done(\Ret(\kw{fut}(1))),[g]$ & $\Eval(\vv{42})$ & Pending\\
 Resume & $\Eval(\kw{get}(\vv{\kw{fut}(1)})),\nil$ & $\Eval(\vv{42})$ & Pending\\
@@ -2015,7 +2030,7 @@ separate publication step.\footnote{\raggedright These clauses implement publica
   \co{139}{146}{publication dispatch},
   \co{178}{190}{get, wake, publish}.}
 
-\subsection{A synchronized body that raises}
+\par\noindent\textbf{A synchronized body that raises.}
 Suppose thread $\tau$ acquires a free mutex $m$ for a body that
 then raises $\xi$. Write $u=\kw{unlock}(\vv{\kw{mtx}(m)})$.
 Projecting the selected thread's control and frames from the
@@ -2039,24 +2054,135 @@ $\kw{IllegalSynchronizationStateException}$ that replaces $\xi$.\footnote{\ragge
   \ex{115}{117}{ensure, finallyReturn, finallyRaise},
   \src{Concurrent/Examples/Threads}{82}{89}{failedGuard, failedCleanup}.}
 
-\subsection{Publication and an unordered read}
-Suppose a child writes an object field and then raises and
-publishes the resulting completion. Main catches the exception
-raised by get and subsequently reads the field. In this prefix
-assume that spawn and the failed observation are the only
-cross-thread synchronization involving the field. For $\beta=1$,
-the child's program order relates the write to publication,
-the future edge relates publication to the failed observation,
-and main's program order relates the observation to the read.
-For $\beta=0$ there is no path from the write to the read.
+\par\noindent\textbf{A shared-field read: accepted and diagnostic outcomes.}
+Consider a main thread that creates an object with field $0$ initially
+set to $0$, spawns a child that writes $1$ to that field, and waits for
+the child's future before reading the field. The object reference is
+bound immutably and may be captured. In the first version the child
+returns normally. In the second it raises an exception $\xi$, and main
+catches the exception from get before attempting the same read.
+There is no mutex or other cross-thread synchronization. The second
+version is the pattern of \texttt{failedGetRead}.\footnote{\raggedright
+  The CJR memory example supplies the failed-child pattern.
+  \src{Concurrent/Examples/Memory}{18}{24}{failedWrite and failedGetRead}.
+  The checked rules and verdict implement the outcomes below:
+  \co{271}{277}{verdict}, \co{293}{305}{checkedStep}.}
 
-The read attempt therefore reports $\kw{unresolvedOrdering}$.
-The exception from get is caught before that attempt, and it
-is the diagnostic at the read that terminates the checked run.\footnote{\raggedright The memory example and checked-step rules show how the ordering path affects the verdict.
-  \src{Concurrent/Examples/Memory}{18}{24}{failedGetRead},
-  \rc{43}{56}{ordering paths},
-  \co{271}{277}{verdict},
-  \co{293}{305}{checkedStep}.}
+Let the object identifier be $o$, its field cell be
+$C=\kw{object}(o,0)$, main be thread $0$, and the child and its
+future both have identifier $1$. Put
+\[
+ x_{\rm init}=(C,\kw{initialize}),\qquad
+ x_w=(C,\kw{write}),\qquad x_r=(C,\kw{read}).
+\]
+Choose an execution in which main blocks on the pending future before
+the child writes. The initial allocation and spawn record
+\[
+ z=(0,0,\kw{memory},[x_{\rm init}]),\qquad
+ s=(1,0,\kw{spawn}(1),\nil).
+\]
+Thus the history before the child write is $[s,z]$. The allocation
+uses the footprint row for $\kw{new}$, and spawn uses the spawn event
+row. Both pass the \texttt{accepted event} rule: allocation has no
+previous access to conflict with, and spawn has an empty footprint.
+Decomposition, immutable binding, and the pending get's
+\texttt{block} step use \texttt{no event}; in particular, blocking
+neither records an observation nor establishes a future edge.
+
+\par\noindent\textbf{Successful publication and an accepted read.}
+The child write, publication, and main's wake record, in that order,
+\[
+\begin{aligned}
+ w&=(2,1,\kw{memory},[x_w]),\\
+ p&=(3,1,\kw{publish}(1),\nil),\\
+ v&=(4,0,\kw{observe}(1),\nil).
+\end{aligned}
+\]
+The write is ordered after initialization through
+$z\prec_\beta s\prec_\beta w$, for either $\beta$.
+Publication and observation have empty footprints, so these three
+event-carrying steps all use \texttt{accepted event}. The child's
+value and continuation steps use \texttt{no event}. The separate
+\texttt{publish} step fills the future with its returned completion;
+main's \texttt{wake} step receives it and records $v$.
+
+Let $W_r$ be the world just before main reads field $0$, after any
+remaining event-free continuation steps. Its history is
+$H_r=[v,p,w,s,z]$, and the proposed read event is
+\[
+ r=(5,0,\kw{memory},[x_r]).
+\]
+Although $x_w$ and $x_r$ conflict, the edge condition gives
+\[
+ w\prec_\beta p\prec_\beta v\prec_\beta r
+ \qquad(\beta=0,1).
+\]
+The first and last edges are within-thread order; the middle edge is
+publication followed by successful observation of the same future.
+The \texttt{HB.edge} and \texttt{HB.via} rules, with
+\texttt{HB.skip} for unused history entries, therefore give
+$HB_\beta(H_r,w,r)$. The initialization event belongs to main and
+cannot be a cross-thread race witness for its read. Hence
+$D_0(H_r,r)=D_1(H_r,r)=\absent$ and $\Verd(H_r,r)=\absent$.
+
+Write $W_r'$ for the raw successor, whose main-thread control is
+$\Done(\Ret(1))$. Main is still active in $W_r$, the object field
+exists, and $\Bad(W_r,0)=\absent$. The read instance of
+\texttt{accepted event} is
+\Rule{\Raw(W_r,0)=W_r'\qquad \Ev(W_r,0,\len(H_r))=r
+       \qquad \Verd(H_r,r)=\absent}
+ {\Chk_0(W_r,H_r)\Downarrow\kw{ok}(W_r',r\push H_r)}
+ {\texttt{accepted event}}
+The omitted common premises are $\mres(W_r)=\absent$ and
+$\Bad(W_r,0)=\absent$. By \texttt{successful checkedStep},
+$(W_r,H_r)\checked{0}(W_r',r\push H_r)$: both the read's
+world update and its event are retained. Composing the preceding
+accepted steps with \texttt{PrefixSteps.cons} gives an accepted
+prefix from the starting world to this result.
+
+\par\noindent\textbf{Failed publication and a diagnostic at the read.}
+Now let the child raise $\xi$ after the same write. Its publication
+still records $p$, but fills the future with $\Raise(\xi)$ and
+records the child failure in $L$. Main wakes with that completion,
+recording
+\[
+ v_f=(4,0,\kw{observeFailed}(1),\nil).
+\]
+The observation itself passes \texttt{accepted event}, since its
+footprint is empty. Exception propagation and the catch then use
+\texttt{no event}. Thus main reaches the read with the same field
+value $1$, but in a different world $W_f$ with history
+$H_f=[v_f,p,w,s,z]$.
+
+For $\beta=1$ the failed-observation edge is enabled, giving
+$w\prec_1 p\prec_1 v_f\prec_1 r$ and $HB_1(H_f,w,r)$.
+For $\beta=0$, the edge from $p$ to $v_f$ is absent. There is no
+other path from the child write to the parent read: the earlier spawn
+edge points from parent to child, not back. Therefore
+\[
+ D_0(H_f,r)=(w,r,x_w,x_r),\qquad D_1(H_f,r)=\absent.
+\]
+This is the only conflicting cross-thread access pair in the history.
+The verdict definition consequently yields
+\[
+ \delta=\Verd(H_f,r)
+       =\kw{unresolvedOrdering}((w,r,x_w,x_r)).
+\]
+The field still exists and the raw read has a successor $W_f'$;
+this is an ordering diagnostic, not an invalid-memory diagnostic.
+With $\mres(W_f)=\absent$ and $\Bad(W_f,0)=\absent$, the
+\texttt{rejected event} rule gives
+\Rule{\Raw(W_f,0)=W_f'\qquad \Ev(W_f,0,\len(H_f))=r
+       \qquad \Verd(H_f,r)=\delta}
+ {\Chk_0(W_f,H_f)\Downarrow\kw{error}(\delta)}
+ {\texttt{rejected event}}
+There is no accepted arrow for this attempt. The runner retains
+$(W_f,H_f)$, discards $W_f'$, and does not add $r$ to the history.
+The language exception from get has already been caught; it is the
+checker's diagnostic at the subsequent read that stops this run.
+The two executions show why observing a returned result and catching
+an exception from a failed future can give different checked outcomes,
+even when both schedules place the child write before the parent read.
 
 \section{Extraction to Cangjie}\label{sec:extraction}
 \newcommand{\cjenv}[3]{\src{Cangjie/Environment}{#1}{#2}{#3}}
@@ -2541,7 +2667,7 @@ combines differences in proof, language, and preparation effort.
 \clearpage
 \subsection{Webview framework and SALT music player}
 
-\subsubsection*{Webview framework}
+\par\noindent\textbf{Webview framework.}
 The webview application makes its controls available to a local
 browser over HTTP. A click or slider submission enters a queue
 owned by the Cangjie host, which also holds the widget state.
@@ -2568,7 +2694,7 @@ shows this even when both writes are synchronized.\footnote{\raggedright The two
   \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/webview/Proof/ControlsConcurrency.lean\#L29-L43}{Status ordering and concurrent edits},
   \href{https://github.com/danghica/cjr-minus/blob/\rev/Applications/webview/TestBrowser.cj}{Native tests}.}
 
-\subsubsection*{SALT music player}
+\par\noindent\textbf{SALT music player.}
 SaltPlayer reuses the browser transport and adds a controller
 emitted from CJR to Cangjie. The controller manages queue edits,
 the current position, shuffle, repeat and playback status.
@@ -3203,7 +3329,7 @@ Sections~\ref{sec:state} and~\ref{sec:core}.\footnote{\raggedright These definit
   \st{34}{47}{memory and field helpers},
   \fpsrc{Cjr/Syntax.lean}{L219-L276}{binOpEval}.}
 
-\subsubsection*{Functions, bindings, and control}
+\par\noindent\textbf{Functions, bindings, and control.}
 \Rule[The Lean clauses for this group of rules are
   \hd{9}{10}{RecS},
   \texttt{AppS} (revised \texttt{Cjr/HeadStep.lean}),
@@ -3248,7 +3374,7 @@ Sections~\ref{sec:state} and~\ref{sec:core}.\footnote{\raggedright These definit
  {\langle\vv{v}\mathbin{\odot}\vv{w},s\rangle\headred\langle\vv{u},s\rangle}
  {\texttt{BinOpS}}
 
-\subsubsection*{Stack and records}
+\par\noindent\textbf{Stack and records.}
 \Rule[The Lean clauses for this group of rules are
   \hd{22}{25}{StackLoadS},
   \hd{26}{29}{StackAssignS},
@@ -3281,7 +3407,7 @@ Sections~\ref{sec:state} and~\ref{sec:core}.\footnote{\raggedright These definit
         \headred\langle\vv{v_i},s\rangle}
  {\texttt{StructLoadS}}
 
-\subsubsection*{Raw storage and heap objects}
+\par\noindent\textbf{Raw storage and heap objects.}
 \Rule[The Lean clauses for this group of rules are
   \hd{55}{60}{AllocS},
   \hd{61}{64}{FreeS},
@@ -3382,10 +3508,10 @@ Section~\ref{sec:exceptions}.\footnote{\raggedright These modules give the excep
   \ex{6}{42}{configuration and helpers},
   \ty{7}{41}{nominal type tests}.}
 
-\subsubsection*{Evaluation and ordinary continuation}
+\par\noindent\textbf{Evaluation and ordinary continuation.}
 \ExEnterRules
 \ExContextRules
-\subsubsection*{Abrupt completion and cleanup}
+\par\noindent\textbf{Abrupt completion and cleanup.}
 \ExThrowRules
 \ExCatchRules
 \ExFinallyRules
@@ -3401,14 +3527,14 @@ as in Section~\ref{sec:conc}.\footnote{\raggedright These modules define the wor
   \muSource{9}{34}{mutex operations},
   \ca{116}{117}{stackFree}.}
 
-\subsubsection*{Global selection and local evaluation}
+\par\noindent\textbf{Global selection and local evaluation.}
 \WorldRules
 \LocalRule
 
-\subsubsection*{Futures}
+\par\noindent\textbf{Futures.}
 \FutureRules
 
-\subsubsection*{Mutexes}
+\par\noindent\textbf{Mutexes.}
 \MutexRules
 
 \subsection{Trace checking}\label{app:checked}
@@ -3420,10 +3546,10 @@ accepted successors.\footnote{\raggedright These declarations define trace event
   \co{225}{305}{trace data and checked step},
   \src{Concurrent/Properties}{155}{160}{PrefixSteps}.}
 
-\subsubsection*{Happens-before}
+\par\noindent\textbf{Happens-before.}
 \HBRules
 
-\subsubsection*{Attempt, acceptance, and prefix}
+\par\noindent\textbf{Attempt, acceptance, and prefix.}
 \CheckedRules
 \PrefixRules
 
