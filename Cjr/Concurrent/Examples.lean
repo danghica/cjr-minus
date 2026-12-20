@@ -1,4 +1,5 @@
 import Cjr.Concurrent.Examples.Threads
+import Cjr.Concurrent.Examples.SequentialLoop
 import Cjr.Concurrent.Examples.ConcurrentHashMap
 import Cjr.Concurrent.Examples.Emission
 import Cjr.Concurrent.Examples.Witnesses
