@@ -1,5 +1,9 @@
 # ConcurrentHashMap performance
 
+The [two-page report](../../../report/cjrminus-concurrent-hash-map.pdf)
+and its [LaTeX source](../../../report/cjrminus-concurrent-hash-map.tex)
+cover the Lean theorems, benchmark results and speedup analysis.
+
 For 1,024 iterations, the extracted Cjr− map took less time on growth and all three update workloads. The standard library was faster on alternating hits and misses. The lookup workload has a single stored key. Increasing n repeats the lookups on that same map.
 
 Both maps ran as native Cangjie on arm64 macOS 27.2.1 with Cangjie 1.0.5 and `cjc -O2 -Woff unused`. The [standard map](../native.cj) and [generated map](../../../generated/cangjie/concurrent_hash_map.cj) use the same [timing code](../driver.cj). Each workload creates a fresh map with requested capacity 2 and concurrency level 2. The extracted code specializes the map to Int64 keys and values with identity hashing. These results include differences in representation, hashing, allocation and locking.
@@ -81,6 +85,14 @@ The ordinary and checked modes run the Cjr− program through the Lean 4.36.0 in
 | 16 | 28.18 µs | 6.29 µs | 11.08 ms | 662.00 ms |
 | 128 | 180.27 µs | 36.85 µs | 84.75 ms | — |
 | 1,024 | 1.09 ms | 270.54 µs | 685.03 ms | — |
+
+## Initial size control
+
+The [control measurements](concurrent-hash-map-control.csv) repeat the compiled
+comparison with capacity and concurrency level both set to 16. The first run
+timed the standard library first. The second reversed the order. At 16 lookups
+the extracted map's speedup fell from 2.58× to 1.07× in both runs. At 1,024
+iterations the sequential update speedup remained above 6×.
 
 ## Validation and reproduction
 

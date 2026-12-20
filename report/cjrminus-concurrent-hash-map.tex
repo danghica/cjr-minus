@@ -1,0 +1,200 @@
+% Compile twice with pdflatex. All GitHub line references pin the source used.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\DisableLigatures{encoding=T1,family=lmtt}
+\usepackage[hmargin=24mm,vmargin=21mm,includeheadfoot]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183044}
+\definecolor{link}{HTML}{145884}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,
+  pdftitle={A concurrent hash map in CJR-minus}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.46em}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{ink}CJR-minus}
+\rhead{\small\color{ink}ConcurrentHashMap}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\rev}{0bf29828598592b0270106f90a0bd9067fdf8f6c}
+\newcommand{\repo}{https://github.com/danghica/cjr-minus/blob/\rev}
+\newcommand{\src}[4]{\href{\repo/#1\#L#2-L#3}{#4}}
+\newcommand{\exsrc}[4]{\src{Cjr/Concurrent/Examples/#1.lean}{#2}{#3}{#4}}
+\newcommand{\proofsrc}[3]{\exsrc{Proofs/MapRaceFreedom}{#1}{#2}{#3}}
+\newcommand{\mapsrc}[3]{\exsrc{ConcurrentHashMap}{#1}{#2}{#3}}
+\newcommand{\bench}[4]{\src{benchmarks/concurrent_hash_map/#1}{#2}{#3}{#4}}
+\newcommand{\libsrc}[3]{\href{https://github.com/Cangjie-Pub/cangjie_runtime/blob/0cae7b3b9071c8b88b181df4b9b2fb8e5b79b556/std/libs/std/collection/concurrent/concurrent_hash_map.cj\#L#1-L#2}{#3}}
+\newcommand{\kw}[1]{\mathsf{#1}}
+\newcommand{\Chk}{\operatorname{Check}}
+\newcommand{\RF}{\operatorname{RF}}
+\newcommand{\RO}{\operatorname{ReadOnly}}
+\newcommand{\Layout}{\operatorname{Layout}}
+\newcommand{\heading}[1]{\par{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\claim}[4]{\par\smallskip\textbf{\proofsrc{#2}{#3}{Theorem #1. #4}}\enspace}
+\newcommand{\topic}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\newcommand{\us}{\ensuremath{\mu\mathrm{s}}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Race freedom}{proofs}
+\heading{A concurrent hash map in CJR-minus}
+A \mapsrc{106}{118}{reader} takes a snapshot of the table head and then of a bucket,
+releasing each mutex before traversing the immutable chain.
+A \mapsrc{165}{199}{writer} locks the stripe selected by the key's hash, copies
+the affected part of the chain and publishes it under the bucket mutex.
+\mapsrc{147}{160}{Growth} takes all stripes, completes the previous migration
+and doubles the table. Readers can still consult the old table while buckets migrate.
+
+Following \href{\repo/report/cjrminus-operational-semantics.tex\#L1532-L1568}{\S6 of the operational semantics},
+let $(W,H)$ be the world and history after a finite accepted prefix of $e$.
+Write \exsrc{RaceFreedom}{8}{14}{$\RF(e)$} if, for every such prefix from a fresh start and every thread $\tau$,
+\[
+ \Chk_\tau(W,H)\Downarrow\kw{error}(\delta)
+ \ \Longrightarrow\
+ \forall d,\quad \delta\notin\{\kw{raceError}(d),\kw{unresolvedOrdering}(d)\}.
+\]
+This covers infinite runs through their finite prefixes. In any
+\exsrc{Proofs/Ordering}{10}{16}{ordinary execution} of $e$, let $b$ be the next event
+after history $H$, with $a\in H$, $x\in a.\mathcal A$ and $y\in b.\mathcal A$.
+Lean proves the \exsrc{Proofs/Ordering}{59}{70}{ordering property}
+\[
+ \RF(e)\ \land\ a.\tau\ne b.\tau\ \land\ \operatorname{conflict}(x,y)
+ \quad\Longrightarrow\quad HB_0(H,a,b).
+\]
+Thus conflicting accesses by different threads are ordered even when a failed
+future observation supplies no happens-before edge.
+
+\claim{1}{379}{406}{Concurrent readers.}
+Let \proofsrc{369}{373}{$B_v[C]$} create a one-bucket map, insert $(0,v)$ and
+run $C$ with that map. Let $Q_K$ spawn one lookup per key in $K$, read the
+size and join the workers. For any client $C$, $v\in\mathbb Z$ and finite key list $K\in\mathbb Z^*$,
+\[
+ \RO(C)\ \Longrightarrow\ \RF(B_v[C]),
+ \qquad\qquad
+ \RF(B_v[Q_K]).
+\]
+The \proofsrc{339}{351}{proof} bounds only the build phase (489 steps).
+The \exsrc{Proofs/MapScopes}{14}{35}{read-only check} permits recursion and nested spawns.
+There is no limit on the number of readers, even for one key.
+
+\claim{2}{477}{511}{Conflicting field accesses.}
+Let \proofsrc{451}{475}{$P(c,r,J)$} request capacity $c$ and $r$ stripes,
+then spawn one worker per \proofsrc{410}{435}{list of calls} in $J$.
+The \exsrc{Proofs/MapScopes}{15}{30}{scope check} requires operands to access
+mutable fields only inside a lock.
+Consider two conflicting accesses to $\kw{object}(o,i)$ after initialisation
+in one ordinary execution. Let $a,b$ be their events in that order and $H$ the
+history before $b$. At each $j\in\{a,b\}$, the thread
+\exsrc{Proofs/MapScopes}{697}{711}{holds its innermost scoped mutex} $m_j$.
+Writing $O_j$ for the object store just before $j$, we have
+\[
+ \neg HB_0(H,a,b)\ \Longrightarrow\
+ m_a\ne m_b\ \land\
+ \bigl(O_a(o,0)\ne\kw{mtx}(m_a)\ \lor\ O_b(o,0)\ne\kw{mtx}(m_b)\bigr).
+\]
+No heap invariant is assumed here. \proofsrc{102}{113}{Field zero is stable} once
+initialised, so two accesses using the receiver's own mutex are
+\proofsrc{128}{162}{ordered by the mutex handoff}.
+
+\claim{3}{513}{529}{Mixed readers and writers.}
+For all $c,r\in\mathbb N$ and finite worker lists $J$ with scoped operands,
+\[
+ \Layout(P(c,r,J))\ \Longrightarrow\ \RF(P(c,r,J)).
+\]
+This instance of the \proofsrc{256}{258}{general rule} also covers scoped custom
+hash and equality functions. \proofsrc{164}{174}{$\Layout$} requires
+\exsrc{Proofs/ConcurrentHashMap}{327}{334}{access permissions}. For existing
+object fields, visibility of initialisation suffices. Raw arrays also require
+permissions for the stores that fill them. Each mutable field access after
+initialisation must use the mutex in field zero of its receiver.
+Proving these conditions across resizes for arbitrary workloads remains open.
+
+\topic{\proofsrc{531}{549}{Counterexample.}}
+Let $S$ spawn a call to \mapsrc{211}{233}{\texttt{next}} and call it again in
+the parent on the same cursor before joining. Even on an empty map,
+$\neg\RF(S)$ holds. The cursor position is mutable and unprotected.
+The mixed workload permits cursor creation and excludes \texttt{next}.
+
+\newpage
+\pdfbookmark[1]{Native benchmarks and speedup}{benchmarks}
+\heading{Comparison with the Cangjie library}
+
+The \bench{ExtractMap.lean}{152}{173}{extractor} translates the CJR-minus map
+to Cangjie with \texttt{Int64} keys and values and the identity hash.
+The \bench{native.cj}{1}{7}{standard library map} and
+\href{\repo/generated/cangjie/concurrent_hash_map.cj}{extracted map}
+use the same \bench{driver.cj}{6}{65}{client}, compiled with
+Cangjie 1.0.5 (\texttt{cjc -O2}) on arm64 macOS 27.2.1. Both run on native Cangjie threads.
+The proofs on the preceding page concern the source semantics.
+Preservation of race freedom by extraction and compilation is unproved.
+
+The main experiment requests capacity and concurrency level 2. Timings include
+construction, operations, worker launch and joins where applicable, and checks
+of the final size and checksum. We report the median time per invocation
+over \bench{run.py}{94}{116}{nine warmed batches}.
+We define speedup as \mbox{$S(n)=T_{\mathrm{library}}(n)/T_{\mathrm{extracted}}(n)$},
+so $S>1$ favours extraction.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\tabcolsep}{6.1pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Time at $n=1{,}024$ (\us)} &
+  \multicolumn{4}{c}{Speedup $S(n)$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-7}
+Workload & Library & Extracted & $4$ & $16$ & $128$ & $1{,}024$\\
+\midrule
+Alternating lookups    &    11.22 &  29.83 & 4.17 & 2.58 & 0.75 & 0.38\\
+Insert and read back   &   614.88 & 279.98 & 2.62 & 1.40 & 2.25 & 2.20\\
+Sequential updates     &   890.46 & 141.81 & 6.29 & 6.23 & 6.31 & 6.28\\
+Two writers, distinct keys & 641.36 & 175.55 & 3.35 & 3.49 & 3.41 & 3.65\\
+Two writers, same key  & 1,093.39 & 270.54 & 3.62 & 4.48 & 4.89 & 4.04\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+After one insertion, $n$ lookups alternate between hits and misses. The second workload inserts
+$n$ distinct keys and reads each back. The last three rows perform $2n$
+updates in two sequences of length $n$. The sequential case uses the same
+two keys as the distinct-key case. A \href{\repo/benchmarks/concurrent_hash_map/results/README.md}{second run}
+gave the same winner in all 20 comparisons.
+
+\topic{Initial size matters for short runs.}
+In the \libsrc{568}{577}{reference library source}, the constructor
+\libsrc{974}{977}{rounds both requests} up to \libsrc{502}{505}{at least 16}.
+The \mapsrc{87}{101}{CJR-minus constructor} starts with two buckets and two
+stripes. We repeated the comparison with both requests set to 16,
+then reversed the order of the binaries and ran it again. In both runs
+the lookup speedup at $n=16$ fell from $2.58$ to $1.07$. At $n=1{,}024$
+the sequential update speedups were $6.33$ and $6.24$.
+
+\topic{Repeated reads favour the library.}
+Increasing $n$ from 128 to 1,024 adds 896 lookups on the same one-entry map.
+Dividing the time difference by 896 gives about $9.1$\,ns per additional
+lookup for the library and $28.8$\,ns for the extraction.
+The reference code reads the \libsrc{623}{626}{head} and \libsrc{331}{333}{bucket}
+through atomic references. The extracted reader takes
+\mapsrc{69}{82}{two mutexes} for the corresponding snapshots.
+
+\topic{The largest gain occurs with one writer.}
+For an existing key, the \mapsrc{35}{50}{chain update} can replace a single node
+and reuse its tail. The \mapsrc{195}{199}{growth test} runs only after insertion.
+The reference library \libsrc{859}{875}{tests for growth on every add}
+and \libsrc{92}{101}{copies the bucket list} on replacement.
+These differences suggest where the savings arise. The timings do not isolate
+their individual costs.
+
+\topic{Parallelism and contention.}
+At $n=1{,}024$, splitting the sequential work between two writers
+reduces library time by 28\% but increases extracted time by 24\%.
+Both extracted writers still access the shared table head under one mutex.
+Using one key adds a shared writer stripe and raises extracted time by
+54\% relative to distinct keys. The library incurs a larger penalty of 70\%,
+which explains why the speedup rises from $3.65$ to $4.04$ despite contention.
+\end{document}
