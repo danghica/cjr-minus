@@ -1,27 +1,14 @@
-# CJR-minus revision TODO
+No interesting poems are unpopular among people of real taste. 
 
-Use this checklist for the next combined revision of the Lean implementation and the paper. It incorporates the notes in `feedback.rtf`.
+No modern poetry is free from affectation. 
 
-## Semantics and extraction
+All your poems are on the subject of soap bubbles. 
 
-- [ ] **Fix parameter shadowing in `AppS`.** When the self-name and parameter share a name, skip self-substitution and substitute the argument. The current rule returns the function itself for `rec(x, x, x)` applied to `7`. The corresponding Cangjie call returns `7`. Add a Lean regression, check the generated Cangjie, and update the rule, worked example, and appendix. The local audit found distinct names in all ten explicit two-binder cases, including factorial, mergesort, and SaltPlayer. The separate Sprouts repository was outside that audit.
-- [ ] **Resolve the scope of substitution.** Establish whether the executions used in the paper only substitute closed values, and prove that invariant where it holds. Use the example of substituting a function with free `y` for `x` under `let y = 0` to show why renaming matters. If open terms are intended to follow lexical scoping, implement capture-avoiding substitution and add a regression for that example.
-- [ ] **State the overflow obligations for Cangjie extraction.** Introduce Lean’s unbounded `Int` and the generated Cangjie examples’ `Int64` early. Use `x + 1 > x` at `x = 2^63 − 1` to show why a core theorem needs a range guarantee before it can be applied to native code. Include the `(-2^63) / (-1)` boundary case. State that operands and intermediate results must fit the native type and the emitted operators must agree with the core on those inputs. Identify which obligations are proved and which remain open.
+No affected poetry is popular among people of real taste. 
 
-## Exposition
+Only a modern poem would be on the subject of soap bubbles. 
 
-- [ ] **State the memory-management model explicitly in the paper.** Add a paragraph under “Raw memory and heap objects”. Explain that `free` removes raw blocks, stack slots are removed on scope exit and during exception unwinding, and fresh allocations advance a counter so freed addresses are never reused. Explain that unreachable objects stay in the object store because the core omits garbage collection. State that native Cangjie memory management is outside the model.
-- [ ] **Explain pointer provenance and block bounds.** In the two-block example, distinguish the pointer returned by the second allocation from the pointer computed by offsetting the first. Explain that loads and stores check for a live cell and `free` checks for a live block base. State that a proof of staying within the original allocation needs an additional invariant.
-- [ ] **Describe the supported float literals in plain English.** Use `3.0` as the example. Explain that the core has a distinct tag for whole-number floating-point literals and can store or pass them around. State that fractional literals and floating-point arithmetic are outside the core.
-- [ ] **Explain the optional self-name and stack updates.** Introduce `rec(_, x, e)` as the representation of `λx. e`, whose body runs on application. Use the corrected application rule when explaining how a self-name enables recursive calls. Illustrate the two stack updates with `x := v` for `sstore` and `x.i := v` for `sfstore`.
-- [ ] **Explain canonical decomposition `dec`.** Define `dec(e) = (K, r)` using `K` for the surrounding expression with a hole and `r` for the selected subexpression. Work through `((2 + 3) × 4) + (6 + 7)`, showing how the left-to-right context items select `2 + 3` and how filling `K` with `5` yields `(5 × 4) + (6 + 7)`. Explain that `dec` selects where to try a head rule and that the core takes no step if none applies.
-- [ ] **Define “core successor”.** After the canonical core reduction rule, state that a core successor of a configuration is the expression and store reached in one canonical core step.
-- [ ] **Define exception-step notation before use.** Before introducing `⟨c, F, s⟩ →ₑ ⟨c′, F′, s′⟩` and `→ₑ ⊆ Config × Config`, define `Config`, identify the control `c`, frame stack `F`, and store `s`, and explain that primes mark the corresponding components of the resulting configuration. Introduce `→ₑ` as a binary relation on `Config`.
-- [ ] **Explain `c`, `g`, and `F` after defining a completion.** In Section 4, immediately after explaining the two forms of completion `r`, say that `c` is the current control (`Eval(e)` to evaluate an expression or `Done(r)` to process a completion), `g` is one continuation frame, and `F` is the stack of pending frames with the innermost frame first.
-- [ ] **Remind readers of the store notation beside `unwind(k, s)`.** In Section 4, say briefly that `S` maps live stack slots to their values and `s[S ← S′]` is the store `s` with its `S` field replaced by `S′`. In the `pop` case, `S′` is `S` with slot `ℓ` removed.
-- [ ] **Introduce `IllegalSynchronizationStateException` in the Section 4 preamble.** Explain that it is a built-in subtype of `Exception` raised when a thread tries to unlock a mutex it does not hold. Say why the core models this specific type. Cangjie programs can catch an invalid unlock with a handler for this type and let other exceptions propagate.
+Therefore none of your poems are interesting.
 
-## Check the combined revision
 
-- [ ] **Define notation and terminology before use.** Check that every symbol and technical term is defined before its first use in the paper.
-- [ ] Run the relevant Lean and native Cangjie checks, rebuild the PDF, and verify that the prose, rules, examples, and appendix agree with the implementation.
+your poems are not interesting
