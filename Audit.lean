@@ -177,6 +177,15 @@ import Lean.Elab.Command
 -- Universal race freedom and counterexamples on the checked concurrent machine.
 #print axioms Cjr.Concurrent.Verification.region_safe
 #print axioms Cjr.Concurrent.Examples.RaceFree.orders_conflicts
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.same_scope_orders
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.immutable_preserved
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.workload_fields
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.receiver_orders
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.workload_raceFree
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.custom_workload_raceFree
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.withEntry_raceFree
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.queries_raceFree
+#print axioms Cjr.Concurrent.Examples.ConcurrentHashMap.sharedCursor_not_raceFree
 #print axioms Cjr.Concurrent.Examples.Tickets.atomic_raceFree_forall
 #print axioms Cjr.Concurrent.Examples.Tickets.splitLock_raceFree_forall
 #print axioms Cjr.Concurrent.Examples.ParallelSum.joined_raceFree_forall

@@ -50,6 +50,16 @@ root = "TestThreads"
 name = "test-races"
 root = "TestRaces"
 
+[[lean_exe]]
+name = "bench-map"
+root = "BenchMap"
+srcDir = "benchmarks/concurrent_hash_map"
+
+[[lean_exe]]
+name = "extract-map"
+root = "ExtractMap"
+srcDir = "benchmarks/concurrent_hash_map"
+
 [[lean_lib]]
 name = "Scheduling"
 srcDir = "terminal-bench/constraints-scheduling"

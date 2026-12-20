@@ -160,6 +160,12 @@ The [concurrency examples](Cjr/Concurrent/Examples/README.md) include a ticket
 dispenser, a two-slot parallel sum, and opposite-direction account transfers.
 Each has a working version and a variant with a reproducible witness schedule.
 
+The [ConcurrentHashMap case study](Cjr/Concurrent/Examples/README.md#concurrent-hash-map)
+ports the standard library map to Cjr− and documents the race-freedom proofs
+and their assumptions. The [benchmark](benchmarks/concurrent_hash_map/README.md)
+compares the standard map, extracted Cangjie and two interpreter modes.
+See the [measurements](benchmarks/concurrent_hash_map/results/README.md).
+
 The accepted extension targets Cangjie 1.0.5. Sequential exceptions, cleanup,
 threads, futures and reentrant mutexes are implemented. Synchronized blocks
 release their acquisition on return or throw. The runner checks each scheduling prefix for data races. See the [thread interface and proofs](docs/conformance/threads-and-futures.md),

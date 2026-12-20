@@ -1,4 +1,5 @@
 import Cjr.Concurrent.Examples.Threads
+import Cjr.Concurrent.Examples.ConcurrentHashMap
 import Cjr.Concurrent.Examples.Emission
 import Cjr.Concurrent.Examples.Witnesses
 import Cjr.Concurrent.Examples.Memory
@@ -10,4 +11,5 @@ import Cjr.Concurrent.Examples.Proofs.Threads
 import Cjr.Concurrent.Examples.Proofs.Emission
 import Cjr.Concurrent.Examples.Proofs.Counterexamples
 import Cjr.Concurrent.Examples.Proofs.Ordering
+import Cjr.Concurrent.Examples.Proofs.MapRaceFreedom
 import Cjr.Concurrent.Examples.Determinism

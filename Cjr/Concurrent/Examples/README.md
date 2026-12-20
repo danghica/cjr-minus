@@ -46,6 +46,82 @@ scheduling, then checks the specific results of the three witness schedules.
 - [Emission.lean](Emission.lean) contains the checked Cangjie emission examples,
   including nested futures, synchronized writers, and cleanup.
 
+## Concurrent hash map
+
+[ConcurrentHashMap.lean](ConcurrentHashMap.lean) ports the striped writers,
+copy-on-write buckets, and predecessor-table lookup in Cangjie's standard
+`ConcurrentHashMap`. The Cjr− program evaluates hashing, lookup, mutation,
+growth, and iteration through the concurrent small-step machine. `newMap`
+supplies integer hashing and equality. `newWithKeyOps` accepts pure Cjr−
+functions for both operations. Options are `(present, value)` structs, and
+`entryView` takes a callback from `(key, oldOption)` to the desired option.
+[Cangjie standard-library source](https://github.com/Cangjie-Pub/cangjie_runtime/blob/0cae7b3b9071c8b88b181df4b9b2fb8e5b79b556/std/libs/std/collection/concurrent/concurrent_hash_map.cj)
+
+The mutable table head and count share a metadata mutex. Each bucket has a
+publication mutex, and its published chain is immutable. `get` briefly locks
+the head and bucket to take their snapshots, then traverses the chain without
+holding either lock. Writers hold the stripe selected by the key's hash while
+they read, copy, and publish the updated chain. Every insertion or removal
+also updates the exact count under the metadata mutex.
+
+Growth takes all writer stripes in index order, completes the current
+migration, and publishes a table of twice the capacity. New buckets are
+migrated on demand. Writers filter the frozen predecessor by the new mask,
+and readers can look there directly until the new bucket is ready. Readers
+and caller-owned iterators may keep a reference to a previous generation.
+Iterators capture one bucket at a time, so their results can reflect updates
+to buckets they have yet to visit.
+
+Callers keep each iterator cursor private, supply pure key functions, and
+keep entry callbacks from reentering the map.
+`lake exe test-races` exercises collisions, custom keys, growth, iteration,
+and reader/writer interleavings on the checked machine.
+The [map benchmark](../../../benchmarks/concurrent_hash_map/README.md)
+compiles the standard Cangjie map and the [extracted Cjr− map](../../../generated/cangjie/concurrent_hash_map.cj)
+with the same client. It also times the Cjr− interpreter with and without
+race checking.
+
+### What Lean proves for the map
+
+[MapRaceFreedom.lean](Proofs/MapRaceFreedom.lean) uses the actual Cjr− terms
+and the small-step semantics. The theorems live in
+`Cjr.Concurrent.Examples.ConcurrentHashMap`.
+
+- **Unbounded concurrent readers.** `queries_raceFree value keys` proves
+  `RaceFree` unconditionally. It constructs a one-bucket map, inserts
+  `(0, value)`, spawns one lookup per key and reads the size before joining.
+  Any integer value and any list of integer keys work, including duplicates.
+  `withEntry_raceFree` covers every continuation accepted by `readOnly`,
+  including loops, recursion and nested spawns. The 489 steps in its proof
+  cover construction and insertion only. `prepared_raceFree` supplies the
+  general rule for other sequential builds.
+- **Mixed readers and writers.** `workload_fields` proves that both threads
+  hold locks at every conflicting pair of object field accesses after
+  initialization. An unordered pair would require different locks, with at
+  least one different from the mutex in field zero of the object accessed.
+  This result requires no heap invariant. `immutable_preserved` proves that
+  field zero and all fields above index two retain their initial values.
+- **Whole mixed programs.** `workload_raceFree` and
+  `custom_workload_raceFree` are conditional on `Layout`. They allow arbitrary
+  capacities, stripe counts and lists of workers using the map operations.
+  The proof leaves two obligations on ordinary executions. First, each
+  thread must have permission for the storage it accesses. For existing
+  object fields it suffices to establish visibility of initialization.
+  Raw array cells also require tracking the stores that populate them.
+  Second, a mutable field access must use the mutex in field zero of its
+  receiver. These obligations remain open for arbitrary mixed workloads,
+  including publication across resizes.
+- **Shared cursor counterexample.** `sharedCursor_not_raceFree` proves that
+  two threads calling `next` on one cursor can race even on an empty map.
+  The mixed workload includes cursor creation and excludes `next`.
+
+[MapScopes.lean](Proofs/MapScopes.lean) proves preservation of the scope
+check across ordinary machine steps, including substitution and reentrant
+locking. [ConcurrentHashMap.lean](Proofs/ConcurrentHashMap.lean) proves
+the permission rules and the happens-before argument for mutex handoffs.
+The ordering proofs use only definite edges, so they do not depend on the
+semantics of a failed future observation.
+
 ## Machine-checked race freedom
 
 `RaceFree e` quantifies over every finite execution prefix starting from the
