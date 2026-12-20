@@ -35,6 +35,43 @@ theorem steps_under (k : CtxItem) (h : Steps e s e' s') :
 
 theorem steps_one (h : Step e s e' s') : Steps e s e' s' := .cons h .refl
 
+theorem steps_fill (ks : List CtxItem) (h : Steps e s e' s') :
+    Steps (fill ks e) s (fill ks e') s' := by
+  induction ks with
+  | nil => exact h
+  | cons k ks ih => exact steps_under k ih
+
+/-- A finite reduction prefix preserves and reflects any terminal configuration. -/
+theorem steps_terminal_iff (reduction : Steps e s e' s') (terminal : step r t = none) :
+    Steps e s r t ↔ Steps e' s' r t := by
+  induction reduction with
+  | refl => rfl
+  | cons h _ ih =>
+    constructor
+    · intro steps
+      cases steps with
+      | refl =>
+        unfold Step at h
+        simp [terminal] at h
+      | cons h' tail =>
+        obtain ⟨rfl, rfl⟩ := step_deterministic h h'
+        exact ih.mp tail
+    · intro tail
+      exact .cons h (ih.mpr tail)
+
+/-- Sequential evaluation-context equivalence at an initial state. An observation
+is a terminal configuration, including its final state, whether it returns or is stuck.
+An infinite execution has no terminal observation. -/
+def ObservationallyEquivalent (e₁ e₂ : Expr) (s : State) : Prop :=
+  ∀ (ks : List CtxItem) (result : Expr) (final : State), step result final = none →
+    (Steps (fill ks e₁) s result final ↔ Steps (fill ks e₂) s result final)
+
+theorem observationallyEquivalent_of_join (left : Steps e₁ s e t) (right : Steps e₂ s e t) :
+    ObservationallyEquivalent e₁ e₂ s := by
+  intro ks result final terminal
+  exact (steps_terminal_iff (steps_fill ks left) terminal).trans
+    (steps_terminal_iff (steps_fill ks right) terminal).symm
+
 /-- Terminating execution in the existing small-step semantics, without a fuel bound. -/
 def Evaluates (e : Expr) (s : State) (v : Val) (t : State) : Prop := Steps e s (.val v) t
 

@@ -17,6 +17,9 @@ namespace FMap
   a.foldr (fun (k,v) m => insert m k v) b
  @[simp] theorem lookup_insert [DecidableEq K] (m : FMap K V) (k : K) (v : V) :
      lookup (insert m k v) k = some v := by simp [insert, lookup]
+ theorem insert_shadow [DecidableEq K] (m : FMap K V) (k : K) (v w : V) :
+     (m.insert k v).insert k w = m.insert k w := by
+   simp [insert, erase, List.filter_filter]
 end FMap
 
 structure State where

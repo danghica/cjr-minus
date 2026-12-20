@@ -1,4 +1,5 @@
 import Cjr.Properties
+import Cjr.ConstantPropagation
 import Cjr.Examples
 import Cjr.Cangjie
 import Cjr.Execution
