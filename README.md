@@ -166,6 +166,8 @@ and their assumptions. The [benchmark](benchmarks/concurrent_hash_map/README.md)
 compares the standard map, generic extracted Cangjie and two interpreter modes.
 See the [generic timing and peak RSS measurements](benchmarks/concurrent_hash_map/results/generic.md)
 and the [historical monomorphic measurements](benchmarks/concurrent_hash_map/results/README.md).
+The [worker-scaling comparison](benchmarks/concurrent_hash_map/results/worker-scaling.md)
+reruns both CJR versions together against the standard library with 1–32 workers.
 
 The accepted extension targets Cangjie 1.0.5. Sequential exceptions, cleanup,
 threads, futures and reentrant mutexes are implemented. Synchronized blocks

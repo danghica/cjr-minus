@@ -1,8 +1,8 @@
 # ConcurrentHashMap benchmark
 
-See the [generic-map measurements](results/generic.md) for the current compiled
-comparison, including peak RSS. The [original results](results/README.md) retain
-the historical monomorphic four-mode comparison.
+See the [worker-scaling and same-machine original/generic comparison](results/worker-scaling.md)
+for the latest timing and peak RSS results. The [generic-map measurements](results/generic.md)
+and [original results](results/README.md) retain the earlier runs.
 
 Run from the repository root with Python 3, Lake for the pinned Lean toolchain,
 and Cangjie 1.0.5. Set `LAKE` and `CJC` to the executable paths if they are
@@ -38,6 +38,36 @@ python3 benchmarks/concurrent_hash_map/run.py --compiled-only --sizes 4 16 128 1
 Use `--memory-only` to skip timing, `--cases grow` to select a workload, and
 `--memory-output PATH` to override the default `OUTPUT-stem-memory.csv`.
 
+### Compare both CJR versions and scale worker counts
+
+```sh
+python3 benchmarks/concurrent_hash_map/run.py --compiled-only --with-original --scaling \
+  --sizes 4 16 128 1024 8192 --scaling-sizes 8192 65536 \
+  --workers 1 2 4 8 16 32 --samples 9 \
+  --memory --memory-sizes 1024 16384 131072 --scaling-memory-sizes 131072 \
+  --memory-samples 5 --output output/worker-scaling.csv
+```
+
+`--scaling` adds `serial-scale`, `split-scale` and `hot-scale`. These keep
+**n total updates fixed** across worker counts (strong scaling); `--scaling-sizes`
+sets that n independently of the legacy sizes. `--scaling-memory-sizes` sets
+the corresponding RSS sizes and defaults to `--memory-sizes`. Use, for example,
+`--cases split-scale hot-scale` without `--scaling` to run only the parallel cases.
+The scaling cases run only in the compiled modes, not the Lean interpreters.
+The CSV's `workers` and `updates` columns make the work distribution explicit.
+
+`--with-original` loads the monomorphic extractor and integer API checks from
+commit `0bf29828598592b0270106f90a0bd9067fdf8f6c`, without reverting files or
+creating a second copy of the repository. [original.py](original.py) applies
+explicit comparison controls: 16/16 construction, the standard integer hash
+callback, and the same migration tail-loop lowering as the generic backend.
+It retains Int64-only layouts, tuple options and the original map operations.
+Thus **original** means the controlled monomorphic version, not a byte-for-byte
+rerun of the historical 2/2 binary. The runner verifies that the Cjr− map terms
+are unchanged from the pinned commit; unexpected archive shapes fail closed.
+Metadata records the commit, transformations and source fingerprints. Git
+history containing that commit is required; no new external library is needed.
+
 ## What runs
 
 - **Native** uses [Cangjie's standard library](native.cj).
@@ -45,6 +75,11 @@ Use `--memory-only` to skip timing, `--cases grow` to select a workload, and
   Both compiled variants use the same [client](driver.cj), compiler flags
   (`cjc -O2 -Woff unused`) and native runtime scheduler. The executables are
   `.lake/build/bin/bench-map-native` and `.lake/build/bin/bench-map-extracted`.
+- **Original** (optional) uses the pinned monomorphic extractor with the
+  controls above, and the same current client. Its executable is
+  `.lake/build/bin/bench-map-original`. Each CJR version runs its own API
+  regressions before measurement. Thin aliases adapt the generic and
+  monomorphic table type names; the timed client is otherwise identical.
 - **Ordinary** runs the [Cjr− implementation](../../Cjr/Concurrent/Examples/ConcurrentHashMap.lean)
   through the [compiled Lean interpreter](BenchMap.lean). It uses the
   operational semantics' `enabled`, `roundRobin` and `step` functions.
@@ -117,11 +152,38 @@ written value from 1 through 2n contributes exactly once, either as a value
 returned by a later update or as a final lookup. Absence counts as zero.
 This makes the check independent of which worker wins the last write.
 
+### Worker-scaling workloads
+
+For the new cases, worker `w` writes `w + 1, w + 1 + workers, ...` up to n.
+Together they write every value 1 through n exactly once, including when n
+does not divide evenly or some workers have no updates. The checksum is
+`n(n + 1)/2`, including returned old values and final lookups.
+
+| Case | Execution | Final size |
+| --- | --- | --- |
+| serial-scale | The worker partitions execute sequentially on the parent; a serial control with the same keys and total work | min(n, workers) |
+| split-scale | One task per worker, each updating its own key | min(n, workers) |
+| hot-scale | One task per worker, all updating key 0 | 1 |
+
+Parallel scaling uses `std.sync.Barrier(workers + 1)` to release all spawned
+tasks and the parent together. This is a blocking gate, not a spin loop, so it
+works with more tasks than runtime scheduler processors. Each worker returns
+its own checksum; only the parent accumulates results after joining.
+
+**Do not confuse n with the legacy two-writer cases:** `split`/`hot` perform
+2n total updates, whereas `split-scale`/`hot-scale` perform n. The latter's
+throughput is `n / elapsed_seconds`, including construction, the barrier,
+task startup/join and result checks, rather than steady-state map throughput.
+`workers` for `serial-scale` is the number of partitions/keys, not simultaneous
+tasks. All maps retain concurrency level 16; above 16 workers, distinct keys
+can share writer stripes. Worker-count scaling does not scale the lock budget.
+
 ## Timing
 
 All modes use monotonic clocks inside their processes. A separate probe
 calibrates the batch size for approximately 25 ms, with at least one
-invocation per batch. Each timed process first runs a reference invocation
+invocation per batch. Probe invocation counts are bounded by workload size,
+avoiding 100 repetitions of expensive scaling cases. Each timed process first runs a reference invocation
 and a warmup batch. The default summary takes the median of nine batches.
 Each invocation includes construction, all operations, any worker startup
 and joins, final size and checksum checks. Compilation, process startup,
@@ -144,10 +206,10 @@ Memory runs are separate from timing calibration and cover only the compiled
 maps. Each sample starts a fresh process, runs one reference workload, a
 warmup batch and one measured batch: exactly `1 + 2 * memory_batch` workloads
 for **both** maps. The default batch is 1 and there are five processes per
-configuration, with alternating implementation order. The CSV retains every
+configuration, with rotating implementation order. The CSV retains every
 process maximum; the console shows their median. A `baseline` run starts each
 binary/runtime without constructing a map. Timing configurations also
-alternate implementation order.
+rotate implementation order, including when all three compiled variants run.
 
 RSS includes the executable, runtime, thread stacks, map data, transient
 allocations and GC policy, including startup and warmup. It is neither total
