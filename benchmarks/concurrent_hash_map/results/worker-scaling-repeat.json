@@ -1,0 +1,97 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "logical_cpus": 10,
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "compiler": "/Users/proglang-hw/Developer/cangjie-1.0.5/bin/cjc",
+  "compiler_version": "Cangjie Compiler: 1.0.5 (cjnative)\nTarget: aarch64-apple-darwin",
+  "compiler_flags": [
+    "-O2",
+    "-Woff",
+    "unused"
+  ],
+  "initial_capacity": 16,
+  "concurrency_level": 16,
+  "key_value_types": [
+    "Int64",
+    "Int64"
+  ],
+  "compiled_hash": "K.hashCode()",
+  "generic_source_sha256": "7d1b35af0aa3b40227052b6dbeb41a5f5c64d1424d8e2d92711c824c069ca91b",
+  "driver_sha256": "a90a1e4851a0708ad9a8434e90d7b7133283a788506a45f2a244f87cdbf7962d",
+  "scaling_work": "fixed total n updates, distributed across workers; blocking start barrier",
+  "scaling_serial_control": "serial-scale uses worker-count partitions but one executing parent task",
+  "runtime_environment": {
+    "CANGJIE_HOME": "/Users/proglang-hw/Developer/cangjie-1.0.5",
+    "DYLD_LIBRARY_PATH": "/Users/proglang-hw/Developer/cangjie-1.0.5/runtime/lib/darwin_aarch64_cjnative"
+  },
+  "original": {
+    "revision": "0bf29828598592b0270106f90a0bd9067fdf8f6c",
+    "map_terms_sha256": "a4587987ec2d328d33fe5731be292dad84303f91dcf6f08e922d316c07858bac",
+    "archived_snapshot_sha256": "d9de6e4287038d1dcffb3fbb0bd04678bef2c250b8208fb6242f9f1411acb0e4",
+    "comparison_source_sha256": "f91a9a142b4f31373c424d50ed887ba5d4f2797af8020e268e690c426d8398e7",
+    "controls": [
+      "capacity and stripe count 16/16",
+      "Int64.hashCode(), matching the generic and standard variants",
+      "same tail-recursive migration-to-while lowering as the generic backend",
+      "integer regression iterator expectation adjusted for capacity 16"
+    ],
+    "preserved": [
+      "Int64-only layouts and method signatures",
+      "(Bool, Int64) optional-value representation",
+      "map operations, locking and copy-on-write chains"
+    ]
+  },
+  "started_utc": "2026-12-21T14:01:28.397931+00:00",
+  "arguments": {
+    "compiled_only": true,
+    "with_original": true,
+    "sizes": [
+      4,
+      16,
+      128,
+      1024,
+      8192
+    ],
+    "samples": 9,
+    "cases": [
+      "lookup",
+      "grow",
+      "serial",
+      "split",
+      "hot",
+      "serial-scale",
+      "split-scale",
+      "hot-scale"
+    ],
+    "scaling": true,
+    "workers": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "scaling_sizes": [
+      8192,
+      65536
+    ],
+    "scaling_memory_sizes": [
+      131072
+    ],
+    "checked_workers_max": 16,
+    "checked_max": 128,
+    "output": "benchmarks/concurrent_hash_map/results/worker-scaling-repeat.csv",
+    "memory": true,
+    "memory_only": false,
+    "memory_sizes": [
+      1024,
+      16384,
+      131072
+    ],
+    "memory_samples": 5,
+    "memory_batch": 1,
+    "memory_output": "benchmarks/concurrent_hash_map/results/worker-scaling-repeat-memory.csv"
+  }
+}

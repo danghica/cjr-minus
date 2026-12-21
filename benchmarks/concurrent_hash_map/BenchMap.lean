@@ -42,7 +42,7 @@ private def workload (name : String) (n : Nat) : Expr :=
           (.binOp .plus (getVar "left") (getVar "right")))
       let first := Expr.binOp .plus both (read (int 0))
       if other == 0 then first else .binOp .plus first (read (int other))
-  .letE (some "table") (ConcurrentHashMap.newMap 2 2)
+  .letE (some "table") (ConcurrentHashMap.newMap 16 16)
     (.struct [] [total, ConcurrentHashMap.size table])
 
 -- Mirror runTrace's scheduler and termination conditions while omitting

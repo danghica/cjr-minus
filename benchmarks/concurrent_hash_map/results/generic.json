@@ -1,0 +1,56 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "logical_cpus": 10,
+  "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+  "compiler": "/Users/proglang-hw/Developer/cangjie-1.0.5/bin/cjc",
+  "compiler_version": "Cangjie Compiler: 1.0.5 (cjnative)\nTarget: aarch64-apple-darwin",
+  "compiler_flags": [
+    "-O2",
+    "-Woff",
+    "unused"
+  ],
+  "initial_capacity": 16,
+  "concurrency_level": 16,
+  "key_value_types": [
+    "Int64",
+    "Int64"
+  ],
+  "compiled_hash": "K.hashCode()",
+  "runtime_environment": {
+    "CANGJIE_HOME": "/Users/proglang-hw/Developer/cangjie-1.0.5",
+    "DYLD_LIBRARY_PATH": "/Users/proglang-hw/Developer/cangjie-1.0.5/runtime/lib/darwin_aarch64_cjnative"
+  },
+  "started_utc": "2026-12-21T13:26:34.231758+00:00",
+  "arguments": {
+    "compiled_only": true,
+    "sizes": [
+      4,
+      16,
+      128,
+      1024,
+      8192
+    ],
+    "samples": 9,
+    "cases": [
+      "lookup",
+      "grow",
+      "serial",
+      "split",
+      "hot"
+    ],
+    "checked_workers_max": 16,
+    "checked_max": 128,
+    "output": "benchmarks/concurrent_hash_map/results/generic.csv",
+    "memory": true,
+    "memory_only": false,
+    "memory_sizes": [
+      1024,
+      16384,
+      131072
+    ],
+    "memory_samples": 5,
+    "memory_batch": 1,
+    "memory_output": "benchmarks/concurrent_hash_map/results/generic-memory.csv"
+  }
+}

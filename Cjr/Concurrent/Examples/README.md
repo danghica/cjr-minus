@@ -78,8 +78,10 @@ keep entry callbacks from reentering the map.
 and reader/writer interleavings on the checked machine.
 The [map benchmark](../../../benchmarks/concurrent_hash_map/README.md)
 compiles the standard Cangjie map and the [extracted Cjr− map](../../../generated/cangjie/concurrent_hash_map.cj)
-with the same client. It also times the Cjr− interpreter with and without
-race checking.
+with the same client. The extraction is generic in keys and values, uses
+native optional values, and includes non-integer regression checks. The
+benchmark also measures compiled peak process RSS, and can time the Cjr−
+interpreter with and without race checking.
 
 ### What Lean proves for the map
 
