@@ -7,7 +7,7 @@ func number(x: ?Int64): Int64 {
     x ?? 0
 }
 
-func write(m: Table, key: Int64, first: Int64, n: Int64): Int64 {
+func write(m: Table<Int64, Int64>, key: Int64, first: Int64, n: Int64): Int64 {
     var total = 0
     for (i in 0..n) {
         total += number(m.add(key, first + 2 * i))
@@ -16,7 +16,8 @@ func write(m: Table, key: Int64, first: Int64, n: Int64): Int64 {
 }
 
 func workload(name: String, n: Int64): (Int64, Int64) {
-    let m = makeTable()
+    if (name == "baseline") { return (0, 0) }
+    let m = makeTable<Int64, Int64>()
     var total = 0
     if (name == "lookup") {
         m.add(0, 7)

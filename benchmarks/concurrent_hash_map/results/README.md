@@ -1,5 +1,9 @@
 # ConcurrentHashMap performance
 
+These are the historical monomorphic results. See [generic.md](generic.md) for
+the generic implementation's timing and peak process RSS, with matched 16/16
+initial settings and standard key hashing. The old CSVs are unchanged.
+
 The [two-page report](../../../report/cjrminus-concurrent-hash-map.pdf)
 and its [LaTeX source](../../../report/cjrminus-concurrent-hash-map.tex)
 cover the Lean theorems, benchmark results and speedup analysis.

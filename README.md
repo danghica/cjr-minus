@@ -163,8 +163,9 @@ Each has a working version and a variant with a reproducible witness schedule.
 The [ConcurrentHashMap case study](Cjr/Concurrent/Examples/README.md#concurrent-hash-map)
 ports the standard library map to Cjr− and documents the race-freedom proofs
 and their assumptions. The [benchmark](benchmarks/concurrent_hash_map/README.md)
-compares the standard map, extracted Cangjie and two interpreter modes.
-See the [measurements](benchmarks/concurrent_hash_map/results/README.md).
+compares the standard map, generic extracted Cangjie and two interpreter modes.
+See the [generic timing and peak RSS measurements](benchmarks/concurrent_hash_map/results/generic.md)
+and the [historical monomorphic measurements](benchmarks/concurrent_hash_map/results/README.md).
 
 The accepted extension targets Cangjie 1.0.5. Sequential exceptions, cleanup,
 threads, futures and reentrant mutexes are implemented. Synchronized blocks
